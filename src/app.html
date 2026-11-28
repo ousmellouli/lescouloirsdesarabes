@@ -431,6 +431,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .mast .spec-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;align-self:end}.mast .spec-col .special{align-self:stretch;text-align:center}.mast-wc{display:block;height:84px;width:auto;background:#fff;padding:6px 10px;box-sizing:content-box}@media (max-width:1240px){.mast .spec-col{order:5;align-self:center;flex-direction:row;gap:12px}.mast .spec-col .special{align-self:center}.mast-wc{height:52px;padding:4px 7px}}@media (max-width:600px){.mast-wc{height:56px;padding:4px 7px}}
 .rank-hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch}.rank-hd .standfirst,.rank-hd .rank-why{max-width:none}.rank-hd .rank-why{margin:0;display:flex;align-items:center}@media (max-width:900px){.rank-hd{grid-template-columns:1fr;gap:14px}}
 .rh-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}.rh-cols .rh-rows{max-width:none}@media (max-width:900px){.rh-cols{grid-template-columns:1fr}}
+.rh-blk+.rh-blk{margin-top:34px;padding-top:18px;border-top:1px solid var(--hair)}.rh-sub{display:block;font:italic 600 1.15rem var(--f-serif);margin-top:10px}
 </style>
 
 <header>
@@ -596,7 +597,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="tbl"><table class="data rec-t" id="t-rec-m"><colgroup><col><col><col><col><col><col></colgroup><thead></thead><tbody></tbody></table></div>
   <span class="lbl" style="font-size:1rem;display:block;margin-top:22px" id="rec-w-t"></span>
   <div class="tbl"><table class="data rec-t" id="t-rec-w"><colgroup><col><col><col><col><col><col></colgroup><thead></thead><tbody></tbody></table></div>
-  <div class="rh" id="rh"><div class="rh-hd"><span class="lbl" data-i="rh_title"></span><div class="seg" id="seg-rh"><button data-v="rank" aria-pressed="true" data-i="rh_v_rank"></button><button data-v="time" aria-pressed="false" data-i="rh_v_time"></button><button data-v="heat" aria-pressed="false" data-i="rh_v_heat"></button></div></div><div class="rh-f" id="rh-f" hidden><div class="seg" id="seg-rhp"><button data-v="SC" aria-pressed="true" data-i="sc"></button><button data-v="LC" aria-pressed="false" data-i="lc"></button></div><div class="seg" id="seg-rhg"><button data-v="M" aria-pressed="true" data-i="rec_men"></button><button data-v="W" aria-pressed="false" data-i="rec_women"></button></div></div><p class="rh-lead" id="rh-lead"></p><div id="rh-body"></div><div class="rh-key" id="rh-key"></div><p class="note" id="rh-note"></p></div>
+  <div class="rh" id="rh"><div class="rh-hd"><span class="lbl" data-i="rh_title"></span></div><div class="rh-f" id="rh-f" hidden><div class="seg" id="seg-rhp"><button data-v="SC" aria-pressed="true" data-i="sc"></button><button data-v="LC" aria-pressed="false" data-i="lc"></button></div><div class="seg" id="seg-rhg"><button data-v="M" aria-pressed="true" data-i="rec_men"></button><button data-v="W" aria-pressed="false" data-i="rec_women"></button></div></div><div class="rh-blk" id="rhb-rank"><span class="rh-sub" data-i="rh_v_rank"></span><p class="rh-lead" id="rh-lead-rank"></p><div id="rh-body-rank"></div><div class="rh-key" id="rh-key-rank"></div><p class="note" id="rh-note-rank"></p></div><div class="rh-blk" id="rhb-time"><span class="rh-sub" data-i="rh_v_time"></span><p class="rh-lead" id="rh-lead-time"></p><div id="rh-body-time"></div><div class="rh-key" id="rh-key-time"></div><p class="note" id="rh-note-time"></p></div><div class="rh-blk" id="rhb-heat"><span class="rh-sub" data-i="rh_v_heat"></span><p class="rh-lead" id="rh-lead-heat"></p><div id="rh-body-heat"></div><div class="rh-key" id="rh-key-heat"></div><p class="note" id="rh-note-heat"></p></div></div>
   <p class="note" style="margin-top:10px" data-i="rec_note"></p>
 </div></section>
 
@@ -1278,7 +1279,7 @@ const ARABMAP={"vb":[8,6,642,352],"c":{"YEM":"M593.2,192.2L589.0,193.8L587.9,194
 const RECMAP_OFF={LBN:[424,16],PLE:[404,52],JOR:[468,62],BRN:[594,90],QAT:[598,116],KUW:[560,66]};
 let RHP='SC', RHG='M', RH_OLD='', RECMAPP='all', RECSW=null, RHV='rank';
 const WREC={"LCM50FR":["20.88","Cameron McEvoy","AUS"],"LCM100FR":["46.40","Pan Zhanle","CHN"],"LCM200FR":["1:42.00","Paul Biedermann","GER"],"LCM400FR":["3:39.96","Lukas Märtens","GER"],"LCM800FR":["7:32.12","Zhang Lin","CHN"],"LCM1500FR":["14:26.79","Johannes Liebmann","GER"],"LCM50BK":["23.55","Kliment Kolesnikov","RUS"],"LCM100BK":["51.60","Thomas Ceccon","ITA"],"LCM200BK":["1:51.92","Aaron Peirsol","USA"],"LCM50BR":["25.95","Adam Peaty","GBR"],"LCM100BR":["56.88","Adam Peaty","GBR"],"LCM200BR":["2:04.83","Shin Ohashi","JPN"],"LCM50FL":["22.27","Andrii Govorov","UKR"],"LCM100FL":["49.45","Caeleb Dressel","USA"],"LCM200FL":["1:50.34","Kristóf Milák","HUN"],"LCM200IM":["1:52.69","Léon Marchand","FRA"],"LCM400IM":["4:02.50","Léon Marchand","FRA"],"SCM50FR":["19.90","Jordan Crooks","CAY"],"SCM100FR":["44.64","Jack Alexy","USA"],"SCM200FR":["1:38.61","Luke Hobson","USA"],"SCM400FR":["3:32.25","Yannick Agnel","FRA"],"SCM800FR":["7:20.46","Daniel Wiffen","IRL"],"SCM1500FR":["14:06.88","Florian Wellbrock","GER"],"SCM50BK":["22.09","Pieter Coetzé","RSA"],"SCM100BK":["48.16","Hubert Kós","HUN"],"SCM200BK":["1:45.12","Hubert Kós","HUN"],"SCM50BR":["24.95","Emre Sakçı","TUR"],"SCM100BR":["55.14","Van Mathias","USA"],"SCM200BR":["1:59.52","Caspar Corbeau","NED"],"SCM50FL":["21.28","Egor Kornev","RUS"],"SCM100FL":["47.68","Josh Liendo","CAN"],"SCM200FL":["1:46.85","Tomoru Honda","JPN"],"SCM100IM":["49.28","Caeleb Dressel","USA"],"SCM200IM":["1:48.88","Léon Marchand","FRA"],"SCM400IM":["3:54.33","Tomoyuki Matsushita","JPN"],"LCW50FR":["23.19","Kate Douglass","USA"],"LCW100FR":["51.68","Marrit Steenbergen","NED"],"LCW200FR":["1:52.23","Ariarne Titmus","AUS"],"LCW400FR":["3:54.18","Summer McIntosh","CAN"],"LCW800FR":["8:04.12","Katie Ledecky","USA"],"LCW1500FR":["15:20.48","Katie Ledecky","USA"],"LCW50BK":["26.56","Sara Curtis","ITA"],"LCW100BK":["57.13","Regan Smith","USA"],"LCW200BK":["2:03.14","Kaylee McKeown","AUS"],"LCW50BR":["29.16","Rūta Meilutytė","LTU"],"LCW100BR":["1:04.13","Lilly King","USA"],"LCW200BR":["2:17.55","Evgeniia Chikunova","RUS"],"LCW50FL":["24.43","Sarah Sjöström","SWE"],"LCW100FL":["54.33","Gretchen Walsh","USA"],"LCW200FL":["2:01.65","Summer McIntosh","CAN"],"LCW200IM":["2:05.70","Summer McIntosh","CAN"],"LCW400IM":["4:23.65","Summer McIntosh","CAN"],"SCW50FR":["22.75","Gretchen Walsh, Kate Douglass","USA"],"SCW100FR":["49.64","Kate Douglass","USA"],"SCW200FR":["1:49.36","Mollie O'Callaghan","AUS"],"SCW400FR":["3:50.25","Summer McIntosh","CAN"],"SCW800FR":["7:54.00","Lani Pallister","AUS"],"SCW1500FR":["15:08.24","Katie Ledecky","USA"],"SCW50BK":["25.21","Katharine Berkoff","USA"],"SCW100BK":["53.92","Claire Curzan","USA"],"SCW200BK":["1:57.33","Kaylee McKeown","AUS"],"SCW50BR":["28.37","Rūta Meilutytė","LTU"],"SCW100BR":["1:02.36","Rūta Meilutytė, Alia Atkinson","LTU/JAM"],"SCW200BR":["2:12.50","Kate Douglass","USA"],"SCW50FL":["23.72","Gretchen Walsh","USA"],"SCW100FL":["52.71","Gretchen Walsh","USA"],"SCW200FL":["1:59.32","Summer McIntosh","CAN"],"SCW100IM":["55.11","Gretchen Walsh","USA"],"SCW200IM":["2:01.63","Kate Douglass","USA"],"SCW400IM":["4:15.48","Summer McIntosh","CAN"]};
-let RECNAT=null, RECK=innerWidth<600; addEventListener('resize',()=>{const k=innerWidth<600; if(k!==RECK){RECK=k; try{renderRecMap();renderRH()}catch(e){}}});
+let RECNAT=null, RECK=innerWidth<600; addEventListener('resize',()=>{const k=innerWidth<600; if(k!==RECK){RECK=k; try{renderRecMap();renderRHAll()}catch(e){}}});
 function recPl(n){if(!AR()) return n+(n>1?' records':' record'); return n===1?'رقم قياسي واحد':n===2?'رقمان قياسيان':(n<=10?n+' أرقام قياسية':n+' رقماً قياسياً');}
 function renderRecMap(){
   const cnt={}; RECORDS.filter(r=>RECMAPP==='all'||r[0]===RECMAPP).forEach(r=>{const c=cnt[r[6]]||(cnt[r[6]]={t:0,SC:0,LC:0}); c.t++; c[r[0]]++;});
@@ -1305,6 +1306,7 @@ function renderRecMap(){
 
 function tsec(x){return x.split(':').reduce((a,b)=>a*60+ +b,0);}
 function pctF(v,d=1){const s=v.toFixed(d); return AR()?s+'%':s.replace('.',',')+' %';}
+function renderRHAll(){const v0=RHV; for(const v of ['rank','time','heat']){RHV=v; renderRH();} RHV=v0;}
 function renderRH(){
   const by={}; RECORDS.forEach(r=>{const W=WREC[r[0]+r[1]+r[2]], a=by[r[4]]||(by[r[4]]={n:r[4],ar:r[5],c:r[6],L:[]}); a.L.push({r,w:W,p:W?100*tsec(W[0])/tsec(r[3]):null});});
   const H=Object.values(by); H.forEach(a=>{a.t=a.L.length;a.sc=a.L.filter(x=>x.r[0]==='SC').length;a.best=Math.max(...a.L.map(x=>x.p));a.avg=a.L.reduce((s,x)=>s+x.p,0)/a.t;a.y0=a.L.map(x=>x.r[7]).sort()[0];});
@@ -1379,11 +1381,11 @@ function renderRH(){
       return row(a,R[i],`<div class="rh-tr">${grid}<span class="ln" style="left:${lo}%;width:${hi-lo}%"></span>${a.t>1?`<span class="avg" style="left:${X(a.avg)}%" title="${t('rh_avg')} : ${pctF(a.avg)}"></span>`:''}${a.L.map(x=>`<span class="dt ${x.r[0]}" style="left:${X(Math.max(P0,x.p))}%" title="${tip(x)}"></span>`).join('')}</div>`,`<bdi dir="ltr">${pctF(a.best)}</bdi><small>${t('rh_best')}</small>`);}).join('');
     key=`<span><i class="SC"></i>${t('sc')}</span><span><i class="LC"></i>${t('lc')}</span><span><i class="bar"></i>${t('rh_avg')}</span>`; note=t('rh_wrnote');
   }
-  document.getElementById('rh-lead').innerHTML=lead;
+  document.getElementById('rh-lead-'+RHV).innerHTML=lead;
   document.getElementById('rh-f').hidden=!(RHV==='race'||RHV==='gap');
-  document.getElementById('rh-body').innerHTML=axis+(body?(/^<(ul|div)/.test(body)?body:`<ul class="rh-rows">${body}</ul>`):'')+RH_OLD; RH_OLD='';
-  document.getElementById('rh-key').innerHTML=key; document.getElementById('rh-note').textContent=note;
-  document.querySelectorAll('#rh-body [data-s]').forEach(el=>el.onclick=()=>{RECSW=RECSW===el.dataset.s?null:el.dataset.s; RECNAT=null; renderRecords(); if(RECSW) document.getElementById('rec-m-t').scrollIntoView({behavior:'smooth',block:'start'});});
+  document.getElementById('rh-body-'+RHV).innerHTML=axis+(body?(/^<(ul|div)/.test(body)?body:`<ul class="rh-rows">${body}</ul>`):'')+RH_OLD; RH_OLD='';
+  document.getElementById('rh-key-'+RHV).innerHTML=key; document.getElementById('rh-note-'+RHV).textContent=note;
+  document.querySelectorAll('#rh-body-'+RHV+' [data-s]').forEach(el=>el.onclick=()=>{RECSW=RECSW===el.dataset.s?null:el.dataset.s; RECNAT=null; renderRecords(); if(RECSW) document.getElementById('rec-m-t').scrollIntoView({behavior:'smooth',block:'start'});});
 }
 let RECPOOL='SC';
 function fitRec(){const T=['#t-rec-m','#t-rec-w'].map(q=>document.querySelector(q));if(!T[0]||!T[0].offsetParent||innerWidth<=640){T.forEach(t=>{if(!t)return;t.style.width='';t.style.tableLayout='';t.querySelectorAll('col').forEach(c=>c.style.width='')});return;}
@@ -1403,7 +1405,7 @@ function renderRecords(){ setTimeout(sizeFinPh,0);
   document.getElementById('rec-w-t').textContent=t('rec_women')+' · '+(RECPOOL==='LC'?t('lc'):t('sc'));
   const cnt={}; rows.forEach(r=>cnt[r[6]]=(cnt[r[6]]||0)+1);
   document.getElementById('rec-tally').innerHTML=`<span class="lbl">${t('rec_tally')}</span>`+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span class="c">${NATIONS[c]?NATIONS[c][AR()?1:0]:c} <b>${n}</b></span>`).join('');
-  renderRecMap(); renderRH();
+  renderRecMap(); renderRHAll();
 }
 function renderMedals(){
   const sel=document.getElementById('f-med-nat'); const cur=sel.value||'all';
@@ -1555,7 +1557,6 @@ document.getElementById('f-med-nat').onchange=()=>{renderMedals();renderMedPie()
 document.querySelectorAll('#seg-pool button').forEach(b=>b.onclick=()=>{POOL=b.dataset.v;document.querySelectorAll('#seg-pool button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMedals();renderMedPie();});
 document.querySelectorAll('#seg-recmap button').forEach(b=>b.onclick=()=>{RECMAPP=b.dataset.v;document.querySelectorAll('#seg-recmap button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecMap();});
 ['rhp','rhg'].forEach(k=>document.querySelectorAll('#seg-'+k+' button').forEach(b=>b.onclick=()=>{if(k==='rhp')RHP=b.dataset.v;else RHG=b.dataset.v;document.querySelectorAll('#seg-'+k+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRH();}));
-document.querySelectorAll('#seg-rh button').forEach(b=>b.onclick=()=>{RHV=b.dataset.v;document.querySelectorAll('#seg-rh button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRH();});
 document.querySelectorAll('#seg-rec button').forEach(b=>b.onclick=()=>{RECPOOL=b.dataset.v;document.querySelectorAll('#seg-rec button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
 renderAll();
 </script>
