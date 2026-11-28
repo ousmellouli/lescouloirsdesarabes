@@ -19,6 +19,11 @@ const PREVIEW = process.argv.includes('--preview');
 // Cloudflare Web Analytics (private stats, cookie-free); not in previews
 const BEACON = cfg.cfBeacon && !PREVIEW ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cfg.cfBeacon}"}'></script>\n` : '';
 const MULTI = PREVIEW || !!cfg.multipage;
+// "languages" in site.config.json: which language versions are published. ["ar","fr"] (default) = both;
+// ["fr"] = French only: Arabic stays in the source, its addresses forward to the French pages, no language switch.
+const LANGS_ON = cfg.languages || ['ar', 'fr'];
+const AR_ON = LANGS_ON.includes('ar');
+if (!AR_ON && !MULTI) throw new Error('French-only mode needs multipage');
 const DIST = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const R = PREVIEW ? '' : B + '/'; // prefix for site files (relative in preview)
 // multi-page: one page per section. [id, slug]
@@ -73,9 +78,10 @@ ${new URL(SITE).protocol==='https:'?`<script>if(location.protocol==='http:'&&loc
 <title>${esc(L.title)}</title>
 <meta name="description" content="${esc(L.desc)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="ar" href="${alt.ar}">
+${AR_ON ? `<link rel="alternate" hreflang="ar" href="${alt.ar}">
 <link rel="alternate" hreflang="fr" href="${alt.fr}">
-<link rel="alternate" hreflang="x-default" href="${alt.ar}">
+<link rel="alternate" hreflang="x-default" href="${alt.ar}">` : `<link rel="alternate" hreflang="fr" href="${alt.fr}">
+<link rel="alternate" hreflang="x-default" href="${alt.fr}">`}
 <meta name="theme-color" content="#00569C">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
@@ -87,8 +93,7 @@ ${new URL(SITE).protocol==='https:'?`<script>if(location.protocol==='http:'&&loc
 <meta property="og:description" content="${esc(L.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${L.locale}">
-<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">
-<meta property="og:image" content="${SITE}${L.og}">
+${AR_ON ? `<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">\n` : ''}<meta property="og:image" content="${SITE}${L.og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(L.title)}">
@@ -100,7 +105,7 @@ ${new URL(SITE).protocol==='https:'?`<script>if(location.protocol==='http:'&&loc
 `;
 }
 const page = (lg, body, extraHead = '', pg = null) =>
-  `<!doctype html>\n<html lang="${lg}" dir="${lg === 'ar' ? 'rtl' : 'ltr'}" data-lang="${lg}"${pg ? ` data-page="${pg.id}"` : ''}>\n<head>\n${head(lg, pg)}${appHead}${extraHead}${BEACON}</head>\n<body>\n${body}\n</body>\n</html>\n`;
+  `<!doctype html>\n<html lang="${lg}" dir="${lg === 'ar' ? 'rtl' : 'ltr'}" data-lang="${lg}"${pg ? ` data-page="${pg.id}"` : ''}>\n<head>\n${head(lg, pg)}${appHead}${extraHead}${AR_ON ? '' : '<style>.lang{display:none!important}</style>\n'}${BEACON}</head>\n<body>\n${body}\n</body>\n</html>\n`;
 
 // ---------- 2. static assets ----------
 const v = Date.now().toString(36);
@@ -129,12 +134,12 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
 const pg = await ctx.newPage();
 const errors = [];
 pg.on('pageerror', e => errors.push(e.message));
-for (const lg of ['ar', 'fr']) {
+for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['ar']) {
   await pg.goto(`http://127.0.0.1:${port}${LANGS[lg].path}`, { waitUntil: 'networkidle' });
   await pg.waitForFunction(() => document.querySelectorAll('#t-med tbody tr').length > 0);
   const body = await pg.evaluate(() => document.body.innerHTML);
   const siteCfg = { url: SITE, base: B, root: R };
-  if (MULTI) siteCfg.pages = { order: PAGES.map(p => p[0]), url: PURL };
+  if (MULTI) siteCfg.pages = { order: PAGES.map(p => p[0]), url: AR_ON ? PURL : { fr: PURL.fr, ar: PURL.fr } };
   const site = `<link rel="stylesheet" href="${R}assets/site.css?v=${v}">\n<script>window.CA_SITE=${JSON.stringify(siteCfg)}</script>\n`;
   let full = body.replace(/<\/script>\s*$/, '</script>') + `\n<script src="${R}assets/site.js?v=${v}" defer></script>`;
   full = full.replace(/ src="photos\//g, ` src="${R}photos/`);
@@ -154,7 +159,10 @@ for (const lg of ['ar', 'fr']) {
       desc: id === 'home' ? '' : (I.lead || '').trim().slice(0, 300),
       alt: { ar: SITE + pagePath('ar', slug), fr: SITE + pagePath('fr', slug) } };
     if (PREVIEW) pgm.alt = { ar: SITE + '/', fr: SITE + '/fr/' };
+    if (!AR_ON) pgm.alt = { ar: SITE + pagePath('fr', slug), fr: SITE + pagePath('fr', slug) };
     write(PREVIEW ? ppath : ppath + 'index.html', page(lg, full, site, pgm));
+    // French only: the French home also answers at the site root (canonical /fr/), with no redirect
+    if (!AR_ON && id === 'home') write(PREVIEW ? 'accueil.html' : 'index.html', page(lg, full, site, pgm));
   }
 }
 if (errors.length) { console.error('page errors during pre-render:', errors); process.exitCode = 1; }
@@ -198,18 +206,24 @@ for (const [name, s] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180], 
 await browser.close(); server.close();
 fs.rmSync(tmp, { recursive: true, force: true });
 
+// French only: each Arabic page address forwards to its French page (query and #hash kept)
+const fwd = (to, title) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="canonical" href="${SITE}${to.slice(B.length)}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${to}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body><a href="${to}">${esc(title)}</a></body></html>\n`;
+if (!AR_ON && !PREVIEW) {
+  for (const [id, slug] of PAGES) if (slug) write(pagePath('ar', slug) + 'index.html', fwd(B + pagePath('fr', slug), 'Toute la Natation Arabe'));
+  write('ar/index.html', fwd(B + '/fr/', 'Toute la Natation Arabe'));
+} else
 // old Arabic address /ar/ now lives at the root
 write('ar/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>السباحة العربية</title><link rel="canonical" href="${SITE}/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${B}/"><script>location.replace(${JSON.stringify(B + '/')}+location.search+location.hash)</script></head><body><a href="${B}/">السباحة العربية</a></body></html>\n`);
 
 // ---------- 5. manifest, sitemap, robots, headers, 404 ----------
-write('manifest.webmanifest', JSON.stringify({ name: 'Toute la Natation Arabe', short_name: 'Natation Arabe', start_url: B + '/', display: 'standalone', dir: 'rtl',
-  background_color: '#FFFFFF', theme_color: '#00569C', lang: 'ar',
+write('manifest.webmanifest', JSON.stringify({ name: 'Toute la Natation Arabe', short_name: 'Natation Arabe', start_url: B + (AR_ON ? '/' : '/fr/'), display: 'standalone', dir: AR_ON ? 'rtl' : 'ltr',
+  background_color: '#FFFFFF', theme_color: '#00569C', lang: AR_ON ? 'ar' : 'fr',
   icons: [{ src: B + '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${(MULTI && !PREVIEW ? PAGES.map(p => p[1]) : ['']).flatMap(sl => ['ar', 'fr'].map(lg => `<url><loc>${SITE}${pagePath(lg, sl)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq>
-<xhtml:link rel="alternate" hreflang="ar" href="${SITE}${pagePath('ar', sl)}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}${pagePath('fr', sl)}"/></url>`)).join('\n')}
+${(MULTI && !PREVIEW ? PAGES.map(p => p[1]) : ['']).flatMap(sl => (AR_ON ? ['ar', 'fr'] : ['fr']).map(lg => `<url><loc>${SITE}${pagePath(lg, sl)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq>${AR_ON ? `
+<xhtml:link rel="alternate" hreflang="ar" href="${SITE}${pagePath('ar', sl)}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}${pagePath('fr', sl)}"/>` : ''}</url>`)).join('\n')}
 </urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('_headers', `/*
@@ -226,12 +240,12 @@ ${B}/data/*
 `);
 write('404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page introuvable — Toute la Natation Arabe</title>
 <style>body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#00569C;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px}a{color:#0E1A24;background:#FFE500;padding:10px 18px;font-weight:800;text-decoration:none;display:inline-block;margin:6px}</style></head>
-<body><div><h1>404</h1><p>Cette page n’existe pas · هذه الصفحة غير موجودة</p><a href="${B}/">الرئيسية</a><a href="${B}/fr/">Accueil</a></div></body></html>\n`);
+<body><div><h1>404</h1>${AR_ON ? `<p>Cette page n’existe pas · هذه الصفحة غير موجودة</p><a href="${B}/">الرئيسية</a>` : '<p>Cette page n’existe pas</p>'}<a href="${B}/fr/">Accueil</a></div></body></html>\n`);
 write('.nojekyll', '');
 const host = new URL(SITE).hostname; if (!host.endsWith('github.io') && !PREVIEW) write('CNAME', host + '\n');
 if (PREVIEW) write('index.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aperçu multi-pages</title><style>:root{--bg:#00569C;--fg:#fff}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;text-align:center;padding:16px}
 a{display:inline-block;margin:8px;padding:14px 22px;background:#FFE500;color:#0E1A24;font-weight:800;text-decoration:none;font-size:1.1rem}p{opacity:.85;max-width:40ch;margin:10px auto}</style></head>
-<body><div><h1>Toute la Natation Arabe · السباحة العربية</h1><p>Version test : chaque rubrique sur sa propre page. Rien n'est publié sur le site.</p>
-<a href="accueil.html">النسخة العربية</a><a href="fr.html">Version française</a></div></body></html>\n`);
+<body><div><h1>Toute la Natation Arabe${AR_ON ? ' · السباحة العربية' : ''}</h1><p>${AR_ON ? "Version test : chaque rubrique sur sa propre page." : "Aperçu : version française seule (la version arabe est mise de côté)."} Rien n'est publié sur le site.</p>
+${AR_ON ? '<a href="accueil.html">النسخة العربية</a>' : ''}<a href="fr.html">Version française</a></div></body></html>\n`);
 console.log('built', fs.readdirSync(DIST).join(' '));
