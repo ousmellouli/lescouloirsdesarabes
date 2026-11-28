@@ -244,7 +244,7 @@ write('404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><m
 write('.nojekyll', '');
 const host = new URL(SITE).hostname; if (!host.endsWith('github.io') && !PREVIEW) write('CNAME', host + '\n');
 if (PREVIEW) write('index.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aperçu multi-pages</title><style>:root{--bg:#00569C;--fg:#fff}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;text-align:center;padding:16px}
+<title>${AR_ON ? "Aperçu multi-pages" : "Aperçu version française"}</title><style>:root{--bg:#00569C;--fg:#fff}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;text-align:center;padding:16px}
 a{display:inline-block;margin:8px;padding:14px 22px;background:#FFE500;color:#0E1A24;font-weight:800;text-decoration:none;font-size:1.1rem}p{opacity:.85;max-width:40ch;margin:10px auto}</style></head>
 <body><div><h1>Toute la Natation Arabe${AR_ON ? ' · السباحة العربية' : ''}</h1><p>${AR_ON ? "Version test : chaque rubrique sur sa propre page." : "Aperçu : version française seule (la version arabe est mise de côté)."} Rien n'est publié sur le site.</p>
 ${AR_ON ? '<a href="accueil.html">النسخة العربية</a>' : ''}<a href="fr.html">Version française</a></div></body></html>\n`);
