@@ -430,6 +430,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .mast .brand-txt{display:none}.brand-wm{display:none;white-space:nowrap;align-items:flex-end;gap:.22em}[dir=ltr] .brand-wm.wm-fr,[dir=rtl] .brand-wm.wm-ar{display:flex}.brand-wm .wm{height:1.02em;width:auto;display:block;margin-bottom:-.01em}[dir=rtl] .brand-wm .wm{height:.95em;margin-bottom:.12em}@media (max-width:700px){.brand-wm.wm-fr{font-size:7.4vw;flex-wrap:wrap;white-space:normal;row-gap:.08em}.brand-wm.wm-ar{font-size:8vw}}.prog-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}.prog-logo{display:block;height:170px;width:auto;margin-top:4px}@media (max-width:760px){.prog-head{gap:12px}.prog-logo{height:72px}}
 .mast .spec-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;align-self:end}.mast .spec-col .special{align-self:stretch;text-align:center}.mast-wc{display:block;height:84px;width:auto;background:#fff;padding:6px 10px;box-sizing:content-box}@media (max-width:1240px){.mast .spec-col{order:5;align-self:center;flex-direction:row;gap:12px}.mast .spec-col .special{align-self:center}.mast-wc{height:52px;padding:4px 7px}}@media (max-width:600px){.mast-wc{height:56px;padding:4px 7px}}
 .rank-hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch}.rank-hd .standfirst,.rank-hd .rank-why{max-width:none}.rank-hd .rank-why{margin:0;display:flex;align-items:center}@media (max-width:900px){.rank-hd{grid-template-columns:1fr;gap:14px}}
+.rh-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}.rh-cols .rh-rows{max-width:none}@media (max-width:900px){.rh-cols{grid-template-columns:1fr}}
 </style>
 
 <header>
@@ -1317,7 +1318,8 @@ function renderRH(){
     const and=AR()?' و':' et ', np=n=>AR()?n+' '+(n>10?'رقماً':'أرقام'):n+' records';
     lead=top.length>1?t('rh_lead_rank').replace('{a}',top.map(a=>'<b>'+nm(a)+'</b>').join(and)).replace('{n}',np(L[0].t)).replace('{k}',L.length).replace('{m}',L.filter(a=>a.t===1).length)
       :t('rh_lead_rank1').replace('{a}','<b>'+nm(L[0])+'</b>').replace('{n}',np(L[0].t)).replace('{b}',nm(sec)).replace('{m}',sec.t).replace('{k}',L.length);
-    body=L.map((a,i)=>row(a,R[i],`<span class="rh-sq">${a.L.sort((x,y)=>x.r[0]<y.r[0]?1:-1).map(x=>`<span class="${x.r[0]}" title="${tip(x)}"></span>`).join('')}</span>`,a.t)).join('');
+    const rr=L.map((a,i)=>row(a,R[i],`<span class="rh-sq">${a.L.sort((x,y)=>x.r[0]<y.r[0]?1:-1).map(x=>`<span class="${x.r[0]}" title="${tip(x)}"></span>`).join('')}</span>`,a.t)), hf=Math.ceil(rr.length/2);
+    body=`<div class="rh-cols"><ul class="rh-rows">${rr.slice(0,hf).join('')}</ul><ul class="rh-rows">${rr.slice(hf).join('')}</ul></div>`;
     key=`<span><i class="sq SC"></i>${t('sc')}</span><span><i class="sq LC"></i>${t('lc')}</span>`; note=t('rh_ranknote');
   } else if(RHV==='time'){
     const Y0=1993,Y1=2027,W=innerWidth<600?600:1000,BASE=196,R=7.2,GAP=15.5, X=y=>20+(W-40)*(y+.5-Y0)/(Y1-Y0);
