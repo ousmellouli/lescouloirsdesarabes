@@ -55,7 +55,7 @@ const cut = app.indexOf('<header>');
 const appHead = app.slice(0, cut), appBody = app.slice(cut);
 
 const LANGS = {
-  fr: { title: 'Toute la Natation Arabe — Les nageurs arabes aux Mondiaux de natation',
+  fr: { title: 'La natation du monde arabe',
         desc: "Histoire, statistiques, records et grands noms des 22 pays arabes aux Championnats du monde de natation (50 m et 25 m). Engagés et résultats en direct de Pékin 2026 (1–6 décembre).",
         locale: 'fr_FR', og: '/og-fr.png', path: '/fr/' },
   ar: { path: '/', title: 'السباحة العربية — السبّاحون العرب في بطولات العالم للسباحة',
@@ -184,7 +184,7 @@ h1{font-weight:900;font-stretch:78%;font-size:${lg === 'ar' ? 104 : 112}px;line-
 .in{z-index:1}[dir=ltr] .in{right:560px}[dir=rtl] .in{left:560px}.box{flex-direction:column;align-items:flex-start}.box .n{font-size:26px}
 </style></head><body><div class="lanes"></div>${OGSW}<div class="in">
 <div class="kick">${lg === 'ar' ? 'الدليل الشامل' : 'Le Guide Complet'}</div>
-<h1>${lg === 'ar' ? 'السباحة العربية' : 'Toute la Natation Arabe'}</h1>
+<h1>${lg === 'ar' ? 'السباحة العربية' : 'La natation du monde arabe'}</h1>
 <div class="box"><div class="y">${lg === 'ar' ? 'بكين 2026' : 'Pékin 2026'}</div><div class="n">${lg === 'ar' ? '1–6 ديسمبر · الحوض القصير 25م' : '1–6 décembre · petit bassin 25 m'}</div></div>
 </div></body></html>`;
 for (const lg of ['fr', 'ar']) {
