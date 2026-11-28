@@ -39,7 +39,7 @@ function setLang(lg,push){
   if(LANG!==lg){LANG=lg; try{localStorage.setItem('ca-lang',lg)}catch(e){} renderAll();}
   if(push) history.pushState(null,'',langURL(lg));
   const sec=MULTI&&PAGE!=='home'?document.getElementById(PAGE):null, h2=sec&&(PAGE==='contact'?CT[lg].title:(sec.querySelector('h2')||{}).textContent);
-  document.title = h2 ? h2.trim()+' — '+t('brand') : t('brand')+' — '+(lg==='ar'?'السبّاحون العرب في بطولات العالم للسباحة':'Les nageurs arabes aux Mondiaux de natation');
+  document.title = h2 ? h2.trim()+' — '+t('brand') : (lg==='ar'?t('brand')+' — السبّاحون العرب في بطولات العالم للسباحة':'La natation du monde arabe');
   decorate(); contactLang(); visitsLang();
 }
 $('#btn-fr').onclick=()=>setLang('fr',true);

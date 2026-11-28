@@ -1,12 +1,12 @@
 {
  "name": "Toute la Natation Arabe",
  "short_name": "Natation Arabe",
- "start_url": "/",
+ "start_url": "/fr/",
  "display": "standalone",
- "dir": "rtl",
+ "dir": "ltr",
  "background_color": "#FFFFFF",
  "theme_color": "#00569C",
- "lang": "ar",
+ "lang": "fr",
  "icons": [
   {
    "src": "/icon-192.png",
