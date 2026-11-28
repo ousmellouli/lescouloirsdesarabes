@@ -55,7 +55,7 @@ const cut = app.indexOf('<header>');
 const appHead = app.slice(0, cut), appBody = app.slice(cut);
 
 const LANGS = {
-  fr: { title: 'Toute la Natation Arabe - Histoire des nageurs arabes aux Championnats du Monde',
+  fr: { title: 'La natation du monde arabe',
         desc: "Histoire, statistiques, records et grands noms des 22 pays arabes aux Championnats du monde de natation (50 m et 25 m). Engagés et résultats en direct de Pékin 2026 (1–6 décembre).",
         locale: 'fr_FR', og: '/og-fr.png', path: '/fr/' },
   ar: { path: '/', title: 'السباحة العربية — السبّاحون العرب في بطولات العالم للسباحة',
