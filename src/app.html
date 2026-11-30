@@ -141,6 +141,21 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .sess .ph.H{background:#DCE6F1;color:var(--ink)}.sess .ph.S{background:var(--blue);color:#fff}.sess .ph.F{background:var(--yellow);color:var(--ink)}
 .sess .tf{color:var(--muted);font-size:.74rem;font-style:italic}
 @media (max-width:760px){.sched{grid-template-columns:1fr}}
+.ht{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
+.ht th{font:800 .68rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:start;padding:6px;border-bottom:2px solid var(--rule)}
+.ht td{padding:7px 6px;border-bottom:1px solid var(--hair);vertical-align:middle}
+.ht td.tm{font:800 1.05rem var(--f-head);direction:ltr;unicode-bidi:isolate;white-space:nowrap}.ht td.tm small{display:block;font:600 .74rem var(--f-body);color:var(--muted)}
+.ht .hb{display:inline-block;font:800 .8rem var(--f-body);background:var(--navy);color:#fff;padding:3px 8px;white-space:nowrap}
+.ht .ln{display:inline-grid;place-items:center;font:900 1rem var(--f-head);background:var(--yellow);color:var(--ink);min-width:30px;height:30px;border-radius:50%}
+.ht tr.clk{cursor:pointer}.ht tr.clk:hover{background:#EEF3F8}
+.ht .sw b{display:block}.ht .sw small{color:var(--muted)}.ht .evn{font-weight:600}
+.ht tr.grp td{background:var(--panel);font:800 .74rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:6px}
+.ht .c-ph{display:none}
+@media (max-width:760px){.ht .c-nat{display:none}.ht .c-ph{display:block}.ht{font-size:.84rem}.ht td{padding:6px 4px}}
+.ht-scr{margin:10px 0 0;font-size:.86rem;color:var(--muted)}.ht-scr b{color:var(--ink)}
+#ev-dlg tr.sep.heat td{background:var(--navy);color:#fff;font-size:.78rem;padding:8px 6px}#ev-dlg tr.sep.heat small{float:inline-end;font-weight:600;opacity:.8;text-transform:none;letter-spacing:0}
+#ev-dlg .lnn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800}
+#ev-dlg td.hl{white-space:nowrap;font-weight:700;direction:ltr;unicode-bidi:isolate}
 .sess li.clk{cursor:pointer}.sess li.clk:hover,.sess li.clk:focus-visible{background:#EEF3F8;outline:none}.sess li.ar-in.clk:hover{background:#FFF6A8}
 .sess .cnt{font:600 .72rem var(--f-body);color:var(--muted);white-space:nowrap}.sess .cnt::after{content:" ›";font-weight:800;color:var(--blue)}[dir="rtl"] .sess .cnt::after{content:" ‹"}
 #ev-dlg{border:0;padding:0;width:min(720px,100vw - 24px);max-height:min(86vh,900px);background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.35)}
@@ -506,6 +521,9 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="sch-hd" style="margin-top:22px"><span class="lbl" data-i="sch_title"></span><div class="seg" id="seg-day" role="group"></div></div>
   <div id="sched"></div>
   <p class="note" data-i="sch_note"></p>
+  <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
+  <div id="heats-ar"></div>
+  <p class="note" data-i="ht_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" data-i="sch_arabs"></span></div>
   <div class="days" id="days"></div>
 </div></section>
@@ -1086,6 +1104,12 @@ Object.assign(T.ar,{ent_arfirst:"السبّاحون العرب", ent_all:"جمي
 Object.assign(T.fr,{sch_title:"Le programme complet", sch_arabs:"Les nageurs à suivre, jour par jour", sch_am:"Matin · séries", sch_pm:"Soir · demi-finales et finales", sch_bj:"heure de Pékin", sch_tn:"à Tunis",
  sch_H:"Séries", sch_S:"Demi-finale", sch_F:"Finale", sch_tf:"finale au temps",
  sch_note:"Source : programme officiel World Aquatics (version du 17 juin 2026), piscine du Water Cube. Heures de Pékin (UTC+8) et de Tunis (UTC+1, 7 h de moins). En jaune, les séries où au moins un nageur arabe est engagé. Cliquez sur une épreuve pour voir la liste complète des engagés. Finale au temps : pas de finale le soir, le classement se fait sur les séries ; la série la plus rapide nage le soir. H : hommes, F : femmes."});
+Object.assign(T.fr,{ht_title:"Nos nageurs en séries · {d}", ht_time:"Départ", ht_ev:"Épreuve", ht_heat:"Série", ht_lane:"Couloir", ht_sw:"Nageur", ht_nat:"Pays", ht_s:"S", ht_of:"sur", ht_none:"Pas de nageur arabe en séries ce jour-là.", ht_tf:"finale au temps", ht_scr:"Absents des listes de départ :", ht_swn:"nageurs", ht_start:"au départ", ht_all:"Les séries une par une ({n})", ht_dlgnote:"Listes de départ officielles World Aquatics (lues le 30 novembre 2026), série par série et couloir par couloir (couloirs 0 à 9). En jaune : les nageurs des pays arabes. Heure de départ prévue de chaque série ; elle peut glisser de quelques minutes. Forfaits de dernière minute possibles.", ht_abs:"Absent(e) de la liste de départ",
+ ht_note:"Source : listes de départ officielles World Aquatics (publiées le 30 novembre 2026). Heure de départ prévue de chaque série, à Pékin (UTC+8) et à Tunis (UTC+1). Le bassin compte 10 couloirs, numérotés de 0 à 9. Les horaires peuvent glisser de quelques minutes selon le déroulement de la session, et les forfaits de dernière minute sont possibles. Cliquez sur une ligne pour voir toute l'épreuve.",
+ ht_dlg:"Série {h} · couloir {l} · {t} à Pékin ({tn} à Tunis)"});
+Object.assign(T.ar,{ht_title:"سبّاحونا في التصفيات · {d}", ht_time:"الانطلاق", ht_ev:"السباق", ht_heat:"المجموعة", ht_lane:"الحارة", ht_sw:"السبّاح", ht_nat:"الدولة", ht_s:"م", ht_of:"من", ht_none:"لا يوجد سبّاح عربي في التصفيات هذا اليوم.", ht_tf:"نهائي بالتوقيت", ht_scr:"غائبون عن قوائم الانطلاق:", ht_swn:"سبّاحين", ht_start:"على قائمة الانطلاق", ht_all:"المجموعات واحدة تلو الأخرى ({n})", ht_dlgnote:"قوائم الانطلاق الرسمية للاتحاد الدولي (قُرئت في 30 نوفمبر 2026)، مجموعة تلو الأخرى وحارة تلو الأخرى (الحارات من 0 إلى 9). باللون الأصفر: سبّاحو الدول العربية. موعد الانطلاق المتوقع لكل مجموعة وقد يتأخر بضع دقائق. الانسحابات في اللحظة الأخيرة ممكنة.", ht_abs:"غير مدرج في قائمة الانطلاق",
+ ht_note:"المصدر: قوائم الانطلاق الرسمية للاتحاد الدولي (نُشرت في 30 نوفمبر 2026). موعد الانطلاق المتوقع لكل مجموعة بتوقيت بكين (UTC+8) وتونس (UTC+1). يضم المسبح 10 حارات مرقمة من 0 إلى 9. قد تتأخر المواعيد بضع دقائق حسب سير الفترة، والانسحابات في اللحظة الأخيرة ممكنة. انقر على أي سطر لعرض السباق كاملاً.",
+ ht_dlg:"المجموعة {h} · الحارة {l} · {t} بتوقيت بكين ({tn} بتوقيت تونس)"});
 Object.assign(T.ar,{sch_title:"البرنامج الكامل", sch_arabs:"السبّاحون الذين نتابعهم يوماً بيوم", sch_am:"الفترة الصباحية · التصفيات", sch_pm:"الفترة المسائية · نصف النهائي والنهائي", sch_bj:"بتوقيت بكين", sch_tn:"بتوقيت تونس",
  sch_H:"تصفيات", sch_S:"نصف نهائي", sch_F:"نهائي", sch_tf:"نهائي بالتوقيت",
  sch_note:"المصدر: البرنامج الرسمي للاتحاد الدولي (نسخة 17 يونيو 2026)، مسبح المكعب المائي. التوقيت بتوقيت بكين (UTC+8) وتونس (UTC+1، أي 7 ساعات أقل). باللون الأصفر: التصفيات التي يشارك فيها سبّاح عربي واحد على الأقل. انقر على أي سباق لعرض القائمة الكاملة للمسجلين. النهائي بالتوقيت: لا نهائي مسائي، والترتيب حسب أزمنة التصفيات؛ أسرع مجموعة تسبح مساءً."});
@@ -1169,11 +1193,35 @@ const tunis=h=>{const [a,b]=h.split(':'); return String((+a+17)%24).padStart(2,'
 function evx(code,L){const m=code.match(/^R([WMX])(4x\d+)(FR|MED)$/); if(!m) return ev(code,L);
   const g={W:L?'سيدات':'F',M:L?'رجال':'H',X:L?'مختلط':'mixte'}[m[1]], d=m[2].replace('x',' × ');
   return L? `تتابع ${d.replace(/ /g,'')}م ${m[3]==='FR'?'حرة':'متنوع'} ${g}` : `${d} m ${m[3]==='FR'?'nage libre':'4 nages'} ${g}`;}
-let SCHDAY=null, ENT=null, ENT_LOADING=false;
+
+// Official World Aquatics start lists (heats), read 30 Nov 2026. HEATS[code] = {n: number of heats, ar: [[WA name, NAT, heat, lane, date, time Beijing, swimmers in heat]]}
+const HEATS={"W50FR":{"n":10,"ar":[["ALSABIH Yasmine","KUW",1,4,"2026-12-05","10:54:27",9],["ALI ADABO Aicha","DJI",2,0,"2026-12-05","10:57:14",10],["ALAYED Mashael Meshari A","KSA",3,0,"2026-12-05","10:59:38",10],["AL KHALIDI Seema","JOR",4,0,"2026-12-05","11:01:54",10],["MELIH Amel","ALG",6,6,"2026-12-05","11:06:21",10]]},"W100FR":{"n":9,"ar":[["ALAYED Mashael Meshari A","KSA",3,2,"2026-12-02","10:08:21",10],["SAADELDIN Rana","SUD",3,6,"2026-12-02","10:08:21",10],["MELIH Amel","ALG",6,7,"2026-12-02","10:16:46",10]]},"W400FR":{"n":4,"ar":[["SOLEMAN Inana","SYR",1,8,"2026-12-01","10:02:00",8]]},"W800FR":{"n":4,"ar":[["LEFALHER Sana","BRN",1,3,"2026-12-02","11:43:07",3]]},"W1500FR":{"n":3,"ar":[["LEFALHER Sana","BRN",1,5,"2026-12-04","11:51:05",3]]},"W50BK":{"n":7,"ar":[["AL KHALIDI Seema","JOR",2,3,"2026-12-03","10:05:02",9],["ALOBAIDLI Amani","BRN",3,6,"2026-12-03","10:07:48",10]]},"W100BK":{"n":5,"ar":[["ALSABIH Yasmine","KUW",1,1,"2026-12-01","10:27:27",8],["ALOBAIDLI Amani","BRN",1,6,"2026-12-01","10:27:27",8],["TARAZI Valerie Rose","PLE",2,6,"2026-12-01","10:31:04",10]]},"W50BR":{"n":6,"ar":[["ALI ADABO Aicha","DJI",1,5,"2026-12-05","11:47:17",8],["ABU SHAMALEH Marina","PLE",2,5,"2026-12-05","11:50:04",10],["EL BARODI Imane Houda","MAR",3,2,"2026-12-05","11:52:37",10]]},"W100BR":{"n":6,"ar":[["ABU SHAMALEH Marina","PLE",2,2,"2026-12-02","11:03:32",10],["EL HAJJ Lynn","LBN",3,7,"2026-12-02","11:06:40",10]]},"W200BR":{"n":4,"ar":[["EL HAJJ Lynn","LBN",1,5,"2026-12-04","10:17:25",9]]},"W50FL":{"n":8,"ar":[["SAADELDIN Rana","SUD",2,7,"2026-12-01","11:05:51",10],["EL BARODI Imane Houda","MAR",4,3,"2026-12-01","11:10:31",10]]},"W200FL":{"n":4,"ar":[["SOLEMAN Inana","SYR",1,3,"2026-12-03","10:42:41",7]]},"W100IM":{"n":3,"ar":[["TARAZI Valerie Rose","PLE",1,0,"2026-12-03","11:16:06",10]]},"M50FR":{"n":12,"ar":[["AL-BATTASHI Shihab","OMA",1,4,"2026-12-05","11:18:51",6],["ALCHAABAWI Abdullah Mohamme","IRQ",1,5,"2026-12-05","11:18:51",6],["BASHIR Sudais Mohamed","SOM",2,5,"2026-12-05","11:21:38",10],["HASSANE Hadji","COM",3,5,"2026-12-05","11:23:54",10],["HOUSSEIN BARKAT Houmed","DJI",4,2,"2026-12-05","11:26:09",10],["DOUA Camil","MTN",4,3,"2026-12-05","11:26:09",10],["SEBBATA Marwane","MAR",7,1,"2026-12-05","11:32:41",10],["ZAPEN Emad Addin","KSA",8,8,"2026-12-05","11:34:49",10],["RAMADAN Youssef","EGY",10,8,"2026-12-05","11:39:03",10],["BENFEKIH Mehdi Charef","ALG",11,9,"2026-12-05","11:41:09",10]]},"M100FR":{"n":11,"ar":[["ALCHAABAWI Abdullah Mohamme","IRQ",1,2,"2026-12-02","10:28:47",5],["BAFADHAL Mustafa","YEM",1,3,"2026-12-02","10:28:47",5],["TOMEH Nassib","SYR",2,7,"2026-12-02","10:32:06",10],["HOUSSEIN BARKAT Houmed","DJI",3,6,"2026-12-02","10:34:59",10],["ABU GHARBIEH Mahmoud","PLE",4,8,"2026-12-02","10:37:52",10],["ZAPEN Emad Addin","KSA",6,3,"2026-12-02","10:43:09",10],["SEBBATA Marwane","MAR",7,9,"2026-12-02","10:45:45",10],["RAMADAN Youssef","EGY",9,7,"2026-12-02","10:50:52",10]]},"M200FR":{"n":7,"ar":[["ABU GHARBIEH Mahmoud","PLE",1,3,"2026-12-06","10:22:34",4],["BENZIDOUN Fares","ALG",3,0,"2026-12-06","10:30:46",10],["AKRAM SALAH Zain","EGY",3,8,"2026-12-06","10:30:46",10]]},"M400FR":{"n":5,"ar":[["ALOTAIBI Khaled","KUW",1,1,"2026-12-03","11:40:07",8],["HUSSAM MAHMOUD Moaz","EGY",1,6,"2026-12-03","11:40:07",8],["RAHMOUNI Rami","KSA",2,3,"2026-12-03","11:46:30",10],["SAADEDDIN Saadeddin","QAT",2,8,"2026-12-03","11:46:30",10],["HAFNAOUI Ahmed","TUN",3,4,"2026-12-03","11:52:06",10]]},"M800FR":{"n":4,"ar":[["HUSSAM MAHMOUD Moaz","EGY",1,0,"2026-12-05","12:24:47",9],["SAADEDDIN Saadeddin","QAT",1,2,"2026-12-05","12:24:47",9],["FOUZAI Emile","QAT",1,3,"2026-12-05","12:24:47",9],["HAFNAOUI Ahmed","TUN",2,5,"2026-12-05","12:35:23",10],["RAHMOUNI Rami","KSA",2,7,"2026-12-05","12:35:23",10],["JAOUADI Ahmed","TUN",3,7,"2026-12-05","12:45:02",10]]},"M1500FR":{"n":4,"ar":[["SAADEDDIN Saadeddin","QAT",1,4,"2026-12-01","12:49:51",4],["HUSSAM MAHMOUD Moaz","EGY",1,6,"2026-12-01","12:49:51",4],["RAHMOUNI Rami","KSA",2,3,"2026-12-01","13:07:57",10],["JAOUADI Ahmed","TUN",3,5,"2026-12-01","13:25:01",10],["HAFNAOUI Ahmed","TUN",3,8,"2026-12-01","13:25:01",10]]},"M50BK":{"n":8,"ar":[["SYOUD Jaouad","ALG",2,4,"2026-12-03","10:24:22",10],["ZUBAID Mohamad","KUW",2,6,"2026-12-03","10:24:22",10],["GONCHAROV Stepan","BRN",4,3,"2026-12-03","10:29:20",10],["RAMADAN Youssef","EGY",6,1,"2026-12-03","10:34:10",10]]},"M100BK":{"n":6,"ar":[["SALEEM Ziyad","SUD",2,0,"2026-12-01","10:47:33",10],["GONCHAROV Stepan","BRN",2,2,"2026-12-01","10:47:33",10],["BEN ABBES Mohamed Yassine","TUN",3,8,"2026-12-01","10:50:30",10]]},"M200BK":{"n":4,"ar":[["SALEEM Ziyad","SUD",1,0,"2026-12-06","11:07:49",10],["BEN ABBES Mohamed Yassine","TUN",2,9,"2026-12-06","11:12:24",10]]},"M50BR":{"n":9,"ar":[["BAFADHAL Mustafa","YEM",1,4,"2026-12-05","12:02:41",4],["AL-KHALIDI Mohammedsadeq Basim Hasan","IRQ",3,7,"2026-12-05","12:07:51",10],["MAHMOUD Mohamed","QAT",4,3,"2026-12-05","12:10:07",10],["AL-WIR Amro","JOR",4,9,"2026-12-05","12:10:07",10],["ALTARMOOM Rashed","KUW",5,7,"2026-12-05","12:12:21",10],["BOUTOUIL Samy","MAR",9,9,"2026-12-05","12:21:11",10]]},"M100BR":{"n":8,"ar":[["NASSER Yusuf Marwan Abdullah","YEM",1,6,"2026-12-02","11:19:06",6],["AL-KHALIDI Mohammedsadeq Basim Hasan","IRQ",2,2,"2026-12-02","11:22:25",10],["TAHA Hussaine","OMA",2,6,"2026-12-02","11:22:25",10],["AL-WIR Amro","JOR",3,3,"2026-12-02","11:25:21",10],["ALTARMOOM Rashed","KUW",3,6,"2026-12-02","11:25:21",10]]},"M50FL":{"n":9,"ar":[["TOMEH Nassib","SYR",1,2,"2026-12-01","11:22:47",8],["AL-BATTASHI Shihab","OMA",2,2,"2026-12-01","11:25:34",10],["NASSER Yusuf Marwan Abdullah","YEM",3,0,"2026-12-01","11:27:53",10],["HASSANE Hadji","COM",3,8,"2026-12-01","11:27:53",10],["ZUBAID Mohamad","KUW",4,5,"2026-12-01","11:30:08",10],["BENFEKIH Mehdi Charef","ALG",6,9,"2026-12-01","11:34:29",10],["RAMADAN Youssef","EGY",7,7,"2026-12-01","11:36:38",10],["ARKHANGELSKY Michel","BRN",7,8,"2026-12-01","11:36:38",10]]},"M100FL":{"n":6,"ar":[["RAMADAN Youssef","EGY",4,7,"2026-12-04","11:23:33",10],["ARKHANGELSKY Michel","BRN",4,9,"2026-12-04","11:23:33",10]]},"M200FL":{"n":4,"ar":[["FOUZAI Emile","QAT",1,4,"2026-12-03","11:00:01",5],["ALI Zain","EGY",2,0,"2026-12-03","11:04:18",10],["BENZIDOUN Fares","ALG",2,9,"2026-12-03","11:04:18",10]]},"M100IM":{"n":5,"ar":[["AKRAM SALAH Zain","EGY",1,3,"2026-12-03","11:25:27",4]]},"M200IM":{"n":5,"ar":[["ALI Zain","EGY",1,1,"2026-12-01","12:01:56",7],["TAHA Hussaine","OMA",1,3,"2026-12-01","12:01:56",7],["MAHMOUD Mohamed","QAT",2,1,"2026-12-01","12:06:24",10],["KABBARA Munzer Mark","LBN",2,6,"2026-12-01","12:06:24",10],["SYOUD Jaouad","ALG",5,9,"2026-12-01","12:17:41",10]]},"M400IM":{"n":4,"ar":[["ALOTAIBI Khaled","KUW",1,2,"2026-12-05","10:29:21",5],["KABBARA Munzer Mark","LBN",1,4,"2026-12-05","10:29:21",5]]}};
+// Entered (entry lists, 27 Nov) but absent from the start lists of these events.
+const SCRATCH=[["BOULAKBECH Jamila", "TUN", ["W400FR", "W800FR", "W1500FR"]], ["SAYED Ali", "QAT", ["M50FR", "M100FR", "M200FR"]], ["ARDJOUNE Abdellah", "ALG", ["M200BK"]], ["BOUTOUIL Samy", "MAR", ["M100BR"]], ["BASHIR Sudais Mohamed", "SOM", ["M50FL"]]];
+function entryOf(nm,nat){ const norm=w=>w.toUpperCase().replace(/[^A-Z]/g,''); const sur=nm.split(' ').filter(w=>w.length>1&&w===w.toUpperCase()&&/[A-Z]/.test(w)).map(norm);
+  if(!sur.length) return null; const m=ENTRIES.filter(x=>x[0]===nat&&(ws=>sur.every(w=>ws.includes(w))||ws.includes(sur.join(''))||ws.join('').includes(sur.join('')))(x[1].split(/[\s-]+/).map(norm))); return m.length===1?m[0]:null; }
+const hm=tm=>tm.slice(0,5);
+function heatOf(code,nm,nat){ const h=HEATS[code]; return h?h.ar.find(x=>x[0]===nm&&x[1]===nat):null; }
+function renderHeats(){
+  const box=document.getElementById('heats-ar'); if(!box) return; const L=AR();
+  const day='2026-12-0'+SCHDAY, ttl=document.getElementById('ht-title'); if(ttl) ttl.textContent=t('ht_title').replace('{d}',t('day_names')[SCHDAY-1]);
+  const rows=[]; Object.keys(HEATS).forEach(c=>HEATS[c].ar.forEach(x=>{ if(x[4]===day) rows.push([c,x]); }));
+  rows.sort((a,b)=>a[1][5].localeCompare(b[1][5])||a[1][3]-b[1][3]);
+  const sc=SCRATCH.flatMap(([nm,nat,cs])=>cs.filter(c=>DAY[c]===SCHDAY).map(c=>[nm,nat,c]));
+  const scH=sc.length?`<p class="ht-scr"><b>${t('ht_scr')}</b> ${sc.map(([nm,nat,c])=>{const e=entryOf(nm,nat); return `${FLAG(nat)} ${e?(L?e[2]:e[1]):nm} (${evx(c,L)})`;}).join(' · ')}</p>`:'';
+  if(!rows.length){ box.innerHTML=`<p class="empty">${t('ht_none')}</p>`+scH; return; }
+  const tf=c=>/^[MW](800|1500)FR$/.test(c);
+  box.innerHTML=`<table class="ht"><thead><tr><th>${t('ht_time')}</th><th>${t('ht_ev')}</th><th>${t('ht_heat')}</th><th>${t('ht_lane')}</th><th>${t('ht_sw')}</th><th class="c-nat">${t('ht_nat')}</th></tr></thead><tbody>${rows.map(([c,x])=>{
+    const e=entryOf(x[0],x[1]), nm=e?(L?e[2]:e[1]):x[0], ph=SCHED[SCHDAY-1][1].includes(c+(tf(c)?'*T':''))||!tf(c)?'H':'F';
+    return `<tr class="clk" tabindex="0" data-ev="${c}${tf(c)?'*T':''}" data-ph="${ph}"><td class="tm">${hm(x[5])}<small>${tunis(hm(x[5]))} ${t('sch_tn')}</small></td><td class="evn">${evx(c,L)}${tf(c)?` <span class="tf">${t('ht_tf')}</span>`:''}</td><td><span class="hb">${x[2]} <small style="font-weight:600;opacity:.8">/ ${HEATS[c].n}</small></span></td><td><span class="ln">${x[3]}</span></td><td class="sw"><b>${nm}</b><small class="c-ph">${FLAG(x[1])}</small></td><td class="c-nat">${FLAG(x[1])}</td></tr>`;}).join('')}</tbody></table>`+scH;
+  box.querySelectorAll('tr.clk').forEach(tr=>{const go=()=>openEvent(tr.dataset.ev,tr.dataset.ph); tr.onclick=go; tr.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};});
+}
+let SCHDAY=null, ENT=null, SL=null, ENT_LOADING=false;
 const ARAB=new Set(Object.keys(NATIONS));
 function loadEntries(){ if(ENT||ENT_LOADING) return; ENT_LOADING=true;
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  fetch(PR+'data/entries.json').then(r=>r.ok?r.json():null).then(j=>{ENT=j; if(j) renderSched();}).catch(()=>{}); }
+  fetch(PR+'data/entries.json').then(r=>r.ok?r.json():null).then(j=>{ENT=j; if(j) renderSched();}).catch(()=>{});
+  fetch(PR+'data/heats.json').then(r=>r.ok?r.json():null).then(j=>{SL=j;}).catch(()=>{}); }
 function arName(nm,nat){ const norm=w=>w.toUpperCase().replace(/[^A-Z]/g,''); const sur=nm.split(' ').filter(w=>w.length>2&&w===w.toUpperCase()&&/[A-Z]/.test(w)).map(norm);
   if(!sur.length) return ''; const m=ENTRIES.filter(x=>x[0]===nat&&x[1].split(/[\s-]+/).map(norm).some(w=>sur.includes(w))); return m.length===1?m[0][2]:''; }
 function openEvent(raw,ph){
@@ -1182,17 +1230,25 @@ function openEvent(raw,ph){
   if(!dlg){dlg=document.createElement('dialog'); dlg.id='ev-dlg'; document.body.appendChild(dlg);
     dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close();});}
   const ar=list?list.filter(x=>ARAB.has(x[1])):[];
-  const rows=q=>q?rowsOf(q):(ar.length?`<tr class="sep"><td colspan="4">${t('ent_arfirst')} (${ar.length})</td></tr>`+rowsOf('',1)+`<tr class="sep"><td colspan="4">${t('ent_all')} (${list.length})</td></tr>`:'')+rowsOf('');
+  const hl=(!relay&&SL&&SL.ev[c]&&(ph==='H'||tf))?SL.ev[c]:null;
+  const ageOf=(nm,nat)=>{const m=list&&list.find(x=>x[0]===nm&&x[1]===nat); return m?m[2]:'';};
+  const match=(nm,nat,q)=>!q||(nm+' '+nat+' '+(NATIONS[nat]?NATIONS[nat].join(' '):'')).toLowerCase().includes(q);
+  const heatRows=q=>hl.map(([hn,tm,sw])=>{const r=sw.filter(x=>match(x[1],x[2],q)); if(!r.length) return '';
+    const n=+(hn.match(/\d+$/)||[0])[0], a=sw.filter(x=>ARAB.has(x[2])).length;
+    return `<tr class="sep heat"><td colspan="4">${t('ht_heat')} ${n} · <span class="num" style="direction:ltr;unicode-bidi:isolate">${hm(tm)}</span> ${t('sch_bj')} · <span class="num" style="direction:ltr;unicode-bidi:isolate">${tunis(hm(tm))}</span> ${t('sch_tn')}<small>${sw.length} ${t('ht_swn')}${a?` · ${a} ${t('ent_ar')}`:''}</small></td></tr>`+
+      r.map(x=>{const ia=ARAB.has(x[2]), an=ia&&L?arName(x[1],x[2]):''; return `<tr class="${ia?'ar':''}"><td class="n num"><span class="lnn">${x[0]}</span></td><td><b>${x[1]}</b>${an?`<span class="arn">${an}</span>`:''}</td><td>${FLAG(x[2])}</td><td class="a num">${ageOf(x[1],x[2])}</td></tr>`;}).join('');}).join('');
+  const rows=q=>hl?(q?heatRows(q):(ar.length?`<tr class="sep"><td colspan="4">${t('ent_arfirst')} (${ar.length})</td></tr>`+rowsOf('',1):'')+`<tr class="sep"><td colspan="4">${t('ht_all').replace('{n}',hl.length)}</td></tr>`+heatRows('')):q?rowsOf(q):(ar.length?`<tr class="sep"><td colspan="4">${t('ent_arfirst')} (${ar.length})</td></tr>`+rowsOf('',1)+`<tr class="sep"><td colspan="4">${t('ent_all')} (${list.length})</td></tr>`:'')+rowsOf('');
   const rowsOf=(q,onlyAr)=>list.map((x,i)=>[x,i]).filter(([x])=>(!onlyAr||ARAB.has(x[1]))&&(!q||(x[0]+' '+x[1]+' '+(NATIONS[x[1]]?NATIONS[x[1]].join(' '):'')).toLowerCase().includes(q))).map(([x,i])=>{const a=ARAB.has(x[1]), an=a&&L?arName(x[0],x[1]):'';
-    return `<tr class="${a?'ar':''}"><td class="n num">${i+1}</td><td><b>${x[0]}</b>${an?`<span class="arn">${an}</span>`:''}</td><td>${FLAG(x[1])}</td><td class="a num">${x[2]??''}</td></tr>`;}).join('');
+    const hh=a&&!relay?heatOf(c,x[0],x[1]):null;
+    return `<tr class="${a?'ar':''}"><td class="n num">${hl&&hh?`<span class="lnn">${hh[3]}</span>`:i+1}</td><td><b>${x[0]}</b>${an?`<span class="arn">${an}</span>`:''}${a&&!relay&&!hh&&HEATS[c]?`<span class="arn" style="font-weight:700">${t('ht_abs')}</span>`:''}${hh?`<span class="arn" style="font-weight:700">${t('ht_dlg').replace('{h}',hh[2]).replace('{l}',hh[3]).replace('{t}',hm(hh[5])).replace('{tn}',tunis(hm(hh[5])))}</span>`:''}</td><td>${FLAG(x[1])}</td><td class="a num">${x[2]??''}</td></tr>`;}).join('');
   const sub=`${t('sch_'+ph)}${tf?' · '+t('sch_tf'):''} · ${t('day_names')[SCHDAY-1]}`;
   let body;
   if(relay) body=`<p class="empty">${t('ent_relay')}</p>`;
   else if(!list) body=`<p class="empty">${t(ENT?'ent_none':'ent_load')}</p>`;
-  else body=`<div class="sum"><b>${list.length}</b> ${t('ent_n')} · <b>${ar.length}</b> ${t('ent_ar')} ${[...new Set(ar.map(x=>x[1]))].map(n=>`${FLAG(n)}`).join(' ')}</div>
+  else body=`<div class="sum"><b>${list.length}</b> ${t('ent_n')} · ${hl?`<b>${hl.reduce((a,h)=>a+h[2].length,0)}</b> ${t('ht_start')} · `:''}<b>${ar.length}</b> ${t('ent_ar')} ${[...new Set(ar.map(x=>x[1]))].map(n=>`${FLAG(n)}`).join(' ')}</div>
     <input type="search" id="ev-q" placeholder="${t('ent_q')}" aria-label="${t('ent_q')}">
-    <table><thead><tr><th>#</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th style="text-align:end">${t('ent_age')}</th></tr></thead><tbody id="ev-rows">${rows('')}</tbody></table>
-    <p class="note" style="margin-top:10px">${t('ent_note')}</p>`;
+    <table><thead><tr><th>${hl?t('ht_lane'):'#'}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th style="text-align:end">${t('ent_age')}</th></tr></thead><tbody id="ev-rows">${rows('')}</tbody></table>
+    <p class="note" style="margin-top:10px">${hl?t('ht_dlgnote'):t('ent_note')}</p>`;
   dlg.innerHTML=`<div class="hd"><h3>${evx(c,L)}</h3><button class="x" aria-label="${t('ent_close')}">✕</button><p>${sub}</p></div><div class="bd">${body}</div>`;
   dlg.querySelector('.x').onclick=()=>dlg.close();
   const q=dlg.querySelector('#ev-q'); if(q) q.oninput=()=>{dlg.querySelector('#ev-rows').innerHTML=rows(q.value.trim().toLowerCase());};
@@ -1204,13 +1260,14 @@ function renderSched(){
   seg.innerHTML=t('day_names').map((n,i)=>`<button data-d="${i+1}" aria-pressed="${i+1===SCHDAY}">${n}</button>`).join('');
   seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{SCHDAY=+b.dataset.d; renderSched();});
   const [mt,mo,et,eve]=SCHED[SCHDAY-1], L=AR();
-  const natsOf=c=>[...new Set(ENTRIES.filter(e=>e[4].some(x=>x[0]===c)).map(e=>e[0]))];
+  const natsOf=c=>HEATS[c]?[...new Set(HEATS[c].ar.map(x=>x[1]))]:[...new Set(ENTRIES.filter(e=>e[4].some(x=>x[0]===c)).map(e=>e[0]))];
   loadEntries();
   const row=(raw,ph,morning)=>{const [c,tf]=raw.split('*'); const ns=morning?natsOf(c):[]; const n=ENT&&ENT.ev[c]?ENT.ev[c].length:0;
     return `<li class="clk ${ns.length?'ar-in':''}" role="button" tabindex="0" data-ev="${raw}" data-ph="${ph}"><span>${evx(c,L)}${tf?` <span class="tf">${t('sch_tf')}</span>`:''}${n?` <span class="cnt">${n} ${t('ent_n')}</span>`:''}</span><span class="ph ${ph}">${t('sch_'+ph)}</span>${ns.length?`<span class="nats">${ns.map(n=>`${FLAG(n)}`).join('')}</span>`:''}</li>`;};
   const sess=(lbl,tm,items,morning)=>`<div class="sess"><h4><span>${t(lbl)}</span><span class="tm num">${tm}</span><small>${t('sch_bj')} · <b class="num" style="direction:ltr;unicode-bidi:isolate">${tunis(tm)}</b> ${t('sch_tn')}</small></h4><ol>${items.map(x=>morning?row(x,'H',1):row(x[0],x[1],0)).join('')}</ol></div>`;
   const box=document.getElementById('sched'); box.innerHTML=`<div class="sched">${sess('sch_am',mt,mo,1)}${sess('sch_pm',et,eve,0)}</div>`;
   box.querySelectorAll('li.clk').forEach(li=>{const go=()=>openEvent(li.dataset.ev,li.dataset.ph); li.onclick=go; li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+  renderHeats();
 }
 function renderDays(){
   const days=[[],[],[],[],[],[]];
