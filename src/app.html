@@ -36,7 +36,8 @@ header .wrap{max-width:1440px}
 .mast .brand{display:flex;align-items:center;gap:clamp(10px,2vw,18px);min-width:0}.logo-mark{height:clamp(52px,7.4vw,108px);width:auto;flex:none;display:block}
 .mast .spacer{flex:1}@media (max-width:1240px){.mast .special{order:5;align-self:center}}
 .mast .flash{background:var(--yellow);color:var(--ink);padding:10px 16px;display:flex;flex-direction:column;justify-content:center;min-width:160px}
-.mast .flash b{font:900 clamp(2.2rem,3vw,2.6rem)/1 "Archivo",sans-serif;font-stretch:80%}
+.mast .flash b{font:900 clamp(2.2rem,3vw,2.6rem)/1 "Archivo",sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mast .flash .cd-cap{font-style:normal;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .mast .flash span{font-size:clamp(.78rem,1vw,.9rem);font-weight:600}
 .mast .special{align-self:end;font:italic 600 1.05rem var(--f-serif);border:2px solid #fff;padding:4px 10px;white-space:nowrap}
 .issue{border-bottom:1px solid var(--rule)}
@@ -1156,9 +1157,25 @@ function applyStatic(){
   document.getElementById('btn-fr').setAttribute('aria-pressed',!AR()); document.getElementById('btn-ar').setAttribute('aria-pressed',AR());
 }
 function countdown(){
-  const start=Date.UTC(2026,11,1,2,0), end=Date.UTC(2026,11,6,14,0), now=Date.now(), el=document.getElementById('countdown');
-  if(now<start){const d=Math.ceil((start-now)/86400000); el.textContent=AR()?(d+' أيام'):('J-'+d);}
-  else el.textContent=now<end?(AR()?'جارية':'EN DIRECT'):(AR()?'انتهت':'TERMINÉ');
+  // Live stopwatch-style countdown. Session times come from SCHED (Beijing, UTC+8), day 1 = 1 Dec 2026.
+  const el=document.getElementById('countdown'); if(!el) return;
+  const cap=el.parentNode.querySelector('.cd-cap')||(()=>{const c=document.createElement('i');c.className='cd-cap';el.parentNode.insertBefore(c,el);return c;})();
+  const at=(d,hm)=>{const [h,m]=hm.split(':');return Date.UTC(2026,11,1+d,+h-8,+m);};
+  const SES=[]; SCHED.forEach((r,d)=>{SES.push({d,k:'h',s:at(d,r[0]),e:at(d,r[0])+150*60000});SES.push({d,k:'f',s:at(d,r[2]),e:at(d,r[2])+120*60000});});
+  const pad=n=>String(n).padStart(2,'0');
+  const clock=ms=>{const t=Math.max(0,Math.floor(ms/1000)),dd=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
+    return (dd?dd+(AR()?' ي ':'j '):'')+pad(h)+':'+pad(m)+':'+pad(sec);};
+  const tick=()=>{
+    const now=Date.now(), first=SES[0], last=SES[SES.length-1];
+    if(now<first.s){cap.textContent=AR()?'الانطلاق بعد':'Départ dans'; el.textContent=clock(first.s-now); return;}
+    if(now>=last.e){cap.textContent=AR()?'بكين 2026':'Pékin 2026'; el.textContent=AR()?'انتهت':'TERMINÉ'; return;}
+    const live=SES.find(x=>now>=x.s&&now<x.e);
+    if(live){cap.textContent=(AR()?'اليوم ':'Jour ')+(live.d+1)+'/6 · '+(live.k==='h'?(AR()?'التصفيات':'séries'):(AR()?'النهائيات':'finales')); el.textContent=AR()?'مباشر':'EN DIRECT'; return;}
+    const nx=SES.find(x=>x.s>now);
+    cap.textContent=(nx.k==='h'?(AR()?'تصفيات اليوم ':'Séries J'):(AR()?'نهائيات اليوم ':'Finales J'))+(nx.d+1)+(AR()?' بعد':' dans');
+    el.textContent=clock(nx.s-now);
+  };
+  tick(); clearInterval(window.__cdT); window.__cdT=setInterval(tick,1000);
 }
 function renderVT(){
   let rows=`<thead><tr><th>${t('th_sw')}</th><th>${t('th_ev')}</th><th style="text-align:center">${t('th_rk')}</th><th>${t('th_sb')}</th><th>${t('th_pb25')}</th><th style="text-align:center">${t('th_pbrk')}</th><th>${t('th_n1')}</th><th>${t('th_n8')}</th></tr></thead><tbody>`;
