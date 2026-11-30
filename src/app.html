@@ -37,6 +37,9 @@ header .wrap{max-width:1440px}
 .mast .spacer{flex:1}@media (max-width:1240px){.mast .special{order:5;align-self:center}}
 .mast .flash{background:var(--yellow);color:var(--ink);padding:10px 16px;display:flex;flex-direction:column;justify-content:center;min-width:160px}
 .mast .flash b{font:900 clamp(2.2rem,3vw,2.6rem)/1 "Archivo",sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mast .flash .live-dot{display:inline-block;width:.36em;height:.36em;border-radius:50%;background:#e10600;margin-inline-end:.18em;vertical-align:.14em;box-shadow:0 0 0 .06em rgba(225,6,0,.25);animation:livedot 1.1s ease-in-out infinite}
+@keyframes livedot{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.mast .flash .live-dot{animation:none}}
 .mast .flash .cd-cap{font-style:normal;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .mast .flash span{font-size:clamp(.78rem,1vw,.9rem);font-weight:600}
 .mast .special{align-self:end;font:italic 600 1.05rem var(--f-serif);border:2px solid #fff;padding:4px 10px;white-space:nowrap}
@@ -1170,7 +1173,7 @@ function countdown(){
     if(now<first.s){cap.textContent=AR()?'الانطلاق بعد':'Départ dans'; el.textContent=clock(first.s-now); return;}
     if(now>=last.e){cap.textContent=AR()?'بكين 2026':'Pékin 2026'; el.textContent=AR()?'انتهت':'TERMINÉ'; return;}
     const live=SES.find(x=>now>=x.s&&now<x.e);
-    if(live){cap.textContent=(AR()?'اليوم ':'Jour ')+(live.d+1)+'/6 · '+(live.k==='h'?(AR()?'التصفيات':'séries'):(AR()?'النهائيات':'finales')); el.textContent=AR()?'مباشر':'EN DIRECT'; return;}
+    if(live){cap.textContent=(AR()?'اليوم ':'Jour ')+(live.d+1)+'/6 · '+(live.k==='h'?(AR()?'التصفيات':'séries'):(AR()?'النهائيات':'finales')); el.innerHTML='<i class="live-dot" aria-hidden="true"></i>'+(AR()?'مباشر':'EN DIRECT'); return;}
     const nx=SES.find(x=>x.s>now);
     cap.textContent=(nx.k==='h'?(AR()?'تصفيات اليوم ':'Séries J'):(AR()?'نهائيات اليوم ':'Finales J'))+(nx.d+1)+(AR()?' بعد':' dans');
     el.textContent=clock(nx.s-now);
