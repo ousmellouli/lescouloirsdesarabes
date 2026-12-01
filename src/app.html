@@ -250,6 +250,14 @@ td.dd{white-space:nowrap}
 [dir="rtl"] .cote-head .lc{font-family:"Noto Kufi Arabic",serif;font-weight:900}
 .cote-head .sub{font:italic 400 1.2rem var(--f-serif);color:var(--down)}
 .cote-sum{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:16px 0 6px}
+.depeche{border-top:3px solid var(--down);background:var(--panel);padding:16px 20px 14px;margin:16px 0 4px;max-width:900px}
+.depeche .dp-k{display:flex;gap:10px;align-items:center;font:700 .74rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.depeche .dp-tag{background:var(--down);color:#fff;padding:2px 8px}
+.depeche h3{font:400 clamp(1.4rem,3.2vw,1.9rem)/1.15 var(--f-serif);color:var(--down);margin:10px 0 8px}
+.depeche p{font-size:.98rem;line-height:1.6;margin:0 0 10px;text-align:justify;hyphens:auto}
+.depeche .dp-lead{font-weight:700}
+@media (max-width:760px){.depeche{padding:14px 14px 12px}.depeche p{text-align:left}}
+.depeche .dp-src{font-size:.8rem;color:var(--muted);font-style:italic;margin:0}
 .cote-empty{background:var(--panel);padding:18px;font-size:.95rem;margin-top:14px}
 .cote-empty b{display:block;font:800 1rem var(--f-head);margin-bottom:4px}
 .cote-days{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:14px}
@@ -566,6 +574,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="runhead"><span class="pg">06</span><span class="sl">/</span><span class="ttl" data-i="nav_cote"></span><span class="rmeta" id="cote-upd"></span></div>
   <div class="cote-head"><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
   <div class="cote-sum"><div class="bubbles" id="cote-bub"></div><p class="standfirst" style="margin:0" data-i="cote_intro"></p></div>
+  <div id="cote-dep"></div>
   <div id="cote-body"></div>
 </div></section>
 
@@ -944,6 +953,7 @@ const SOURCES = [
 // [day 1-6, event code, NAT, name FR, name AR, phase H/S/F (heats/semi/final), rank in phase, time, flag "" | G/S/B | NR | AR (African rec) | PB]
 const COTE_UPDATED = ""; // e.g. "1er déc. 2026, 22:30 (Pékin)|1 ديسمبر 2026، 22:30 (بكين)"
 const RESULTS = [];
+const DEPECHES = []; // [{d:1, when:"FR|AR", fr:{t,lead,p:[]}, ar:{…}}] newest shown first
 
 // World ranking 2026, 25 m pool (World Aquatics rankings, best times, read 25 Nov 2026; BRN/QAT rows added 28 Nov 2026).
 // [name in ENTRIES, event, world rank 2026 (null = no 25 m time in 2026), season best 2026, world #1 2026, world #8 2026, PB 25 m, where the PB would rank in the 2026 list]
@@ -1128,14 +1138,14 @@ Object.assign(T.fr,{pie_title:"Répartition des 53 engagés arabes par nation", 
 Object.assign(T.fr,{nav_cote:"Résultats", cote_t:"RÉSULTATS", cote_sub:"Pékin 2026",cote_card:"Pékin 2026 – résultats à chaud",
  cote_intro:"Chaque soir des Mondiaux, tous les résultats de nos nageurs arabes : séries, demi-finales et finales, avec les médailles et les records.",
  cote_empty_t:"Premiers résultats le mardi 1er décembre au soir", cote_empty:"Au programme du premier jour : le 1500 m de Jaouadi, Hafnaoui et Rahmouni, et le 50 m papillon de Youssef Ramadan.",
- c_med:"médailles", c_fin:"finales", c_rec:"records", c_upd:"Mis à jour", ph_H:"Séries", ph_S:"Demi", ph_F:"Finale", f_NR:"Record national", f_AR:"Record d'Afrique", f_PB:"Record perso"});
+ c_med:"médailles", c_fin:"finales", c_rec:"records", c_upd:"Mis à jour", ph_H:"Séries", ph_S:"Demi", ph_F:"Finale", f_NR:"Record national", f_AR:"Record d'Afrique", f_PB:"Record perso", dp_tag:"Dépêche"});
 Object.assign(T.ar,{recmap_title:"الأرقام القياسية العربية حسب الدولة · 25م و50م", recmap_note:"كل رقم هو عدد الأرقام القياسية العربية الفردية التي تحملها الدولة، رجالاً وسيدات، في الحوض المختار (25م أو 50م أو كلاهما). اضغط على دولة لعرض أرقامها فقط في الجدولين.", recmap_none:"لا رقم قياسي", recmap_tot:"المجموع", recmap_all:"كل الدول", recmap_empty:"لا رقم قياسي لهذه الدولة في هذا الحوض.", fab_contact:"اتصل بنا", nav_rec:"لائحة الأرقام القياسية", rec_eyebrow:"الجدول المرجعي", rec_title:"الأرقام القياسية العربية",rec_card:"لوحة الأرقام القياسية", rec_intro:"أفضل الأزمنة التي سجّلها سبّاح أو سبّاحة من بلد عربي، سباقاً بسباق، في الحوض القصير (25م) والحوض الكبير (50م). بالأصفر: أصحاب الأرقام المشاركون في بكين، والقادرون على تحسينها الأسبوع المقبل.", rec_men:"رجال", rec_women:"سيدات", rec_where:"المسابقة، المدينة", rec_tally:"الأرقام حسب الدولة:", rec_bj:"بكين 2026", rec_pend:"زمن حديث، المصادقة غير مؤكدة", rec_note:"المنهجية: لكل سباق فردي، أفضل الأرقام الوطنية لعشرين دولة عربية (قوائم الأرقام الوطنية على ويكيبيديا، قُرئت في 26 نوفمبر 2026)، مع إضافة أزمنة 2026 الأحدث من نتائج الاتحاد الدولي (يوسف رمضان في نوفمبر، ومحمد ياسين بن عباس في أكتوبر، وجميلة بولكباش في يوليو وأغسطس، وستيبان غونشاروف في الألعاب الآسيوية في سبتمبر). *: زمن حديث لم تتأكد المصادقة عليه بعد. ليست قائمة رسمية للاتحاد العربي للسباحة. ميشيل أرخانغلسكي وستيبان غونشاروف يسبحان لمملكة البحرين: لا تُحتسب هنا إلا أزمنتهما تحت راية البحرين، بينما تعرض صفحة بكين 2026 أرقامهما الشخصية بغض النظر عن البلد. رُوجعت الأرقام التونسية في 28 نوفمبر 2026 على القائمة الرسمية للجامعة التونسية للسباحة.", wmap_title:"مدن الميداليات العربية", wmap_note:"كل قرص مدينة مستضيفة، مقسّم ميدالية بميدالية (ذهب، فضة، برونز). انقر على مدينة أو على اسمها لعرض ميدالياتها في الجدول، وانقر مرة أخرى لإظهار الكل. تتبع الخريطة أيضاً فلتر الحوض والدولة. في ملبورن 2007 تُحتسب برونزية الزناتي فقط (أُلغيت ميداليتا الملولي). الدائرة المنقّطة: بكين 2026.", wmap_none:"لا ميداليات مع هذه الفلاتر", annulled:"ملغاة", mpie_title:"حصة كل دولة من الميداليات العربية", mpie_note:"انقر على دولة لعرض تفاصيل ميدالياتها في الجدول أدناه. اختيار 50م / 25م / مياه مفتوحة ينطبق أيضاً على الرسم. الميداليات الملغاة غير محتسبة.", mpie_center:"ميدالية", ath_title:"ترتيب الميداليات", ath_lead:"يملك {a} {n}، أي بزيادة {d} على {b} ({m})، ما يعادل {x} أضعاف أقرب ملاحقيه.", ath_tie:"{a} في الصدارة بالتساوي برصيد {n} لكل منهم.", ath_solo:"{a} هو الوحيد الحائز على ميدالية مع هذه الفلاتر ({n}).", ath_leader:"المتصدر", ath_note:"كل مربع = ميدالية. انقر على سبّاح لعرض ميدالياته في الجدول. ميداليتا الملولي الملغاتان (ملبورن 2007) غير محتسبتين."});
 Object.assign(T.ar,{gb_title:"الرجال والسيدات بين {n} سبّاحاً عربياً مسجلاً", gb_m:"رجال", gb_w:"سيدات", gb_note:"انقر على «رجال» أو «سيدات» لعرض القائمة المفصّلة في الجدول أدناه، وانقر مرة أخرى لإظهار الكل. اختيار الدولة ينطبق أيضاً على الشريط.", gb_list_m:"قائمة {n} من الرجال المسجلين", gb_list_w:"قائمة {n} من السيدات المسجلات", gb_all:"إظهار الكل"});
 Object.assign(T.ar,{pie_title:"توزيع 53 سبّاحاً عربياً مسجلاً حسب الدولة", pie_note:"انقر على دولة لتصفية الجدول. المصدر: قوائم الاتحاد الدولي، 25 نوفمبر 2026.", pie_center:"مسجلاً"});
 Object.assign(T.ar,{nav_cote:"النتائج", cote_t:"النتائج", cote_sub:"بكين 2026",cote_card:"بكين 2026 – النتائج أولاً بأول",
  cote_intro:"كل مساء خلال البطولة، كل نتائج سبّاحينا العرب: التصفيات ونصف النهائي والنهائي، مع الميداليات والأرقام القياسية.",
  cote_empty_t:"أولى النتائج مساء الثلاثاء 1 ديسمبر", cote_empty:"في اليوم الأول: 1500م للجوادي والحفناوي والرحموني، و50م فراشة ليوسف رمضان.",
- c_med:"ميداليات", c_fin:"نهائيات", c_rec:"أرقام قياسية", c_upd:"آخر تحديث", ph_H:"تصفيات", ph_S:"نصف نهائي", ph_F:"نهائي", f_NR:"رقم وطني", f_AR:"رقم أفريقي", f_PB:"رقم شخصي"});
+ c_med:"ميداليات", c_fin:"نهائيات", c_rec:"أرقام قياسية", c_upd:"آخر تحديث", ph_H:"تصفيات", ph_S:"نصف نهائي", ph_F:"نهائي", f_NR:"رقم وطني", f_AR:"رقم أفريقي", f_PB:"رقم شخصي", dp_tag:"برقية"});
 
 /* ===================== RENDER ===================== */
 let LANG='ar';
@@ -1571,6 +1581,8 @@ function renderCote(){
   const med=RESULTS.filter(r=>['G','S','B'].includes(r[8])).length, fin=RESULTS.filter(r=>r[5]==='F'&&r[6]<=8).length, rec=RESULTS.filter(r=>['NR','AR'].includes(r[8])).length;
   document.getElementById('cote-bub').innerHTML=`<div class="bub y"><b>${med}</b><span>${t('c_med')}</span></div><div class="bub"><b>${fin}</b><span>${t('c_fin')}</span></div><div class="bub"><b>${rec}</b><span>${t('c_rec')}</span></div>`;
   document.getElementById('cote-upd').textContent=COTE_UPDATED?t('c_upd')+' : '+pick(COTE_UPDATED):t('rmeta');
+  const dep=document.getElementById('cote-dep');
+  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${c.p.map(q=>`<p>${q}</p>`).join('')}${c.src?`<p class="dp-src">${c.src}</p>`:''}</article>`;}).join('');
   const body=document.getElementById('cote-body');
   if(!RESULTS.length){body.innerHTML=`<div class="cote-empty"><b>${t('cote_empty_t')}</b>${t('cote_empty')}</div>`;return;}
   const flag=f=>['G','S','B'].includes(f)?medal(f):f?`<span class="pill sc">${t('f_'+f)}</span>`:'';

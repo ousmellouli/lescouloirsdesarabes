@@ -46,6 +46,7 @@ const results = JSON.parse(read('data/results.json'));
 const must = (re, rep) => { if (!re.test(app)) throw new Error('pattern not found: ' + re); app = app.replace(re, rep); };
 must(/const COTE_UPDATED = "[^"]*";/, `let COTE_UPDATED = ${JSON.stringify(results.updated || '')};`);
 must(/const RESULTS = \[\];/, `let RESULTS = ${JSON.stringify(results.results || [])};`);
+must(/const DEPECHES = \[\];/, `let DEPECHES = ${JSON.stringify(results.depeches || [])};`);
 must(/let LANG='(?:fr|ar)';\s*try\{const s=localStorage\.getItem\('ca-lang'\);[^\n]*?catch\(e\)\{\}/, `let LANG=document.documentElement.getAttribute('data-lang')||'ar';`);
 must(/<title>[^<]*<\/title>\s*/, '');
 must(/<meta name="claude:viewport-fit-sides"[^>]*>\s*/, '');
