@@ -198,13 +198,13 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
 
 .md-hd{gap:10px 14px!important}
-#md-wr{position:relative}#md-wr:empty{display:none}
-#md-wr .wrn{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;background:var(--navy);color:#fff;padding:8px 14px 8px 8px;font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.03em;user-select:none}
-#md-wr .wrn b{display:inline-grid;place-items:center;min-width:34px;height:34px;background:var(--yellow);color:var(--ink);font:800 1.35rem var(--f-head)}
-#md-wr .wrn::-webkit-details-marker{display:none}#md-wr .wrn .chev{font-style:normal;color:#c9d3dc;font-size:.8rem;transition:transform .2s}#md-wr details[open] .chev{transform:rotate(180deg)}
-#md-wr ul{position:absolute;z-index:20;inset-inline-end:0;top:100%;min-width:100%;width:max-content;max-width:min(92vw,640px);background:#fff;border:2px solid var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.15);list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:.88rem}
-#md-wr li{white-space:nowrap}#md-wr li .ev{color:var(--muted)}#md-wr li .tm{font-weight:800;direction:ltr;unicode-bidi:isolate}
-@media (max-width:640px){#md-wr li{white-space:normal}#md-wr ul{width:88vw}}
+.md-boxes{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}@media (min-width:900px){.md-hd{flex-wrap:nowrap!important}.md-hd .lbl{white-space:nowrap}}.md-box{position:relative}.md-box:empty{display:none}
+.md-box .wrn{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;background:var(--navy);color:#fff;padding:5px 9px 5px 5px;font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;user-select:none}
+.md-box .wrn b{display:inline-grid;place-items:center;min-width:28px;height:28px;background:var(--yellow);color:var(--ink);font:800 1.1rem var(--f-head)}
+.md-box .wrn::-webkit-details-marker{display:none}.md-box .wrn .chev{font-style:normal;color:#c9d3dc;font-size:.8rem;transition:transform .2s}.md-box details[open] .chev{transform:rotate(180deg)}
+.md-box ul{position:absolute;z-index:20;inset-inline-end:0;top:100%;min-width:100%;width:max-content;max-width:min(92vw,640px);background:#fff;border:2px solid var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.15);list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:.88rem}
+.md-box li{white-space:nowrap}.md-box li .ev{color:var(--muted)}.md-box li .tm{font-weight:800;direction:ltr;unicode-bidi:isolate}
+@media (max-width:640px){.md-boxes{width:100%;gap:8px}.md-box{flex:1 1 100%}.md-box li{white-space:normal}.md-box ul{width:88vw}}
 
 /* medal table (whole meet) */
 #md-live table.mdt{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -620,7 +620,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="sch-hd" style="margin-top:22px"><span class="lbl" data-i="sch_title"></span><div class="seg" id="seg-day" role="group"></div></div>
   <div id="sched"></div>
   <p class="note" data-i="sch_note"></p>
-  <div class="sch-hd md-hd" style="margin-top:30px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span><div id="md-wr"></div></div>
+  <div class="sch-hd md-hd" style="margin-top:30px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span><div class="md-boxes"><div id="md-wr" class="md-box"></div><div id="md-ar" class="md-box"></div><div id="md-af" class="md-box"></div></div></div>
   <div id="md-live"></div>
   <p class="note" data-i="md_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
@@ -1381,9 +1381,9 @@ Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir",
  lv_rk:"Rg", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
  lv_src:"Source : World Aquatics, en direct.", lv_recs:"Les records · bassin de 25 m", lv_rpend:"* en attente d'homologation", lv_rnew:"Pékin 2026", lv_rWR:"Monde", lv_rAF:"Afrique", lv_rAM:"Amériques", lv_rAS:"Asie", lv_rER:"Europe", lv_rOC:"Océanie", lv_rAR:"Arabe", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
 Object.assign(T.fr,{md_title:"Le tableau des médailles", md_note:"Toutes les nations médaillées à Pékin, classées par l'or, puis l'argent, puis le bronze. Cliquez sur un pays pour voir ses médaillés. En jaune, les pays arabes. Source : World Aquatics, mis à jour en direct.",
- md_after:"(après le jour {n}/6)", md_wr1:"record du monde battu", md_wrs:"records du monde battus", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
+ md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
 Object.assign(T.ar,{md_title:"جدول الميداليات", md_note:"جميع الدول الفائزة بالميداليات في بكين، مرتبة حسب الذهب ثم الفضة ثم البرونز. انقر على الدولة لرؤية أبطالها. باللون الأصفر الدول العربية. المصدر: الاتحاد الدولي للألعاب المائية، تحديث مباشر.",
- md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
+ md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
 Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
  lv_rk:"المركز", lv_ln:"الحارة", lv_tm:"الزمن", lv_sl:"قائمة الانطلاق · الحارات", lv_ours:"سبّاحونا", lv_off:"نتائج رسمية", lv_on:"مباشر · آخر تحديث {t} (بتوقيت تونس)", lv_wait:"ستظهر النتائج هنا فور انطلاق السباق.",
  lv_src:"المصدر: الاتحاد الدولي للألعاب المائية، مباشرة.", lv_recs:"الأرقام القياسية · مسبح 25 م", lv_rpend:"* في انتظار المصادقة", lv_rnew:"بكين 2026", lv_rWR:"العالم", lv_rAF:"أفريقيا", lv_rAM:"الأمريكتان", lv_rAS:"آسيا", lv_rER:"أوروبا", lv_rOC:"أوقيانوسيا", lv_rAR:"العرب", lv_q:"متأهل", lv_r:"احتياط", lv_load:"جارٍ تحميل النتائج…"});
@@ -1404,7 +1404,7 @@ function lvPaint(){ const box=document.getElementById('sched'); if(!box||!LV.st)
 // (retried, refreshed every 10 min). The live copy only replaces the built-in one when it is complete.
 function lvRecLoad(){ if(LV.recT) return; LV.recT=1;
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  const paint=()=>{ mdWR(); const d=document.getElementById('ev-dlg'); if(!d||!d.open) return; if(LV.ev) lvRender();
+  const paint=()=>{ mdWR(); mdWR('md-af','AF','md_af1','md_afs'); const d=document.getElementById('ev-dlg'); if(!d||!d.open) return; if(LV.ev) lvRender();
     else if(['F','S','TF'].includes(LV.ph)){ const b=d.querySelector('#ev-live'), old=b.querySelector('.lv-recs'), n=lvRecs(); if(old) old.outerHTML=n; else b.insertAdjacentHTML('afterbegin',n); } };
   fetch(PR+'data/records.json').then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.rec&&!LV.recLive){ LV.rec=j.rec; paint(); } }).catch(()=>{});
   let tries=0; const live=()=>{ lvJSON('/records').then(j=>{ if(j&&j.rec&&Object.keys(j.rec).length>=40){ LV.rec=j.rec; LV.recLive=1; paint(); } else throw 0; tries=0; LV.recT=setTimeout(live,600000); })
@@ -1467,13 +1467,19 @@ function mdDay(){ // last day whose finals produced medals: "(après le jour N)"
   SCHED.forEach((d,i)=>{ if(d[3].some(([raw,ph])=>ph==='F'&&cs.has(raw.split('*')[0]))) n=i+1; });
   el.textContent=n?t('md_after').replace('{n}',n):''; }
 // World-record counter: events whose current world record was set in Beijing (from the records feed, live)
-function mdWR(){ const el=document.getElementById('md-wr'); if(!el||!LV.rec) return; const L=AR();
-  const w=Object.entries(LV.rec).filter(([c,r])=>r.WR&&r.WR[3]>='2026-12-01').sort((a,b)=>a[1].WR[3]<b[1].WR[3]?-1:1);
+function mdWR(id='md-wr',K='WR',k1='md_wr1',kn='md_wrs'){ const el=document.getElementById(id); if(!el||!LV.rec) return; const L=AR();
+  const w=Object.entries(LV.rec).filter(([c,r])=>r[K]&&r[K][3]>='2026-12-01').sort((a,b)=>a[1][K][3]<b[1][K][3]?-1:1);
   if(!w.length){ el.innerHTML=''; return; }
   const op=el.querySelector('details')?.open;
-  el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?'md_wrs':'md_wr1')}</span><i class="chev">▼</i></summary><ul>${w.map(([c,r])=>{const x=r.WR, rl=/^R/.test(c);
+  el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?kn:k1)}</span><i class="chev">▼</i></summary><ul>${w.map(([c,r])=>{const x=r[K], rl=/^R/.test(c);
     return `<li>${FLAG(x[2])} <b>${rl?mdName(x[2],x[1]):x[1]}</b> <span class="ev">${evx(c,L)}</span> <span class="tm">${x[0]}</span></li>`;}).join('')}</ul></details>`; }
-function mdRender(){ mdDay(); mdWR(); const box=document.getElementById('md-live'); if(!box) return; const L=AR();
+// Arab-record counter: Arab records (25 m) set during the Beijing meet, from the RECORDS table
+function mdAR(){ const el=document.getElementById('md-ar'); if(!el) return; const L=AR();
+  const w=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').sort((a,b)=>a[7]<b[7]?-1:1);
+  if(!w.length){ el.innerHTML=''; return; }
+  const op=el.querySelector('details')?.open;
+  el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?'md_ars':'md_ar1')}</span><i class="chev">▼</i></summary><ul>${w.map(r=>`<li>${FLAG(r[6])} <b>${L?r[5]:r[4]}</b> <span class="ev">${evx(r[1]+r[2],L)}</span> <span class="tm">${r[3]}</span></li>`).join('')}</ul></details>`; }
+function mdRender(){ mdDay(); mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); const box=document.getElementById('md-live'); if(!box) return; const L=AR();
   if(!MD.c){ box.innerHTML=`<p class="note">${t('lv_load')}</p>`; return; }
   if(!MD.c.length){ box.innerHTML=`<p class="md-empty">${t('md_none')}</p>`; return; }
   const c=[...MD.c].sort((a,b)=>b[3]-a[3]||b[4]-a[4]||b[5]-a[5]||a[2]-b[2]);
