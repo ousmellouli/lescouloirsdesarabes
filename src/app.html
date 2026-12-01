@@ -1419,14 +1419,16 @@ function lvTable(ph,gr){ const L=AR(), done=gr.r.some(x=>x[5]);
     const md=(ph==='F'||ph==='TF')&&x[8]?' md '+x[8]:'';
     return `<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="rk${md}">${x[0]??'—'}</span></td><td>${nm(x)}</td><td>${FLAG(x[4])}</td><td class="tm"><span class="num">${x[5]||'—'}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}" title="${t(x[9]==='Q'?'lv_q':'lv_r')}">${x[9]}</em>`:''}${x[10]?`<small>+${x[10].replace(/^0(?=\d)/,'')}</small>`:''}</td></tr>`;}).join('')}</tbody></table>`; }
 function lvRender(){ const dlg=document.getElementById('ev-dlg'), box=dlg&&dlg.querySelector('#ev-live'), ent=dlg&&dlg.querySelector('#ev-ent'); if(!box||!LV.ev) return;
-  const g=LV.ev.g; if(!g.length){ box.innerHTML=''; ent.hidden=false; return; }
+  // records banner also on a final/semi not swum yet (no line-up), above the entries
+  const rb0=()=>['F','S','TF'].includes(LV.ph)?lvRecs():'';
+  const g=LV.ev.g; if(!g.length){ box.innerHTML=rb0(); ent.hidden=false; return; }
   if(!LV.tab||(LV.tab!=='E'&&!g.some(x=>x[0]===LV.tab))) LV.tab=g[0][0];
   const cur=g.find(x=>x[0]===LV.tab), now=new Date(Date.now()+3600e3).toISOString().slice(11,19);
   const tabs=`<div class="lv-tabs" role="tablist">${g.map(([k,v])=>`<button role="tab" data-k="${k}" aria-selected="${k===LV.tab}">${t('lv_'+k)}${v.st!=='OFFICIAL'&&v.st!=='START_LIST'?' <i class="dot"></i>':''}</button>`).join('')}<button role="tab" data-k="E" aria-selected="${LV.tab==='E'}">${t('lv_E')}</button></div>`;
-  box.innerHTML=tabs+(cur?lvTable(cur[0],cur[1])+`<p class="note lv-st ${cur[1].st==='OFFICIAL'?'':'on'}">${cur[1].st==='OFFICIAL'?t('lv_off'):cur[1].r.some(x=>x[5])?t('lv_on').replace('{t}',now):t('lv_wait')} · ${t('lv_src')}</p>`:'');
+  box.innerHTML=tabs+(cur&&['F','S','TF'].includes(cur[0])?'':g.some(x=>x[0]===LV.ph)?'':rb0())+(cur?lvTable(cur[0],cur[1])+`<p class="note lv-st ${cur[1].st==='OFFICIAL'?'':'on'}">${cur[1].st==='OFFICIAL'?t('lv_off'):cur[1].r.some(x=>x[5])?t('lv_on').replace('{t}',now):t('lv_wait')} · ${t('lv_src')}</p>`:'');
   ent.hidden=!!cur;
   box.querySelectorAll('.lv-tabs button').forEach(b=>b.onclick=()=>{LV.tab=b.dataset.k; lvRender();}); }
-function lvOpen(c,tf,ph){ clearTimeout(LV.timer); LV.ev=null; LV.c=c; LV.tab=tf?'TF':ph;
+function lvOpen(c,tf,ph){ clearTimeout(LV.timer); LV.ev=null; LV.c=c; LV.tab=tf?'TF':ph; LV.ph=tf?(ph==='H'?'H':'TF'):ph;
   const dlg=document.getElementById('ev-dlg'), box=dlg.querySelector('#ev-live'); box.innerHTML=`<p class="note">${t('lv_load')}</p>`;
   const load=first=>lvJSON('/event/'+c).then(e=>{ if(!dlg.open||dlg.dataset.ev!==c) return; const g=lvGroups(e,tf);
       // first open: the clicked phase if it has a line-up or results, else the latest phase with results, else the entries
