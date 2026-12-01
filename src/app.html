@@ -1526,16 +1526,17 @@ function mdRender(){ mdDay(); mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs
     const ia=ARAB.has(x._n), an=ia&&L?arName(x[2],x._n):''; return `<span class="nm"><b>${an||x[2]}${x[3]!=null?` <span class="agi">· ${x[3]} ${t('md_yrs')}</span>`:''}</b>${an?`<small>${x[2]}</small>`:''}</span>`; };
   const det=r=>`<tr class="det"><td colspan="6"><ul class="mdl">${r[7].map(x=>(x._n=r[0],`<li>${disc(x[0])}${sw(x)}<span class="ag">${x[3]!=null?`${x[3]} ${t('md_yrs')}`:''}</span><span class="ev">${evx(x[1],L)}</span><span class="tm">${x[4]}${x[5]?`<em class="rec">${x[5]}</em>`:''}</span></li>`)).join('')}</ul></td></tr>`;
   box.innerHTML=`<table class="mdt"><thead><tr><th>#</th><th class="c">${t('md_c')}</th><th class="G" title="${t('md_G')}">${disc('G')}<span class="hl">${t('md_G')}</span></th><th class="S" title="${t('md_S')}">${disc('S')}<span class="hl">${t('md_S')}</span></th><th class="B" title="${t('md_B')}">${disc('B')}<span class="hl">${t('md_B')}</span></th><th>${t('md_T')}</th></tr></thead><tbody>${c.map(r=>{const o=MD.open.has(r[0]);
-    return `<tr class="cty${ARAB.has(r[0])?' ar':''}" data-c="${r[0]}" role="button" tabindex="0" aria-expanded="${o}"><td class="num">${r[2]}</td><td class="c">${FLAG(r[0])}<b>${mdName(r[0],r[1])}</b><span class="chev">▼</span></td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="tt">${r[6]}</td></tr>${o?det(r):''}`;}).join('')}</tbody>
+    return `<tr class="cty${ARAB.has(r[0])?' ar':''}" data-nat="${r[0]}" role="button" tabindex="0" aria-expanded="${o}"><td class="num">${r[2]}</td><td class="c">${FLAG(r[0])}<b>${mdName(r[0],r[1])}</b><span class="chev">▼</span></td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="tt">${r[6]}</td></tr>${o?det(r):''}`;}).join('')}</tbody>
     <tfoot><tr><td></td><td class="c">${t('md_tot')}</td>${tot.map((n,i)=>`<td class="${i===3?'tt':'num'}">${n}</td>`).join('')}</tr></tfoot></table>${MD.u?`<p class="md-st">${t('md_upd').replace('{t}',MD.u)}</p>`:''}`;
-  box.querySelectorAll('tr.cty').forEach(tr=>{ const go=()=>{ const k=tr.dataset.c; MD.open.has(k)?MD.open.delete(k):MD.open.add(k); mdRender(); };
+  box.querySelectorAll('tr.cty').forEach(tr=>{ const go=()=>{ const k=tr.dataset.nat; MD.open.has(k)?MD.open.delete(k):MD.open.add(k); mdRender(); };
     tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); mdMap(); }
 function mdStart(){ if(MD.poll!==null){ mdRender(); return; } MD.poll=0;
   const go=()=>{ const end=Date.now()>Date.parse('2026-12-07T00:00:00Z');
     if(document.hidden&&MD.c){ MD.poll=setTimeout(go,60000); return; }
     lvJSON('/medals').then(j=>{ MD.c=j.c||[]; MD.u=new Date(Date.parse(j.u)+3600e3).toISOString().slice(11,16); mdRender(); })
-      .catch(()=>{ if(!MD.c){ const b=document.getElementById('md-live'); if(b) b.innerHTML=''; } })
-      .finally(()=>{ if(!end) MD.poll=setTimeout(go,60000); }); };
+      .then(()=>{ MD.fail=0; },()=>{ MD.fail=(MD.fail||0)+1; if(!MD.c){ const b=document.getElementById('md-live'); if(b) b.innerHTML=`<p class="note">${t('lv_load')}</p>`; } })
+      .finally(()=>{ clearTimeout(MD.poll); if(!end) MD.poll=setTimeout(go,MD.fail?Math.min(30000,3000*2**(MD.fail-1)):60000); }); };
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ clearTimeout(MD.poll); go(); } });
   mdRender(); go(); }
 function renderSched(){
   if(SCHDAY===null){const bj=new Date(Date.now()+8*3600e3).toISOString().slice(0,10); const d=+bj.slice(8,10); SCHDAY=(bj.slice(0,8)==='2026-12-'&&d>=1&&d<=6)?d:1;}
