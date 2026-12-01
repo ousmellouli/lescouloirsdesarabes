@@ -18,7 +18,13 @@
     "src": "Source : résultats officiels World Aquatics. Classement du 1500 m provisoire avant la dernière série.",
     "cap": "Ahmed Jaouadi a pris la tête provisoire du 1500 m nage libre en 14:18.49."
    },
-   "img": "depeche-j1-jaouadi.webp"
+   "img": "depeche-j1-jaouadi.webp",
+   "slug": "jour-1-series",
+   "share": {
+    "kicker": "Pékin 2026 · Jour 1",
+    "t": "Jaouadi en tête du 1500 m, Ramadan et Arkhangelsky en demi‑finales",
+    "lead": "Meilleur temps provisoire pour le Tunisien en 14:18.49. Tous les résultats arabes de la matinée."
+   }
   }
  ]
 }

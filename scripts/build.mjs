@@ -63,11 +63,12 @@ const LANGS = {
         desc: 'تاريخ وإحصائيات وأرقام قياسية وأبرز أسماء الدول العربية الـ22 في بطولات العالم للسباحة (50م و25م). المسجلون والنتائج المباشرة من بكين 2026 (1–6 ديسمبر).',
         locale: 'ar_AR', og: '/og-ar.png' }
 };
+const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/[ \t\r\n]+/g, ' ').trim();
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function head(lg, pg) {
   const L0 = LANGS[lg];
-  const L = pg ? { ...L0, title: pg.title, desc: pg.desc || L0.desc, path: pg.path } : L0, url = SITE + L.path;
+  const L = pg ? { ...L0, title: pg.title, desc: pg.desc || L0.desc, path: pg.path, og: pg.og || L0.og, ogType: pg.ogType } : L0, url = SITE + L.path;
   const alt = pg ? pg.alt : { ar: SITE + '/', fr: SITE + '/fr/' };
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: lg === 'ar' ? 'السباحة العربية' : 'Toute la Natation Arabe', url, inLanguage: lg, description: L.desc },
     { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'World Aquatics Swimming Championships (25m) Beijing 2026', sport: 'Swimming',
@@ -88,7 +89,7 @@ ${AR_ON ? `<link rel="alternate" hreflang="ar" href="${alt.ar}">
 <link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
 <link rel="manifest" href="${R}manifest.webmanifest">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${L.ogType || 'website'}">
 <meta property="og:site_name" content="Toute la Natation Arabe">
 <meta property="og:title" content="${esc(L.title)}">
 <meta property="og:description" content="${esc(L.desc)}">
@@ -97,7 +98,7 @@ ${AR_ON ? `<link rel="alternate" hreflang="ar" href="${alt.ar}">
 ${AR_ON ? `<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">\n` : ''}<meta property="og:image" content="${SITE}${L.og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(L.title)}">
+<meta property="og:image:alt" content="${esc(L.ogAlt || L.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(L.title)}">
 <meta name="twitter:description" content="${esc(L.desc)}">
@@ -165,6 +166,12 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
     write(PREVIEW ? ppath : ppath + 'index.html', page(lg, full, site, pgm));
     // French only: the French home also answers at the site root (canonical /fr/), with no redirect
     if (!AR_ON && id === 'home') write(PREVIEW ? 'accueil.html' : 'index.html', page(lg, full, site, pgm));
+    // each dépêche gets its own share address (Résultats page, opened on the dépêche, with its own Facebook preview)
+    if (id === 'cote' && lg === 'fr' && !PREVIEW) for (const d of (results.depeches || []).filter(d => d.slug)) {
+      const c = d.fr, sp = ppath + d.slug + '/';
+      write(sp + 'index.html', page(lg, full.replace('<body', '<body'), site, { ...pgm, path: sp,
+        title: `${strip(c.t)} — ${brand}`, desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article' }));
+    }
   }
 }
 if (errors.length) { console.error('page errors during pre-render:', errors); process.exitCode = 1; }
@@ -195,6 +202,36 @@ for (const lg of ['fr', 'ar']) {
   await p2.evaluate(() => document.fonts.ready);
   await p2.screenshot({ path: path.join(DIST, `og-${lg}.png`) });
   await p2.close();
+}
+const LOGO = fs.readFileSync(path.join(DIST, 'logo-mark.svg'), 'utf8');
+for (const d of (results.depeches || []).filter(d => d.slug && d.img)) {
+  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', d.img)).toString('base64');
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,600&display=swap">
+<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#003254;color:#fff;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
+.ph{position:absolute;top:0;right:0;width:700px;height:630px;background:url(${img}) ${d.imgPos || '40% center'}/cover}
+.fade{position:absolute;top:0;right:0;width:700px;height:630px;background:linear-gradient(90deg,#003254 0,rgba(0,50,84,.55) 22%,rgba(0,50,84,0) 48%)}
+.in{position:absolute;left:56px;top:48px;bottom:44px;width:590px;display:flex;flex-direction:column}
+.k{display:flex;gap:12px;align-items:center;font:800 20px Archivo;letter-spacing:.08em;text-transform:uppercase}
+.k .t{background:#E30613;padding:5px 12px}.k .w{opacity:.85}
+h1{font:500 56px/1.05 Newsreader,serif;margin-top:22px;letter-spacing:-.01em}
+.lead{font-size:23px;line-height:1.35;margin-top:18px;opacity:.92;font-stretch:90%}
+.cta{margin-top:auto;display:flex;align-items:stretch}
+.cta .y{background:#FFE500;color:#0E1A24;font:900 28px Archivo;font-stretch:82%;padding:14px 22px;display:flex;align-items:center;gap:10px}
+.brand{position:absolute;right:28px;bottom:26px;display:flex;align-items:center;gap:12px;background:rgba(0,50,84,.82);padding:10px 16px;font:800 20px Archivo;font-stretch:85%}
+.brand svg{width:64px;height:auto}
+</style></head><body><div class="ph"></div><div class="fade"></div><div class="in">
+<div class="k"><span class="t">Dépêche</span><span class="w">${esc(strip(d.share && d.share.kicker || 'Pékin 2026'))}</span></div>
+<h1>${esc(strip(d.share && d.share.t || c.t))}</h1>
+${d.share && d.share.lead ? `<p class="lead">${esc(strip(d.share.lead))}</p>` : ''}
+<div class="cta"><div class="y">Lire la suite sur sibeha.com →</div></div>
+</div><div class="brand">${LOGO}<span>La natation du monde arabe</span></div></body></html>`;
+  const p4 = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await p4.setContent(html, { waitUntil: 'networkidle' });
+  await p4.evaluate(() => document.fonts.ready);
+  fs.mkdirSync(path.join(DIST, 'partage'), { recursive: true });
+  await p4.screenshot({ path: path.join(DIST, `partage/${d.slug}.jpg`), type: 'jpeg', quality: 88 });
+  await p4.close();
 }
 const favSmall = fs.readFileSync(path.join(DIST, 'favicon.svg'), 'utf8');
 const favApp = fs.readFileSync(path.join(ROOT, 'scripts/assets/icon-app.svg'), 'utf8');
