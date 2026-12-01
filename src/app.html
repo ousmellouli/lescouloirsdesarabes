@@ -245,7 +245,12 @@ td.dd{white-space:nowrap}
 @media (max-width:900px){.pie-wrap{grid-template-columns:1fr}.pie-leg{columns:2}}
 @media (max-width:480px){.pie-leg{columns:1}}
 /* la cote */
-.cote-head{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--down);padding-bottom:4px}
+.cote-head{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--down);padding-bottom:4px;position:relative}
+.cote-head .lc,.cote-head .sub{position:relative;z-index:1}
+.cote-head .cote-ph{position:absolute;top:6px;bottom:0;right:0;width:55%;background:url(/photos/temple-du-ciel.svg) right 3% bottom/auto 100% no-repeat,radial-gradient(ellipse 30% 40% at 30% 35%,rgba(255,255,255,.7),transparent),linear-gradient(#A9CFEA,#E6F1F9);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 50%);mask-image:linear-gradient(90deg,transparent 0,#000 50%);pointer-events:none}
+[dir="rtl"] .cote-head .cote-ph{right:auto;left:0;transform:scaleX(-1)}
+@media (min-width:761px){.cote-head{min-height:124px;align-items:flex-end}.cote-head .lc,.cote-head .sub{padding-bottom:2px}}
+@media (max-width:620px){.cote-head{flex-wrap:wrap;min-height:92px;align-items:flex-end}.cote-head .cote-ph{width:30%}}
 .cote-head .lc{font:400 clamp(2.4rem,6vw,3.8rem)/1 var(--f-serif);color:var(--down);letter-spacing:.01em}
 [dir="rtl"] .cote-head .lc{font-family:"Noto Kufi Arabic",serif;font-weight:900}
 .cote-head .sub{font:italic 400 1.2rem var(--f-serif);color:var(--down)}
@@ -582,7 +587,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 
 <section class="page" id="cote"><div class="wrap">
   <div class="runhead"><span class="pg">06</span><span class="sl">/</span><span class="ttl" data-i="nav_cote"></span><span class="rmeta" id="cote-upd"></span></div>
-  <div class="cote-head"><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
+  <div class="cote-head"><span class="cote-ph" role="img" aria-label="Temple du Ciel, Pékin"></span><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
   <div class="cote-sum"><div class="bubbles" id="cote-bub"></div><p class="standfirst" style="margin:0" data-i="cote_intro"></p></div>
   <div id="cote-dep"></div>
   <div id="cote-body"></div>
