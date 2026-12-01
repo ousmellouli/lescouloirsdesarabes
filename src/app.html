@@ -261,6 +261,7 @@ td.dd{white-space:nowrap}
 .depeche .dp-ph figcaption{font:700 .85rem var(--f-head);padding:6px 0 0;color:var(--ink,#14202b)}
 .depeche .dp-cols{column-count:3;column-gap:26px;column-rule:1px solid #D9DEE2}
 .depeche .dp-cols p{break-inside:auto}
+.depeche .dp-inl{margin:2px 0 12px;break-inside:avoid}.depeche .dp-inl img{display:block;width:100%;height:auto}.depeche .dp-inl figcaption{font:700 .75rem/1.35 var(--f-head);padding-top:4px}
 .depeche .dp-cols p:first-child::first-line{font-weight:700}
 @media (max-width:900px){.depeche .dp-cols{column-count:2}}
 @media (max-width:620px){.depeche{padding:14px 14px 12px}.depeche .dp-cols{column-count:1}.depeche p{text-align:left}}
@@ -1591,7 +1592,7 @@ function renderCote(){
   document.getElementById('cote-upd').textContent=COTE_UPDATED?t('c_upd')+' : '+pick(COTE_UPDATED):t('rmeta');
   const dep=document.getElementById('cote-dep');
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" loading="lazy" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>`<p>${q}</p>`).join('')}</div>${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}).join('');
+  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" loading="lazy" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}).join('');
   const body=document.getElementById('cote-body');
   if(!RESULTS.length){body.innerHTML=`<div class="cote-empty"><b>${t('cote_empty_t')}</b>${t('cote_empty')}</div>`;return;}
   const flag=f=>['G','S','B'].includes(f)?medal(f):f?`<span class="pill sc">${t('f_'+f)}</span>`:'';
