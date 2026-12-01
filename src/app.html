@@ -197,6 +197,36 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #ev-dlg .lv-ours>b{font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--yellow)}#ev-dlg .lv-ours>span{white-space:nowrap}#ev-dlg .lv-ours .num{direction:ltr;unicode-bidi:isolate}
 #ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
 
+/* medal table (whole meet) */
+#md-live table.mdt{width:100%;border-collapse:collapse;font-size:.92rem}
+#md-live .mdt th{font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:center;padding:6px 4px;border-bottom:2px solid var(--navy)}
+#md-live .mdt th.c,#md-live .mdt td.c{text-align:start}
+#md-live .mdt td{padding:8px 4px;border-bottom:1px solid var(--hair);text-align:center;vertical-align:middle}
+#md-live .mdt td.num{font:800 1rem var(--f-head)}#md-live .mdt td.tt{font:800 1.05rem var(--f-head);color:var(--navy)}
+#md-live .mdt tr.cty{cursor:pointer}#md-live .mdt tr.cty:hover td{background:var(--paper2,#f3f1ea)}
+#md-live .mdt tr.cty td.c b{margin-inline-start:6px}#md-live .mdt tr.cty td.c .chev{display:inline-block;margin-inline-start:6px;color:var(--muted);font-size:.7rem;transition:transform .2s}
+#md-live .mdt tr.cty[aria-expanded="true"] .chev{transform:rotate(180deg)}
+#md-live .mdt tr.ar td{background:#FFF6A8}#md-live .mdt tr.ar td:first-child{box-shadow:inset 4px 0 0 var(--yellow)}[dir="rtl"] #md-live .mdt tr.ar td:first-child{box-shadow:inset -4px 0 0 var(--yellow)}
+#md-live .mdt .disc{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;font-weight:800;font-size:.85rem}
+#md-live .G{background:#F2C200;color:#3b2f00}#md-live .S{background:#C9CED6;color:#222}#md-live .B{background:#C98A4B;color:#fff}
+#md-live .mdt th.G,#md-live .mdt th.S,#md-live .mdt th.B{background:none}#md-live .mdt th .disc{min-width:18px;height:18px;margin-inline-end:4px;font-size:.7rem;vertical-align:middle}#md-live .mdt th .hl{vertical-align:middle}
+#md-live .mdt tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--navy)}
+#md-live .mdt tr.det>td{padding:0 0 10px;background:var(--paper)}
+#md-live .mdl{list-style:none;margin:0;padding:6px 10px 0;display:grid;gap:6px}
+#md-live .mdl .nm.rl b{font-weight:700}#md-live .mdl .nm .ra{color:var(--muted);font-weight:400;font-size:.8rem}
+@media (max-width:640px){#md-live .mdt .hl{display:none}}
+#md-live .mdl .nm .agi{display:none;color:var(--muted);font-weight:400;font-size:.8rem}
+#md-live .mdl li{display:grid;grid-template-columns:30px minmax(0,1.5fr) 64px minmax(0,1.3fr) 120px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--hair);text-align:start}
+#md-live .mdl li:last-child{border-bottom:0}
+#md-live .mdl .nm b{display:block}#md-live .mdl .nm small{display:block;color:var(--muted);font-size:.74rem;line-height:1.45}
+#md-live .mdl .ag{color:var(--muted);font-size:.82rem}#md-live .mdl .ev{font-size:.86rem}
+#md-live .mdl .tm{font:800 1rem var(--f-head);direction:ltr;unicode-bidi:isolate;text-align:end;white-space:nowrap}
+#md-live .mdl em.rec{font:800 .62rem var(--f-body);font-style:normal;background:#D7263D;color:#fff;padding:1px 4px;vertical-align:2px;margin-inline-start:4px}
+#md-live .md-empty{padding:14px;border:1px dashed var(--hair);color:var(--muted)}
+#md-live .md-st{font-size:.74rem;color:var(--muted);margin-top:6px}
+@media (max-width:640px){#md-live .mdl li{grid-template-columns:30px minmax(0,1fr) auto}#md-live .mdl .ag{display:none}#md-live .mdl .ev{grid-column:2/4;grid-row:2}
+ #md-live .mdl .nm .agi{display:inline}#md-live .mdt td,#md-live .mdt th{padding-inline:2px}}
+
 #ev-dlg .hd{position:sticky;top:0;background:var(--navy);color:#fff;padding:14px 16px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;z-index:1}
 #ev-dlg .hd h3{font:800 1.35rem var(--f-head);margin:0;color:#fff}#ev-dlg tr.sep td{background:var(--panel);font:800 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:7px 6px}#ev-dlg .hd p{margin:0;font-size:.82rem;opacity:.85;grid-column:1/-1}
 #ev-dlg .x{background:var(--yellow);color:var(--ink);border:0;font:800 1.1rem var(--f-body);width:38px;height:38px;cursor:pointer}
@@ -581,6 +611,9 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="sch-hd" style="margin-top:22px"><span class="lbl" data-i="sch_title"></span><div class="seg" id="seg-day" role="group"></div></div>
   <div id="sched"></div>
   <p class="note" data-i="sch_note"></p>
+  <div class="sch-hd" style="margin-top:30px"><span class="lbl" data-i="md_title"></span></div>
+  <div id="md-live"></div>
+  <p class="note" data-i="md_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
   <div id="heats-ar"></div>
   <p class="note" data-i="ht_note"></p>
@@ -1338,6 +1371,10 @@ const LIVE_API='https://tlna-live.ousmellouli.workers.dev';
 Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir", lv_res:"résultats", lv_F:"Finale", lv_S:"Demi-finales", lv_H:"Séries", lv_TF:"Classement", lv_E:"Engagés",
  lv_rk:"Rg", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
  lv_src:"Source : World Aquatics, en direct.", lv_recs:"Les records · bassin de 25 m", lv_rpend:"* en attente d'homologation", lv_rnew:"Pékin 2026", lv_rWR:"Monde", lv_rAF:"Afrique", lv_rAM:"Amériques", lv_rAS:"Asie", lv_rER:"Europe", lv_rOC:"Océanie", lv_rAR:"Arabe", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
+Object.assign(T.fr,{md_title:"Le tableau des médailles", md_note:"Toutes les nations médaillées à Pékin, classées par l'or, puis l'argent, puis le bronze. Cliquez sur un pays pour voir ses médaillés. En jaune, les pays arabes. Source : World Aquatics, mis à jour en direct.",
+ md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
+Object.assign(T.ar,{md_title:"جدول الميداليات", md_note:"جميع الدول الفائزة بالميداليات في بكين، مرتبة حسب الذهب ثم الفضة ثم البرونز. انقر على الدولة لرؤية أبطالها. باللون الأصفر الدول العربية. المصدر: الاتحاد الدولي للألعاب المائية، تحديث مباشر.",
+ md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
 Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
  lv_rk:"المركز", lv_ln:"الحارة", lv_tm:"الزمن", lv_sl:"قائمة الانطلاق · الحارات", lv_ours:"سبّاحونا", lv_off:"نتائج رسمية", lv_on:"مباشر · آخر تحديث {t} (بتوقيت تونس)", lv_wait:"ستظهر النتائج هنا فور انطلاق السباق.",
  lv_src:"المصدر: الاتحاد الدولي للألعاب المائية، مباشرة.", lv_recs:"الأرقام القياسية · مسبح 25 م", lv_rpend:"* في انتظار المصادقة", lv_rnew:"بكين 2026", lv_rWR:"العالم", lv_rAF:"أفريقيا", lv_rAM:"الأمريكتان", lv_rAS:"آسيا", lv_rER:"أوروبا", lv_rOC:"أوقيانوسيا", lv_rAR:"العرب", lv_q:"متأهل", lv_r:"احتياط", lv_load:"جارٍ تحميل النتائج…"});
@@ -1399,6 +1436,32 @@ function lvOpen(c,tf,ph){ clearTimeout(LV.timer); LV.ev=null; LV.c=c; LV.tab=tf?
     .catch(()=>{ if(first){ box.innerHTML=''; dlg.querySelector('#ev-ent').hidden=false; } else LV.timer=setTimeout(()=>load(false),30000); });
   if(!LV.rec) lvJSON('/records').then(j=>{LV.rec=j.rec; if(LV.ev) lvRender();}).catch(()=>{});
   load(true); }
+// Medal table of the whole meet (all countries), from the relay's /medals route; click a country for its medallists.
+const MD={c:null,open:new Set(),poll:null,u:''};
+function mdName(c,wa){ if(NATIONS[c]) return NATIONS[c][AR()?1:0]; const i=IOC2ISO[c];
+  try{ if(i){ const n=new Intl.DisplayNames([AR()?'ar':'fr'],{type:'region'}).of(i.toUpperCase()); if(n&&n.toUpperCase()!==i.toUpperCase()) return n; } }catch(e){}
+  return wa||c; }
+function mdRender(){ const box=document.getElementById('md-live'); if(!box) return; const L=AR();
+  if(!MD.c){ box.innerHTML=`<p class="note">${t('lv_load')}</p>`; return; }
+  if(!MD.c.length){ box.innerHTML=`<p class="md-empty">${t('md_none')}</p>`; return; }
+  const c=[...MD.c].sort((a,b)=>b[3]-a[3]||b[4]-a[4]||b[5]-a[5]||a[2]-b[2]);
+  const tot=[3,4,5,6].map(k=>c.reduce((s,x)=>s+x[k],0));
+  const disc=m=>`<span class="disc ${m}">${m==='G'?1:m==='S'?2:3}</span>`;
+  const sw=x=>{ if(x[6]) return `<span class="nm rl">${x[6].map(l=>`<b>${l[0]}${l[1]!=null?` <span class="ra">(${l[1]})</span>`:''}</b>`).join('')}</span>`;
+    const ia=ARAB.has(x._n), an=ia&&L?arName(x[2],x._n):''; return `<span class="nm"><b>${an||x[2]}${x[3]!=null?` <span class="agi">· ${x[3]} ${t('md_yrs')}</span>`:''}</b>${an?`<small>${x[2]}</small>`:''}</span>`; };
+  const det=r=>`<tr class="det"><td colspan="6"><ul class="mdl">${r[7].map(x=>(x._n=r[0],`<li>${disc(x[0])}${sw(x)}<span class="ag">${x[3]!=null?`${x[3]} ${t('md_yrs')}`:''}</span><span class="ev">${evx(x[1],L)}</span><span class="tm">${x[4]}${x[5]?`<em class="rec">${x[5]}</em>`:''}</span></li>`)).join('')}</ul></td></tr>`;
+  box.innerHTML=`<table class="mdt"><thead><tr><th>#</th><th class="c">${t('md_c')}</th><th class="G" title="${t('md_G')}">${disc('G')}<span class="hl">${t('md_G')}</span></th><th class="S" title="${t('md_S')}">${disc('S')}<span class="hl">${t('md_S')}</span></th><th class="B" title="${t('md_B')}">${disc('B')}<span class="hl">${t('md_B')}</span></th><th>${t('md_T')}</th></tr></thead><tbody>${c.map(r=>{const o=MD.open.has(r[0]);
+    return `<tr class="cty${ARAB.has(r[0])?' ar':''}" data-c="${r[0]}" role="button" tabindex="0" aria-expanded="${o}"><td class="num">${r[2]}</td><td class="c">${FLAG(r[0])}<b>${mdName(r[0],r[1])}</b><span class="chev">▼</span></td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="tt">${r[6]}</td></tr>${o?det(r):''}`;}).join('')}</tbody>
+    <tfoot><tr><td></td><td class="c">${t('md_tot')}</td>${tot.map((n,i)=>`<td class="${i===3?'tt':'num'}">${n}</td>`).join('')}</tr></tfoot></table>${MD.u?`<p class="md-st">${t('md_upd').replace('{t}',MD.u)}</p>`:''}`;
+  box.querySelectorAll('tr.cty').forEach(tr=>{ const go=()=>{ const k=tr.dataset.c; MD.open.has(k)?MD.open.delete(k):MD.open.add(k); mdRender(); };
+    tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); }
+function mdStart(){ if(MD.poll!==null){ mdRender(); return; } MD.poll=0;
+  const go=()=>{ const end=Date.now()>Date.parse('2026-12-07T00:00:00Z');
+    if(document.hidden&&MD.c){ MD.poll=setTimeout(go,60000); return; }
+    lvJSON('/medals').then(j=>{ MD.c=j.c||[]; MD.u=new Date(Date.parse(j.u)+3600e3).toISOString().slice(11,16); mdRender(); })
+      .catch(()=>{ if(!MD.c){ const b=document.getElementById('md-live'); if(b) b.innerHTML=''; } })
+      .finally(()=>{ if(!end) MD.poll=setTimeout(go,60000); }); };
+  mdRender(); go(); }
 function renderSched(){
   if(SCHDAY===null){const bj=new Date(Date.now()+8*3600e3).toISOString().slice(0,10); const d=+bj.slice(8,10); SCHDAY=(bj.slice(0,8)==='2026-12-'&&d>=1&&d<=6)?d:1;}
   const seg=document.getElementById('seg-day'); if(!seg) return;
@@ -1412,7 +1475,7 @@ function renderSched(){
   const sess=(lbl,tm,items,morning)=>`<div class="sess"><h4><span>${t(lbl)}</span><span class="tm num">${tm}</span><small>${t('sch_bj')} · <b class="num" style="direction:ltr;unicode-bidi:isolate">${tunis(tm)}</b> ${t('sch_tn')}</small></h4><ol>${items.map(x=>morning?row(x,'H',1):row(x[0],x[1],0)).join('')}</ol></div>`;
   const box=document.getElementById('sched'); box.innerHTML=`<div class="sched">${sess('sch_am',mt,mo,1)}${sess('sch_pm',et,eve,0)}</div>`;
   box.querySelectorAll('li.clk').forEach(li=>{const go=()=>openEvent(li.dataset.ev,li.dataset.ph); li.onclick=go; li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
-  renderHeats(); lvStart(); lvPaint();
+  renderHeats(); lvStart(); lvPaint(); mdStart();
 }
 function renderDays(){
   const days=[[],[],[],[],[],[]];
