@@ -1,0 +1,100 @@
+// sibeha.com — live results relay (Cloudflare Worker "tlna-live", no bindings, no secrets)
+// World Aquatics' results API does not allow calls from other websites (no CORS header), so the
+// Programme page reads it through this Worker, which adds CORS and an edge cache so WA gets at most
+// one request per URL every ~20 s whatever the number of visitors.
+//   GET /status        -> {u, ev:{CODE:[[heatName, phase, status, beijingTime], ...]}}  (every event, every heat)
+//   GET /event/CODE    -> {u, code, name, h:[{n, p, st, t, r:[[rank, heatRank, lane, name, nat, time, rt, record, medal, q, behind, [relay legs]]]}]}
+// CODE is the site's event code: W400FR, M1500FR, RW4x100FR, RX4x50MED ...
+
+const COMP = 5052;
+const API = "https://api.worldaquatics.com/fina";
+const ORIGINS = ["https://www.sibeha.com", "https://sibeha.com", "https://www.toutelanatationarabe.com", "https://toutelanatationarabe.com"];
+
+const STROKE = { Freestyle: "FR", Backstroke: "BK", Breaststroke: "BR", Butterfly: "FL", Medley: "IM" };
+// "Women's 400m Freestyle" -> W400FR ; "Men's 4x100m Medley Relay" -> RM4x100MED ; "Mixed 4x50m Freestyle Relay" -> RX4x50FR
+export function codeOf(name) {
+  const g = /^Women/.test(name) ? "W" : /^Men/.test(name) ? "M" : "X";
+  const r = name.match(/(4x\d+)m (Freestyle|Medley) Relay/);
+  if (r) return "R" + g + r[1] + (r[2] === "Freestyle" ? "FR" : "MED");
+  const m = name.match(/(\d+)m (\w+)/);
+  return m ? g + m[1] + (STROKE[m[2]] || m[2]) : null;
+}
+
+export function slimStatus(comp) {
+  const ev = {};
+  for (const sp of comp.Sports || []) for (const d of sp.DisciplineList || []) {
+    const c = codeOf(d.DisciplineName); if (!c) continue;
+    ev[c] = { id: d.Id, h: (d.HeatList || []).map((h) => [h.Name, h.Phase, h.ResultStatus || "", ""]) };
+  }
+  return ev;
+}
+
+export function slimEvent(e) {
+  const leg = (s) => [s.FullName, s.SubResultTime || s.Time || "", s.RT || ""];
+  return {
+    name: e.DisciplineName,
+    h: (e.Heats || []).map((h) => ({
+      n: h.Name, p: h.PhaseName, st: h.ResultStatus || "", t: (h.Time || "").slice(0, 5), d: h.Date || "",
+      r: (h.Results || []).map((x) => {
+        const row = [x.Rank ?? null, x.HeatRank ?? null, x.Lane ?? null, x.FullName || x.NATName || x.NAT, x.NAT, x.Time || "",
+          x.RT || "", x.RecordType || "", x.MedalTag || "", x.Qualified || "", x.TimeBehind || ""];
+        if (x.SubResults) row.push(x.SubResults.map(leg));
+        return row;
+      }),
+    })),
+  };
+}
+
+const cors = (origin) => ({
+  "Access-Control-Allow-Origin": ORIGINS.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin || "") ? origin : ORIGINS[0],
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Vary": "Origin",
+});
+
+const MEM = new Map(); // in-isolate cache (the Cache API is a no-op on *.workers.dev)
+async function wa(path, ttl, ctx) {
+  // At most one WA call per path per ttl seconds per isolate, plus the edge cache where available.
+  const m = MEM.get(path); if (m && m.exp > Date.now()) return m.j;
+  const cache = caches.default, key = new Request("https://tlna-live.cache/" + path);
+  const hit = await cache.match(key).catch(() => null);
+  if (hit) { const j = await hit.json(); MEM.set(path, { j, exp: Date.now() + ttl * 1000 }); return j; }
+  const r = await fetch(`${API}/${path}${path.includes("?") ? "&" : "?"}nocache=${Date.now()}`, {
+    headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0 (compatible; sibeha-live)" },
+  });
+  if (!r.ok) throw new Error("WA " + r.status);
+  const j = await r.json();
+  MEM.set(path, { j, exp: Date.now() + ttl * 1000 });
+  if (MEM.size > 60) MEM.delete(MEM.keys().next().value);
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(j), { headers: { "Cache-Control": `public, max-age=${ttl}` } })).catch(() => {}));
+  return j;
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const origin = req.headers.get("Origin");
+    if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors(origin), "Access-Control-Max-Age": "86400" } });
+    const url = new URL(req.url);
+    const out = (obj, maxAge, status = 200) => new Response(JSON.stringify(obj), {
+      status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${maxAge}`, ...cors(origin) },
+    });
+    try {
+      const comp = slimStatus(await wa(`competitions/${COMP}/events`, 20, ctx));
+      if (url.pathname === "/status") {
+        const ev = {}; for (const c in comp) ev[c] = comp[c].h;
+        return out({ u: new Date().toISOString(), ev }, 15);
+      }
+      const m = url.pathname.match(/^\/event\/([A-Za-z0-9]+)$/);
+      if (m) {
+        const e = comp[m[1]]; if (!e) return out({ error: "unknown event" }, 60, 404);
+        const sts = e.h.map((h) => h[2]);
+        const busy = sts.some((s) => s && s !== "OFFICIAL" && s !== "START_LIST");
+        const done = sts.length && sts.every((s) => s === "OFFICIAL");
+        const ttl = busy ? 15 : done ? 300 : 30;
+        return out({ u: new Date().toISOString(), code: m[1], ...slimEvent(await wa(`events/${e.id}`, ttl, ctx)) }, Math.min(ttl, 60));
+      }
+      return out({ ok: true, routes: ["/status", "/event/CODE"] }, 60);
+    } catch (err) {
+      return out({ error: String(err.message || err) }, 5, 502);
+    }
+  },
+};
