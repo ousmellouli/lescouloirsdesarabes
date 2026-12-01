@@ -1481,9 +1481,11 @@ function renderSched(){
   box.querySelectorAll('li.clk').forEach(li=>{const go=()=>openEvent(li.dataset.ev,li.dataset.ph); li.onclick=go; li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
   renderHeats(); lvStart(); lvPaint(); mdStart();
 }
+// extra swimmers shown in « Les nageurs à suivre » (Ous, 1 Dec: the two Bahrain men)
+const FOLLOW=new Set(['Stepan Goncharov','Michel Arkhangelsky']);
 function renderDays(){
   const days=[[],[],[],[],[],[]];
-  ENTRIES.forEach(e=>e[4].forEach(x=>{if(['medal','final','semi'].includes(e[5])||e[0]==='TUN') days[DAY[x[0]]-1].push([e,x]);}));
+  ENTRIES.forEach(e=>e[4].forEach(x=>{if(['medal','final','semi'].includes(e[5])||e[0]==='TUN'||FOLLOW.has(e[1])) days[DAY[x[0]]-1].push([e,x]);}));
   document.getElementById('days').innerHTML=days.map((d,i)=>`<div class="day"><h3>${t('day_names')[i]}</h3><ul>${d.length?d.map(([e,x])=>`<li>${FLAG(e[0])} <b>${(AR()?e[2]:e[1]).split(' ').slice(-1)[0]}</b><span class="e">${ev(x[0],AR())}</span></li>`).join(''):'<li>—</li>'}</ul></div>`).join('');
 }
 function renderBJ(){
