@@ -250,14 +250,21 @@ td.dd{white-space:nowrap}
 [dir="rtl"] .cote-head .lc{font-family:"Noto Kufi Arabic",serif;font-weight:900}
 .cote-head .sub{font:italic 400 1.2rem var(--f-serif);color:var(--down)}
 .cote-sum{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:16px 0 6px}
-.depeche{border-top:3px solid var(--down);background:var(--panel);padding:16px 20px 14px;margin:16px 0 4px;max-width:900px}
+.depeche{border-top:3px solid var(--down);background:var(--panel);padding:18px 22px 16px;margin:16px 0 4px}
 .depeche .dp-k{display:flex;gap:10px;align-items:center;font:700 .74rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .depeche .dp-tag{background:var(--down);color:#fff;padding:2px 8px}
-.depeche h3{font:400 clamp(1.4rem,3.2vw,1.9rem)/1.15 var(--f-serif);color:var(--down);margin:10px 0 8px}
-.depeche p{font-size:.98rem;line-height:1.6;margin:0 0 10px;text-align:justify;hyphens:auto}
-.depeche .dp-lead{font-weight:700}
-@media (max-width:760px){.depeche{padding:14px 14px 12px}.depeche p{text-align:left}}
-.depeche .dp-src{font-size:.8rem;color:var(--muted);font-style:italic;margin:0}
+.depeche h3{font:400 clamp(1.7rem,4.4vw,3rem)/1.08 var(--f-serif);color:var(--down);margin:10px 0 10px}
+.depeche p{font-size:.95rem;line-height:1.55;margin:0 0 10px;text-align:justify;hyphens:auto}
+.depeche .dp-lead{font-size:clamp(1.05rem,1.8vw,1.28rem);line-height:1.4;font-weight:400;color:#2C3740;max-width:none;margin-bottom:14px}
+.depeche .dp-ph{margin:0 0 16px}
+.depeche .dp-ph img{display:block;width:100%;aspect-ratio:3/2;max-height:620px;object-fit:cover}
+.depeche .dp-ph figcaption{font:700 .85rem var(--f-head);padding:6px 0 0;color:var(--ink,#14202b)}
+.depeche .dp-cols{column-count:3;column-gap:26px;column-rule:1px solid #D9DEE2}
+.depeche .dp-cols p{break-inside:auto}
+.depeche .dp-cols p:first-child::first-line{font-weight:700}
+@media (max-width:900px){.depeche .dp-cols{column-count:2}}
+@media (max-width:620px){.depeche{padding:14px 14px 12px}.depeche .dp-cols{column-count:1}.depeche p{text-align:left}}
+.depeche .dp-src{font-size:.8rem;color:var(--muted);font-style:italic;margin:6px 0 0;border-top:1px solid #D9DEE2;padding-top:6px}
 .cote-empty{background:var(--panel);padding:18px;font-size:.95rem;margin-top:14px}
 .cote-empty b{display:block;font:800 1rem var(--f-head);margin-bottom:4px}
 .cote-days{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:14px}
@@ -1582,7 +1589,8 @@ function renderCote(){
   document.getElementById('cote-bub').innerHTML=`<div class="bub y"><b>${med}</b><span>${t('c_med')}</span></div><div class="bub"><b>${fin}</b><span>${t('c_fin')}</span></div><div class="bub"><b>${rec}</b><span>${t('c_rec')}</span></div>`;
   document.getElementById('cote-upd').textContent=COTE_UPDATED?t('c_upd')+' : '+pick(COTE_UPDATED):t('rmeta');
   const dep=document.getElementById('cote-dep');
-  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${c.p.map(q=>`<p>${q}</p>`).join('')}${c.src?`<p class="dp-src">${c.src}</p>`:''}</article>`;}).join('');
+  const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
+  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" loading="lazy" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>`<p>${q}</p>`).join('')}</div>${c.src?`<p class="dp-src">${c.src}</p>`:''}</article>`;}).join('');
   const body=document.getElementById('cote-body');
   if(!RESULTS.length){body.innerHTML=`<div class="cote-empty"><b>${t('cote_empty_t')}</b>${t('cote_empty')}</div>`;return;}
   const flag=f=>['G','S','B'].includes(f)?medal(f):f?`<span class="pill sc">${t('f_'+f)}</span>`:'';
