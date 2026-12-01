@@ -55,13 +55,16 @@ const MEM = new Map(); // in-isolate cache (the Cache API is a no-op on *.worker
 async function wa(path, ttl, ctx) {
   // At most one WA call per path per ttl seconds per isolate (Cache API calls would count as subrequests too).
   const m = MEM.get(path); if (m && m.exp > Date.now()) return m.j;
-  const r = await fetch(`${API}/${path}${path.includes("?") ? "&" : "?"}nocache=${Date.now()}`, {
-    headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0 (compatible; sibeha-live)" },
-  });
-  if (!r.ok) throw new Error("WA " + r.status);
-  const j = await r.json();
+  let j;
+  try {
+    const r = await fetch(`${API}/${path}${path.includes("?") ? "&" : "?"}nocache=${Date.now()}`, {
+      headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0 (compatible; sibeha-live)" },
+    });
+    if (!r.ok) throw new Error("WA " + r.status);
+    j = await r.json();
+  } catch (e) { if (m) return m.j; throw e; } // WA busy or down: serve the last good copy
   MEM.set(path, { j, exp: Date.now() + ttl * 1000 });
-  if (MEM.size > 60) MEM.delete(MEM.keys().next().value);
+  if (MEM.size > 150) MEM.delete(MEM.keys().next().value);
   return j;
 }
 
@@ -70,9 +73,10 @@ async function wa(path, ttl, ctx) {
 const RTYPES = ["WR", "AF", "AM", "AS", "ER", "OC"];
 async function records(ctx) {
   const rec = {};
-  for (const t of RTYPES) for (const g of ["M", "F", "X"]) {
-    const j = await wa(`records/SW?recordCode=${t}&eventTypeId=&region=&countryId=&gender=${g}&pool=SCM`, 600, ctx);
-    for (const r of j.records || []) {
+  for (const t of RTYPES) {
+    // the three genders of one record type in parallel (6 rounds instead of 18 one-by-one calls on a cold start)
+    const js = await Promise.all(["M", "F", "X"].map((g) => wa(`records/SW?recordCode=${t}&eventTypeId=&region=&countryId=&gender=${g}&pool=SCM`, 900, ctx)));
+    for (const r of js.flatMap((j) => j.records || [])) {
       const c = codeOf(r.eventDisciplineName || ""); if (!c) continue;
       const row = [String(r.timeFormatted || "").replace(/^00:/, "").replace(/^0(?=\d:)/, ""), r.fullName || r.nationalityName || "", r.nationalityCode || "",
         String(r.date || "").slice(0, 10), r.recordStatus === 1 ? 1 : 0, r.officialName || ""];

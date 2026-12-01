@@ -1391,7 +1391,17 @@ function lvState(raw,ph){ if(!LV.st) return ''; const [c,tf]=raw.split('*'); ret
 function lvPaint(){ const box=document.getElementById('sched'); if(!box||!LV.st) return;
   box.querySelectorAll('li.clk').forEach(li=>{ const s=lvState(li.dataset.ev,li.dataset.ph), el=li.querySelector('.lst'); if(!el) return;
     el.className='lst '+s; el.textContent=s?t('lv_'+s):''; const cn=li.querySelector('.cnt'); if(cn&&(s==='done'||s==='live')) cn.textContent=t('lv_res'); }); }
-function lvStart(){ if(LV.poll!==null) return; LV.poll=0;
+// Records banner data: the site's own copy (data/records.json, instant) then the live one from the relay
+// (retried, refreshed every 10 min). The live copy only replaces the built-in one when it is complete.
+function lvRecLoad(){ if(LV.recT) return; LV.recT=1;
+  const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
+  const paint=()=>{ const d=document.getElementById('ev-dlg'); if(!d||!d.open) return; if(LV.ev) lvRender();
+    else if(['F','S','TF'].includes(LV.ph)){ const b=d.querySelector('#ev-live'), old=b.querySelector('.lv-recs'), n=lvRecs(); if(old) old.outerHTML=n; else b.insertAdjacentHTML('afterbegin',n); } };
+  fetch(PR+'data/records.json').then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.rec&&!LV.recLive){ LV.rec=j.rec; paint(); } }).catch(()=>{});
+  let tries=0; const live=()=>{ lvJSON('/records').then(j=>{ if(j&&j.rec&&Object.keys(j.rec).length>=40){ LV.rec=j.rec; LV.recLive=1; paint(); } else throw 0; tries=0; LV.recT=setTimeout(live,600000); })
+    .catch(()=>{ tries++; LV.recT=setTimeout(live,Math.min(60000,3000*2**tries)); }); };
+  live(); }
+function lvStart(){ lvRecLoad(); if(LV.poll!==null) return; LV.poll=0;
   const go=()=>{ if(document.hidden||Date.now()>Date.parse('2026-12-07T00:00:00Z')){ LV.poll=setTimeout(go,30000); return; }
     lvJSON('/status').then(j=>{LV.st=j.ev; lvPaint();}).catch(()=>{}).finally(()=>{LV.poll=setTimeout(go,30000);}); };
   go(); }
@@ -1429,14 +1439,14 @@ function lvRender(){ const dlg=document.getElementById('ev-dlg'), box=dlg&&dlg.q
   ent.hidden=!!cur;
   box.querySelectorAll('.lv-tabs button').forEach(b=>b.onclick=()=>{LV.tab=b.dataset.k; lvRender();}); }
 function lvOpen(c,tf,ph){ clearTimeout(LV.timer); LV.ev=null; LV.c=c; LV.tab=tf?'TF':ph; LV.ph=tf?(ph==='H'?'H':'TF'):ph;
-  const dlg=document.getElementById('ev-dlg'), box=dlg.querySelector('#ev-live'); box.innerHTML=`<p class="note">${t('lv_load')}</p>`;
+  const dlg=document.getElementById('ev-dlg'), box=dlg.querySelector('#ev-live'); box.innerHTML=(['F','S','TF'].includes(LV.ph)?lvRecs():'')+`<p class="note">${t('lv_load')}</p>`;
   const load=first=>lvJSON('/event/'+c).then(e=>{ if(!dlg.open||dlg.dataset.ev!==c) return; const g=lvGroups(e,tf);
       // first open: the clicked phase if it has a line-up or results, else the latest phase with results, else the entries
       if(first){ const want=g.find(x=>x[0]===LV.tab); LV.tab=want?LV.tab:(g.find(x=>x[1].r.some(r=>r[5]))||['E'])[0]; }
       LV.ev={g}; lvRender();
       if(g.some(x=>x[1].st!=='OFFICIAL')&&Date.now()<Date.parse('2026-12-07T00:00:00Z')) LV.timer=setTimeout(()=>load(false),20000); })
-    .catch(()=>{ if(first){ box.innerHTML=''; dlg.querySelector('#ev-ent').hidden=false; } else LV.timer=setTimeout(()=>load(false),30000); });
-  if(!LV.rec) lvJSON('/records').then(j=>{LV.rec=j.rec; if(LV.ev) lvRender();}).catch(()=>{});
+    .catch(()=>{ if(first){ box.innerHTML=['F','S','TF'].includes(LV.ph)?lvRecs():''; dlg.querySelector('#ev-ent').hidden=false; } else LV.timer=setTimeout(()=>load(false),30000); });
+  lvRecLoad();
   load(true); }
 // Medal table of the whole meet (all countries), from the relay's /medals route; click a country for its medallists.
 const MD={c:null,open:new Set(),poll:null,u:''};
