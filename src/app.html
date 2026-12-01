@@ -1505,7 +1505,7 @@ function mdMap(){ const box=document.getElementById('md-map'); if(!box||!MD.c||!
     return `<path class="${cls}" d="${d}"${r?` data-i="${i}" style="fill:${MM_COL[mmBin(r[6])]}${arIso.has(i)?';stroke:#E0B800;stroke-width:1.4':''}"`:''}></path>`; }).join('');
   const kk=Math.max(.3,Math.min(1,(box.parentElement.clientWidth||W.w)/W.w)); const bub=Object.entries(by).sort((a,b)=>a[1][6]-b[1][6]).map(([i,r])=>{ const c=W.c[i]; if(!c) return ''; const rr=Math.max(6+Math.min(r[6],20)*.45,7.5/kk);
     return `<g class="bb" data-i="${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${rr.toFixed(1)}"></circle><text x="${c[0]}" y="${c[1]}" style="font-size:${(rr*1.35).toFixed(1)}px">${r[6]}</text></g>`; }).join('');
-  const lg=`<span class="mm-lg">${t('md_map_lg')} ${['1','2','3–5','6–9','10+'].map((x,k)=>`<i style="background:${MM_COL[k]}" title="${x}"></i>`).join('')} <small>1 → 10+</small><i class="ar"></i>${t('md_map_ar')}</span>`;
+  const lg=`<span class="mm-lg">${t('md_map_lg')} ${['1','2','3–5','6–9','10+'].map((x,k)=>`<i style="background:${MM_COL[k]}" title="${x}"></i>`).join('')} <small>1 → 10+</small></span>`;
   box.innerHTML=`<div class="mm-hd"><span>${t('md_map')}</span>${lg}</div><svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="${t('md_map')}">${paths}${bub}</svg><div class="tip" hidden></div>`;
   const svg=box.querySelector('svg'), tip=box.querySelector('.tip');
   const show=(i,ev)=>{ const r=by[i]; if(!r){ tip.hidden=true; return; } const c=W.c[i], b=svg.getBoundingClientRect(), k=b.width/W.w, bx=box.getBoundingClientRect();
