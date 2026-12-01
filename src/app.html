@@ -1509,7 +1509,7 @@ function mdMap(){ const box=document.getElementById('md-map'); if(!box||!MD.c||!
   box.innerHTML=`<div class="mm-hd"><span>${t('md_map')}</span>${lg}</div><svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="${t('md_map')}">${paths}${bub}</svg><div class="tip" hidden></div>`;
   const svg=box.querySelector('svg'), tip=box.querySelector('.tip');
   const show=(i,ev)=>{ const r=by[i]; if(!r){ tip.hidden=true; return; } const c=W.c[i], b=svg.getBoundingClientRect(), k=b.width/W.w, bx=box.getBoundingClientRect();
-    tip.innerHTML=`<b>${FLAG(r[0])} ${mdName(r[0],r[1])}</b><span><span class="disc G">1</span>${r[3]}</span><span><span class="disc S">2</span>${r[4]}</span><span><span class="disc B">3</span>${r[5]}</span><span>${t('md_T')} ${r[6]}</span>`;
+    tip.innerHTML=`<b>${FLAG(r[0])} ${mdName(r[0],r[1])}</b><span><span class="disc G">G</span>${r[3]}</span><span><span class="disc S">S</span>${r[4]}</span><span><span class="disc B">B</span>${r[5]}</span><span>${t('md_T')} ${r[6]}</span>`;
     tip.hidden=false; let x=b.left-bx.left+c[0]*k, y=b.top-bx.top+c[1]*k; const tw=tip.offsetWidth/2+4; x=Math.max(tw,Math.min(bx.width-tw,x)); tip.style.left=x+'px'; tip.style.top=Math.max(tip.offsetHeight+14,y)+'px';
     box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); box.querySelector(`.ld[data-i="${i}"]`)?.classList.add('on'); };
   box.querySelectorAll('[data-i]').forEach(e=>{ e.addEventListener('mouseenter',()=>show(e.dataset.i)); e.addEventListener('click',ev=>{ ev.stopPropagation(); MM.sel=e.dataset.i; show(e.dataset.i); }); });
@@ -1521,7 +1521,7 @@ function mdRender(){ mdDay(); mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs
   if(!MD.c.length){ box.innerHTML=`<p class="md-empty">${t('md_none')}</p>`; return; }
   const c=[...MD.c].sort((a,b)=>b[3]-a[3]||b[4]-a[4]||b[5]-a[5]||a[2]-b[2]);
   const tot=[3,4,5,6].map(k=>c.reduce((s,x)=>s+x[k],0));
-  const disc=m=>`<span class="disc ${m}">${m==='G'?1:m==='S'?2:3}</span>`;
+  const disc=m=>`<span class="disc ${m}">${m}</span>`;
   const sw=x=>{ if(x[6]) return `<span class="nm rl">${x[6].map(l=>`<b>${l[0]}${l[1]!=null?` <span class="ra">(${l[1]})</span>`:''}</b>`).join('')}</span>`;
     const ia=ARAB.has(x._n), an=ia&&L?arName(x[2],x._n):''; return `<span class="nm"><b>${an||x[2]}${x[3]!=null?` <span class="agi">· ${x[3]} ${t('md_yrs')}</span>`:''}</b>${an?`<small>${x[2]}</small>`:''}</span>`; };
   const det=r=>`<tr class="det"><td colspan="6"><ul class="mdl">${r[7].map(x=>(x._n=r[0],`<li>${disc(x[0])}${sw(x)}<span class="ag">${x[3]!=null?`${x[3]} ${t('md_yrs')}`:''}</span><span class="ev">${evx(x[1],L)}</span><span class="tm">${x[4]}${x[5]?`<em class="rec">${x[5]}</em>`:''}</span></li>`)).join('')}</ul></td></tr>`;
