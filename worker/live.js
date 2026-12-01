@@ -8,7 +8,6 @@
 
 const COMP = 5052;
 const API = "https://api.worldaquatics.com/fina";
-const ORIGINS = ["https://www.sibeha.com", "https://sibeha.com", "https://www.toutelanatationarabe.com", "https://toutelanatationarabe.com"];
 
 const STROKE = { Freestyle: "FR", Backstroke: "BK", Breaststroke: "BR", Butterfly: "FL", Medley: "IM" };
 // "Women's 400m Freestyle" -> W400FR ; "Men's 4x100m Medley Relay" -> RM4x100MED ; "Mixed 4x50m Freestyle Relay" -> RX4x50FR
@@ -46,7 +45,7 @@ export function slimEvent(e) {
 }
 
 const cors = (origin) => ({
-  "Access-Control-Allow-Origin": ORIGINS.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin || "") ? origin : ORIGINS[0],
+  "Access-Control-Allow-Origin": "*", // public data; also lets private previews read it
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Vary": "Origin",
 });

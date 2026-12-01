@@ -164,6 +164,29 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .sess .cnt{font:600 .72rem var(--f-body);color:var(--muted);white-space:nowrap}.sess .cnt::after{content:" ›";font-weight:800;color:var(--blue)}[dir="rtl"] .sess .cnt::after{content:" ‹"}
 #ev-dlg{border:0;padding:0;width:min(720px,100vw - 24px);max-height:min(86vh,900px);background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.35)}
 #ev-dlg::backdrop{background:rgba(0,30,55,.55)}
+.sess .phw{display:flex;align-items:center;gap:6px;justify-self:end}
+.sess .lst{font:800 .62rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;white-space:nowrap}.sess .lst:empty{display:none}
+.sess .lst.done{background:#E3F1E6;color:#1E6B34}.sess .lst.done::before{content:"✓ "}
+.sess .lst.live{background:#D7263D;color:#fff}.sess .lst.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-inline-end:5px;vertical-align:1px;animation:lvp 1.2s infinite}
+.sess .lst.next{background:transparent;color:var(--muted);border:1px solid var(--hair)}
+@keyframes lvp{50%{opacity:.25}}
+#ev-dlg .lv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#ev-dlg .lv-tabs button{font:800 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.03em;padding:7px 12px;border:1px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer}
+#ev-dlg .lv-tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+#ev-dlg .lv-tabs .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;animation:lvp 1.2s infinite}
+#ev-dlg .lv-cap{font:800 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:2px 0 6px}
+#ev-dlg table.lv td{padding:6px;border-bottom:1px solid var(--hair);vertical-align:middle}#ev-dlg table.lv th.tm,#ev-dlg table.lv td.tm{text-align:end;white-space:nowrap}
+#ev-dlg table.lv td.tm .num{font:800 1rem var(--f-head);direction:ltr;unicode-bidi:isolate}#ev-dlg table.lv td.tm small{display:block;color:var(--muted);font-size:.72rem;direction:ltr}
+#ev-dlg table.lv .rk{display:inline-grid;place-items:center;min-width:26px;height:26px;font-weight:800}
+#ev-dlg table.lv .rk.md{border-radius:50%}#ev-dlg .rk.G{background:#F2C200;color:#3b2f00}#ev-dlg .rk.S{background:#C9CED6;color:#222}#ev-dlg .rk.B{background:#C98A4B;color:#fff}
+#ev-dlg table.lv tr.ar td{background:#FFF6A8}#ev-dlg table.lv tr.ar td:first-child{box-shadow:inset 4px 0 0 var(--yellow)}[dir="rtl"] #ev-dlg table.lv tr.ar td:first-child{box-shadow:inset -4px 0 0 var(--yellow)}
+#ev-dlg table.lv .legs{display:block;font-size:.72rem;color:var(--muted)}#ev-dlg table.lv .legs i{font-style:normal;font-weight:700;direction:ltr;unicode-bidi:isolate}
+#ev-dlg em.q,#ev-dlg em.rv,#ev-dlg em.rec{font:800 .62rem var(--f-body);font-style:normal;padding:1px 4px;vertical-align:2px}
+#ev-dlg em.q{background:var(--blue);color:#fff}#ev-dlg em.rv{border:1px solid var(--muted);color:var(--muted)}#ev-dlg em.rec{background:#D7263D;color:#fff}
+#ev-dlg .lv-ours{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--navy);color:#fff;padding:8px 10px;margin:0 0 10px;font-size:.84rem}
+#ev-dlg .lv-ours>b{font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--yellow)}#ev-dlg .lv-ours>span{white-space:nowrap}#ev-dlg .lv-ours .num{direction:ltr;unicode-bidi:isolate}
+#ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
+
 #ev-dlg .hd{position:sticky;top:0;background:var(--navy);color:#fff;padding:14px 16px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;z-index:1}
 #ev-dlg .hd h3{font:800 1.35rem var(--f-head);margin:0;color:#fff}#ev-dlg tr.sep td{background:var(--panel);font:800 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:7px 6px}#ev-dlg .hd p{margin:0;font-size:.82rem;opacity:.85;grid-column:1/-1}
 #ev-dlg .x{background:var(--yellow);color:var(--ink);border:0;font:800 1.1rem var(--f-body);width:38px;height:38px;cursor:pointer}
@@ -1273,7 +1296,7 @@ function openEvent(raw,ph){
   const [c,tf]=raw.split('*'), L=AR(), list=(ENT&&ENT.ev[c])||null, relay=/^R/.test(c);
   let dlg=document.getElementById('ev-dlg');
   if(!dlg){dlg=document.createElement('dialog'); dlg.id='ev-dlg'; document.body.appendChild(dlg);
-    dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close();});}
+    dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close();}); dlg.addEventListener('close',()=>clearTimeout(LV.timer));}
   const ar=list?list.filter(x=>ARAB.has(x[1])):[];
   const hl=(!relay&&SL&&SL.ev[c]&&(ph==='H'||tf))?SL.ev[c]:null;
   const ageOf=(nm,nat)=>{const m=list&&list.find(x=>x[0]===nm&&x[1]===nat); return m?m[2]:'';};
@@ -1294,11 +1317,68 @@ function openEvent(raw,ph){
     <input type="search" id="ev-q" placeholder="${t('ent_q')}" aria-label="${t('ent_q')}">
     <table><thead><tr><th>${hl?t('ht_lane'):'#'}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th style="text-align:end">${t('ent_age')}</th></tr></thead><tbody id="ev-rows">${rows('')}</tbody></table>
     <p class="note" style="margin-top:10px">${hl?t('ht_dlgnote'):t('ent_note')}</p>`;
-  dlg.innerHTML=`<div class="hd"><h3>${evx(c,L)}</h3><button class="x" aria-label="${t('ent_close')}">✕</button><p>${sub}</p></div><div class="bd">${body}</div>`;
+  dlg.innerHTML=`<div class="hd"><h3>${evx(c,L)}</h3><button class="x" aria-label="${t('ent_close')}">✕</button><p>${sub}</p></div><div class="bd"><div id="ev-live"></div><div id="ev-ent">${body}</div></div>`; dlg.dataset.ev=c;
   dlg.querySelector('.x').onclick=()=>dlg.close();
   const q=dlg.querySelector('#ev-q'); if(q) q.oninput=()=>{dlg.querySelector('#ev-rows').innerHTML=rows(q.value.trim().toLowerCase());};
   if(!dlg.open) dlg.showModal(); dlg.scrollTop=0;
+  lvOpen(c,tf,ph);
 }
+// ---- Live results (World Aquatics via Worker tlna-live, which adds CORS + a short cache) ----
+const LIVE_API='https://tlna-live.ousmellouli.workers.dev';
+Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir", lv_res:"résultats", lv_F:"Finale", lv_S:"Demi-finales", lv_H:"Séries", lv_TF:"Classement", lv_E:"Engagés",
+ lv_rk:"Rg", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
+ lv_src:"Source : World Aquatics, en direct.", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
+Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
+ lv_rk:"المركز", lv_ln:"الحارة", lv_tm:"الزمن", lv_sl:"قائمة الانطلاق · الحارات", lv_ours:"سبّاحونا", lv_off:"نتائج رسمية", lv_on:"مباشر · آخر تحديث {t} (بتوقيت تونس)", lv_wait:"ستظهر النتائج هنا فور انطلاق السباق.",
+ lv_src:"المصدر: الاتحاد الدولي للألعاب المائية، مباشرة.", lv_q:"متأهل", lv_r:"احتياط", lv_load:"جارٍ تحميل النتائج…"});
+const LV={st:null,poll:null,ev:null,tab:null,timer:null};
+const lvJSON=p=>fetch(LIVE_API+p,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+// which WA heats belong to a programme line (morning heats / semis / final; timed finals: slow heats morning, fastest heat evening)
+function lvSel(tf,ph,hs){ if(!hs) return [];
+  if(tf){const x=hs.filter(h=>/^Timed Final/.test(h[0])); return ph==='H'?x.slice(0,-1):x.slice(-1);}
+  return hs.filter(h=>h[1]===(ph==='H'?'Heats':ph==='S'?'Semifinals':'Finals')); }
+function lvAgg(s){ if(!s.length) return ''; if(s.every(x=>x==='OFFICIAL')) return 'done'; if(s.some(x=>x&&x!=='START_LIST')) return 'live'; return 'next'; }
+function lvState(raw,ph){ if(!LV.st) return ''; const [c,tf]=raw.split('*'); return lvAgg(lvSel(tf,ph,LV.st[c]).map(h=>h[2])); }
+function lvPaint(){ const box=document.getElementById('sched'); if(!box||!LV.st) return;
+  box.querySelectorAll('li.clk').forEach(li=>{ const s=lvState(li.dataset.ev,li.dataset.ph), el=li.querySelector('.lst'); if(!el) return;
+    el.className='lst '+s; el.textContent=s?t('lv_'+s):''; const cn=li.querySelector('.cnt'); if(cn&&(s==='done'||s==='live')) cn.textContent=t('lv_res'); }); }
+function lvStart(){ if(LV.poll!==null) return; LV.poll=0;
+  const go=()=>{ if(document.hidden||Date.now()>Date.parse('2026-12-07T00:00:00Z')){ LV.poll=setTimeout(go,30000); return; }
+    lvJSON('/status').then(j=>{LV.st=j.ev; lvPaint();}).catch(()=>{}).finally(()=>{LV.poll=setTimeout(go,30000);}); };
+  go(); }
+// groups shown in the pop-up: [phase, {st, r}] ; r rows = [rank, heatRank, lane, name, nat, time, rt, record, medal, Q/R, behind, legs?]
+function lvGroups(e,tf){ const H=e.h, sum=re=>H.find(h=>h.p==='Summary'&&re.test(h.n));
+  const merge=a=>a.length?{st:a.every(h=>h.st==='OFFICIAL')?'OFFICIAL':a.some(h=>h.st&&h.st!=='START_LIST')?'LIVE':'START_LIST', r:a.flatMap(h=>h.r).sort((x,y)=>(x[0]??999)-(y[0]??999))}:null;
+  const g=[], add=(k,v)=>{ if(v&&v.r.length) g.push([k,v]); };
+  if(tf) add('TF', sum(/Final/i)||merge(H.filter(h=>/^Timed Final/.test(h.n))));
+  else { add('F', H.find(h=>h.p==='Finals')); add('S', sum(/Semi/i)||merge(H.filter(h=>h.p==='Semifinals'))); add('H', sum(/Heat/i)||merge(H.filter(h=>h.p==='Heats'))); }
+  return g; }
+function lvTable(ph,gr){ const L=AR(), done=gr.r.some(x=>x[5]);
+  const nm=x=>{const ia=ARAB.has(x[4]), an=ia&&L&&!x[11]?arName(x[3],x[4]):''; return `<b>${x[3]}</b>${an?`<span class="arn">${an}</span>`:''}${x[11]?`<span class="legs">${x[11].map(l=>`${l[0]}${l[1]?` <i>${l[1]}</i>`:''}`).join(' · ')}</span>`:''}`;};
+  if(!done){ const r=[...gr.r].sort((a,b)=>(a[2]??99)-(b[2]??99));
+    return `<p class="lv-cap">${t('lv_sl')}</p><table class="lv"><thead><tr><th>${t('lv_ln')}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th></tr></thead><tbody>${r.map(x=>`<tr class="${ARAB.has(x[4])?'ar':''}"><td class="n"><span class="lnn">${x[2]??''}</span></td><td>${nm(x)}</td><td>${FLAG(x[4])}</td></tr>`).join('')}</tbody></table>`; }
+  const ours=gr.r.filter(x=>ARAB.has(x[4])&&x[5]);
+  const chip=ours.length?`<div class="lv-ours"><b>${t('lv_ours')}</b>${ours.map(x=>`<span>${FLAG(x[4])} ${(L&&!x[11]&&arName(x[3],x[4]))||x[3]} · <b>${x[0]??'—'}${L||x[0]==null?'':`<sup>${x[0]===1?(/^R?W/.test(LV.c)?'re':'er'):'e'}</sup>`}</b> · <span class="num">${x[5]}</span>${x[9]==='Q'?` <em class="q">Q</em>`:''}</span>`).join('')}</div>`:'';
+  return chip+`<table class="lv"><thead><tr><th>${t('lv_rk')}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th class="tm">${t('lv_tm')}</th></tr></thead><tbody>${gr.r.map(x=>{
+    const md=(ph==='F'||ph==='TF')&&x[8]?' md '+x[8]:'';
+    return `<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="rk${md}">${x[0]??'—'}</span></td><td>${nm(x)}</td><td>${FLAG(x[4])}</td><td class="tm"><span class="num">${x[5]||'—'}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}" title="${t(x[9]==='Q'?'lv_q':'lv_r')}">${x[9]}</em>`:''}${x[10]?`<small>+${x[10].replace(/^0(?=\d)/,'')}</small>`:''}</td></tr>`;}).join('')}</tbody></table>`; }
+function lvRender(){ const dlg=document.getElementById('ev-dlg'), box=dlg&&dlg.querySelector('#ev-live'), ent=dlg&&dlg.querySelector('#ev-ent'); if(!box||!LV.ev) return;
+  const g=LV.ev.g; if(!g.length){ box.innerHTML=''; ent.hidden=false; return; }
+  if(!LV.tab||(LV.tab!=='E'&&!g.some(x=>x[0]===LV.tab))) LV.tab=g[0][0];
+  const cur=g.find(x=>x[0]===LV.tab), now=new Date(Date.now()+3600e3).toISOString().slice(11,19);
+  const tabs=`<div class="lv-tabs" role="tablist">${g.map(([k,v])=>`<button role="tab" data-k="${k}" aria-selected="${k===LV.tab}">${t('lv_'+k)}${v.st!=='OFFICIAL'&&v.st!=='START_LIST'?' <i class="dot"></i>':''}</button>`).join('')}<button role="tab" data-k="E" aria-selected="${LV.tab==='E'}">${t('lv_E')}</button></div>`;
+  box.innerHTML=tabs+(cur?lvTable(cur[0],cur[1])+`<p class="note lv-st ${cur[1].st==='OFFICIAL'?'':'on'}">${cur[1].st==='OFFICIAL'?t('lv_off'):cur[1].r.some(x=>x[5])?t('lv_on').replace('{t}',now):t('lv_wait')} · ${t('lv_src')}</p>`:'');
+  ent.hidden=!!cur;
+  box.querySelectorAll('.lv-tabs button').forEach(b=>b.onclick=()=>{LV.tab=b.dataset.k; lvRender();}); }
+function lvOpen(c,tf,ph){ clearTimeout(LV.timer); LV.ev=null; LV.c=c; LV.tab=tf?'TF':ph;
+  const dlg=document.getElementById('ev-dlg'), box=dlg.querySelector('#ev-live'); box.innerHTML=`<p class="note">${t('lv_load')}</p>`;
+  const load=first=>lvJSON('/event/'+c).then(e=>{ if(!dlg.open||dlg.dataset.ev!==c) return; const g=lvGroups(e,tf);
+      // first open: the clicked phase if it has a line-up or results, else the latest phase with results, else the entries
+      if(first){ const want=g.find(x=>x[0]===LV.tab); LV.tab=want?LV.tab:(g.find(x=>x[1].r.some(r=>r[5]))||['E'])[0]; }
+      LV.ev={g}; lvRender();
+      if(g.some(x=>x[1].st!=='OFFICIAL')&&Date.now()<Date.parse('2026-12-07T00:00:00Z')) LV.timer=setTimeout(()=>load(false),20000); })
+    .catch(()=>{ if(first){ box.innerHTML=''; dlg.querySelector('#ev-ent').hidden=false; } else LV.timer=setTimeout(()=>load(false),30000); });
+  load(true); }
 function renderSched(){
   if(SCHDAY===null){const bj=new Date(Date.now()+8*3600e3).toISOString().slice(0,10); const d=+bj.slice(8,10); SCHDAY=(bj.slice(0,8)==='2026-12-'&&d>=1&&d<=6)?d:1;}
   const seg=document.getElementById('seg-day'); if(!seg) return;
@@ -1308,11 +1388,11 @@ function renderSched(){
   const natsOf=c=>HEATS[c]?[...new Set(HEATS[c].ar.map(x=>x[1]))]:[...new Set(ENTRIES.filter(e=>e[4].some(x=>x[0]===c)).map(e=>e[0]))];
   loadEntries();
   const row=(raw,ph,morning)=>{const [c,tf]=raw.split('*'); const ns=morning?natsOf(c):[]; const n=ENT&&ENT.ev[c]?ENT.ev[c].length:0;
-    return `<li class="clk ${ns.length?'ar-in':''}" role="button" tabindex="0" data-ev="${raw}" data-ph="${ph}"><span>${evx(c,L)}${tf?` <span class="tf">${t('sch_tf')}</span>`:''}${n?` <span class="cnt">${n} ${t('ent_n')}</span>`:''}</span><span class="ph ${ph}">${t('sch_'+ph)}</span>${ns.length?`<span class="nats">${ns.map(n=>`${FLAG(n)}`).join('')}</span>`:''}</li>`;};
+    return `<li class="clk ${ns.length?'ar-in':''}" role="button" tabindex="0" data-ev="${raw}" data-ph="${ph}"><span>${evx(c,L)}${tf?` <span class="tf">${t('sch_tf')}</span>`:''}${n?` <span class="cnt">${n} ${t('ent_n')}</span>`:''}</span><span class="phw"><span class="lst"></span><span class="ph ${ph}">${t('sch_'+ph)}</span></span>${ns.length?`<span class="nats">${ns.map(n=>`${FLAG(n)}`).join('')}</span>`:''}</li>`;};
   const sess=(lbl,tm,items,morning)=>`<div class="sess"><h4><span>${t(lbl)}</span><span class="tm num">${tm}</span><small>${t('sch_bj')} · <b class="num" style="direction:ltr;unicode-bidi:isolate">${tunis(tm)}</b> ${t('sch_tn')}</small></h4><ol>${items.map(x=>morning?row(x,'H',1):row(x[0],x[1],0)).join('')}</ol></div>`;
   const box=document.getElementById('sched'); box.innerHTML=`<div class="sched">${sess('sch_am',mt,mo,1)}${sess('sch_pm',et,eve,0)}</div>`;
   box.querySelectorAll('li.clk').forEach(li=>{const go=()=>openEvent(li.dataset.ev,li.dataset.ph); li.onclick=go; li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
-  renderHeats();
+  renderHeats(); lvStart(); lvPaint();
 }
 function renderDays(){
   const days=[[],[],[],[],[],[]];
