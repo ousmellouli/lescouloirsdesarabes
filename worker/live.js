@@ -52,11 +52,8 @@ const cors = (origin) => ({
 
 const MEM = new Map(); // in-isolate cache (the Cache API is a no-op on *.workers.dev)
 async function wa(path, ttl, ctx) {
-  // At most one WA call per path per ttl seconds per isolate, plus the edge cache where available.
+  // At most one WA call per path per ttl seconds per isolate (Cache API calls would count as subrequests too).
   const m = MEM.get(path); if (m && m.exp > Date.now()) return m.j;
-  const cache = caches.default, key = new Request("https://tlna-live.cache/" + path);
-  const hit = await cache.match(key).catch(() => null);
-  if (hit) { const j = await hit.json(); MEM.set(path, { j, exp: Date.now() + ttl * 1000 }); return j; }
   const r = await fetch(`${API}/${path}${path.includes("?") ? "&" : "?"}nocache=${Date.now()}`, {
     headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0 (compatible; sibeha-live)" },
   });
@@ -64,7 +61,6 @@ async function wa(path, ttl, ctx) {
   const j = await r.json();
   MEM.set(path, { j, exp: Date.now() + ttl * 1000 });
   if (MEM.size > 60) MEM.delete(MEM.keys().next().value);
-  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(j), { headers: { "Cache-Control": `public, max-age=${ttl}` } })).catch(() => {}));
   return j;
 }
 
