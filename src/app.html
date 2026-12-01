@@ -197,12 +197,12 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #ev-dlg .lv-ours>b{font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--yellow)}#ev-dlg .lv-ours>span{white-space:nowrap}#ev-dlg .lv-ours .num{direction:ltr;unicode-bidi:isolate}
 #ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
 
-.md-hd{justify-content:flex-start!important;gap:14px!important}
+.md-hd{gap:10px 14px!important}
 #md-wr{position:relative}#md-wr:empty{display:none}
 #md-wr .wrn{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;background:var(--navy);color:#fff;padding:8px 14px 8px 8px;font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.03em;user-select:none}
 #md-wr .wrn b{display:inline-grid;place-items:center;min-width:34px;height:34px;background:var(--yellow);color:var(--ink);font:800 1.35rem var(--f-head)}
 #md-wr .wrn::-webkit-details-marker{display:none}#md-wr .wrn .chev{font-style:normal;color:#c9d3dc;font-size:.8rem;transition:transform .2s}#md-wr details[open] .chev{transform:rotate(180deg)}
-#md-wr ul{position:absolute;z-index:20;inset-inline-start:0;top:100%;min-width:100%;width:max-content;max-width:min(92vw,640px);background:#fff;border:2px solid var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.15);list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:.88rem}
+#md-wr ul{position:absolute;z-index:20;inset-inline-end:0;top:100%;min-width:100%;width:max-content;max-width:min(92vw,640px);background:#fff;border:2px solid var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.15);list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:.88rem}
 #md-wr li{white-space:nowrap}#md-wr li .ev{color:var(--muted)}#md-wr li .tm{font-weight:800;direction:ltr;unicode-bidi:isolate}
 @media (max-width:640px){#md-wr li{white-space:normal}#md-wr ul{width:88vw}}
 
@@ -620,7 +620,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="sch-hd" style="margin-top:22px"><span class="lbl" data-i="sch_title"></span><div class="seg" id="seg-day" role="group"></div></div>
   <div id="sched"></div>
   <p class="note" data-i="sch_note"></p>
-  <div class="sch-hd md-hd" style="margin-top:30px"><div id="md-wr"></div><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span></div>
+  <div class="sch-hd md-hd" style="margin-top:30px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span><div id="md-wr"></div></div>
   <div id="md-live"></div>
   <p class="note" data-i="md_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
