@@ -170,7 +170,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
     if (id === 'cote' && lg === 'fr' && !PREVIEW) for (const d of (results.depeches || []).filter(d => d.slug)) {
       const c = d.fr, sp = ppath + d.slug + '/';
       write(sp + 'index.html', page(lg, full.replace('<body', '<body'), site, { ...pgm, path: sp,
-        title: `${strip(c.t)} — ${brand}`, desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article' }));
+        title: strip(c.t), desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article' }));
     }
   }
 }
