@@ -1,0 +1,21 @@
+name: live-snapshot (temporary, preview data)
+on:
+  push:
+    branches: [claude/project-thread-6do3se]
+    paths: [.github/workflows/live-snapshot.yml]
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data/live-snap
+          curl -sf https://tlna-live.ousmellouli.workers.dev/status -o data/live-snap/status.json; curl -sf https://tlna-live.ousmellouli.workers.dev/records -o data/live-snap/records.json
+          for c in W400FR W100BK M100BK W50FL M50FL W200IM M200IM RW4x100FR RM4x100FR M1500FR; do
+            curl -sf https://tlna-live.ousmellouli.workers.dev/event/$c -o data/live-snap/$c.json; sleep 1
+          done
+          ls -la data/live-snap
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add data/live-snap && git commit -m "Preview snapshot of live results" && git push
