@@ -197,14 +197,14 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #ev-dlg .lv-ours>b{font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--yellow)}#ev-dlg .lv-ours>span{white-space:nowrap}#ev-dlg .lv-ours .num{direction:ltr;unicode-bidi:isolate}
 #ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
 
-#md-wr .md-wr{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0 0 14px}
-#md-wr .wrn{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 4px;font:800 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:#D7263D}
-#md-wr .wrn b{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:#D7263D;color:#fff;font:800 1.25rem var(--f-head)}
-#md-wr .wrn::-webkit-details-marker{display:none}#md-wr .wrn .chev{font-style:normal;color:var(--muted);font-size:.7rem;transition:transform .2s}#md-wr details[open] .chev{transform:rotate(180deg)}
-#md-wr .wrn:hover{background:var(--paper2,#f3f1ea)}
-#md-wr ul{list-style:none;margin:0;padding:4px 4px 12px 50px;display:grid;gap:6px;font-size:.88rem}[dir="rtl"] #md-wr ul{padding:4px 50px 12px 4px}
+.md-hd{justify-content:flex-start!important;gap:14px!important}
+#md-wr{position:relative}#md-wr:empty{display:none}
+#md-wr .wrn{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;background:var(--navy);color:#fff;padding:8px 14px 8px 8px;font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.03em;user-select:none}
+#md-wr .wrn b{display:inline-grid;place-items:center;min-width:34px;height:34px;background:var(--yellow);color:var(--ink);font:800 1.35rem var(--f-head)}
+#md-wr .wrn::-webkit-details-marker{display:none}#md-wr .wrn .chev{font-style:normal;color:#c9d3dc;font-size:.8rem;transition:transform .2s}#md-wr details[open] .chev{transform:rotate(180deg)}
+#md-wr ul{position:absolute;z-index:20;inset-inline-start:0;top:100%;min-width:100%;width:max-content;max-width:min(92vw,640px);background:#fff;border:2px solid var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.15);list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:.88rem}
 #md-wr li{white-space:nowrap}#md-wr li .ev{color:var(--muted)}#md-wr li .tm{font-weight:800;direction:ltr;unicode-bidi:isolate}
-@media (max-width:640px){#md-wr li{white-space:normal}}
+@media (max-width:640px){#md-wr li{white-space:normal}#md-wr ul{width:88vw}}
 
 /* medal table (whole meet) */
 #md-live table.mdt{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -620,8 +620,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="sch-hd" style="margin-top:22px"><span class="lbl" data-i="sch_title"></span><div class="seg" id="seg-day" role="group"></div></div>
   <div id="sched"></div>
   <p class="note" data-i="sch_note"></p>
-  <div class="sch-hd" style="margin-top:30px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span></div>
-  <div id="md-wr"></div>
+  <div class="sch-hd md-hd" style="margin-top:30px"><div id="md-wr"></div><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span></div>
   <div id="md-live"></div>
   <p class="note" data-i="md_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
@@ -1382,7 +1381,7 @@ Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir",
  lv_rk:"Rg", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
  lv_src:"Source : World Aquatics, en direct.", lv_recs:"Les records · bassin de 25 m", lv_rpend:"* en attente d'homologation", lv_rnew:"Pékin 2026", lv_rWR:"Monde", lv_rAF:"Afrique", lv_rAM:"Amériques", lv_rAS:"Asie", lv_rER:"Europe", lv_rOC:"Océanie", lv_rAR:"Arabe", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
 Object.assign(T.fr,{md_title:"Le tableau des médailles", md_note:"Toutes les nations médaillées à Pékin, classées par l'or, puis l'argent, puis le bronze. Cliquez sur un pays pour voir ses médaillés. En jaune, les pays arabes. Source : World Aquatics, mis à jour en direct.",
- md_after:"(après le jour {n}/6)", md_wr1:"record du monde battu à Pékin", md_wrs:"records du monde battus à Pékin", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
+ md_after:"(après le jour {n}/6)", md_wr1:"record du monde battu", md_wrs:"records du monde battus", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
 Object.assign(T.ar,{md_title:"جدول الميداليات", md_note:"جميع الدول الفائزة بالميداليات في بكين، مرتبة حسب الذهب ثم الفضة ثم البرونز. انقر على الدولة لرؤية أبطالها. باللون الأصفر الدول العربية. المصدر: الاتحاد الدولي للألعاب المائية، تحديث مباشر.",
  md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
 Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
