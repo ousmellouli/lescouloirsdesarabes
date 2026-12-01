@@ -198,6 +198,18 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
 
 .md-hd{gap:10px 14px!important}
+#md-map{position:relative;margin:18px 0 4px;border-top:1px solid var(--hair);padding-top:12px}#md-map:empty{display:none}
+#md-map .mm-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;margin:0 0 6px;font:800 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--navy)}
+#md-map .mm-lg{display:flex;align-items:center;gap:4px;font:600 .7rem var(--f-body);color:var(--muted);text-transform:none;letter-spacing:0}
+#md-map .mm-lg i{display:inline-block;width:22px;height:10px}#md-map .mm-lg .ar{width:12px;height:12px;background:#FFF1A6;outline:1.5px solid #E0B800;margin-inline-start:10px}
+#md-map svg{display:block;width:100%;height:auto;background:#F3F6F9}
+#md-map .ld{fill:#DCE1E6;stroke:#fff;stroke-width:.4}
+#md-map .ld.ar{fill:#FFF1A6;stroke:#E0B800;stroke-width:.7}
+#md-map .ld.m{cursor:pointer;stroke:#fff;stroke-width:.5}#md-map .ld.m:hover,#md-map .ld.m.on{stroke:var(--ink);stroke-width:1.2}
+#md-map .bb{cursor:pointer}#md-map .bb circle{fill:var(--yellow);stroke:var(--navy);stroke-width:1.2}#md-map .bb text{font:800 9px var(--f-head);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#md-map .tip{position:absolute;z-index:15;pointer-events:none;background:#fff;border:2px solid var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.15);padding:8px 10px;font-size:.84rem;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
+#md-map .tip b{display:block;margin-bottom:4px}#md-map .tip .disc{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:50%;font-size:.68rem;margin:0}#md-map .G{background:#F2C200;color:#3b2f00}#md-map .S{background:#C9CED6;color:#222}#md-map .B{background:#C98A4B;color:#fff}#md-map .tip span{display:inline-flex;align-items:center;gap:4px;margin-inline-end:10px;font-weight:800}
+
 .md-boxes{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}@media (min-width:900px){.md-hd{flex-wrap:nowrap!important}.md-hd .lbl{white-space:nowrap}}.md-box{position:relative}.md-box:empty{display:none}
 .md-box .wrn{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;background:var(--navy);color:#fff;padding:5px 9px 5px 5px;font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;user-select:none}
 .md-box .wrn b{display:inline-grid;place-items:center;min-width:28px;height:28px;background:var(--yellow);color:var(--ink);font:800 1.1rem var(--f-head)}
@@ -622,6 +634,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <p class="note" data-i="sch_note"></p>
   <div class="sch-hd md-hd" style="margin-top:30px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span><div class="md-boxes"><div id="md-wr" class="md-box"></div><div id="md-ar" class="md-box"></div><div id="md-af" class="md-box"></div></div></div>
   <div id="md-live"></div>
+  <div id="md-map"></div>
   <p class="note" data-i="md_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
   <div id="heats-ar"></div>
@@ -1381,9 +1394,9 @@ Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir",
  lv_rk:"Rg", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
  lv_src:"Source : World Aquatics, en direct.", lv_recs:"Les records · bassin de 25 m", lv_rpend:"* en attente d'homologation", lv_rnew:"Pékin 2026", lv_rWR:"Monde", lv_rAF:"Afrique", lv_rAM:"Amériques", lv_rAS:"Asie", lv_rER:"Europe", lv_rOC:"Océanie", lv_rAR:"Arabe", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
 Object.assign(T.fr,{md_title:"Le tableau des médailles", md_note:"Toutes les nations médaillées à Pékin, classées par l'or, puis l'argent, puis le bronze. Cliquez sur un pays pour voir ses médaillés. En jaune, les pays arabes. Source : World Aquatics, mis à jour en direct.",
- md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
+ md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_map:"La carte des médailles", md_map_lg:"Médailles", md_map_ar:"Pays arabes", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
 Object.assign(T.ar,{md_title:"جدول الميداليات", md_note:"جميع الدول الفائزة بالميداليات في بكين، مرتبة حسب الذهب ثم الفضة ثم البرونز. انقر على الدولة لرؤية أبطالها. باللون الأصفر الدول العربية. المصدر: الاتحاد الدولي للألعاب المائية، تحديث مباشر.",
- md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
+ md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_map:"خريطة الميداليات", md_map_lg:"الميداليات", md_map_ar:"الدول العربية", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
 Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
  lv_rk:"المركز", lv_ln:"الحارة", lv_tm:"الزمن", lv_sl:"قائمة الانطلاق · الحارات", lv_ours:"سبّاحونا", lv_off:"نتائج رسمية", lv_on:"مباشر · آخر تحديث {t} (بتوقيت تونس)", lv_wait:"ستظهر النتائج هنا فور انطلاق السباق.",
  lv_src:"المصدر: الاتحاد الدولي للألعاب المائية، مباشرة.", lv_recs:"الأرقام القياسية · مسبح 25 م", lv_rpend:"* في انتظار المصادقة", lv_rnew:"بكين 2026", lv_rWR:"العالم", lv_rAF:"أفريقيا", lv_rAM:"الأمريكتان", lv_rAS:"آسيا", lv_rER:"أوروبا", lv_rOC:"أوقيانوسيا", lv_rAR:"العرب", lv_q:"متأهل", lv_r:"احتياط", lv_load:"جارٍ تحميل النتائج…"});
@@ -1479,12 +1492,36 @@ function mdAR(){ const el=document.getElementById('md-ar'); if(!el) return; cons
   if(!w.length){ el.innerHTML=''; return; }
   const op=el.querySelector('details')?.open;
   el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?'md_ars':'md_ar1')}</span><i class="chev">▼</i></summary><ul>${w.map(r=>`<li>${FLAG(r[6])} <b>${L?r[5]:r[4]}</b> <span class="ev">${evx(r[1]+r[2],L)}</span> <span class="tm">${r[3]}</span></li>`).join('')}</ul></details>`; }
+// Medal map: world map, countries shaded by total medals, Arab countries in yellow, bubble = total
+const MM={w:null,sel:null};
+const MM_COL=['#B7CDE0','#6FA0CC','#2F72B0','#00569C','#003254'];
+const mmBin=n=>n>=10?4:n>=6?3:n>=3?2:n>=2?1:0;
+function mdMap(){ const box=document.getElementById('md-map'); if(!box||!MD.c||!MD.c.length) return;
+  if(!MM.w){ if(MM.w===null){ MM.w=0; const R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
+      fetch(R+'world-map.json').then(r=>r.json()).then(j=>{ MM.w=j; mdMap(); }).catch(()=>{ MM.w=null; }); } return; }
+  const W=MM.w, L=AR(), by={}, arIso=new Set([...ARAB].map(c=>IOC2ISO[c]).filter(Boolean));
+  MD.c.forEach(r=>{ const i=IOC2ISO[r[0]]; if(i&&W.p[i]) by[i]=r; });
+  const paths=Object.entries(W.p).map(([i,d])=>{ const r=by[i]; const cls=r?'ld m':arIso.has(i)?'ld ar':'ld';
+    return `<path class="${cls}" d="${d}"${r?` data-i="${i}" style="fill:${MM_COL[mmBin(r[6])]}${arIso.has(i)?';stroke:#E0B800;stroke-width:1.4':''}"`:''}></path>`; }).join('');
+  const kk=Math.max(.3,Math.min(1,(box.parentElement.clientWidth||W.w)/W.w)); const bub=Object.entries(by).sort((a,b)=>a[1][6]-b[1][6]).map(([i,r])=>{ const c=W.c[i]; if(!c) return ''; const rr=Math.max(6+Math.min(r[6],20)*.45,7.5/kk);
+    return `<g class="bb" data-i="${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${rr.toFixed(1)}"></circle><text x="${c[0]}" y="${c[1]}" style="font-size:${(rr*1.35).toFixed(1)}px">${r[6]}</text></g>`; }).join('');
+  const lg=`<span class="mm-lg">${t('md_map_lg')} ${['1','2','3–5','6–9','10+'].map((x,k)=>`<i style="background:${MM_COL[k]}" title="${x}"></i>`).join('')} <small>1 → 10+</small></span>`;
+  box.innerHTML=`<div class="mm-hd"><span>${t('md_map')}</span>${lg}</div><svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="${t('md_map')}">${paths}${bub}</svg><div class="tip" hidden></div>`;
+  const svg=box.querySelector('svg'), tip=box.querySelector('.tip');
+  const show=(i,ev)=>{ const r=by[i]; if(!r){ tip.hidden=true; return; } const c=W.c[i], b=svg.getBoundingClientRect(), k=b.width/W.w, bx=box.getBoundingClientRect();
+    tip.innerHTML=`<b>${FLAG(r[0])} ${mdName(r[0],r[1])}</b><span><span class="disc G">G</span>${r[3]}</span><span><span class="disc S">S</span>${r[4]}</span><span><span class="disc B">B</span>${r[5]}</span><span>${t('md_T')} ${r[6]}</span>`;
+    tip.hidden=false; let x=b.left-bx.left+c[0]*k, y=b.top-bx.top+c[1]*k; const tw=tip.offsetWidth/2+4; x=Math.max(tw,Math.min(bx.width-tw,x)); tip.style.left=x+'px'; tip.style.top=Math.max(tip.offsetHeight+14,y)+'px';
+    box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); box.querySelector(`.ld[data-i="${i}"]`)?.classList.add('on'); };
+  box.querySelectorAll('[data-i]').forEach(e=>{ e.addEventListener('mouseenter',()=>show(e.dataset.i)); e.addEventListener('click',ev=>{ ev.stopPropagation(); MM.sel=e.dataset.i; show(e.dataset.i); }); });
+  svg.addEventListener('mouseleave',()=>{ if(MM.sel) show(MM.sel); else tip.hidden=true; });
+  svg.addEventListener('click',()=>{ MM.sel=null; tip.hidden=true; box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); });
+  if(MM.sel&&by[MM.sel]) show(MM.sel); }
 function mdRender(){ mdDay(); mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); const box=document.getElementById('md-live'); if(!box) return; const L=AR();
   if(!MD.c){ box.innerHTML=`<p class="note">${t('lv_load')}</p>`; return; }
   if(!MD.c.length){ box.innerHTML=`<p class="md-empty">${t('md_none')}</p>`; return; }
   const c=[...MD.c].sort((a,b)=>b[3]-a[3]||b[4]-a[4]||b[5]-a[5]||a[2]-b[2]);
   const tot=[3,4,5,6].map(k=>c.reduce((s,x)=>s+x[k],0));
-  const disc=m=>`<span class="disc ${m}">${m==='G'?1:m==='S'?2:3}</span>`;
+  const disc=m=>`<span class="disc ${m}">${m}</span>`;
   const sw=x=>{ if(x[6]) return `<span class="nm rl">${x[6].map(l=>`<b>${l[0]}${l[1]!=null?` <span class="ra">(${l[1]})</span>`:''}</b>`).join('')}</span>`;
     const ia=ARAB.has(x._n), an=ia&&L?arName(x[2],x._n):''; return `<span class="nm"><b>${an||x[2]}${x[3]!=null?` <span class="agi">· ${x[3]} ${t('md_yrs')}</span>`:''}</b>${an?`<small>${x[2]}</small>`:''}</span>`; };
   const det=r=>`<tr class="det"><td colspan="6"><ul class="mdl">${r[7].map(x=>(x._n=r[0],`<li>${disc(x[0])}${sw(x)}<span class="ag">${x[3]!=null?`${x[3]} ${t('md_yrs')}`:''}</span><span class="ev">${evx(x[1],L)}</span><span class="tm">${x[4]}${x[5]?`<em class="rec">${x[5]}</em>`:''}</span></li>`)).join('')}</ul></td></tr>`;
@@ -1492,7 +1529,7 @@ function mdRender(){ mdDay(); mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs
     return `<tr class="cty${ARAB.has(r[0])?' ar':''}" data-c="${r[0]}" role="button" tabindex="0" aria-expanded="${o}"><td class="num">${r[2]}</td><td class="c">${FLAG(r[0])}<b>${mdName(r[0],r[1])}</b><span class="chev">▼</span></td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="tt">${r[6]}</td></tr>${o?det(r):''}`;}).join('')}</tbody>
     <tfoot><tr><td></td><td class="c">${t('md_tot')}</td>${tot.map((n,i)=>`<td class="${i===3?'tt':'num'}">${n}</td>`).join('')}</tr></tfoot></table>${MD.u?`<p class="md-st">${t('md_upd').replace('{t}',MD.u)}</p>`:''}`;
   box.querySelectorAll('tr.cty').forEach(tr=>{ const go=()=>{ const k=tr.dataset.c; MD.open.has(k)?MD.open.delete(k):MD.open.add(k); mdRender(); };
-    tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); }
+    tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); mdMap(); }
 function mdStart(){ if(MD.poll!==null){ mdRender(); return; } MD.poll=0;
   const go=()=>{ const end=Date.now()>Date.parse('2026-12-07T00:00:00Z');
     if(document.hidden&&MD.c){ MD.poll=setTimeout(go,60000); return; }
