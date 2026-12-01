@@ -3,6 +3,7 @@
 // Programme page reads it through this Worker, which adds CORS and an edge cache so WA gets at most
 // one request per URL every ~20 s whatever the number of visitors.
 //   GET /status        -> {u, ev:{CODE:[[heatName, phase, status, beijingTime], ...]}}  (every event, every heat)
+//   GET /medals        -> {u, c:[[NAT, waName, rank, G, S, B, T, [[medal, CODE, name, age, time, record, [[leg, age]]?]]]]}
 //   GET /event/CODE    -> {u, code, name, h:[{n, p, st, t, r:[[rank, heatRank, lane, name, nat, time, rt, record, medal, q, behind, [relay legs]]]}]}
 // CODE is the site's event code: W400FR, M1500FR, RW4x100FR, RX4x50MED ...
 
@@ -82,6 +83,35 @@ async function records(ctx) {
   return rec;
 }
 
+// Medal table of the whole meet (all countries), with each medallist; relays carry their four swimmers.
+async function medals(ctx) {
+  const j = await wa(`competitions/${COMP}/medals`, 30, ctx);
+  const cs = ((j.Medals || {}).SportMedals || [])[0]?.Countries || [];
+  const legsOf = async (h, nat) => {
+    try {
+      const e = await wa(`events/${h.EventDisciplineId}`, 600, ctx);
+      const f = (e.Heats || []).find((x) => x.Name === h.Name) || {};
+      const r = (f.Results || []).find((x) => x.NAT === nat);
+      return r && r.SubResults ? r.SubResults.map((s) => [s.FullName || "", s.AthleteResultAge ?? null]) : null;
+    } catch { return null; }
+  };
+  const c = [];
+  for (const x of cs) {
+    const list = [];
+    for (const [k, m] of [["Gold", "G"], ["Silver", "S"], ["Bronze", "B"]]) for (const h of (x[k] || {}).Heats || []) {
+      const relay = /Relay/.test(h.DisciplineName || "");
+      for (const r of h.Results || []) {
+        if (r.NAT && r.NAT !== x.CountryCode) continue;
+        const row = [m, codeOf(h.DisciplineName || ""), relay ? "" : r.FullName || "", relay ? null : r.AthleteResultAge ?? null, r.Time || "", r.RecordType || ""];
+        if (relay) row.push(await legsOf(h, x.CountryCode));
+        list.push(row);
+      }
+    }
+    c.push([x.CountryCode, x.CountryName, x.Rank, x.Gold?.Count || 0, x.Silver?.Count || 0, x.Bronze?.Count || 0, x.TotalCount || 0, list]);
+  }
+  return c;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin");
@@ -91,6 +121,7 @@ export default {
       status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${maxAge}`, ...cors(origin) },
     });
     try {
+      if (url.pathname === "/medals") return out({ u: new Date().toISOString(), c: await medals(ctx) }, 30);
       if (url.pathname === "/records") return out({ u: new Date().toISOString(), rec: await records(ctx) }, 300);
       const comp = slimStatus(await wa(`competitions/${COMP}/events`, 20, ctx));
       if (url.pathname === "/status") {
@@ -106,7 +137,7 @@ export default {
         const ttl = busy ? 15 : done ? 300 : 30;
         return out({ u: new Date().toISOString(), code: m[1], ...slimEvent(await wa(`events/${e.id}`, ttl, ctx)) }, Math.min(ttl, 60));
       }
-      return out({ ok: true, routes: ["/status", "/event/CODE"] }, 60);
+      return out({ ok: true, routes: ["/status", "/event/CODE", "/records", "/medals"] }, 60);
     } catch (err) {
       return out({ error: String(err.message || err) }, 5, 502);
     }
