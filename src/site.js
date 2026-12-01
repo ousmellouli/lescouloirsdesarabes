@@ -209,9 +209,9 @@ async function pullResults(first){
   try{
     const r=await fetch(ROOT+'data/results.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
     const j=await r.json(); if(!Array.isArray(j.results)) return;
-    const before=RESULTS.length;
-    if(j.results.length!==before || (j.updated||'')!==COTE_UPDATED){
-      RESULTS=j.results; COTE_UPDATED=j.updated||'';
+    const before=RESULTS.length, dep=JSON.stringify(j.depeches||[]);
+    if(j.results.length!==before || (j.updated||'')!==COTE_UPDATED || dep!==JSON.stringify(DEPECHES)){
+      RESULTS=j.results; COTE_UPDATED=j.updated||''; DEPECHES=j.depeches||[];
       renderCote(); decorate();
       if(!first && j.results.length>before) toast(l('new_res'), l('new_res_d')(j.results.length-before));
     }
