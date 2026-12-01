@@ -6,7 +6,7 @@
 const SITE = window.CA_SITE || {url: location.origin};
 const L = {
   fr:{share:"Partager",share_t:"Partager cette page",copy:"Copier le lien",copied:"Lien copié",close:"Fermer",top:"Haut de page",menu:"Menu",menu_t:"Toutes les rubriques",
-      live:"En direct",new_res:"Nouveaux résultats",new_res_d:n=>`${n} nouvelle(s) ligne(s) dans Résultats.`,upd:"Mise à jour"},
+      live:"En direct",new_res:"Nouveaux résultats",new_res_d:n=>`${n} nouvelle(s) ligne(s) dans Articles.`,upd:"Mise à jour"},
   ar:{share:"مشاركة",share_t:"مشاركة هذه الصفحة",copy:"نسخ الرابط",copied:"تم نسخ الرابط",close:"إغلاق",top:"أعلى الصفحة",menu:"القائمة",menu_t:"كل الأقسام",
       live:"مباشر",new_res:"نتائج جديدة",new_res_d:n=>`${n} سطر(أسطر) جديدة في النتائج.`,upd:"تحديث"}
 };
