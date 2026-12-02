@@ -352,11 +352,18 @@
    "img": "depeche-j2-coetze-pallister.webp",
    "slug": "jour-2-finales",
    "share": {
-    "kicker": "Pékin 2026 · Jour 2 · Finales",
+    "kicker": "Jour 2 · Finales",
     "t": "Arkhangelsky 7e mondial sur 50 m papillon, six nouveaux records du monde",
-    "lead": "Le Bahreïni nage en 21.78, à un centième de son record d'Asie. Coetze et Pallister parmi les records du soir au Water Cube."
+    "lead": "Le Bahreïni nage en 21.78, à un centième de son record d'Asie. Coetze et Pallister parmi les records du soir au Water Cube.",
+    "split": {
+     "img": "depeche-j2-arkhangelsky-900.webp",
+     "pos": "50% 22%",
+     "big": "7<sup style=\"font-size:.45em\">e</sup>",
+     "line": "Michel Arkhangelsky 🇧🇭<br>finale du 50 m papillon · 21.78",
+     "t": "Et six records du monde au Water Cube, dont Coetze et Pallister"
+    }
    },
-   "imgPos": "50% 40%"
+   "imgPos": "30% 50%"
   }
  ]
 }
