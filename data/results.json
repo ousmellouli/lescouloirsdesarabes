@@ -32,7 +32,7 @@
    "d": 1,
    "when": "Pékin, mardi 1er décembre · finales du soir|بكين، الثلاثاء 1 ديسمبر · نهائيات المساء",
    "fr": {
-    "t": "Sam Short nouveau boss du 1500 m, les Européens en grande forme",
+    "t": "L'Australien Sam Short champion du monde du 1500 m, les Européens en forme à Pékin",
     "lead": "Jaouadi au pied du podium, 4<sup>e</sup> du 1500 m en 14:18.49. Avec un record d'Asie, le Bahreïni Michel Arkhangelsky devient le premier nageur du Golfe qualifié pour une finale mondiale.",
     "p": [
      "PÉKIN, 1<sup>er</sup> décembre – Pour sa troisième saison de confirmation, <b>Ahmed Jaouadi</b> avait la lourde tâche de défendre le titre du 1500 m conquis il y a deux ans à Budapest (14:16.40). La vie d'un étudiant-athlète à l'Université de Floride n'est pas de tout repos : une vingtaine d'heures de cours par semaine, davantage encore à l'entraînement, des devoirs, des voyages. On y ajoute les obligations envers les sponsors et un calendrier de compétitions qui dévore les week-ends. À 21 ans, il reste bien peu de place pour une vie sociale. Une charge colossale, dans l'eau comme hors de l'eau, et des choix à faire : entre la saison universitaire en yards et le grand bassin, pas une seule place dans son calendrier pour un 1500 m en petit bassin cette saison.",
@@ -45,16 +45,18 @@
      "<b>Arkhangelsky, une première pour le Golfe.</b> En demi-finales du 50 m papillon, le Bahreïni <b>Michel Arkhangelsky</b>, 21 ans, champion des Jeux asiatiques en septembre, a nagé en <b>21.77</b> (6<sup>e</sup> temps), 47 centièmes de mieux que le matin (22.24) : record d'Asie et record arabe, devant les 22.07 de l'Égyptien Youssef Ramadan. Il devient le premier nageur d'un pays du Golfe qualifié pour une finale mondiale, en grand comme en petit bassin. Finale demain à 20 h 15 heure de Pékin (13 h 15 à Tunis). Ramadan, 11<sup>e</sup> en 22.11, est premier remplaçant. Avec le record du 100 m dos de Stepan Goncharov (51.10) le matin, Bahreïn signe les deux records arabes du jour.",
      "<b>Le saviez-vous ?</b> Pourquoi les nageurs n'ont-ils pas le droit de dépasser 15 m sous l'eau ? Aux Jeux de Séoul, en 1988, les dossistes David Berkoff et Daichi Suzuki restaient immergés jusqu'aux 30 m : dans la foulée des Jeux, dès 1988, la fédération internationale a limité les coulées du dos à 10 m, une règle restée en vigueur jusqu'en 1991, quand la limite a été portée à 15 m. À Atlanta, en 1996, le Russe <b>Denis Pankratov</b> nage plus de 25 m sous l'eau après le départ du 100 m papillon et le gagne en record du monde (52.27). Deux ans plus tard, la limite des 15 m est étendue au papillon et au crawl, une règle souvent associée à son nom. Ces 15 m, que beaucoup d'entraîneurs appellent la « cinquième nage », font aujourd'hui toute la différence. Après Michael Phelps et Ryan Lochte, Léon Marchand est l'incarnation même des coulées et de leur importance en natation. Ce soir encore, le Français a broyé le record du monde du 200 m 4 nages (1:46.98, devant le Hongrois Hubert Kos et l'Italien Alberto Razzetti). En petit bassin, son arme favorite pèse plus que jamais : un départ et sept virages, soit huit coulées sur un seul 200 m. Le message vaut pour les entraîneurs comme pour les nageurs : qui néglige ses coulées part battu avant même d'avoir nagé.",
      "<b>Une soirée de records du monde.</b> Décidément, le bassin du Water Cube est en ébullition. L'Australienne <b>Lani Pallister</b> a ouvert le bal avec le record du monde du 400 m nage libre (3:49.35). Les Américaines ont ensuite fait le show : <b>Gretchen Walsh</b> a battu le record du monde du 50 m papillon en demi-finales (23.62), puis le relais 4 x 100 m nage libre a pulvérisé le record du monde en 3:21.14, avec Walsh lancée en 50.09 et <b>Kate Douglass</b> en dernière relayeuse en 49.39. Les messieurs américains leur ont emboîté le pas (3:01.33, record du monde), à 22 centièmes de la Russie, qui a fait trembler les Américains jusqu'à la dernière longueur : en tête après trois relais, les Russes n'ont cédé que face au dernier relayeur américain, Jack Alexy (44.86).",
+     "<figure class=\"dp-inl\"><img src=\"photos/depeche-j1-kate-douglass.webp\" alt=\"Kate Douglass\" loading=\"lazy\" width=\"900\" height=\"600\"><figcaption>L'Américaine Kate Douglass, dernière relayeuse du 4 x 100 m nage libre victorieux en record du monde (3:21.14).</figcaption></figure>",
      "<b>Le bilan du jour 1.</b> Pas de médailles ce mardi, mais une 4<sup>e</sup> place mondiale pour Jaouadi, deux records régionaux et une finale historique pour Arkhangelsky, demain soir."
     ],
     "src": "Source : résultats officiels World Aquatics (lus le 1<sup>er</sup> décembre au soir). Physiologie : Kline et al., <i>Journal of Applied Physiology</i>, 102, 641-649 (2007). Règlement des coulées : USA Swimming, historique des règles ; SwimNews (juin 1998).",
-    "cap": "Le Water Cube de Pékin, théâtre des Mondiaux en petit bassin. (Photo provisoire)"
+    "cap": "L'Australien Sam Short, champion du monde du 1500 m nage libre en 14:09.38."
    },
-   "img": "pekin-water-cube-750.webp",
+   "img": "depeche-j1-sam-short.webp",
+   "imgPos": "50% 30%",
    "slug": "jour-1-finales",
    "share": {
     "kicker": "Pékin 2026 · Jour 1 · Finales",
-    "t": "Sam Short nouveau boss du 1500 m, les Européens en grande forme",
+    "t": "L'Australien Sam Short champion du monde du 1500 m, les Européens en forme à Pékin",
     "lead": "Jaouadi au pied du podium, 4e en 14:18.49. Arkhangelsky, premier nageur du Golfe en finale mondiale."
    }
   },
@@ -63,7 +65,7 @@
    "when": "Pékin, mercredi 2 décembre · séries du matin|بكين، الأربعاء 2 ديسمبر · تصفيات الصباح",
    "fr": {
     "t": "Ramadan à huit centièmes des demi-finales, neuf records personnels",
-    "lead": "Aucun nageur arabe n'a franchi le cap des séries ce mercredi matin au Water Cube. L'Égyptien <b>Youssef Ramadan</b> a échoué de peu au 100 m nage libre, mais neuf nageurs ont battu leur record personnel.",
+    "lead": "Aucun nageur n'a franchi le cap des séries ce mercredi matin au Water Cube. L'Égyptien <b>Youssef Ramadan</b> a échoué de peu au 100 m nage libre, mais neuf nageurs ont battu leur record personnel.",
     "p": [
      "PÉKIN, 2 décembre – L'Égyptien Youssef Ramadan a été le plus proche de la qualification : 23<sup>e</sup> du 100 m nage libre en 47.04, à huit centièmes du dernier qualifié pour les demi-finales, l'Italien Lorenzo Zazzeri (46.96). Son record arabe, établi le 13 novembre à Madrid, est de 46.14.",
      "La matinée a surtout été celle des records personnels. Au 100 m nage libre, la Saoudienne Mashael Alayed a nagé en 1:00.82, soit près de six secondes de mieux que son ancien temps, et la Soudanaise Rana Saadeldin en 1:03.17. Chez les messieurs, le Saoudien Emad Addin Zapen a nagé en 48.80, le Syrien Nassib Tomeh en 50.12, le Palestinien Mahmoud Abu Gharbieh en 52.26, le Djiboutien Houmed Houssein Barkat en 55.20 et l'Irakien Abdullah Alchaabawi en 56.66. Au 100 m brasse, la Libanaise <b>Lynn El Hajj</b> a pris la 30<sup>e</sup> place en 1:07.06, à 56 centièmes du record arabe de Sara El Bekri (1:06.50). L'Omanais Hussaine Taha a également battu son record (1:03.66).",
