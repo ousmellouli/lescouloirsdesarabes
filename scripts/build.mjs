@@ -227,8 +227,32 @@ h1{font:500 56px/1.05 Newsreader,serif;margin-top:22px;letter-spacing:-.01em}
 ${d.share && d.share.lead ? `<p class="lead">${esc(strip(d.share.lead))}</p>` : ''}
 <div class="cta"><div class="y">Lire la suite sur sibeha.com →</div></div>
 </div><div class="brand">${LOGO}<span>La natation du monde arabe</span></div></body></html>`;
+  // split layout (share.split): photo on the left, narrow navy panel on the right with a round inset photo and a big figure
+  const sp = d.share && d.share.split;
+  const htmlSplit = sp && `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,600&display=swap">
+<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#003254;color:#fff;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
+.ph{position:absolute;top:0;left:0;width:820px;height:630px;background:url(${img}) ${d.imgPos || '40% center'}/cover}
+.fade{position:absolute;top:0;left:640px;width:180px;height:630px;background:linear-gradient(90deg,rgba(0,50,84,0),#003254)}
+.in{position:absolute;left:820px;right:36px;top:44px;bottom:40px;display:flex;flex-direction:column}
+.k{display:flex;gap:10px;align-items:center;font:800 17px Archivo;letter-spacing:.08em;text-transform:uppercase}.k .t{background:#E30613;padding:5px 10px}.k .w{opacity:.9}
+.ark{display:flex;gap:16px;align-items:center;margin-top:26px}
+.ark .c{width:118px;height:118px;border-radius:50%;border:5px solid #FFE500;background:url(data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'public/photos', sp.img)).toString('base64')}) ${sp.pos || '50% 25%'}/cover;flex:none}
+.ark .big{font:900 84px/0.9 Archivo;font-stretch:78%;color:#FFE500}
+.s{font:700 19px/1.3 Archivo;margin-top:14px}
+h1{font:500 31px/1.12 Newsreader,serif;margin-top:20px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.y{background:#FFE500;color:#0E1A24;font:900 22px Archivo;font-stretch:82%;padding:11px 16px}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px Archivo;font-stretch:85%}.brand svg{width:48px;height:auto}
+</style></head><body><div class="ph"></div><div class="fade"></div><div class="in">
+<div class="k"><span class="t">Dépêche</span><span class="w">${esc(strip(d.share.kicker || ''))}</span></div>
+<div class="ark"><div class="c"></div><div class="big">${sp.big}</div></div>
+<div class="s">${sp.line}</div>
+<h1>${esc(strip(sp.t))}</h1>
+<div class="foot"><div class="y">Lire la suite sur sibeha.com →</div><div class="brand">${LOGO}<span>La natation du monde arabe</span></div></div>
+</div></body></html>`;
   const p4 = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  await p4.setContent(html, { waitUntil: 'networkidle' });
+  await p4.setContent(htmlSplit || html, { waitUntil: 'networkidle' });
   await p4.evaluate(() => document.fonts.ready);
   fs.mkdirSync(path.join(DIST, 'partage'), { recursive: true });
   await p4.screenshot({ path: path.join(DIST, `partage/${d.slug}.jpg`), type: 'jpeg', quality: 88 });
