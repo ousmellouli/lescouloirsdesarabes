@@ -386,6 +386,43 @@ td.dd{white-space:nowrap}
 .depeche .dp-tn{font-size:.78rem!important;color:var(--muted);margin:6px 0 0!important;text-align:left!important}
 @media (max-width:620px){.depeche .dp-tab table{font-size:.78rem}.depeche .dp-tab td,.depeche .dp-tab th{padding:5px 6px}.depeche .dp-tab th{font-size:.64rem}.depeche .dp-nm small{display:none}.depeche .dp-nm{gap:5px}.depeche .dp-nm img,.depeche .dp-nm svg{width:16px}.depeche .dp-tab tr.dp-ev td{position:sticky;left:0}.depeche .dp-tab .dp-d{display:none}.depeche .dp-tab .dp-m{display:block;font-size:.68rem;color:var(--muted);font-weight:400}.depeche .dp-tab th .dp-m{color:#fff;opacity:.8;text-transform:none}.depeche .dp-tab table{white-space:normal}.depeche .dp-tab td.n,.depeche .dp-tab th.n{white-space:nowrap}.depeche .dp-nm>span{line-height:1.2}.depeche .dp-tab th{vertical-align:bottom}.depeche .dp-tab .dp-l{display:none}.depeche .dp-tab .dp-s{display:inline}.depeche .dp-tab td.dp-st{max-width:112px;min-width:96px;white-space:normal}.depeche .dp-tab td{height:auto;padding-top:4px;padding-bottom:4px}.depeche .dp-tab td,.depeche .dp-tab th{padding:5px 4px}.depeche .dp-tab td.dp-st,.depeche .dp-tab th.dp-st{padding-left:2px}}
 .depeche .dp-src{font-size:.8rem;color:var(--muted);font-style:italic;margin:6px 0 0;border-top:1px solid #D9DEE2;padding-top:6px}
+/* dépêches as cards + pop-up reader */
+.dp-sec{margin:18px 0 6px}
+.dp-sec>h4{font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--down);margin:0 0 10px;border-top:3px solid var(--down);padding-top:8px}
+.dp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dp-card{display:flex;flex-direction:column;background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s;border-bottom:3px solid var(--down)}
+.dp-card:hover,.dp-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,40,80,.18)}
+.dp-card .dpc-im{position:relative;aspect-ratio:16/10;overflow:hidden;background:#cfd8df}
+.dp-card .dpc-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.dp-card:hover .dpc-im img{transform:scale(1.04)}
+.dp-card .dpc-day{position:absolute;left:0;top:12px;background:var(--yellow,#FFD200);color:var(--ink);font:900 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:4px 10px}
+.dp-card .dpc-new{position:absolute;right:10px;top:12px;background:#E30613;color:#fff;font:800 .66rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px}
+.dp-card .dpc-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dp-card .dpc-w{font:700 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dp-card h3{font:800 1.12rem/1.2 var(--f-head);margin:0;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dp-card .dpc-l{font-size:.9rem;line-height:1.4;color:#2C3740;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dp-card .dpc-go{margin-top:auto;padding-top:6px;font:800 .8rem var(--f-head);color:var(--down);text-transform:uppercase;letter-spacing:.04em}
+.dp-card.top{grid-column:1/-1;flex-direction:row}
+.dp-card.top .dpc-im{flex:0 0 58%;aspect-ratio:auto;min-height:300px}
+.dp-card.top .dpc-b{padding:20px 24px;gap:10px;justify-content:center}
+.dp-card.top h3{font-size:clamp(1.4rem,2.4vw,2rem);-webkit-line-clamp:4}
+.dp-card.top .dpc-l{font-size:1.05rem;-webkit-line-clamp:4}
+@media (max-width:900px){.dp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-card.top .dpc-im{flex-basis:50%}}
+@media (max-width:620px){.dp-cards{grid-template-columns:1fr;gap:12px}.dp-card.top{flex-direction:column}.dp-card.top .dpc-im{flex:none;aspect-ratio:16/10;min-height:0}.dp-card.top .dpc-b{padding:12px 14px 14px;gap:6px}.dp-card.top h3{font-size:1.3rem}.dp-card.top .dpc-l{font-size:.95rem}
+ .dp-card:not(.top){flex-direction:row}.dp-card:not(.top) .dpc-im{flex:0 0 38%;aspect-ratio:auto;min-height:118px}.dp-card:not(.top) .dpc-day{top:8px;font-size:.62rem;padding:3px 6px}.dp-card:not(.top) .dpc-b{padding:10px 12px;gap:4px}.dp-card:not(.top) h3{font-size:.98rem}.dp-card:not(.top) .dpc-l,.dp-card:not(.top) .dpc-w{display:none}.dp-card:not(.top) .dpc-go{font-size:.7rem}}
+#dp-dlg{border:0;padding:0;width:min(1120px,100vw - 32px);max-width:none;max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.4);overflow:auto;overscroll-behavior:contain}
+#dp-dlg::backdrop{background:rgba(0,30,55,.7)}
+#dp-dlg .dpd-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--down);color:#fff;padding:8px 10px 8px 16px}
+#dp-dlg .dpd-bar .dpc-day{background:var(--yellow,#FFD200);color:var(--ink);font:900 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px}
+#dp-dlg .dpd-bar .sp{flex:1;font:700 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dp-dlg .dpd-bar button{background:none;border:0;color:#fff;font:800 1.5rem/1 var(--f-head);cursor:pointer;padding:4px 10px}
+#dp-dlg .depeche{margin:0;border-top:0;background:var(--paper)}
+#dp-dlg .dpd-nav{display:flex;justify-content:space-between;gap:10px;padding:12px 22px 20px;border-top:1px solid #D9DEE2}
+#dp-dlg .dpd-nav button{background:var(--panel);border:0;color:var(--down);font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;cursor:pointer;max-width:48%;text-align:left}
+#dp-dlg .dpd-nav button small{display:block;font:600 .78rem var(--f-body,inherit);text-transform:none;letter-spacing:0;color:var(--ink);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dp-dlg .dpd-nav .nx{margin-left:auto;text-align:right}
+@media (max-width:620px){#dp-dlg{width:100vw;height:100%;max-height:100%;margin:0}#dp-dlg .dpd-nav{padding:10px 14px 18px}}
+html.dp-lock{overflow:hidden}
 .bub.r{background:#E30613;color:#fff}.bub.r b,.bub.r span{color:#fff}
 .cote-empty{background:var(--panel);padding:18px;font-size:.95rem;margin-top:14px}
 .cote-empty b{display:block;font:800 1rem var(--f-head);margin-bottom:4px}
@@ -724,6 +761,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="cote-head"><span class="cote-ph" role="img" aria-label="Temple du Ciel, Pékin"></span><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
   <div class="cote-sum"><div class="bubbles" id="cote-bub"></div><p class="standfirst" style="margin:0" data-i="cote_intro"></p></div>
   <div id="cote-dep"></div>
+  <dialog id="dp-dlg" aria-labelledby="dp-dlg-t"></dialog>
   <div id="cote-body"></div>
 </div></section>
 
@@ -1289,14 +1327,14 @@ Object.assign(T.fr,{pie_title:"Répartition des 53 engagés arabes par nation", 
 Object.assign(T.fr,{nav_cote:"Articles", cote_t:"ARTICLES", cote_sub:"Pékin 2026",cote_card:"Pékin 2026 – résultats à chaud",
  cote_intro:"Tous les résultats de nos nageurs : séries, demi-finales et finales, avec les médailles et les records.",
  cote_empty_t:"Premiers résultats le mardi 1er décembre au soir", cote_empty:"Au programme du premier jour : le 1500 m de Jaouadi, Hafnaoui et Rahmouni, et le 50 m papillon de Youssef Ramadan.",
- c_med:"médailles", c_fin:"finales", c_rec:"records", c_arec:"records", c_arec1:"record", c_arec_t:"Records arabes battus à Pékin 2026", c_upd:"Mis à jour", ph_H:"Séries", ph_S:"Demi", ph_F:"Finale", f_NR:"Record national", f_AR:"Record d'Afrique", f_PB:"Record perso", dp_tag:"Dépêche", dp_fb:"Partager sur Facebook"});
+ c_med:"médailles", c_fin:"finales", c_rec:"records", c_arec:"records", c_arec1:"record", c_arec_t:"Records arabes battus à Pékin 2026", c_upd:"Mis à jour", ph_H:"Séries", ph_S:"Demi", ph_F:"Finale", f_NR:"Record national", f_AR:"Record d'Afrique", f_PB:"Record perso", dp_tag:"Dépêche", dp_fb:"Partager sur Facebook", dp_read:"Lire la dépêche", dp_close:"Fermer", dp_prev:"Dépêche précédente", dp_next:"Dépêche suivante", dp_day:"Jour", dp_new:"Dernière dépêche", dp_all:"Les dépêches de Pékin"});
 Object.assign(T.ar,{recmap_title:"الأرقام القياسية العربية حسب الدولة · 25م و50م", recmap_note:"كل رقم هو عدد الأرقام القياسية العربية الفردية التي تحملها الدولة، رجالاً وسيدات، في الحوض المختار (25م أو 50م أو كلاهما). اضغط على دولة لعرض أرقامها فقط في الجدولين.", recmap_none:"لا رقم قياسي", recmap_tot:"المجموع", recmap_all:"كل الدول", recmap_empty:"لا رقم قياسي لهذه الدولة في هذا الحوض.", fab_contact:"اتصل بنا", nav_rec:"لائحة الأرقام القياسية", rec_eyebrow:"الجدول المرجعي", rec_title:"الأرقام القياسية العربية",rec_card:"لوحة الأرقام القياسية", rec_intro:"أفضل الأزمنة التي سجّلها سبّاح أو سبّاحة من بلد عربي، سباقاً بسباق، في الحوض القصير (25م) والحوض الكبير (50م). بالأصفر: أصحاب الأرقام المشاركون في بكين، والقادرون على تحسينها الأسبوع المقبل.", rec_men:"رجال", rec_women:"سيدات", rec_where:"المسابقة، المدينة", rec_tally:"الأرقام حسب الدولة:", rec_bj:"بكين 2026", rec_pend:"زمن حديث، المصادقة غير مؤكدة", rec_note:"المنهجية: لكل سباق فردي، أفضل الأرقام الوطنية لعشرين دولة عربية (قوائم الأرقام الوطنية على ويكيبيديا، قُرئت في 26 نوفمبر 2026)، مع إضافة أزمنة 2026 الأحدث من نتائج الاتحاد الدولي (يوسف رمضان في نوفمبر، ومحمد ياسين بن عباس في أكتوبر، وجميلة بولكباش في يوليو وأغسطس، وستيبان غونشاروف في الألعاب الآسيوية في سبتمبر). *: زمن حديث لم تتأكد المصادقة عليه بعد. ليست قائمة رسمية للاتحاد العربي للسباحة. ميشيل أرخانغلسكي وستيبان غونشاروف يسبحان لمملكة البحرين: لا تُحتسب هنا إلا أزمنتهما تحت راية البحرين، بينما تعرض صفحة بكين 2026 أرقامهما الشخصية بغض النظر عن البلد. رُوجعت الأرقام التونسية في 28 نوفمبر 2026 على القائمة الرسمية للجامعة التونسية للسباحة.", wmap_title:"مدن الميداليات العربية", wmap_note:"كل قرص مدينة مستضيفة، مقسّم ميدالية بميدالية (ذهب، فضة، برونز). انقر على مدينة أو على اسمها لعرض ميدالياتها في الجدول، وانقر مرة أخرى لإظهار الكل. تتبع الخريطة أيضاً فلتر الحوض والدولة. في ملبورن 2007 تُحتسب برونزية الزناتي فقط (أُلغيت ميداليتا الملولي). الدائرة المنقّطة: بكين 2026.", wmap_none:"لا ميداليات مع هذه الفلاتر", annulled:"ملغاة", mpie_title:"حصة كل دولة من الميداليات العربية", mpie_note:"انقر على دولة لعرض تفاصيل ميدالياتها في الجدول أدناه. اختيار 50م / 25م / مياه مفتوحة ينطبق أيضاً على الرسم. الميداليات الملغاة غير محتسبة.", mpie_center:"ميدالية", ath_title:"ترتيب الميداليات", ath_lead:"يملك {a} {n}، أي بزيادة {d} على {b} ({m})، ما يعادل {x} أضعاف أقرب ملاحقيه.", ath_tie:"{a} في الصدارة بالتساوي برصيد {n} لكل منهم.", ath_solo:"{a} هو الوحيد الحائز على ميدالية مع هذه الفلاتر ({n}).", ath_leader:"المتصدر", ath_note:"كل مربع = ميدالية. انقر على سبّاح لعرض ميدالياته في الجدول. ميداليتا الملولي الملغاتان (ملبورن 2007) غير محتسبتين."});
 Object.assign(T.ar,{gb_title:"الرجال والسيدات بين {n} سبّاحاً عربياً مسجلاً", gb_m:"رجال", gb_w:"سيدات", gb_note:"انقر على «رجال» أو «سيدات» لعرض القائمة المفصّلة في الجدول أدناه، وانقر مرة أخرى لإظهار الكل. اختيار الدولة ينطبق أيضاً على الشريط.", gb_list_m:"قائمة {n} من الرجال المسجلين", gb_list_w:"قائمة {n} من السيدات المسجلات", gb_all:"إظهار الكل"});
 Object.assign(T.ar,{pie_title:"توزيع 53 سبّاحاً عربياً مسجلاً حسب الدولة", pie_note:"انقر على دولة لتصفية الجدول. المصدر: قوائم الاتحاد الدولي، 25 نوفمبر 2026.", pie_center:"مسجلاً"});
 Object.assign(T.ar,{nav_cote:"مقالات", cote_t:"مقالات", cote_sub:"بكين 2026",cote_card:"بكين 2026 – النتائج أولاً بأول",
  cote_intro:"كل مساء خلال البطولة، كل نتائج سبّاحينا العرب: التصفيات ونصف النهائي والنهائي، مع الميداليات والأرقام القياسية.",
  cote_empty_t:"أولى النتائج مساء الثلاثاء 1 ديسمبر", cote_empty:"في اليوم الأول: 1500م للجوادي والحفناوي والرحموني، و50م فراشة ليوسف رمضان.",
- c_med:"ميداليات", c_fin:"نهائيات", c_rec:"أرقام قياسية", c_arec:"أرقام قياسية", c_arec1:"رقم قياسي", c_arec_t:"أرقام قياسية عربية في بكين 2026", c_upd:"آخر تحديث", ph_H:"تصفيات", ph_S:"نصف نهائي", ph_F:"نهائي", f_NR:"رقم وطني", f_AR:"رقم أفريقي", f_PB:"رقم شخصي", dp_tag:"برقية", dp_fb:"شارك على فيسبوك"});
+ c_med:"ميداليات", c_fin:"نهائيات", c_rec:"أرقام قياسية", c_arec:"أرقام قياسية", c_arec1:"رقم قياسي", c_arec_t:"أرقام قياسية عربية في بكين 2026", c_upd:"آخر تحديث", ph_H:"تصفيات", ph_S:"نصف نهائي", ph_F:"نهائي", f_NR:"رقم وطني", f_AR:"رقم أفريقي", f_PB:"رقم شخصي", dp_tag:"برقية", dp_fb:"شارك على فيسبوك", dp_read:"اقرأ البرقية", dp_close:"إغلاق", dp_prev:"البرقية السابقة", dp_next:"البرقية التالية", dp_day:"اليوم", dp_new:"آخر برقية", dp_all:"برقيات بكين"});
 
 /* ===================== RENDER ===================== */
 let LANG='ar';
@@ -1915,6 +1953,32 @@ function dpTab(T){const mk=v=>v===1?'<span class="dp-ok" title="oui">✓</span>'
     return g+`<tr${fo?' class="dp-fo"':''}><td class="dp-st"><span class="dp-nm">${FLAG(r[2])}<span>${r[1]} <small>${r[2]}</small></span></span></td><td class="n">${fo?'forf.':r[3]}</td><td class="n">${fo?`<span class="dp-fev">${r[0].replace('brasse','br.')}</span>`:`<b>${r[4]}</b>`}<small class="dp-m">RP ${r[5]}</small></td><td class="n dp-d">${r[5]}</td><td class="c">${mk(r[6])}</td><td class="n">${r[7]}<small class="dp-m">${r[8]}</small></td><td class="n dp-d">${r[8]}</td></tr>`;}).join('')}</tbody></table>`;};
   const sp=T.split||T.rows.length;
   return `<div class="dp-tab"><h4>${T.h}</h4><div class="dp-tws"><div class="dp-tw">${tb(T.rows.slice(0,sp))}</div>${sp<T.rows.length?`<div class="dp-tw">${tb(T.rows.slice(sp))}</div>`:''}</div>${T.note?`<p class="dp-tn">${T.note}</p>`:''}</div>`;}
+const dpC=x=>(AR()&&x.ar)?x.ar:x.fr;
+const dpId=(x,i)=>x.slug||('depeche-'+(i+1));
+function dpDay(x){const w=pick(x.when).split('·')[1];return `${t('dp_day')} ${x.d}${w?' · '+w.trim().replace(/ du (matin|soir)$/,''):''}`;}
+function dpArticle(x){const c=dpC(x),C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
+  return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3 id="dp-dlg-t">${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}
+let dpPushed=false;
+function dpOpen(i,push){const dl=document.getElementById('dp-dlg'),x=DEPECHES[i]; if(!dl||!x) return;
+  const pv=DEPECHES[i-1],nx=DEPECHES[i+1];
+  dl.innerHTML=`<div class="dpd-bar"><span class="dpc-day">${dpDay(x)}</span><span class="sp">Pékin 2026</span><button class="x" aria-label="${t('dp_close')}">✕</button></div>${dpArticle(x)}${pv||nx?`<div class="dpd-nav">${pv?`<button class="pv" data-i="${i-1}">← ${t('dp_prev')}<small>${dpC(pv).t}</small></button>`:''}${nx?`<button class="nx" data-i="${i+1}">${t('dp_next')} →<small>${dpC(nx).t}</small></button>`:''}</div>`:''}`;
+  dl.dataset.i=i;
+  dl.querySelector('.x').onclick=()=>dpClose();
+  dl.querySelectorAll('.dpd-nav button').forEach(b=>b.onclick=()=>{dpOpen(+b.dataset.i,false);});
+  const h='#'+dpId(x,i);
+  if(location.hash!==h){ if(push&&!dpPushed){history.pushState({dp:1},'',location.pathname+location.search+h);dpPushed=true;} else history.replaceState(history.state,'',location.pathname+location.search+h); }
+  if(!dl.open){dl.showModal();document.documentElement.classList.add('dp-lock');
+    dl.onclose=()=>{document.documentElement.classList.remove('dp-lock'); const sm=location.pathname.match(/^(.*\/resultats\/)[^\/]+\/?$/); if(sm&&DEPECHES.some(y=>location.pathname.includes('/'+y.slug))) history.replaceState(history.state,'',sm[1]+location.search+location.hash); if(/^#/.test(location.hash)&&DEPECHES.some((y,k)=>'#'+dpId(y,k)===location.hash)){ if(dpPushed){dpPushed=false;history.back();} else history.replaceState(history.state,'',location.pathname+location.search);} };
+    dl.onclick=e=>{if(e.target===dl) dpClose();};}
+  dl.scrollTop=0;}
+function dpClose(){const dl=document.getElementById('dp-dlg'); if(dl&&dl.open) dl.close();}
+let dpBooted=false;
+function dpRoute(){const first=!dpBooted; dpBooted=true; const h=decodeURIComponent(location.hash.slice(1)), m=location.pathname.match(/\/resultats\/([^\/]+)\/?$/);
+  let i=h?DEPECHES.findIndex((x,k)=>dpId(x,k)===h):-1; if(i<0&&m&&!h&&first) i=DEPECHES.findIndex(x=>x.slug===m[1]);
+  const dl=document.getElementById('dp-dlg');
+  if(i>=0){ if(!dl.open||+dl.dataset.i!==i) dpOpen(i,false);} else if(dl&&dl.open&&!h) {dpPushed=false;dl.close();}}
+window.addEventListener('popstate',()=>{dpPushed=false;dpRoute();});
+window.addEventListener('hashchange',()=>dpRoute());
 function renderCote(){
   const med=RESULTS.filter(r=>['G','S','B'].includes(r[8])).length, fin=RESULTS.filter(r=>r[5]==='F'&&r[6]<=8).length, rec=RESULTS.filter(r=>['NR','AR'].includes(r[8])).length;
   const arec=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').length;
@@ -1922,7 +1986,10 @@ function renderCote(){
   document.getElementById('cote-upd').textContent=COTE_UPDATED?t('c_upd')+' : '+pick(COTE_UPDATED):t('rmeta');
   const dep=document.getElementById('cote-dep');
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" loading="lazy" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}).join('');
+  dep.innerHTML=DEPECHES.length?`<div class="dp-sec"><h4>${t('dp_all')}</h4><div class="dp-cards">${DEPECHES.map((x,i)=>[x,i]).reverse().map(([x,i],k)=>{const c=dpC(x);
+    return `<a class="dp-card${k===0?' top':''}" href="#${dpId(x,i)}" data-dp="${i}">${x.img?`<span class="dpc-im"><img src="${PR}photos/${x.img}" alt="" loading="${k<2?'eager':'lazy'}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><span class="dpc-day">${dpDay(x)}</span>${k===0?`<span class="dpc-new">${t('dp_new')}</span>`:''}</span>`:''}<span class="dpc-b"><span class="dpc-w">${pick(x.when)}</span><h3>${c.t}</h3><p class="dpc-l">${c.lead}</p><span class="dpc-go">${t('dp_read')} →</span></span></a>`;}).join('')}</div></div>`:'';
+  dep.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});
+  const dl=document.getElementById('dp-dlg'); if(dl&&dl.open&&DEPECHES[+dl.dataset.i]){const sc=dl.scrollTop;dpOpen(+dl.dataset.i,false);dl.scrollTop=sc;} else dpRoute();
   const body=document.getElementById('cote-body');
   if(!RESULTS.length){body.innerHTML=`<div class="cote-empty"><b>${t('cote_empty_t')}</b>${t('cote_empty')}</div>`;return;}
   const flag=f=>['G','S','B'].includes(f)?medal(f):f?`<span class="pill sc">${t('f_'+f)}</span>`:'';
