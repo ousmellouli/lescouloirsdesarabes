@@ -356,6 +356,23 @@ td.dd{white-space:nowrap}
 @media (max-width:900px){.depeche .dp-cols{column-count:2}}
 @media (max-width:620px){.depeche{padding:14px 14px 12px}.depeche .dp-cols{column-count:1}.depeche p{text-align:left}}
 .depeche .dp-share{margin:10px 0 0}.depeche .dp-share a{display:inline-block;background:#1877F2;color:#fff;font:800 .85rem var(--f-head);padding:7px 14px;text-decoration:none}
+.depeche .dp-tab{margin:14px 0 4px;border-top:1px solid #D9DEE2;padding-top:12px}
+.depeche .dp-tab h4{font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--down);margin:0 0 8px}
+.depeche .dp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.depeche .dp-tab table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+.depeche .dp-tab th{font:700 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.03em;text-align:left;background:var(--down);color:#fff;padding:7px 8px}
+.depeche .dp-tab td{padding:6px 8px;border-bottom:1px solid #E3E7EA}
+.depeche .dp-tab .n{text-align:right;font-variant-numeric:tabular-nums}.depeche .dp-tab .c{text-align:center}
+.depeche .dp-nm{display:inline-flex;align-items:center;gap:7px}.depeche .dp-nm img,.depeche .dp-nm svg{width:20px;height:auto;flex:none}.depeche .dp-nm small{color:var(--muted);font-weight:700}
+.depeche .dp-ok{color:#1E8E3E;font-weight:900;font-size:1.05rem}.depeche .dp-no{color:#E30613;font-weight:900;font-size:1.05rem}.depeche .dp-na{color:var(--muted)}
+.depeche .dp-fo td{color:var(--muted);font-style:italic}
+.depeche .dp-tab .dp-m,.depeche .dp-tab .dp-s{display:none}
+.depeche .dp-tab tr.dp-ev td{background:#fff;font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--down);padding:9px 8px 5px;border-bottom:2px solid var(--down)}
+.depeche .dp-tab tbody tr.dp-ev{background:none}
+.depeche .dp-tab .dp-st{position:sticky;left:0;z-index:1;background:var(--panel)}
+.depeche .dp-tab th.dp-st{background:var(--down)}
+.depeche .dp-tn{font-size:.78rem!important;color:var(--muted);margin:6px 0 0!important;text-align:left!important}
+@media (max-width:620px){.depeche .dp-tab table{font-size:.78rem}.depeche .dp-tab td,.depeche .dp-tab th{padding:5px 6px}.depeche .dp-tab th{font-size:.64rem}.depeche .dp-nm small{display:none}.depeche .dp-nm{gap:5px}.depeche .dp-nm img,.depeche .dp-nm svg{width:16px}.depeche .dp-tab tr.dp-ev td{position:sticky;left:0}.depeche .dp-tab .dp-d{display:none}.depeche .dp-tab .dp-m{display:block;font-size:.68rem;color:var(--muted);font-weight:400}.depeche .dp-tab th .dp-m{color:#fff;opacity:.8;text-transform:none}.depeche .dp-tab table{white-space:normal}.depeche .dp-tab td.n,.depeche .dp-tab th.n{white-space:nowrap}.depeche .dp-nm>span{line-height:1.2}.depeche .dp-tab th{vertical-align:bottom}.depeche .dp-tab .dp-l{display:none}.depeche .dp-tab .dp-s{display:inline}.depeche .dp-tab td.dp-st{max-width:112px;min-width:96px}.depeche .dp-tab td,.depeche .dp-tab th{padding:5px 4px}.depeche .dp-tab td.dp-st,.depeche .dp-tab th.dp-st{padding-left:2px}}
 .depeche .dp-src{font-size:.8rem;color:var(--muted);font-style:italic;margin:6px 0 0;border-top:1px solid #D9DEE2;padding-top:6px}
 .bub.r{background:#E30613;color:#fff}.bub.r b,.bub.r span{color:#fff}
 .cote-empty{background:var(--panel);padding:18px;font-size:.95rem;margin-top:14px}
@@ -1847,6 +1864,11 @@ function renderFinals(){ setTimeout(sizeFinPh,0);
   document.querySelector('#t-fin tbody').innerHTML=FINALS.map(f=>`<tr><td class="t">${dmy(f[8])}</td><td>${pool(f[1])}</td><td><b>${f[3]&&AR()?f[3]:pick(f[2])}</b></td><td>${nat(f[4])}</td><td>${/^[MW]\d/.test(f[5])?ev(f[5],AR()):pick(f[5])}</td><td class="t">${f[6]}${AR()?'':'e'}</td><td class="t">${f[7]}</td></tr>`).join('');
 }
 function renderSources(){document.getElementById('srclist').innerHTML=SOURCES.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');}
+// recap table under a dépêche: rows [épreuve, nom, NAT, rang, temps, ancien RP, RP battu 1/0/null, record arabe, écart, qualifié 1/0/null]
+function dpTab(T){const mk=v=>v===1?'<span class="dp-ok" title="oui">✓</span>':v===0?'<span class="dp-no" title="non">✗</span>':v==='?'?'<span class="dp-na">?</span>':'<span class="dp-na">–</span>';
+  let ev='';const rows=T.rows.map(r=>{const fo=r[3]==='forfait',k=fo?'Forfaits':r[0];const g=k!==ev?`<tr class="dp-ev"><td colspan="8">${fo?'Forfaits · engagés mais absents de la liste de départ':r[0]}</td></tr>`:'';ev=k;
+    return g+`<tr${r[3]==='forfait'?' class="dp-fo"':''}><td class="dp-st"><span class="dp-nm">${FLAG(r[2])}<span>${r[1]} <small>${r[2]}</small>${r[3]==='forfait'?`<small class="dp-m">${r[0]}</small>`:''}</span></span></td><td class="n">${r[3]==='forfait'?`<span class="dp-l">${r[0]}</span><span class="dp-s">forf.</span>`:r[3]}</td><td class="n"><b>${r[4]}</b><small class="dp-m">RP ${r[5]}</small></td><td class="n dp-d">${r[5]}</td><td class="c">${mk(r[6])}</td><td class="n">${r[7]}<small class="dp-m">${r[8]}</small></td><td class="n dp-d">${r[8]}</td><td class="c">${mk(r[9])}</td></tr>`;}).join('');
+  return `<div class="dp-tab"><h4>${T.h}</h4><div class="dp-tw"><table><thead><tr><th class="dp-st">Nageur</th><th class="n"><span class="dp-l">Rang</span><span class="dp-s">Rg</span></th><th class="n">Temps<small class="dp-m">ancien RP</small></th><th class="n dp-d">Ancien RP</th><th class="c">RP</th><th class="n"><span class="dp-l">Record arabe</span><span class="dp-s">Rec.<br>arabe</span><small class="dp-m">écart</small></th><th class="n dp-d">Écart</th><th class="c"><span class="dp-l">Demi / finale</span><span class="dp-s">Q</span></th></tr></thead><tbody>${rows}</tbody></table></div>${T.note?`<p class="dp-tn">${T.note}</p>`:''}</div>`;}
 function renderCote(){
   const med=RESULTS.filter(r=>['G','S','B'].includes(r[8])).length, fin=RESULTS.filter(r=>r[5]==='F'&&r[6]<=8).length, rec=RESULTS.filter(r=>['NR','AR'].includes(r[8])).length;
   const arec=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').length;
@@ -1854,7 +1876,7 @@ function renderCote(){
   document.getElementById('cote-upd').textContent=COTE_UPDATED?t('c_upd')+' : '+pick(COTE_UPDATED):t('rmeta');
   const dep=document.getElementById('cote-dep');
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" loading="lazy" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}).join('');
+  dep.innerHTML=DEPECHES.slice().reverse().map(x=>{const c=(AR()&&x.ar)?x.ar:x.fr; return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3>${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" loading="lazy" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}).join('');
   const body=document.getElementById('cote-body');
   if(!RESULTS.length){body.innerHTML=`<div class="cote-empty"><b>${t('cote_empty_t')}</b>${t('cote_empty')}</div>`;return;}
   const flag=f=>['G','S','B'].includes(f)?medal(f):f?`<span class="pill sc">${t('f_'+f)}</span>`:'';
