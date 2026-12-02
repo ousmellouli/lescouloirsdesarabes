@@ -324,7 +324,13 @@
     "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. Aucun nageur arabe qualifié pour les demi-finales. * Rang provisoire, le 800 m se termine ce soir.",
     "split": 11
    },
-   "img": "depeche-j2-alayed.webp"
+   "img": "depeche-j2-alayed.webp",
+   "slug": "jour-2-series",
+   "share": {
+    "kicker": "Pékin 2026 · Jour 2 · Séries",
+    "t": "Ramadan à huit centièmes des demi-finales, et douze records personnels",
+    "lead": "L'Égyptien échoue de peu au 100 m nage libre. La Saoudienne Mashael Alayed gagne près de six secondes."
+   }
   }
  ]
 }
