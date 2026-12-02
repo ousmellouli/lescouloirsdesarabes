@@ -158,7 +158,7 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .ht .c-ph{display:none}
 @media (max-width:760px){.ht .c-nat{display:none}.ht .c-ph{display:block}.ht{font-size:.84rem}.ht td{padding:6px 4px}}
 .ht-scr{margin:10px 0 0;font-size:.86rem;color:var(--muted)}.ht-scr b{color:var(--ink)}
-#ev-dlg tr.sep.heat td{background:var(--navy);color:#fff;font-size:.78rem;padding:8px 6px}#ev-dlg tr.sep.heat small{float:inline-end;font-weight:600;opacity:.8;text-transform:none;letter-spacing:0}
+#ev-dlg tr.sep.heat td,#ev-dlg table.lv tr.sep.heat td{background:var(--navy);color:#fff;font-size:.78rem;padding:8px 6px}#ev-dlg tr.sep.heat small{float:inline-end;font-weight:600;opacity:.8;text-transform:none;letter-spacing:0}
 #ev-dlg .lnn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800}
 #ev-dlg td.hl{white-space:nowrap;font-weight:700;direction:ltr;unicode-bidi:isolate}
 .sess li.clk{cursor:pointer}.sess li.clk:hover,.sess li.clk:focus-visible{background:#EEF3F8;outline:none}.sess li.ar-in.clk:hover{background:#FFF6A8}
@@ -1364,7 +1364,7 @@ function openEvent(raw,ph){
   if(!dlg){dlg=document.createElement('dialog'); dlg.id='ev-dlg'; document.body.appendChild(dlg);
     dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close();}); dlg.addEventListener('close',()=>clearTimeout(LV.timer));}
   const ar=list?list.filter(x=>ARAB.has(x[1])):[];
-  const hl=(!relay&&SL&&SL.ev[c]&&(ph==='H'||tf))?SL.ev[c]:null;
+  const hl=null; // « Engagés » = the entry list only; the heat-by-heat start lists live in the « Séries » tab (lvHeats)
   const ageOf=(nm,nat)=>{const m=list&&list.find(x=>x[0]===nm&&x[1]===nat); return m?m[2]:'';};
   const match=(nm,nat,q)=>!q||(nm+' '+nat+' '+(NATIONS[nat]?NATIONS[nat].join(' '):'')).toLowerCase().includes(q);
   const heatRows=q=>hl.map(([hn,tm,sw])=>{const r=sw.filter(x=>match(x[1],x[2],q)); if(!r.length) return '';
@@ -1429,8 +1429,8 @@ function lvStart(){ lvRecLoad(); if(LV.poll!==null) return; LV.poll=0;
     lvJSON('/status').then(j=>{LV.st=j.ev; lvPaint();}).catch(()=>{}).finally(()=>{LV.poll=setTimeout(go,30000);}); };
   go(); }
 // groups shown in the pop-up: [phase, {st, r}] ; r rows = [rank, heatRank, lane, name, nat, time, rt, record, medal, Q/R, behind, legs?]
-function lvGroups(e,tf){ const H=e.h, sum=re=>H.find(h=>h.p==='Summary'&&re.test(h.n));
-  const merge=a=>a.length?{st:a.every(h=>h.st==='OFFICIAL')?'OFFICIAL':a.some(h=>h.st&&h.st!=='START_LIST')?'LIVE':'START_LIST', r:a.flatMap(h=>h.r).sort((x,y)=>(x[0]??999)-(y[0]??999))}:null;
+function lvGroups(e,tf){ const H=e.h, sum=re=>H.find(h=>h.p==='Summary'&&h.st==='OFFICIAL'&&re.test(h.n)); // WA's summary is a partial ranking while heats are still running: until it is official, show the heats one by one
+  const merge=a=>a.length?{hs:a,st:a.every(h=>h.st==='OFFICIAL')?'OFFICIAL':a.some(h=>h.st&&h.st!=='START_LIST')?'LIVE':'START_LIST', r:a.flatMap(h=>h.r).sort((x,y)=>(x[0]??999)-(y[0]??999))}:null;
   const g=[], add=(k,v)=>{ if(v&&v.r.length) g.push([k,v]); };
   if(tf) add('TF', sum(/Final/i)||merge(H.filter(h=>/^Timed Final/.test(h.n))));
   else { add('F', H.find(h=>h.p==='Finals')); add('S', sum(/Semi/i)||merge(H.filter(h=>h.p==='Semifinals'))); add('H', sum(/Heat/i)||merge(H.filter(h=>h.p==='Heats'))); }
@@ -1441,7 +1441,18 @@ function lvRecs(){ const R=LV.rec&&LV.rec[LV.c]; if(!R) return ''; const L=AR(),
   if(!rows.length) return ''; const pend=rows.some(x=>x[5]);
   return `<div class="lv-recs"><b class="lv-rh">${t('lv_recs')}</b><div class="lv-rg">${rows.map(([k,tm,nm,nat,dt,pd])=>{const nw=dt>='2026-12-01';
     return `<div class="rc ${k}${nw?' new':''}"><span class="rk2">${t('lv_r'+k)}</span><span class="rt num">${tm}${pd?'*':''}</span><span class="rn">${FLAG(nat)} ${nm}</span><span class="rd">${nw?`<em>${t('lv_rnew')}</em>`:d(dt)}</span></div>`;}).join('')}</div>${pend?`<small class="lv-rp">${t('lv_rpend')}</small>`:''}</div>`; }
+// Séries / demi-finales not finished yet: one block per heat (start time, lanes), with the time once a heat is swum
+function lvHeats(ph,gr){ const L=AR(), iso='direction:ltr;unicode-bidi:isolate';
+  const lab=h=>(/^Semi/.test(h.n)?t('sch_S'):t('ht_heat'))+' '+(h.n.match(/\d+$/)||[''])[0];
+  const nm=x=>{const an=ARAB.has(x[4])&&L?arName(x[3],x[4]):''; return `<b>${x[3]}</b>${an?`<span class="arn">${an}</span>`:''}`;};
+  const ours=gr.hs.flatMap(h=>h.r.filter(x=>ARAB.has(x[4])).map(x=>[h,x]));
+  const chip=ours.length?`<div class="lv-ours"><b>${t('lv_ours')}</b>${ours.map(([h,x])=>`<span>${FLAG(x[4])} ${(L&&arName(x[3],x[4]))||x[3]} · ${lab(h)} · ${t('ht_lane').toLowerCase()} ${x[2]??''}${x[5]?` · <b class="num">${x[5]}</b>${x[9]==='Q'?' <em class="q">Q</em>':''}`:` · <span class="num">${h.t||''}</span>`}</span>`).join('')}</div>`:'';
+  const blk=h=>{ const r=[...h.r].sort((a,b)=>(a[2]??99)-(b[2]??99)), a=r.filter(x=>ARAB.has(x[4])).length;
+    return `<tr class="sep heat"><td colspan="4">${lab(h)}${h.t?` · <span class="num" style="${iso}">${h.t}</span> ${t('sch_bj')} · <span class="num" style="${iso}">${tunis(h.t)}</span> ${t('sch_tn')}`:''}${h.st==='OFFICIAL'?` · ${t('lv_done')}`:h.st&&h.st!=='START_LIST'?` · ${t('lv_live')}`:''}<small>${r.length} ${t('ht_swn')}${a?` · ${a} ${t('ent_ar')}`:''}</small></td></tr>`+
+      r.map(x=>`<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="lnn">${x[2]??''}</span></td><td>${nm(x)}</td><td>${FLAG(x[4])}</td><td class="tm"><span class="num">${x[5]||''}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}">${x[9]}</em>`:''}</td></tr>`).join(''); };
+  return chip+`<p class="lv-cap">${t('lv_sl')}</p><table class="lv"><thead><tr><th>${t('lv_ln')}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th class="tm">${t('lv_tm')}</th></tr></thead><tbody>${gr.hs.filter(h=>h.r.length).map(blk).join('')}</tbody></table>`; }
 function lvTable(ph,gr){ const L=AR(), done=gr.r.some(x=>x[5]);
+  if(gr.hs&&gr.hs.length>1&&gr.st!=='OFFICIAL') return lvHeats(ph,gr);
   const nm=x=>{const ia=ARAB.has(x[4]), an=ia&&L&&!x[11]?arName(x[3],x[4]):''; return `<b>${x[3]}</b>${an?`<span class="arn">${an}</span>`:''}${x[11]?`<span class="legs">${x[11].map(l=>`${l[0]}${l[1]?` <i>${l[1]}</i>`:''}`).join(' · ')}</span>`:''}`;};
   const rb=ph==='F'||ph==='S'||ph==='TF'?lvRecs():'';
   if(!done){ const r=[...gr.r].sort((a,b)=>(a[2]??99)-(b[2]??99));
