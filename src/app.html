@@ -222,8 +222,11 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .md-box .wrn b{display:inline-grid;place-items:center;min-width:28px;height:28px;background:var(--yellow);color:var(--ink);font:800 1.1rem var(--f-head)}
 .md-box .wrn::-webkit-details-marker{display:none}.md-box .wrn .chev{font-style:normal;color:#c9d3dc;font-size:.8rem;transition:transform .2s}.md-box details[open] .chev{transform:rotate(180deg)}
 .md-box ul{position:absolute;z-index:20;inset-inline-end:0;top:100%;min-width:100%;width:max-content;max-width:min(92vw,640px);background:#fff;border:2px solid var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.15);list-style:none;margin:0;padding:10px 14px;display:grid;gap:6px;font-size:.88rem}
-.md-box li{white-space:nowrap}.md-box li .ev{color:var(--muted)}.md-box li .tm{font-weight:800;direction:ltr;unicode-bidi:isolate}
-@media (max-width:640px){.md-boxes{width:100%;gap:8px}.md-box{flex:1 1 100%}.md-box li{white-space:normal}.md-box ul{width:88vw}}
+.md-box ul{gap:4px}.md-box li.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px -14px 2px;padding:4px 14px;background:#F3F6F9;border-top:1px solid var(--hair);font:800 .78rem var(--f-body);color:var(--navy);letter-spacing:.02em}.md-box li.dh:first-child{margin-top:-10px;border-top:0}
+.md-box li.dh b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;background:var(--navy);color:#fff;font:800 .72rem var(--f-head)}
+.md-box li .ph{display:inline-block;min-width:4.6em;margin-inline-end:6px;padding:1px 5px;font:800 .64rem var(--f-body);text-transform:uppercase;letter-spacing:.03em;text-align:center;border:1px solid var(--hair);color:var(--muted);vertical-align:1px}.md-box li .ph:empty{border-color:transparent}.md-box li .ph-F{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}.md-box li .ph-S{border-color:var(--navy);color:var(--navy)}
+.md-box li{white-space:nowrap}.md-box li.rr{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:8px}.md-box li.rr .ph{margin:0}.md-box li.rr .tm{text-align:end;padding-inline-start:10px}.md-box li .ev{color:var(--muted)}.md-box li .tm{font-weight:800;direction:ltr;unicode-bidi:isolate}
+@media (max-width:640px){.md-box li.rr .ev{display:block;font-size:.82rem}.md-boxes{width:100%;gap:8px}.md-box{flex:1 1 100%}.md-box li{white-space:normal}.md-box ul{width:88vw}}
 
 /* medal table (whole meet) */
 #md-live table.mdt{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -1577,18 +1580,36 @@ function mdDay(){ // last day whose finals produced medals: "(après le jour N)"
   SCHED.forEach((d,i)=>{ if(d[3].some(([raw,ph])=>ph==='F'&&cs.has(raw.split('*')[0]))) n=i+1; });
   el.textContent=n?t('md_after').replace('{n}',n):''; }
 // World-record counter: events whose current world record was set in Beijing (from the records feed, live)
-function mdWR(id='md-wr',K='WR',k1='md_wr1',kn='md_wrs'){ const el=document.getElementById(id); if(!el||!LV.rec) return; const L=AR();
-  const w=Object.entries(LV.rec).filter(([c,r])=>r[K]&&r[K][3]>='2026-12-01').sort((a,b)=>a[1][K][3]<b[1][K][3]?-1:1);
-  if(!w.length){ el.innerHTML=''; return; }
-  const op=el.querySelector('details')?.open;
-  el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?kn:k1)}</span><i class="chev">▼</i></summary><ul>${w.map(([c,r])=>{const x=r[K], rl=/^R/.test(c);
-    return `<li>${FLAG(x[2])} <b>${rl?mdName(x[2],x[1]):x[1]}</b> <span class="ev">${evx(c,L)}</span> <span class="tm">${x[0]}</span></li>`;}).join('')}</ul></details>`; }
+function mdWR(id='md-wr',K='WR',k1='md_wr1',kn='md_wrs'){ const el=document.getElementById(id); if(!el||!LV.rec) return;
+  const w=Object.entries(LV.rec).filter(([c,r])=>r[K]&&r[K][3]>='2026-12-01').map(([c,r])=>{const x=r[K]; return {c,d:x[3],tm:x[0],nat:x[2],nm:/^R/.test(c)?mdName(x[2],x[1]):x[1]};});
+  mdRecBox(el,w,k1,kn); }
 // Arab-record counter: Arab records (25 m) set during the Beijing meet, from the RECORDS table
 function mdAR(){ const el=document.getElementById('md-ar'); if(!el) return; const L=AR();
-  const w=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').sort((a,b)=>a[7]<b[7]?-1:1);
-  if(!w.length){ el.innerHTML=''; return; }
-  const op=el.querySelector('details')?.open;
-  el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?'md_ars':'md_ar1')}</span><i class="chev">▼</i></summary><ul>${w.map(r=>`<li>${FLAG(r[6])} <b>${L?r[5]:r[4]}</b> <span class="ev">${evx(r[1]+r[2],L)}</span> <span class="tm">${r[3]}</span></li>`).join('')}</ul></details>`; }
+  const w=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').map(r=>({c:r[1]+r[2],d:r[7],tm:r[3],nat:r[6],nm:L?r[5]:r[4]}));
+  mdRecBox(el,w,'md_ar1','md_ars'); }
+// Record drop-down, grouped by competition day (header + count), each record tagged séries / demi / finale.
+// Phase = the only session of that event on that day (SCHED); when heats and the evening race fall on the same day,
+// it is read from the event's results (the heat whose results hold that time and nation), cached in MDPH.
+const MDPH={}, MDPHQ={};
+function mdPhase(c,d,tm,nat){ const i=+d.slice(8,10)-1, S=SCHED[i]; if(!S) return '';
+  const k=c+'|'+tm+'|'+nat; if(MDPH[k]) return MDPH[k];
+  const am=S[1].some(x=>x.split('*')[0]===c), tf=S[1].concat(S[3].map(x=>x[0])).some(x=>x===c+'*T'), pm=S[3].filter(([x])=>x.split('*')[0]===c).map(x=>x[1]);
+  if(tf) return 'F'; if(am&&!pm.length) return 'H'; if(!am&&pm.length===1) return pm[0];
+  if(!MDPHQ[c]){ MDPHQ[c]=1; lvJSON('/event/'+c).then(e=>{ let hit=0;
+    (e.h||[]).filter(h=>/^(Heats|Semifinals|Finals)$/.test(h.p)).forEach(h=>(h.r||[]).forEach(r=>{ const kk=c+'|'+String(r[5]||'').replace(/^0(?=\d:)/,'')+'|'+r[4];
+      MDPH[kk]={Heats:'H',Semifinals:'S',Finals:'F'}[h.p]; hit=1; }));
+    if(hit) mdRecPaint(); }).catch(()=>{}); }
+  return ''; }
+function mdRecPaint(){ mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); }
+function mdDayLbl(d,L){ const i=+d.slice(8,10), wd=new Date(d+'T12:00:00Z').getUTCDay();
+  return L? `اليوم ${i} · ${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][wd]} ${i} ديسمبر`
+    : `${t('dp_day')} ${i} · ${['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][wd]} ${i===1?'1er':i} déc.`; }
+function mdRecBox(el,w,k1,kn){ const L=AR(); if(!w.length){ el.innerHTML=''; return; }
+  const po={H:0,S:1,F:2,'':3}; w.forEach(x=>x.p=mdPhase(x.c,x.d,x.tm,x.nat));
+  w.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:po[a.p]-po[b.p]);
+  const days=[...new Set(w.map(x=>x.d))], op=el.querySelector('details')?.open;
+  el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?kn:k1)}</span><i class="chev">▼</i></summary><ul>${days.map(d=>{ const g=w.filter(x=>x.d===d);
+    return `<li class="dh"><span>${mdDayLbl(d,L)}</span><b>${g.length}</b></li>`+g.map(x=>`<li class="rr">${x.p?`<span class="ph ph-${x.p}">${t('ph_'+x.p)}</span>`:'<span class="ph"></span>'}<span class="who">${FLAG(x.nat)} <b>${x.nm}</b> <span class="ev">${evx(x.c,L)}</span></span><span class="tm">${x.tm}</span></li>`).join(''); }).join('')}</ul></details>`; }
 // Medal map: world map, countries shaded by total medals, Arab countries in yellow, bubble = total
 const MM={w:null,sel:null};
 const MM_COL=['#B7CDE0','#6FA0CC','#2F72B0','#00569C','#003254'];
