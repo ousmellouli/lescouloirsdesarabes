@@ -582,6 +582,22 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .rank-hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch}.rank-hd .standfirst,.rank-hd .rank-why{max-width:none}.rank-hd .rank-why{margin:0;display:flex;align-items:center}@media (max-width:900px){.rank-hd{grid-template-columns:1fr;gap:14px}}
 .rh-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}.rh-cols .rh-rows{max-width:none}@media (max-width:900px){.rh-cols{grid-template-columns:1fr}}
 .rh-blk+.rh-blk{margin-top:34px;padding-top:18px;border-top:1px solid var(--hair)}.rh-sub{display:block;font:italic 600 1.15rem var(--f-serif);margin-top:10px}
+/* masthead on one line: wordmark | Beijing logo (centred) | live box (far end) */
+.mast .wrap{flex-wrap:nowrap;align-items:center}
+.mast .spacer{display:none}
+.mast .brand{flex:0 1 auto}
+.mast .logo{font-size:clamp(1.5rem,calc(4.6vw - 12px),3.6rem)}
+.logo-mark{height:clamp(44px,6vw,96px)}
+.mast .spec-col,.mast .special{order:0}
+.mast .spec-col{margin-inline:auto;align-self:center;flex-direction:column;gap:8px;flex:none}
+.mast .spec-col .special{align-self:stretch;flex-basis:auto}
+.mast .flash{flex:none;align-self:center}
+@media (max-width:1240px){.mast-wc{height:62px;padding:5px 8px}.mast .special{font-size:.9rem;padding:3px 8px}.mast .flash{min-width:0;padding:8px 13px}.mast .flash b{font-size:1.9rem}}
+@media (max-width:900px){.mast .wrap{flex-wrap:wrap;row-gap:14px;column-gap:14px}.mast .brand{flex:1 1 100%}.mast .logo{font-size:6vw}
+ .mast .spec-col{margin-inline:0 auto;flex-direction:row;gap:10px}.mast .spec-col .special{align-self:center;white-space:normal;max-width:9.5em;text-align:center;line-height:1.2}}
+@media (max-width:600px){.mast-wc{height:46px;padding:4px 6px}.mast .spec-col .special{font-size:.76rem;padding:3px 6px;max-width:7.4em}.mast .spec-col{gap:8px}
+ .mast .flash{padding:6px 10px}.mast .flash b{font-size:1.45rem}.mast .flash .cd-cap{font-size:.62rem;margin-bottom:2px}.mast .flash span{font-size:.7rem}}
+@media (max-width:380px){.mast .wrap{column-gap:8px}.mast .spec-col{gap:6px}.mast-wc{height:42px}.mast .flash{padding:5px 8px}.mast .flash b{font-size:1.25rem}.mast .flash .cd-cap{font-size:.58rem}}
 </style>
 
 <header>
