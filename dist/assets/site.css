@@ -241,11 +241,10 @@ html:not([dir="rtl"]) nav.sections{gap:0}html:not([dir="rtl"]) nav.sections a{pa
   .tbl.cards table.data td::before{position:absolute;inset-inline-start:8px;top:7px;width:38%;line-height:1.2}
   .tbl.cards table.data td .nat{display:inline-block;width:auto}
 }
-/* phone masthead: brand on one row, countdown + special issue side by side */
+/* phone masthead: wordmark on the first row, Beijing logo + live box side by side below it */
 @media (max-width:600px){
   .mast .wrap{gap:10px;padding-block:12px}
   .mast .spacer{display:none}
-  .mast .flash{min-width:0;flex:none;flex-direction:row;align-items:baseline;gap:8px;padding:6px 12px;order:6}
-  .mast .flash b{font-size:1.7rem}
-  .mast .special{order:7;flex:1 1 0;flex-basis:0;align-self:center;font-size:.95rem}
+  .mast .flash{min-width:0;flex:none;flex-direction:column;align-items:flex-start;padding:6px 10px;order:6}
+  .mast .flash b{font-size:1.45rem}
 }
