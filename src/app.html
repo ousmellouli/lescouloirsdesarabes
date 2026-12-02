@@ -358,15 +358,21 @@ td.dd{white-space:nowrap}
 .depeche .dp-share{margin:10px 0 0}.depeche .dp-share a{display:inline-block;background:#1877F2;color:#fff;font:800 .85rem var(--f-head);padding:7px 14px;text-decoration:none}
 .depeche .dp-tab{margin:14px 0 4px;border-top:1px solid #D9DEE2;padding-top:12px}
 .depeche .dp-tab h4{font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--down);margin:0 0 8px}
+.depeche .dp-tws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px;align-items:start}
 .depeche .dp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.depeche .dp-tab table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+.depeche .dp-fe{display:block;font-size:.72rem;color:var(--muted)}
+.depeche .dp-tab td.dp-st{white-space:normal}.depeche .dp-tab .dp-nm>span{line-height:1.2}
+.depeche .dp-tab td,.depeche .dp-tab th{padding-left:5px;padding-right:5px}.depeche .dp-tab th{letter-spacing:.01em}
+@media (max-width:1000px){.depeche .dp-tws{grid-template-columns:1fr}}
+.depeche .dp-tab table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
 .depeche .dp-tab th{font:700 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.03em;text-align:left;background:var(--down);color:#fff;padding:7px 8px}
-.depeche .dp-tab td{padding:6px 8px;border-bottom:1px solid #E3E7EA}
+.depeche .dp-tab td{padding:5px 6px;border-bottom:1px solid #E3E7EA}
 .depeche .dp-tab .n{text-align:right;font-variant-numeric:tabular-nums}.depeche .dp-tab .c{text-align:center}
 .depeche .dp-nm{display:inline-flex;align-items:center;gap:7px}.depeche .dp-nm img,.depeche .dp-nm svg{width:20px;height:auto;flex:none}.depeche .dp-nm small{color:var(--muted);font-weight:700}
 .depeche .dp-ok{color:#1E8E3E;font-weight:900;font-size:1.05rem}.depeche .dp-no{color:#E30613;font-weight:900;font-size:1.05rem}.depeche .dp-na{color:var(--muted)}
 .depeche .dp-fo td{color:var(--muted);font-style:italic}
 .depeche .dp-tab .dp-m,.depeche .dp-tab .dp-s{display:none}
+.depeche .dp-tab tr.dp-ev small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)}
 .depeche .dp-tab tr.dp-ev td{background:#fff;font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--down);padding:9px 8px 5px;border-bottom:2px solid var(--down)}
 .depeche .dp-tab tbody tr.dp-ev{background:none}
 .depeche .dp-tab .dp-st{position:sticky;left:0;z-index:1;background:var(--panel)}
@@ -1866,9 +1872,11 @@ function renderFinals(){ setTimeout(sizeFinPh,0);
 function renderSources(){document.getElementById('srclist').innerHTML=SOURCES.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');}
 // recap table under a dépêche: rows [épreuve, nom, NAT, rang, temps, ancien RP, RP battu 1/0/null, record arabe, écart, qualifié 1/0/null]
 function dpTab(T){const mk=v=>v===1?'<span class="dp-ok" title="oui">✓</span>':v===0?'<span class="dp-no" title="non">✗</span>':v==='?'?'<span class="dp-na">?</span>':'<span class="dp-na">–</span>';
-  let ev='';const rows=T.rows.map(r=>{const fo=r[3]==='forfait',k=fo?'Forfaits':r[0];const g=k!==ev?`<tr class="dp-ev"><td colspan="8">${fo?'Forfaits · engagés mais absents de la liste de départ':r[0]}</td></tr>`:'';ev=k;
-    return g+`<tr${r[3]==='forfait'?' class="dp-fo"':''}><td class="dp-st"><span class="dp-nm">${FLAG(r[2])}<span>${r[1]} <small>${r[2]}</small>${r[3]==='forfait'?`<small class="dp-m">${r[0]}</small>`:''}</span></span></td><td class="n">${r[3]==='forfait'?`<span class="dp-l">${r[0]}</span><span class="dp-s">forf.</span>`:r[3]}</td><td class="n"><b>${r[4]}</b><small class="dp-m">RP ${r[5]}</small></td><td class="n dp-d">${r[5]}</td><td class="c">${mk(r[6])}</td><td class="n">${r[7]}<small class="dp-m">${r[8]}</small></td><td class="n dp-d">${r[8]}</td><td class="c">${mk(r[9])}</td></tr>`;}).join('');
-  return `<div class="dp-tab"><h4>${T.h}</h4><div class="dp-tw"><table><thead><tr><th class="dp-st">Nageur</th><th class="n"><span class="dp-l">Rang</span><span class="dp-s">Rg</span></th><th class="n">Temps<small class="dp-m">ancien RP</small></th><th class="n dp-d">Ancien RP</th><th class="c">RP</th><th class="n"><span class="dp-l">Record arabe</span><span class="dp-s">Rec.<br>arabe</span><small class="dp-m">écart</small></th><th class="n dp-d">Écart</th><th class="c"><span class="dp-l">Demi / finale</span><span class="dp-s">Q</span></th></tr></thead><tbody>${rows}</tbody></table></div>${T.note?`<p class="dp-tn">${T.note}</p>`:''}</div>`;}
+  const head=`<thead><tr><th class="dp-st">Nageur</th><th class="n"><span class="dp-l">Rang</span><span class="dp-s">Rg</span></th><th class="n">Temps<small class="dp-m">ancien RP</small></th><th class="n dp-d">Ancien RP</th><th class="c">RP</th><th class="n"><span class="dp-l">Rec. arabe</span><span class="dp-s">Rec.<br>arabe</span><small class="dp-m">écart</small></th><th class="n dp-d">Écart</th></tr></thead>`;
+  const tb=rows=>{let ev='';return `<table>${head}<tbody>${rows.map(r=>{const fo=r[3]==='forfait',k=fo?'Forfaits':r[0];const g=k!==ev?`<tr class="dp-ev"><td colspan="7">${fo?'Forfaits <small>(absents de la liste de départ)</small>':r[0]}</td></tr>`:'';ev=k;
+    return g+`<tr${fo?' class="dp-fo"':''}><td class="dp-st"><span class="dp-nm">${FLAG(r[2])}<span>${r[1]} <small>${r[2]}</small>${fo?`<small class="dp-fe">${r[0]}</small>`:''}</span></span></td><td class="n">${fo?'forf.':r[3]}</td><td class="n"><b>${r[4]}</b><small class="dp-m">RP ${r[5]}</small></td><td class="n dp-d">${r[5]}</td><td class="c">${mk(r[6])}</td><td class="n">${r[7]}<small class="dp-m">${r[8]}</small></td><td class="n dp-d">${r[8]}</td></tr>`;}).join('')}</tbody></table>`;};
+  const sp=T.split||T.rows.length;
+  return `<div class="dp-tab"><h4>${T.h}</h4><div class="dp-tws"><div class="dp-tw">${tb(T.rows.slice(0,sp))}</div>${sp<T.rows.length?`<div class="dp-tw">${tb(T.rows.slice(sp))}</div>`:''}</div>${T.note?`<p class="dp-tn">${T.note}</p>`:''}</div>`;}
 function renderCote(){
   const med=RESULTS.filter(r=>['G','S','B'].includes(r[8])).length, fin=RESULTS.filter(r=>r[5]==='F'&&r[6]<=8).length, rec=RESULTS.filter(r=>['NR','AR'].includes(r[8])).length;
   const arec=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').length;
