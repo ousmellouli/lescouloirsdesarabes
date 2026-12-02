@@ -208,6 +208,12 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #md-map .ld.ar{fill:#FFF1A6;stroke:#E0B800;stroke-width:.7}
 #md-map .ld.m{cursor:pointer;stroke:#fff;stroke-width:.5}#md-map .ld.m:hover,#md-map .ld.m.on{stroke:var(--ink);stroke-width:1.2}
 #md-map .bb{cursor:pointer}#md-map .bb circle{fill:var(--yellow);stroke:var(--navy);stroke-width:1.2}#md-map .bb text{font:800 9px var(--f-head);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#md-map .eu-box{fill:none;stroke:var(--navy);stroke-width:.8;stroke-dasharray:3 2}#md-map .eu-ln{fill:none;stroke:var(--navy);stroke-width:.6;stroke-dasharray:3 2}
+#md-map .eu-bg{fill:#F3F6F9}#md-map .eu-bd{fill:none;stroke:var(--navy);stroke-width:1.2}#md-map .eu .frm{display:none}
+#md-map .eu .ld{stroke-width:.25}#md-map .eu .ld.ar{stroke-width:.45}#md-map .eu .ld.m{stroke-width:.3}#md-map .eu .ld.m:hover,#md-map .eu .ld.m.on{stroke-width:.7}#md-map .eu .bb circle{stroke-width:.7}
+#md-map text.eu-t{font:800 11px var(--f-body);fill:var(--navy);letter-spacing:.05em;text-transform:uppercase}
+#md-map .eu-ph{margin-top:8px;border:1.5px solid var(--navy)}#md-map .eu-ph .eu-t{display:block;padding:5px 8px 0;font:800 .7rem var(--f-body);color:var(--navy);text-transform:uppercase;letter-spacing:.05em;background:#F3F6F9}
+#md-map .eu-ph .eu .bb circle{stroke-width:.4}#md-map .eu-ph .eu .ld{stroke-width:.15}#md-map .eu-ph .eu .ld.m{stroke-width:.2}#md-map .eu-ph .eu .ld.ar{stroke-width:.3}
 #md-map .tip{position:absolute;z-index:15;pointer-events:none;background:#fff;border:2px solid var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.15);padding:8px 10px;font-size:.84rem;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
 #md-map .tip b{display:block;margin-bottom:4px}#md-map .tip .disc{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:50%;font-size:.68rem;margin:0}#md-map .G{background:#F2C200;color:#3b2f00}#md-map .S{background:#C9CED6;color:#222}#md-map .B{background:#C98A4B;color:#fff}#md-map .tip span{display:inline-flex;align-items:center;gap:4px;margin-inline-end:10px;font-weight:800}
 
@@ -1436,9 +1442,9 @@ Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir",
  lv_rk:"Rg", lv_hp:"Place dans la série", lv_rknote:"Rg : place dans la série.", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
  lv_src:"Source : World Aquatics, en direct.", lv_recs:"Les records · bassin de 25 m", lv_rpend:"* en attente d'homologation", lv_rnew:"Pékin 2026", lv_rWR:"Monde", lv_rAF:"Afrique", lv_rAM:"Amériques", lv_rAS:"Asie", lv_rER:"Europe", lv_rOC:"Océanie", lv_rAR:"Arabe", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
 Object.assign(T.fr,{md_title:"Le tableau des médailles", md_note:"Toutes les nations médaillées à Pékin, classées par l'or, puis l'argent, puis le bronze. Cliquez sur un pays pour voir ses médaillés. En jaune, les pays arabes. Source : World Aquatics, mis à jour en direct.",
- md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_map:"La carte des médailles", md_map_lg:"Médailles", md_map_ar:"Pays arabes", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
+ md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_map:"La carte des médailles", md_map_lg:"Médailles", md_map_ar:"Pays arabes", md_map_eu:"Europe", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
 Object.assign(T.ar,{md_title:"جدول الميداليات", md_note:"جميع الدول الفائزة بالميداليات في بكين، مرتبة حسب الذهب ثم الفضة ثم البرونز. انقر على الدولة لرؤية أبطالها. باللون الأصفر الدول العربية. المصدر: الاتحاد الدولي للألعاب المائية، تحديث مباشر.",
- md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_map:"خريطة الميداليات", md_map_lg:"الميداليات", md_map_ar:"الدول العربية", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
+ md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_map:"خريطة الميداليات", md_map_lg:"الميداليات", md_map_ar:"الدول العربية", md_map_eu:"أوروبا", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
 Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
  lv_rk:"المركز", lv_hp:"المركز في المجموعة", lv_rknote:"المركز: الترتيب داخل المجموعة.", lv_ln:"الحارة", lv_tm:"الزمن", lv_sl:"قائمة الانطلاق · الحارات", lv_ours:"سبّاحونا", lv_off:"نتائج رسمية", lv_on:"مباشر · آخر تحديث {t} (بتوقيت تونس)", lv_wait:"ستظهر النتائج هنا فور انطلاق السباق.",
  lv_src:"المصدر: الاتحاد الدولي للألعاب المائية، مباشرة.", lv_recs:"الأرقام القياسية · مسبح 25 م", lv_rpend:"* في انتظار المصادقة", lv_rnew:"بكين 2026", lv_rWR:"العالم", lv_rAF:"أفريقيا", lv_rAM:"الأمريكتان", lv_rAS:"آسيا", lv_rER:"أوروبا", lv_rOC:"أوقيانوسيا", lv_rAR:"العرب", lv_q:"متأهل", lv_r:"احتياط", lv_load:"جارٍ تحميل النتائج…"});
@@ -1548,6 +1554,7 @@ function mdAR(){ const el=document.getElementById('md-ar'); if(!el) return; cons
 // Medal map: world map, countries shaded by total medals, Arab countries in yellow, bubble = total
 const MM={w:null,sel:null};
 const MM_COL=['#B7CDE0','#6FA0CC','#2F72B0','#00569C','#003254'];
+const MM_EU={x:466,y:78,w:134,h:108}, MM_EZ=2.05, MM_EI={x:4,y:292};
 const mmBin=n=>n>=10?4:n>=6?3:n>=3?2:n>=2?1:0;
 function mdMap(){ const box=document.getElementById('md-map'); if(!box||!MD.c||!MD.c.length) return;
   if(!MM.w){ if(MM.w===null){ MM.w=0; const R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
@@ -1556,19 +1563,34 @@ function mdMap(){ const box=document.getElementById('md-map'); if(!box||!MD.c||!
   MD.c.forEach(r=>{ const i=IOC2ISO[r[0]]; if(i&&W.p[i]) by[i]=r; });
   const paths=Object.entries(W.p).map(([i,d])=>{ const r=by[i]; const cls=r?'ld m':arIso.has(i)?'ld ar':'ld';
     return `<path class="${cls}" d="${d}"${r?` data-i="${i}" style="fill:${MM_COL[mmBin(r[6])]}${arIso.has(i)?';stroke:#E0B800;stroke-width:1.4':''}"`:''}></path>`; }).join('');
-  const kk=Math.max(.3,Math.min(1,(box.parentElement.clientWidth||W.w)/W.w)); const bub=Object.entries(by).sort((a,b)=>a[1][6]-b[1][6]).map(([i,r])=>{ const c=W.c[i]; if(!c) return ''; const rr=Math.max(6+Math.min(r[6],20)*.45,7.5/kk);
-    return `<g class="bb" data-i="${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${rr.toFixed(1)}"></circle><text x="${c[0]}" y="${c[1]}" style="font-size:${(rr*1.35).toFixed(1)}px">${r[6]}</text></g>`; }).join('');
+  const bw=box.parentElement.clientWidth||W.w, kk=Math.max(.3,Math.min(1,bw/W.w)), ph=bw<640;
+  // Europe is too crammed at world scale: its badges move to a zoomed inset (desktop: South Pacific corner; phone: own panel under the map)
+  const E=MM_EU, inE=i=>{ const c=W.c[i]; return c&&c[0]>=E.x&&c[0]<=E.x+E.w&&c[1]>=E.y&&c[1]<=E.y+E.h; };
+  const bubs=(z,f)=>Object.entries(by).filter(([i])=>f(i)).sort((a,b)=>a[1][6]-b[1][6]).map(([i,r])=>{ const c=W.c[i]; if(!c) return ''; const rr=Math.max(6+Math.min(r[6],20)*.45,7.5/kk)/z;
+    return `<g class="bb" data-i="${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${rr.toFixed(2)}"></circle><text x="${c[0]}" y="${c[1]}" style="font-size:${(rr*1.35).toFixed(2)}px">${r[6]}</text></g>`; }).join('');
+  const bub=bubs(1,i=>!inE(i)), eBub=bubs(ph?bw/E.w/kk:MM_EZ,inE);
+  const euIn=`<rect class="frm" x="${E.x}" y="${E.y}" width="${E.w}" height="${E.h}"></rect>${paths}${eBub}`;
+  const ins=ph?'':(()=>{ const X=MM_EI.x, Y=MM_EI.y, w=E.w*MM_EZ, h=E.h*MM_EZ;
+    return `<path class="eu-ln" d="M${E.x},${E.y+E.h}L${X+w},${Y}"></path><g class="eu"><rect class="eu-bg" x="${X}" y="${Y}" width="${w}" height="${h}"></rect><svg x="${X}" y="${Y}" width="${w}" height="${h}" viewBox="${E.x} ${E.y} ${E.w} ${E.h}">${euIn}</svg><rect class="eu-bd" x="${X}" y="${Y}" width="${w}" height="${h}"></rect><text class="eu-t" x="${X+6}" y="${Y+14}">${t('md_map_eu')}</text></g>`; })();
+  const box0=`<rect class="eu-box" x="${E.x}" y="${E.y}" width="${E.w}" height="${E.h}"></rect>`;
   const lg=`<span class="mm-lg">${t('md_map_lg')} ${['1','2','3–5','6–9','10+'].map((x,k)=>`<i style="background:${MM_COL[k]}" title="${x}"></i>`).join('')} <small>1 → 10+</small></span>`;
-  box.innerHTML=`<div class="mm-hd"><span>${t('md_map')}</span>${lg}</div><svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="${t('md_map')}">${paths}${bub}</svg><div class="tip" hidden></div>`;
+  box.innerHTML=`<div class="mm-hd"><span>${t('md_map')}</span>${lg}</div><svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="${t('md_map')}">${paths}${box0}${bub}${ins}</svg>`+
+    (ph&&eBub?`<div class="eu-ph"><span class="eu-t">${t('md_map_eu')}</span><svg viewBox="${E.x} ${E.y} ${E.w} ${E.h}" role="img" aria-label="${t('md_map_eu')}"><g class="eu">${euIn}</g></svg></div>`:'')+`<div class="tip" hidden></div>`;
   const svg=box.querySelector('svg'), tip=box.querySelector('.tip');
-  const show=(i,ev)=>{ const r=by[i]; if(!r){ tip.hidden=true; return; } const c=W.c[i], b=svg.getBoundingClientRect(), k=b.width/W.w, bx=box.getBoundingClientRect();
+  const show=(i,el)=>{ const r=by[i]; if(!r){ tip.hidden=true; return; } const bx=box.getBoundingClientRect();
+    // anchor on the badge the person is pointing at (inset or main map)
+    const z=el&&el.closest('.eu')?'.eu ':'', bb=box.querySelector(`${z}.bb[data-i="${i}"] circle`)||box.querySelector(`.bb[data-i="${i}"] circle`); let x,y;
+    if(bb){ const q=bb.getBoundingClientRect(); x=q.left+q.width/2-bx.left; y=q.top+q.height/2-bx.top; } else { const c=W.c[i], b=svg.getBoundingClientRect(), k=b.width/W.w; x=b.left-bx.left+c[0]*k; y=b.top-bx.top+c[1]*k; }
     tip.innerHTML=`<b>${FLAG(r[0])} ${mdName(r[0],r[1])}</b><span><span class="disc G">G</span>${r[3]}</span><span><span class="disc S">S</span>${r[4]}</span><span><span class="disc B">B</span>${r[5]}</span><span>${t('md_T')} ${r[6]}</span>`;
-    tip.hidden=false; let x=b.left-bx.left+c[0]*k, y=b.top-bx.top+c[1]*k; const tw=tip.offsetWidth/2+4; x=Math.max(tw,Math.min(bx.width-tw,x)); tip.style.left=x+'px'; tip.style.top=Math.max(tip.offsetHeight+14,y)+'px';
-    box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); box.querySelector(`.ld[data-i="${i}"]`)?.classList.add('on'); };
-  box.querySelectorAll('[data-i]').forEach(e=>{ e.addEventListener('mouseenter',()=>show(e.dataset.i)); e.addEventListener('click',ev=>{ ev.stopPropagation(); MM.sel=e.dataset.i; show(e.dataset.i); }); });
-  svg.addEventListener('mouseleave',()=>{ if(MM.sel) show(MM.sel); else tip.hidden=true; });
-  svg.addEventListener('click',()=>{ MM.sel=null; tip.hidden=true; box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); });
-  if(MM.sel&&by[MM.sel]) show(MM.sel); }
+    tip.hidden=false; const tw=tip.offsetWidth/2+4; x=Math.max(tw,Math.min(bx.width-tw,x)); tip.style.left=x+'px'; tip.style.top=Math.max(tip.offsetHeight+14,y)+'px';
+    box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); box.querySelectorAll(`.ld[data-i="${i}"]`).forEach(e=>e.classList.add('on')); };
+  box.querySelectorAll('[data-i]').forEach(e=>{ e.addEventListener('mouseenter',()=>show(e.dataset.i,e)); e.addEventListener('click',ev=>{ ev.stopPropagation(); MM.sel=e.dataset.i; MM.el=e; show(e.dataset.i,e); }); });
+  box.querySelectorAll('svg').forEach(v=>{ if(v.ownerSVGElement) return;
+    v.addEventListener('mouseleave',()=>{ if(MM.sel) show(MM.sel,MM.el); else tip.hidden=true; });
+    v.addEventListener('click',()=>{ MM.sel=null; tip.hidden=true; box.querySelectorAll('.ld.on').forEach(e=>e.classList.remove('on')); }); });
+  if(MM.ph!==undefined&&MM.ph!==ph) MM.el=null; MM.ph=ph;
+  if(!MM.rz){ MM.rz=1; let w0=bw; addEventListener('resize',()=>{ const w=box.parentElement.clientWidth; if((w<640)!==(w0<640)||Math.abs(w-w0)>120){ w0=w; mdMap(); } }); }
+  if(MM.sel&&by[MM.sel]) show(MM.sel,MM.el&&box.contains(MM.el)?MM.el:null); }
 function mdRender(){ mdDay(); mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); const box=document.getElementById('md-live'); if(!box) return; const L=AR();
   if(!MD.c){ box.innerHTML=`<p class="note">${t('lv_load')}</p>`; return; }
   if(!MD.c.length){ box.innerHTML=`<p class="md-empty">${t('md_none')}</p>`; return; }
