@@ -108,6 +108,7 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .vt{width:100%;border-collapse:collapse;font-size:.86rem}
 .vt th{font:800 .76rem var(--f-head);text-align:start;padding:6px 8px;border-bottom:2px solid var(--rule);color:var(--ink)}
 .vt td{padding:6px 8px;border-bottom:1px solid var(--hair)}
+.doc-dl{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border:2px solid var(--navy);color:var(--navy);text-decoration:none;background:var(--paper);max-width:100%}.doc-dl:hover,.doc-dl:focus-visible{background:#FFF6A8;outline:none}.doc-dl .ic{flex:none;display:grid;place-items:center;width:40px;height:48px;background:#D7263D;color:#fff;font:800 .72rem var(--f-body);letter-spacing:.04em}.doc-dl b{display:block;font:800 .95rem var(--f-head)}.doc-dl small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .vt .t10b{all:unset;cursor:pointer;display:block;color:var(--navy)}.vt .t10e{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px}
 .vt .t10b small{display:block;margin-top:4px;font:800 .66rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--blue);white-space:nowrap}
 .vt .t10b:hover,.vt .t10b:focus-visible{background:#FFF6A8;outline:none}
@@ -785,6 +786,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="kicker" data-i="eng_eyebrow"></div>
   <h2 class="big" data-i="eng_title"></h2>
   <p class="standfirst" data-i="eng_intro"></p>
+  <a class="doc-dl" href="docs/pekin-2026-liste-engages-omega.pdf" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">PDF</span><span><b data-i="eng_doc"></b><small data-i="eng_doc_s"></small></span></a>
   </div><figure class="fin-ph fin-ph-duo"><img src="photos/pekin-water-cube-750.webp" srcset="photos/pekin-water-cube-480.webp 480w, photos/pekin-water-cube-750.webp 750w" sizes="(max-width:900px) 100vw, 640px" width="750" height="399" loading="lazy" decoding="async" alt="Le Water Cube de Pékin" style="object-position:50% 50%"></figure></div>
   <div class="toolbar">
     <span></span>
@@ -1575,6 +1577,8 @@ function openTop10(code){
   dlg.querySelector('.x').onclick=()=>dlg.close();
   if(!dlg.open) dlg.showModal(); dlg.scrollTop=0;
 }
+Object.assign(T.fr,{eng_doc:"Liste officielle des engagés avec leurs temps", eng_doc_s:"PDF Omega · World Aquatics · état au 27 novembre 2026 · 3,6 Mo"});
+Object.assign(T.ar,{eng_doc:"القائمة الرسمية للمسجلين مع أزمنتهم", eng_doc_s:"PDF أوميغا · الاتحاد الدولي · بتاريخ 27 نوفمبر 2026 · 3.6 ميغابايت"});
 Object.assign(T.fr,{t10_sub:"Top 10 mondial 2026 · bassin de 25 m · avant Pékin", t10_tm:"Temps", t10_wh:"Date et lieu", t10_btn:"Top 10 mondial", t10_note:"Source : classements mondiaux World Aquatics, saison 2026, bassin de 25 m, meilleur temps de chaque nageur jusqu'au 30 novembre 2026 (les temps de Pékin ne sont pas comptés). En jaune, les nageurs arabes."});
 Object.assign(T.ar,{t10_sub:"أفضل 10 في العالم 2026 · حوض 25 م · قبل بكين", t10_tm:"الزمن", t10_wh:"التاريخ والمكان", t10_btn:"أفضل 10 عالمياً", t10_note:"المصدر: الترتيب العالمي للاتحاد الدولي، موسم 2026، حوض 25 م، أفضل زمن لكل سبّاح حتى 30 نوفمبر 2026 (دون أزمنة بكين). باللون الأصفر السبّاحون العرب."});
 // ---- Live results (World Aquatics via Worker tlna-live, which adds CORS + a short cache) ----
