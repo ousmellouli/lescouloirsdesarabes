@@ -147,6 +147,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   const site = `<link rel="stylesheet" href="${R}assets/site.css?v=${v}">\n<script>window.CA_SITE=${JSON.stringify(siteCfg)}</script>\n`;
   let full = body.replace(/<\/script>\s*$/, '</script>') + `\n<script src="${R}assets/site.js?v=${v}" defer></script>`;
   full = full.replace(/ src="photos\//g, ` src="${R}photos/`);
+  full = full.replace(/ href="docs\//g, ` href="${R}docs/`); // documents (PDF) live at the site root
   full = full.replace(/ srcset="([^"]*)"/g, (m, v) => ` srcset="${v.replace(/(^|, )photos\//g, `$1${R}photos/`)}"`); // static photos baked into the page resolve from the site root
   if (!MULTI) { write(LANGS[lg].path + 'index.html', page(lg, full, site)); continue; }
   // section links point to their own page

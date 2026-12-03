@@ -108,6 +108,15 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .vt{width:100%;border-collapse:collapse;font-size:.86rem}
 .vt th{font:800 .76rem var(--f-head);text-align:start;padding:6px 8px;border-bottom:2px solid var(--rule);color:var(--ink)}
 .vt td{padding:6px 8px;border-bottom:1px solid var(--hair)}
+.doc-dl{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border:2px solid var(--navy);color:var(--navy);text-decoration:none;background:var(--paper);max-width:100%}.doc-dl:hover,.doc-dl:focus-visible{background:#FFF6A8;outline:none}.doc-dl .ic{flex:none;display:grid;place-items:center;width:40px;height:48px;background:#D7263D;color:#fff;font:800 .72rem var(--f-body);letter-spacing:.04em}.doc-dl b{display:block;font:800 .95rem var(--f-head)}.doc-dl small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.vt .t10b{all:unset;cursor:pointer;display:block;color:var(--navy)}.vt .t10e{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px}
+.vt .t10b small{display:block;margin-top:4px;font:800 .66rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--blue);white-space:nowrap}
+.vt .t10b:hover,.vt .t10b:focus-visible{background:#FFF6A8;outline:none}
+#ev-dlg table.t10 td{vertical-align:middle}
+#ev-dlg .t10t{text-align:end;font:800 1rem var(--f-head);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+#ev-dlg .t10m{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+#ev-dlg .t10w{white-space:nowrap}#ev-dlg .t10w small{display:block;color:var(--muted);font-size:.74rem}
+@media (max-width:560px){#ev-dlg .t10m{display:none}#ev-dlg table.t10{font-size:.82rem}#ev-dlg table.t10 td,#ev-dlg table.t10 th{padding:6px 4px}}
 .vt .vt-wh{display:block;font:500 .72rem var(--f-body,inherit);color:var(--muted);white-space:nowrap;margin-top:2px;letter-spacing:0}
 .chg,.tm,td.t{direction:ltr;unicode-bidi:isolate}
 .chg{display:inline-block;min-width:64px;text-align:center;color:#fff;font-weight:700;font-size:.8rem;padding:2px 6px;font-variant-numeric:tabular-nums}
@@ -777,6 +786,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="kicker" data-i="eng_eyebrow"></div>
   <h2 class="big" data-i="eng_title"></h2>
   <p class="standfirst" data-i="eng_intro"></p>
+  <a class="doc-dl" href="https://www.swimmingworldmagazine.com/results/pdf/world-short-course-championships-psych-sheets-international-elite-2026-12-01.pdf" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">PDF</span><span><b data-i="eng_doc"></b><small data-i="eng_doc_s"></small></span></a>
   </div><figure class="fin-ph fin-ph-duo"><img src="photos/pekin-water-cube-750.webp" srcset="photos/pekin-water-cube-480.webp 480w, photos/pekin-water-cube-750.webp 750w" sizes="(max-width:900px) 100vw, 640px" width="750" height="399" loading="lazy" decoding="async" alt="Le Water Cube de Pékin" style="object-position:50% 50%"></figure></div>
   <div class="toolbar">
     <span></span>
@@ -1453,8 +1463,9 @@ function countdown(){
 function renderVT(){
   let rows=`<thead><tr><th>${t('th_sw')}</th><th>${t('th_ev')}</th><th style="text-align:center">${t('th_rk')}</th><th>${t('th_sb')}</th><th>${t('th_pb25')}</th><th style="text-align:center">${t('th_pbrk')}</th><th>${t('th_n1')}</th><th>${t('th_n8')}</th></tr></thead><tbody>`;
   RANK26.forEach(r=>{const e=ENTRIES.find(x=>x[1]===r[0]);
-    rows+=`<tr><td>${FLAG(e[0])} <b>${AR()?e[2]:e[1]}</b></td><td>${ev(r[1],AR())}</td><td style="text-align:center">${r[2]?`<span class="chg ${r[2]<=8?'up':r[2]<=16?'mid':'rk'}">${r[2]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[3]||`<span style="color:var(--muted);font-weight:400;font-size:.8rem">${t('no26')}</span>`}</td><td class="t">${r[6]||'<span style="color:var(--muted)">—</span>'}</td><td style="text-align:center">${r[7]?`<span class="chg ${r[7]<=8?'up':r[7]<=16?'mid':'rk'}">${r[7]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[4]}${rkWhere(r[1],0)}</td><td class="t">${r[5]}${rkWhere(r[1],1)}</td></tr>`;});
+    rows+=`<tr><td>${FLAG(e[0])} <b>${AR()?e[2]:e[1]}</b></td><td>${TOP10[r[1]]?`<button type="button" class="t10b" data-t10="${r[1]}"><span class="t10e">${ev(r[1],AR())}</span><small>${t('t10_btn')} ›</small></button>`:ev(r[1],AR())}</td><td style="text-align:center">${r[2]?`<span class="chg ${r[2]<=8?'up':r[2]<=16?'mid':'rk'}">${r[2]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[3]||`<span style="color:var(--muted);font-weight:400;font-size:.8rem">${t('no26')}</span>`}</td><td class="t">${r[6]||'<span style="color:var(--muted)">—</span>'}</td><td style="text-align:center">${r[7]?`<span class="chg ${r[7]<=8?'up':r[7]<=16?'mid':'rk'}">${r[7]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[4]}${rkWhere(r[1],0)}</td><td class="t">${r[5]}${rkWhere(r[1],1)}</td></tr>`;});
   document.getElementById('vt').innerHTML=rows+'</tbody>';
+  document.querySelectorAll('#vt .t10b').forEach(b=>b.onclick=()=>openTop10(b.dataset.t10));
 }
 function renderFiches(){
   document.getElementById('fiches').innerHTML=WATCH.map(w=>{const e=ENTRIES.find(x=>x[1]===w.n);
@@ -1545,6 +1556,31 @@ function openEvent(raw,ph){
   if(!dlg.open) dlg.showModal(); dlg.scrollTop=0;
   lvOpen(c,tf,ph);
 }
+// World top 10 for 2026 (25 m) before Beijing (results up to 30 Nov 2026), one time per swimmer, World Aquatics rankings (timesMode=ALL_TIMES) read 3 Dec 2026.
+// TOP10[event] = [[time, first name, LAST NAME, NAT, date, city, meet country, meet]]
+const CH="2026 China National Championships (25m)", WC="World Aquatics Swimming World Cup 2026", AUS="2026 Australian Short Course Championships (25m)", ITA="2026 Italian Swimming Championships (25m)", FRA="2026 French 25m National Championships (25m)";
+const TOP10 = {
+ M800FR:[["7:25.55","Samuel","SHORT","AUS","2026-09-29","Sydney","AUS",AUS],["7:28.61","Zhanshuo","ZHANG","CHN","2026-10-27","Pékin","CHN",CH],["7:30.76","Lucas","HENVEAUX","BEL","2026-10-17","Astana","KAZ",WC],["7:31.94","Sven","SCHWARZ","GER","2026-11-14","Wuppertal","GER","2026 German Championships (25m)"],["7:32.76","Kaito","TABUCHI","JPN","2026-10-10","Saga","JPN","2026 Japan National Swimming Championships (25m)"],["7:33.55","Luca","DE TULLIO","ITA","2026-11-13","Riccione","ITA",ITA],["7:33.79","Ahmed","JAOUADI","TUN","2026-10-15","Charlottesville","USA","2026 UVA Pro Elite SCM (25m)"],["7:34.84","Ryan","ERISMAN","USA","2026-10-28","Westmont","USA","2026 World Championships Team Trials (25m)"],["7:34.93","Kazushi","IMAFUKU","JPN","2026-03-28","Tokyo","JPN","48th JOC Junior Olympic Cup 2026 (25m)"],["7:35.30","David","AUBRY","FRA","2026-10-30","Angers","FRA",FRA]],
+ M1500FR:[["14:14.16","Kaito","TABUCHI","JPN","2026-10-10","Saga","JPN","2026 Japan National Swimming Championships (25m)"],["14:15.10","Samuel","SHORT","AUS","2026-10-02","Sydney","AUS",AUS],["14:19.11","Sacha","VELLY","FRA","2026-11-01","Angers","FRA",FRA],["14:20.66","Sven","SCHWARZ","GER","2026-11-12","Wuppertal","GER","2026 German Championships (25m)"],["14:22.62","Luca","DE TULLIO","ITA","2026-11-14","Riccione","ITA",ITA],["14:26.69","Damien","JOLY","FRA","2026-11-01","Angers","FRA",FRA],["14:26.97","Zhanshuo","ZHANG","CHN","2026-10-23","Pékin","CHN",CH],["14:28.15","Kazushi","IMAFUKU","JPN","2026-03-29","Tokyo","JPN","48th JOC Junior Olympic Cup 2026 (25m)"],["14:29.94","Ahmed","JAOUADI","TUN","2026-10-16","Charlottesville","USA","2026 UVA Pro Elite SCM (25m)"],["14:30.84","Zhongxin","ZHANG","CHN","2026-10-23","Pékin","CHN",CH]],
+ W800FR:[["8:01.66","Lani","PALLISTER","AUS","2026-10-02","Sydney","AUS",AUS],["8:08.84","Simona","QUADARELLA","ITA","2026-11-13","Riccione","ITA",ITA],["8:12.25","Bingjie","LI","CHN","2026-10-24","Pékin","CHN",CH],["8:13.18","Ching Hwee","GAN","SGP","2026-10-17","Astana","KAZ",WC],["8:14.46","Kseniia","MISHARINA","RUS","2026-11-07","Saint-Pétersbourg","RUS","2026 Russian National Swimming Championships (25m)"],["8:14.81","Noemi","CESARANO","ITA","2026-11-13","Riccione","ITA",ITA],["8:14.82","Yonghui","MA","CHN","2026-10-24","Pékin","CHN",CH],["8:15.38","Mohan","CHANG","CHN","2026-10-17","Astana","KAZ",WC],["8:15.75","Caitlin","DEANS","NZL","2026-10-17","Astana","KAZ",WC],["8:16.62","Waka","KOBORI","JPN","2026-10-17","Astana","KAZ",WC]],
+ W1500FR:[["15:15.91","Katie","LEDECKY","USA","2026-10-16","Charlottesville","USA","2026 UVA Pro Elite SCM (25m)"],["15:18.68","Lani","PALLISTER","AUS","2026-09-29","Sydney","AUS",AUS],["15:33.80","Simona","QUADARELLA","ITA","2026-11-12","Riccione","ITA",ITA],["15:34.09","Bingjie","LI","CHN","2026-10-26","Pékin","CHN",CH],["15:38.41","Ching Hwee","GAN","SGP","2026-10-15","Astana","KAZ",WC],["15:39.21","Noemi","CESARANO","ITA","2026-11-12","Riccione","ITA",ITA],["15:43.72","Kseniia","MISHARINA","RUS","2026-11-09","Saint-Pétersbourg","RUS","2026 Russian National Swimming Championships (25m)"],["15:48.31","Yonghui","MA","CHN","2026-10-26","Pékin","CHN",CH],["15:48.38","Caitlin","DEANS","NZL","2026-10-15","Astana","KAZ",WC],["15:49.20","Mohan","CHANG","CHN","2026-10-10","Tashkent","UZB",WC]],
+};
+function openTop10(code){
+  const L=AR(), list=TOP10[code]; if(!list) return;
+  let dlg=document.getElementById('ev-dlg');
+  if(!dlg){dlg=document.createElement('dialog'); dlg.id='ev-dlg'; document.body.appendChild(dlg);
+    dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close();}); dlg.addEventListener('close',()=>clearTimeout(LV.timer));}
+  const rows=list.map((x,i)=>{const a=ARAB.has(x[3]), d=x[4].split('-').reverse().join('/');
+    return `<tr class="${a?'ar':''}"><td class="n num">${i+1}</td><td><b>${x[1]} ${x[2]}</b><small class="t10m">${esc(x[7])}</small></td><td class="fc">${FLAGC(x[3])}</td><td class="t10t">${x[0]}</td><td class="t10w"><span class="num">${d}</span><small>${esc(x[5])} (${x[6]})</small></td></tr>`;}).join('');
+  dlg.innerHTML=`<div class="hd"><h3>${evx(code,L)}</h3><button class="x" aria-label="${t('ent_close')}">✕</button><p>${t('t10_sub')}</p></div><div class="bd"><table class="t10"><thead><tr><th>#</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th style="text-align:end">${t('t10_tm')}</th><th>${t('t10_wh')}</th></tr></thead><tbody>${rows}</tbody></table><p class="note" style="margin-top:10px">${t('t10_note')}</p></div>`;
+  dlg.dataset.ev='';
+  dlg.querySelector('.x').onclick=()=>dlg.close();
+  if(!dlg.open) dlg.showModal(); dlg.scrollTop=0;
+}
+Object.assign(T.fr,{eng_doc:"Liste officielle des engagés avec leurs temps", eng_doc_s:"PDF officiel Omega · World Aquatics · état au 27 novembre 2026 · 3,6 Mo (hébergé par Swimming World)"});
+Object.assign(T.ar,{eng_doc:"القائمة الرسمية للمسجلين مع أزمنتهم", eng_doc_s:"PDF أوميغا · الاتحاد الدولي · بتاريخ 27 نوفمبر 2026 · 3.6 ميغابايت (على موقع Swimming World)"});
+Object.assign(T.fr,{t10_sub:"Top 10 mondial 2026 · bassin de 25 m · avant Pékin", t10_tm:"Temps", t10_wh:"Date et lieu", t10_btn:"Top 10 mondial", t10_note:"Source : classements mondiaux World Aquatics, saison 2026, bassin de 25 m, meilleur temps de chaque nageur jusqu'au 30 novembre 2026 (les temps de Pékin ne sont pas comptés). En jaune, les nageurs arabes."});
+Object.assign(T.ar,{t10_sub:"أفضل 10 في العالم 2026 · حوض 25 م · قبل بكين", t10_tm:"الزمن", t10_wh:"التاريخ والمكان", t10_btn:"أفضل 10 عالمياً", t10_note:"المصدر: الترتيب العالمي للاتحاد الدولي، موسم 2026، حوض 25 م، أفضل زمن لكل سبّاح حتى 30 نوفمبر 2026 (دون أزمنة بكين). باللون الأصفر السبّاحون العرب."});
 // ---- Live results (World Aquatics via Worker tlna-live, which adds CORS + a short cache) ----
 const LIVE_API='https://tlna-live.ousmellouli.workers.dev';
 Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir", lv_res:"résultats", lv_F:"Finale", lv_S:"Demi-finales", lv_H:"Séries", lv_TF:"Classement", lv_E:"Engagés",
