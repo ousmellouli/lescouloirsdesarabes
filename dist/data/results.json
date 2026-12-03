@@ -363,6 +363,213 @@
     }
    },
    "imgPos": "30% 50%"
+  },
+  {
+   "d": 3,
+   "when": "Pékin, jeudi 3 décembre · séries du matin|بكين، الخميس 3 ديسمبر · تصفيات الصباح",
+   "fr": {
+    "t": "Hafnaoui 21<sup>e</sup> du 400 m, Zain Ali à une seconde du record arabe",
+    "lead": "Aucun nageur arabe n'a passé le cap des séries ce jeudi matin au Water Cube. Le Tunisien <b>Ahmed Ayoub Hafnaoui</b> a pris la 21<sup>e</sup> place du 400 m nage libre, et l'Égyptien <b>Zain Ali</b>, 17 ans, a nagé le 200 m papillon à une seconde du record arabe.",
+    "p": [
+     "PÉKIN, 3 décembre – Champion olympique du 400 m nage libre à Tokyo en 2021, Ahmed Ayoub Hafnaoui a terminé 21<sup>e</sup> des séries en 3:41.96, à 3 s 52 du dernier qualifié pour la finale, le Japonais Raito Numata (3:38.44). Son record personnel en bassin de 25 m reste 3:40.30 (2021). Derrière lui, le Saoudien Rami Rahmouni (17 ans) a pris la 25<sup>e</sup> place en 3:43.07, son record personnel (3:43.83 auparavant). Le Koweïtien Khaled Alotaibi (19 ans) a nagé en 3:55.20, vingt secondes de mieux que son ancien temps. Le Qatari Saadeddin Saadeddin (3:47.78) et l'Égyptien Moaz Hussam Mahmoud (16 ans, 3:49.64) ont signé leur premier temps de référence en 25 m.",
+     "Au 200 m papillon, <b>Zain Ali</b> a touché en 1:54.42 pour son premier temps de référence en bassin de 25 m. 23<sup>e</sup>, l'Égyptien n'est qu'à une seconde du record arabe de son compatriote Abdalla Nasr (1:53.42, Budapest 2024). Le Qatari Emile Fouzai est passé sous les deux minutes (1:59.47, record personnel), tandis que l'Algérien Fares Benzidoun a nagé en 1:57.44 (29<sup>e</sup>), au-dessus de son record (1:56.03).",
+     "Au 50 m dos, le Bahreïni Stepan Goncharov, recordman arabe du 100 m dos depuis mardi, a pris la 32<sup>e</sup> place en 23.60, à 48 centièmes de la qualification (23.12) et à 38 centièmes du record arabe de Youssef Ramadan (23.22). L'Égyptien, lui, a déclaré forfait. L'Algérien Jaouad Syoud a battu son record personnel (24.81, contre 26.02) et le Koweïtien Mohamad Zubaid a nagé en 25.22. Chez les dames, la Bahreïnie Amani Alobaidli a manqué son record personnel de huit centièmes (28.84, 38<sup>e</sup>) et la Jordanienne Seema Al Khalidi (16 ans) a signé son premier temps en 25 m (30.74).",
+     "Au 100 m 4 nages, la Palestinienne <b>Valerie Tarazi</b>, détentrice du record arabe (1:02.00), a terminé 26<sup>e</sup> en 1:03.22, et l'Égyptien Zain Akram Salah 34<sup>e</sup> en 55.75. Au 200 m papillon, la Syrienne Inana Soleman a nagé en 2:22.01 (31<sup>e</sup>), son premier temps en 25 m.",
+     "Ailleurs, l'Italienne <b>Sara Curtis</b> a battu le record du monde du 50 m dos en 25.04 (l'ancien, 25.21, appartenait à l'Américaine Katharine Berkoff depuis octobre). L'Américain Caeleb Dressel a signé le meilleur temps du 100 m 4 nages (50.85), son compatriote Luca Urlando celui du 200 m papillon (1:49.28) devant Léon Marchand (1:49.31), et le Russe Grigorii Vekovishchev celui du 400 m nage libre (3:37.14), devant Luke Hobson et Sam Short, tous trois en quatre centièmes. Au relais 4 x 200 m nage libre dames, l'Afrique du Sud a battu le record d'Afrique (7:57.05)."
+    ],
+    "src": "Source : résultats officiels World Aquatics.",
+    "cap": "Le Tunisien Ahmed Ayoub Hafnaoui, champion olympique du 400 m nage libre en 2021, 21<sup>e</sup> des séries à Pékin (photo d'archives)."
+   },
+   "tab": {
+    "h": "Tableau récapitulatif",
+    "rows": [
+     [
+      "50 dos D",
+      "Amani Alobaidli",
+      "BRN",
+      "38e",
+      "28.84",
+      "28.76",
+      0,
+      "28.12",
+      "+0.72"
+     ],
+     [
+      "50 dos D",
+      "Seema Al Khalidi",
+      "JOR",
+      "49e",
+      "30.74",
+      "–",
+      1,
+      "28.12",
+      "+2.62"
+     ],
+     [
+      "50 dos M",
+      "Stepan Goncharov",
+      "BRN",
+      "32e",
+      "23.60",
+      "25.02",
+      1,
+      "23.22",
+      "+0.38"
+     ],
+     [
+      "50 dos M",
+      "Jaouad Syoud",
+      "ALG",
+      "58e",
+      "24.81",
+      "26.02",
+      1,
+      "23.22",
+      "+1.59"
+     ],
+     [
+      "50 dos M",
+      "Mohamad Zubaid",
+      "KUW",
+      "62e",
+      "25.22",
+      "25.06",
+      0,
+      "23.22",
+      "+2.00"
+     ],
+     [
+      "200 pap. D",
+      "Inana Soleman",
+      "SYR",
+      "31e",
+      "2:22.01",
+      "–",
+      1,
+      "2:13.41",
+      "+8.60"
+     ],
+     [
+      "200 pap. M",
+      "Zain Ali",
+      "EGY",
+      "23e",
+      "1:54.42",
+      "–",
+      1,
+      "1:53.42",
+      "+1.00"
+     ],
+     [
+      "200 pap. M",
+      "Fares Benzidoun",
+      "ALG",
+      "29e",
+      "1:57.44",
+      "1:56.03",
+      0,
+      "1:53.42",
+      "+4.02"
+     ],
+     [
+      "200 pap. M",
+      "Emile Fouzai",
+      "QAT",
+      "34e",
+      "1:59.47",
+      "2:00.27",
+      1,
+      "1:53.42",
+      "+6.05"
+     ],
+     [
+      "100 4N D",
+      "Valerie Tarazi",
+      "PLE",
+      "26e",
+      "1:03.22",
+      "1:02.00",
+      0,
+      "1:02.00",
+      "+1.22"
+     ],
+     [
+      "100 4N M",
+      "Zain Akram Salah",
+      "EGY",
+      "34e",
+      "55.75",
+      "–",
+      1,
+      "52.78",
+      "+2.97"
+     ],
+     [
+      "400 NL M",
+      "Ahmed Ayoub Hafnaoui",
+      "TUN",
+      "21e",
+      "3:41.96",
+      "3:40.30",
+      0,
+      "3:36.75",
+      "+5.21"
+     ],
+     [
+      "400 NL M",
+      "Rami Rahmouni",
+      "KSA",
+      "25e",
+      "3:43.07",
+      "3:43.83",
+      1,
+      "3:36.75",
+      "+6.32"
+     ],
+     [
+      "400 NL M",
+      "Saadeddin Saadeddin",
+      "QAT",
+      "36e",
+      "3:47.78",
+      "–",
+      1,
+      "3:36.75",
+      "+11.03"
+     ],
+     [
+      "400 NL M",
+      "Moaz Hussam Mahmoud",
+      "EGY",
+      "41e",
+      "3:49.64",
+      "–",
+      1,
+      "3:36.75",
+      "+12.89"
+     ],
+     [
+      "400 NL M",
+      "Khaled Alotaibi",
+      "KUW",
+      "44e",
+      "3:55.20",
+      "4:15.41",
+      1,
+      "3:36.75",
+      "+18.45"
+     ]
+    ],
+    "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. Aucun nageur arabe qualifié pour les demi-finales ou la finale. Youssef Ramadan (EGY) a déclaré forfait au 50 m dos.",
+    "split": 8
+   },
+   "img": "ahmed-ayoub-hafnaoui-fiche.webp",
+   "slug": "jour-3-series",
+   "share": {
+    "kicker": "Pékin 2026 · Jour 3 · Séries",
+    "t": "Hafnaoui 21e du 400 m, Zain Ali à une seconde du record arabe",
+    "lead": "L'Égyptien de 17 ans signe 1:54.42 au 200 m papillon (record arabe : 1:53.42). Cinq records personnels et six premiers temps en 25 m."
+   }
   }
  ]
 }
