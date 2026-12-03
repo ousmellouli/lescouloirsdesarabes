@@ -17,7 +17,7 @@ const B = new URL(SITE).pathname.replace(/\/$/, ''); // base path, '' at a domai
 // --preview : flat, relative-link copy of the multi-page site in dist-preview/ (for a private preview, not for deploy)
 const PREVIEW = process.argv.includes('--preview');
 // Cloudflare Web Analytics (private stats, cookie-free); not in previews
-const BEACON = cfg.cfBeacon && !PREVIEW ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cfg.cfBeacon}"}'></script>\n` : '';
+const BEACON = cfg.cfBeacon && !PREVIEW ? `<script>(function(){try{if(localStorage.getItem('tlna_moi')==='1'||/[?&]moi(=1)?(&|$)/.test(location.search))return}catch(e){}var s=document.createElement('script');s.defer=1;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "${cfg.cfBeacon}"}');document.head.appendChild(s)})()</script>\n` : '';
 const MULTI = PREVIEW || !!cfg.multipage;
 // "languages" in site.config.json: which language versions are published. ["ar","fr"] (default) = both;
 // ["fr"] = French only: Arabic stays in the source, its addresses forward to the French pages, no language switch.
