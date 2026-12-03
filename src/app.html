@@ -108,6 +108,7 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 .vt{width:100%;border-collapse:collapse;font-size:.86rem}
 .vt th{font:800 .76rem var(--f-head);text-align:start;padding:6px 8px;border-bottom:2px solid var(--rule);color:var(--ink)}
 .vt td{padding:6px 8px;border-bottom:1px solid var(--hair)}
+.vt .vt-wh{display:block;font:500 .72rem var(--f-body,inherit);color:var(--muted);white-space:nowrap;margin-top:2px;letter-spacing:0}
 .chg,.tm,td.t{direction:ltr;unicode-bidi:isolate}
 .chg{display:inline-block;min-width:64px;text-align:center;color:#fff;font-weight:700;font-size:.8rem;padding:2px 6px;font-variant-numeric:tabular-nums}
 .chg.up{background:var(--up)} .chg.down{background:var(--down)} .chg.mid{background:var(--blue)} .chg.rk{background:var(--navy)}
@@ -1230,6 +1231,32 @@ const RANK26 = [
  ["Mohamed Mahmoud","M50BR",null,"","25.21 Mathias (USA)","25.71 Prigoda (RUS)","27.74",321],
  ["Mohamed Mahmoud","M200IM",null,"","1:49.70 Williamson (USA)","1:52.16 Razzetti (ITA)","2:00.62",251],
 ];
+// Date and place of the world #1 and #8 times in RANK26 (World Aquatics rankings API, resultDate / eventCity / eventCountryCode / eventName, read 3 Dec 2026).
+// RK26W[event] = [[date, city, meet country, meet] for #1, same for #8]
+const RK26W = {
+ M100FL:[["2026-11-13","Lausanne","SUI","2026 Swiss Championships (25m)"],["2026-10-29","Angers","FRA","2026 French 25m National Championships (25m)"]],
+ M50FL:[["2026-10-10","Tashkent","UZB","World Aquatics Swimming World Cup 2026"],["2026-10-10","Tashkent","UZB","World Aquatics Swimming World Cup 2026"]],
+ M100FR:[["2026-10-30","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-30","Westmont","USA","2026 World Championships Team Trials (25m)"]],
+ M50FR:[["2026-10-08","Tashkent","UZB","World Aquatics Swimming World Cup 2026"],["2026-10-29","Westmont","USA","2026 World Championships Team Trials (25m)"]],
+ M1500FR:[["2026-10-10","Saga","JPN","2026 Japan National Swimming Championships (25m)"],["2026-03-29","Tokyo","JPN","48th JOC Junior Olympic Cup 2026 (25m)"]],
+ M800FR:[["2026-09-29","Sydney","AUS","2026 Australian Short Course Championships (25m)"],["2026-03-28","Tokyo","JPN","48th JOC Junior Olympic Cup 2026 (25m)"]],
+ M400FR:[["2026-10-01","Sydney","AUS","2026 Australian Short Course Championships (25m)"],["2026-08-31","São Paulo","BRA","2026 Jose Finkel Trophy (25m)"]],
+ M200BK:[["2026-10-29","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-16","Astana","KAZ","World Aquatics Swimming World Cup 2026"]],
+ M200FL:[["2026-10-30","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-10","Saga","JPN","2026 Japan National Swimming Championships (25m)"]],
+ M200FR:[["2026-10-31","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-10","Tashkent","UZB","World Aquatics Swimming World Cup 2026"]],
+ M100BK:[["2026-10-10","Tashkent","UZB","World Aquatics Swimming World Cup 2026"],["2026-10-10","Tashkent","UZB","World Aquatics Swimming World Cup 2026"]],
+ M50BK:[["2026-10-09","Tashkent","UZB","World Aquatics Swimming World Cup 2026"],["2026-10-09","Tashkent","UZB","World Aquatics Swimming World Cup 2026"]],
+ M50BR:[["2026-10-30","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-11-11","Saint-Pétersbourg","RUS","2026 Russian National Swimming Championships (25m)"]],
+ M200IM:[["2026-10-31","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-15","Astana","KAZ","World Aquatics Swimming World Cup 2026"]],
+ W100FR:[["2026-10-31","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-25","Šamorín","SVK","2026 Slovakia Swimming Cup (25m)"]],
+ W50FR:[["2026-10-29","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-02","Sydney","AUS","2026 Australian Short Course Championships (25m)"]],
+ W50BK:[["2026-10-29","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-29","Angers","FRA","2026 French 25m National Championships (25m)"]],
+ W100BK:[["2026-10-30","Westmont","USA","2026 World Championships Team Trials (25m)"],["2026-10-16","Charlottesville","USA","2026 UVA Pro Elite SCM (25m)"]],
+ W800FR:[["2026-10-02","Sydney","AUS","2026 Australian Short Course Championships (25m)"],["2026-10-17","Astana","KAZ","World Aquatics Swimming World Cup 2026"]],
+ W1500FR:[["2026-10-16","Charlottesville","USA","2026 UVA Pro Elite SCM (25m)"],["2026-10-26","Pékin","CHN","2026 China National Championships (25m)"]],
+};
+const rkWhere=(code,i)=>{const w=(RK26W[code]||[])[i]; if(!w) return ''; const d=w[0].split('-').reverse().join('/');
+  return `<small class="vt-wh" title="${esc(w[3])}">${d} · ${esc(w[1])} (${w[2]})</small>`;};
 /* ===================== I18N ===================== */
 const T = {
  fr:{
@@ -1317,7 +1344,7 @@ Object.assign(T.fr,{rh_v_race:"Course virtuelle", rh_v_heat:"Heat Map", rh_v_gap
  front_p3:"Depuis la nuit des temps, trois pays seulement sont montés sur un podium mondial : la Tunisie (23 médailles, dont 2 en eau libre), l'Égypte (4 : trois de Farida Osman en bassin, une de Mohamed Zanaty en eau libre) et l'Algérie (2). En un demi-siècle de participations et de tentatives, l'Égyptienne Farida Osman est la première et unique nageuse arabe à avoir réussi l'exploit de monter sur un podium mondial. Ce numéro spécial fait le point, chiffres à l'appui, et vous ramène les échos de nos nageurs aux Mondiaux de Pékin, du 1er au 6 décembre prochain.",
  chiffre_lbl:"Le Total", chiffre_txt:"médailles mondiales pour les nations arabes depuis 1973 : 26 en bassin (14 en 50 m, 12 en 25 m) et 3 en eau libre. Dont 23 pour la Tunisie, avec Mellouli qui en détient 15.",
  keyfig:"Les chiffres clés", k_sw:"engagés à Pékin", k_nat:"nations arabes", k_gold:"titres mondiaux",
- var_title:"Classement mondial 2026 des Arabes engagés à Pékin (25 m)", gap:"Écart", th_rk:"Rang mondial 2026", th_sb:"Meilleur temps 2026", th_n1:"N°1 mondial 2026", th_n8:"8e mondial 2026",th_pbrk:"Rang avec le record perso", no26:"Pas de course en 25 m en 2026", var_note:"Source : classements mondiaux World Aquatics, saison 2026, bassin de 25 m, un temps par nageur (lus le 25 novembre 2026). Seuls les nageurs classés dans le top 400 mondial apparaissent, plus Jaouadi et Rahmouni pour mémoire, et tous les engagés du Bahreïn et du Qatar (ajoutés le 28 novembre 2026). Record perso 25 m : meilleur temps homologué en carrière (base World Aquatics). Rang avec le record perso : la place que ce temps occuperait dans le classement mondial 2026.", rec:"Record perso",
+ var_title:"Classement mondial 2026 des Arabes engagés à Pékin (25 m)", gap:"Écart", th_rk:"Rang mondial 2026", th_sb:"Meilleur temps 2026", th_n1:"N°1 mondial 2026", th_n8:"8e mondial 2026",th_pbrk:"Rang avec le record perso", no26:"Pas de course en 25 m en 2026", var_note:"Source : classements mondiaux World Aquatics, saison 2026, bassin de 25 m, un temps par nageur (lus le 25 novembre 2026). Seuls les nageurs classés dans le top 400 mondial apparaissent, plus Jaouadi et Rahmouni pour mémoire, et tous les engagés du Bahreïn et du Qatar (ajoutés le 28 novembre 2026). Record perso 25 m : meilleur temps homologué en carrière (base World Aquatics). Rang avec le record perso : la place que ce temps occuperait dans le classement mondial 2026. Sous les temps du N°1 et du 8e mondial : la date et le lieu (ville, pays) où ils ont été nagés (survolez pour le nom de la compétition).", rec:"Record perso",
  prog:"Le programme arabe, jour par jour (finales le soir, heure de Pékin)",
  pros:"Les points forts", cons:"Les facteurs de risque", why:"Pourquoi il compte", verdict:"Notre pronostic",
  v_medal:"Viser le podium", v_final:"Viser la finale", v_semi:"Viser le top 16", v_heats:"Accumuler l'expérience",
@@ -1333,7 +1360,7 @@ Object.assign(T.ar,{rh_v_race:"سباق افتراضي", rh_v_heat:"الخريط
  front_p3:"منذ القدم، ثلاث دول فقط صعدت إلى منصة عالمية: تونس (23 ميدالية، منها 2 في المياه المفتوحة)، مصر (4: ثلاث لفريدة عثمان في المسبح وواحدة لمحمد الزناتي في المياه المفتوحة) والجزائر (2). وفي نصف قرن من المشاركات والمحاولات، تبقى المصرية فريدة عثمان السبّاحة العربية الأولى والوحيدة التي نجحت في الصعود إلى منصة تتويج عالمية. هذا العدد الخاص يقدّم الحصيلة بالأرقام، وينقل إليكم أصداء سبّاحينا في بطولة العالم ببكين من 1 إلى 6 ديسمبر المقبل.",
  chiffre_lbl:"المجموع", chiffre_txt:"ميدالية عالمية للدول العربية منذ 1973: 26 في المسبح (14 في 50م و12 في 25م) و3 في المياه المفتوحة، منها 23 لتونس، يملك الملولي 15 منها.",
  keyfig:"أرقام أساسية", k_sw:"مسجلاً في بكين", k_nat:"دولة عربية", k_gold:"لقباً عالمياً",
- var_title:"الترتيب العالمي 2026 للعرب المسجلين في بكين (25م)", gap:"الفارق", th_rk:"الترتيب العالمي 2026", th_sb:"أفضل زمن 2026", th_n1:"الأول عالمياً 2026", th_n8:"الثامن عالمياً 2026",th_pbrk:"الترتيب بأفضل زمن شخصي", no26:"لم يسبح في حوض 25م في 2026", var_note:"المصدر: الترتيب العالمي للاتحاد الدولي، موسم 2026، حوض 25م، زمن واحد لكل سبّاح (اطلعنا عليه في 25 نوفمبر 2026). يظهر فقط المصنفون ضمن أفضل 400 عالمياً، مع الجوادي والرحموني للتذكير، وجميع المسجّلين من البحرين وقطر (أضيفوا في 28 نوفمبر 2026). أفضل زمن 25م: أفضل زمن معتمد في المسيرة (قاعدة بيانات الاتحاد الدولي). الترتيب بأفضل زمن شخصي: المركز الذي كان سيحتله هذا الزمن في الترتيب العالمي لعام 2026.", rec:"الرقم الشخصي",
+ var_title:"الترتيب العالمي 2026 للعرب المسجلين في بكين (25م)", gap:"الفارق", th_rk:"الترتيب العالمي 2026", th_sb:"أفضل زمن 2026", th_n1:"الأول عالمياً 2026", th_n8:"الثامن عالمياً 2026",th_pbrk:"الترتيب بأفضل زمن شخصي", no26:"لم يسبح في حوض 25م في 2026", var_note:"المصدر: الترتيب العالمي للاتحاد الدولي، موسم 2026، حوض 25م، زمن واحد لكل سبّاح (اطلعنا عليه في 25 نوفمبر 2026). يظهر فقط المصنفون ضمن أفضل 400 عالمياً، مع الجوادي والرحموني للتذكير، وجميع المسجّلين من البحرين وقطر (أضيفوا في 28 نوفمبر 2026). أفضل زمن 25م: أفضل زمن معتمد في المسيرة (قاعدة بيانات الاتحاد الدولي). الترتيب بأفضل زمن شخصي: المركز الذي كان سيحتله هذا الزمن في الترتيب العالمي لعام 2026. تحت زمني الأول والثامن عالمياً: تاريخ ومكان تسجيلهما.", rec:"الرقم الشخصي",
  prog:"البرنامج العربي يوماً بيوم (النهائيات مساءً بتوقيت بكين)",
  pros:"نقاط القوة", cons:"عوامل الخطر", why:"لماذا هو مهم", verdict:"توقعنا",
  v_medal:"المنافسة على المنصة", v_final:"بلوغ النهائي", v_semi:"دخول أفضل 16", v_heats:"اكتساب الخبرة",
@@ -1426,7 +1453,7 @@ function countdown(){
 function renderVT(){
   let rows=`<thead><tr><th>${t('th_sw')}</th><th>${t('th_ev')}</th><th style="text-align:center">${t('th_rk')}</th><th>${t('th_sb')}</th><th>${t('th_pb25')}</th><th style="text-align:center">${t('th_pbrk')}</th><th>${t('th_n1')}</th><th>${t('th_n8')}</th></tr></thead><tbody>`;
   RANK26.forEach(r=>{const e=ENTRIES.find(x=>x[1]===r[0]);
-    rows+=`<tr><td>${FLAG(e[0])} <b>${AR()?e[2]:e[1]}</b></td><td>${ev(r[1],AR())}</td><td style="text-align:center">${r[2]?`<span class="chg ${r[2]<=8?'up':r[2]<=16?'mid':'rk'}">${r[2]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[3]||`<span style="color:var(--muted);font-weight:400;font-size:.8rem">${t('no26')}</span>`}</td><td class="t">${r[6]||'<span style="color:var(--muted)">—</span>'}</td><td style="text-align:center">${r[7]?`<span class="chg ${r[7]<=8?'up':r[7]<=16?'mid':'rk'}">${r[7]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[4]}</td><td class="t">${r[5]}</td></tr>`;});
+    rows+=`<tr><td>${FLAG(e[0])} <b>${AR()?e[2]:e[1]}</b></td><td>${ev(r[1],AR())}</td><td style="text-align:center">${r[2]?`<span class="chg ${r[2]<=8?'up':r[2]<=16?'mid':'rk'}">${r[2]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[3]||`<span style="color:var(--muted);font-weight:400;font-size:.8rem">${t('no26')}</span>`}</td><td class="t">${r[6]||'<span style="color:var(--muted)">—</span>'}</td><td style="text-align:center">${r[7]?`<span class="chg ${r[7]<=8?'up':r[7]<=16?'mid':'rk'}">${r[7]}</span>`:'<span style="color:var(--muted)">—</span>'}</td><td class="t">${r[4]}${rkWhere(r[1],0)}</td><td class="t">${r[5]}${rkWhere(r[1],1)}</td></tr>`;});
   document.getElementById('vt').innerHTML=rows+'</tbody>';
 }
 function renderFiches(){
