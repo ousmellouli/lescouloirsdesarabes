@@ -429,6 +429,32 @@ html.dp-lock{overflow:hidden}
 #dp-dlg .dp-tws{gap:14px 20px}
 @media (max-width:1200px){#dp-dlg .dp-tws{grid-template-columns:1fr}}
 .bub.r{background:#E30613;color:#fff}.bub.r b,.bub.r span{color:#fff}
+button.bub.cbb{position:relative;border:0;cursor:pointer;font:inherit;padding:0;transition:transform .15s,box-shadow .15s}
+button.bub.cbb:hover,button.bub.cbb:focus-visible{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,50,84,.25);outline:0}
+.cb-plus{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:800 15px/22px "Archivo",sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--paper)}
+.bub.r .cb-plus{background:#fff;color:#E30613}
+#cb-dlg{border:0;padding:0;width:min(640px,100vw - 24px);max-width:none;max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.4);overflow:auto;overscroll-behavior:contain}
+#cb-dlg::backdrop{background:rgba(0,30,55,.7)}
+.cb-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;background:var(--down);color:#fff;padding:10px 8px 10px 16px}
+.cb-bar .cb-n{flex:none;min-width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 1.15rem "Archivo",sans-serif;background:var(--bubble);color:var(--navy)}
+.cb-bar.cb-m .cb-n{background:var(--yellow)}.cb-bar.cb-r .cb-n{background:#E30613;color:#fff}
+.cb-bar span{flex:1;font:800 .95rem var(--f-head);line-height:1.2}
+.cb-bar .x{background:none;border:0;color:#fff;font:800 1.5rem/1 var(--f-head);cursor:pointer;padding:4px 10px}
+.cb-body{padding:6px 16px 16px}
+.cb-dh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--navy);font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.cb-l{list-style:none;margin:0;padding:0}
+.cb-l li{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}
+.cb-rk{font:900 1.15rem "Archivo",sans-serif;color:var(--navy);text-align:center}.cb-rk sup{font-size:.6em}
+.cb-l .ph{display:inline-block;padding:1px 5px;font:800 .64rem var(--f-body);text-transform:uppercase;letter-spacing:.03em;text-align:center;border:1px solid var(--hair);color:var(--muted)}
+.cb-l .ph:empty{border-color:transparent}.cb-l .ph-F{background:var(--navy);border-color:var(--navy);color:#fff}
+.cb-who{min-width:0}.cb-who b{font-weight:800}.cb-who .flg{vertical-align:-2px}
+.cb-ev{display:block;font-size:.82rem;color:var(--muted);margin-top:1px}
+.cb-tm{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.cb-tm .num{font-weight:800;font-variant-numeric:tabular-nums}
+.cb-tf{font-size:.68rem;color:var(--muted);white-space:nowrap}
+.cb-rec{font:800 .66rem var(--f-body);font-style:normal;background:#E30613;color:#fff;padding:1px 4px}
+.cb-empty{padding:18px 0;color:var(--muted)}
+.cb-note{font-size:.78rem;color:var(--muted);margin:12px 0 0}
+[dir=rtl] .cb-tm{text-align:left;align-items:flex-start}[dir=rtl] .cb-plus{right:auto;left:2px}
 .cote-empty{background:var(--panel);padding:18px;font-size:.95rem;margin-top:14px}
 .cote-empty b{display:block;font:800 1rem var(--f-head);margin-bottom:4px}
 .cote-days{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:14px}
@@ -1333,14 +1359,14 @@ Object.assign(T.fr,{pie_title:"Répartition des 53 engagés arabes par nation", 
 Object.assign(T.fr,{nav_cote:"Articles", cote_t:"ARTICLES", cote_sub:"Pékin 2026",cote_card:"Pékin 2026 – résultats à chaud",
  cote_intro:"Tous les résultats de nos nageurs : séries, demi-finales et finales, avec les médailles et les records.",
  cote_empty_t:"Premiers résultats le mardi 1er décembre au soir", cote_empty:"Au programme du premier jour : le 1500 m de Jaouadi, Hafnaoui et Rahmouni, et le 50 m papillon de Youssef Ramadan.",
- c_med:"médailles", c_fin:"finales", c_rec:"records", c_arec:"records", c_arec1:"record", c_arec_t:"Records arabes battus à Pékin 2026", c_upd:"Mis à jour", ph_H:"Séries", ph_S:"Demi", ph_F:"Finale", f_NR:"Record national", f_AR:"Record d'Afrique", f_PB:"Record perso", dp_tag:"Dépêche", dp_fb:"Partager sur Facebook", dp_read:"Lire la dépêche", dp_close:"Fermer", dp_prev:"Dépêche précédente", dp_next:"Dépêche suivante", dp_day:"Jour", dp_new:"Dernière dépêche", dp_all:"Les dépêches de Pékin"});
+ cb_t_m:"Médailles arabes à Pékin 2026", cb_t_f:"Finalistes arabes à Pékin 2026", cb_tf:"finale au temps", cb_ar:"Record arabe", cb_none_m:"Pas encore de médaille arabe à Pékin.", cb_none_f:"Pas encore de finaliste arabe à Pékin.", cb_none_r:"Pas encore de record arabe à Pékin.", cb_note_f:"Finales (dix couloirs à Pékin) et, pour les finales au temps (800 m et 1500 m nage libre), les dix premiers du classement final. Mis à jour automatiquement, source World Aquatics.", c_med:"médailles", c_fin:"finales", c_rec:"records", c_arec:"records", c_arec1:"record", c_arec_t:"Records arabes battus à Pékin 2026", c_upd:"Mis à jour", ph_H:"Séries", ph_S:"Demi", ph_F:"Finale", f_NR:"Record national", f_AR:"Record d'Afrique", f_PB:"Record perso", dp_tag:"Dépêche", dp_fb:"Partager sur Facebook", dp_read:"Lire la dépêche", dp_close:"Fermer", dp_prev:"Dépêche précédente", dp_next:"Dépêche suivante", dp_day:"Jour", dp_new:"Dernière dépêche", dp_all:"Les dépêches de Pékin"});
 Object.assign(T.ar,{recmap_title:"الأرقام القياسية العربية حسب الدولة · 25م و50م", recmap_note:"كل رقم هو عدد الأرقام القياسية العربية الفردية التي تحملها الدولة، رجالاً وسيدات، في الحوض المختار (25م أو 50م أو كلاهما). اضغط على دولة لعرض أرقامها فقط في الجدولين.", recmap_none:"لا رقم قياسي", recmap_tot:"المجموع", recmap_all:"كل الدول", recmap_empty:"لا رقم قياسي لهذه الدولة في هذا الحوض.", fab_contact:"اتصل بنا", nav_rec:"لائحة الأرقام القياسية", rec_eyebrow:"الجدول المرجعي", rec_title:"الأرقام القياسية العربية",rec_card:"لوحة الأرقام القياسية", rec_intro:"أفضل الأزمنة التي سجّلها سبّاح أو سبّاحة من بلد عربي، سباقاً بسباق، في الحوض القصير (25م) والحوض الكبير (50م). بالأصفر: أصحاب الأرقام المشاركون في بكين، والقادرون على تحسينها الأسبوع المقبل.", rec_men:"رجال", rec_women:"سيدات", rec_where:"المسابقة، المدينة", rec_tally:"الأرقام حسب الدولة:", rec_bj:"بكين 2026", rec_pend:"زمن حديث، المصادقة غير مؤكدة", rec_note:"المنهجية: لكل سباق فردي، أفضل الأرقام الوطنية لعشرين دولة عربية (قوائم الأرقام الوطنية على ويكيبيديا، قُرئت في 26 نوفمبر 2026)، مع إضافة أزمنة 2026 الأحدث من نتائج الاتحاد الدولي (يوسف رمضان في نوفمبر، ومحمد ياسين بن عباس في أكتوبر، وجميلة بولكباش في يوليو وأغسطس، وستيبان غونشاروف في الألعاب الآسيوية في سبتمبر). *: زمن حديث لم تتأكد المصادقة عليه بعد. ليست قائمة رسمية للاتحاد العربي للسباحة. ميشيل أرخانغلسكي وستيبان غونشاروف يسبحان لمملكة البحرين: لا تُحتسب هنا إلا أزمنتهما تحت راية البحرين، بينما تعرض صفحة بكين 2026 أرقامهما الشخصية بغض النظر عن البلد. رُوجعت الأرقام التونسية في 28 نوفمبر 2026 على القائمة الرسمية للجامعة التونسية للسباحة.", wmap_title:"مدن الميداليات العربية", wmap_note:"كل قرص مدينة مستضيفة، مقسّم ميدالية بميدالية (ذهب، فضة، برونز). انقر على مدينة أو على اسمها لعرض ميدالياتها في الجدول، وانقر مرة أخرى لإظهار الكل. تتبع الخريطة أيضاً فلتر الحوض والدولة. في ملبورن 2007 تُحتسب برونزية الزناتي فقط (أُلغيت ميداليتا الملولي). الدائرة المنقّطة: بكين 2026.", wmap_none:"لا ميداليات مع هذه الفلاتر", annulled:"ملغاة", mpie_title:"حصة كل دولة من الميداليات العربية", mpie_note:"انقر على دولة لعرض تفاصيل ميدالياتها في الجدول أدناه. اختيار 50م / 25م / مياه مفتوحة ينطبق أيضاً على الرسم. الميداليات الملغاة غير محتسبة.", mpie_center:"ميدالية", ath_title:"ترتيب الميداليات", ath_lead:"يملك {a} {n}، أي بزيادة {d} على {b} ({m})، ما يعادل {x} أضعاف أقرب ملاحقيه.", ath_tie:"{a} في الصدارة بالتساوي برصيد {n} لكل منهم.", ath_solo:"{a} هو الوحيد الحائز على ميدالية مع هذه الفلاتر ({n}).", ath_leader:"المتصدر", ath_note:"كل مربع = ميدالية. انقر على سبّاح لعرض ميدالياته في الجدول. ميداليتا الملولي الملغاتان (ملبورن 2007) غير محتسبتين."});
 Object.assign(T.ar,{gb_title:"الرجال والسيدات بين {n} سبّاحاً عربياً مسجلاً", gb_m:"رجال", gb_w:"سيدات", gb_note:"انقر على «رجال» أو «سيدات» لعرض القائمة المفصّلة في الجدول أدناه، وانقر مرة أخرى لإظهار الكل. اختيار الدولة ينطبق أيضاً على الشريط.", gb_list_m:"قائمة {n} من الرجال المسجلين", gb_list_w:"قائمة {n} من السيدات المسجلات", gb_all:"إظهار الكل"});
 Object.assign(T.ar,{pie_title:"توزيع 53 سبّاحاً عربياً مسجلاً حسب الدولة", pie_note:"انقر على دولة لتصفية الجدول. المصدر: قوائم الاتحاد الدولي، 25 نوفمبر 2026.", pie_center:"مسجلاً"});
 Object.assign(T.ar,{nav_cote:"مقالات", cote_t:"مقالات", cote_sub:"بكين 2026",cote_card:"بكين 2026 – النتائج أولاً بأول",
  cote_intro:"كل مساء خلال البطولة، كل نتائج سبّاحينا العرب: التصفيات ونصف النهائي والنهائي، مع الميداليات والأرقام القياسية.",
  cote_empty_t:"أولى النتائج مساء الثلاثاء 1 ديسمبر", cote_empty:"في اليوم الأول: 1500م للجوادي والحفناوي والرحموني، و50م فراشة ليوسف رمضان.",
- c_med:"ميداليات", c_fin:"نهائيات", c_rec:"أرقام قياسية", c_arec:"أرقام قياسية", c_arec1:"رقم قياسي", c_arec_t:"أرقام قياسية عربية في بكين 2026", c_upd:"آخر تحديث", ph_H:"تصفيات", ph_S:"نصف نهائي", ph_F:"نهائي", f_NR:"رقم وطني", f_AR:"رقم أفريقي", f_PB:"رقم شخصي", dp_tag:"برقية", dp_fb:"شارك على فيسبوك", dp_read:"اقرأ البرقية", dp_close:"إغلاق", dp_prev:"البرقية السابقة", dp_next:"البرقية التالية", dp_day:"اليوم", dp_new:"آخر برقية", dp_all:"برقيات بكين"});
+ cb_t_m:"الميداليات العربية في بكين 2026", cb_t_f:"المتأهلون العرب للنهائي في بكين 2026", cb_tf:"نهائي بالتوقيت", cb_ar:"رقم عربي", cb_none_m:"لا ميدالية عربية بعد في بكين.", cb_none_f:"لا متأهل عربي للنهائي بعد في بكين.", cb_none_r:"لا رقم قياسي عربي بعد في بكين.", cb_note_f:"النهائيات (عشرة أروقة في بكين)، وفي النهائيات بالتوقيت (800م و1500م حرة) العشرة الأوائل في الترتيب النهائي. تحديث تلقائي، المصدر: الاتحاد الدولي للألعاب المائية.", c_med:"ميداليات", c_fin:"نهائيات", c_rec:"أرقام قياسية", c_arec:"أرقام قياسية", c_arec1:"رقم قياسي", c_arec_t:"أرقام قياسية عربية في بكين 2026", c_upd:"آخر تحديث", ph_H:"تصفيات", ph_S:"نصف نهائي", ph_F:"نهائي", f_NR:"رقم وطني", f_AR:"رقم أفريقي", f_PB:"رقم شخصي", dp_tag:"برقية", dp_fb:"شارك على فيسبوك", dp_read:"اقرأ البرقية", dp_close:"إغلاق", dp_prev:"البرقية السابقة", dp_next:"البرقية التالية", dp_day:"اليوم", dp_new:"آخر برقية", dp_all:"برقيات بكين"});
 
 /* ===================== RENDER ===================== */
 let LANG='ar';
@@ -1603,7 +1629,7 @@ function mdPhase(c,d,tm,nat){ const i=+d.slice(8,10)-1, S=SCHED[i]; if(!S) retur
       MDPH[kk]={Heats:'H',Semifinals:'S',Finals:'F'}[h.p]; hit=1; }));
     if(hit) mdRecPaint(); }).catch(()=>{}); }
   return ''; }
-function mdRecPaint(){ mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); }
+function mdRecPaint(){ mdWR(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); const d=document.getElementById('cb-dlg'); if(d&&d.open&&d.dataset.k==='r') cbOpen('r'); }
 function mdDayLbl(d,L){ const i=+d.slice(8,10), wd=new Date(d+'T12:00:00Z').getUTCDay();
   return L? `اليوم ${i} · ${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][wd]} ${i} ديسمبر`
     : `${t('dp_day')} ${i} · ${['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][wd]} ${i===1?'1er':i} déc.`; }
@@ -2003,10 +2029,55 @@ function dpRoute(){const first=!dpBooted; dpBooted=true; const h=decodeURICompon
   if(i>=0){ if(!dl.open||+dl.dataset.i!==i) dpOpen(i,false);} else if(dl&&dl.open&&!h) {dpPushed=false;dl.close();}}
 window.addEventListener('popstate',()=>{dpPushed=false;dpRoute();});
 window.addEventListener('hashchange',()=>dpRoute());
+// Results page counters (médailles / finales / records): Arab medals and finalists read live from the results relay
+// (8-lane finals + top 10 of the timed finals), Arab records from the RECORDS table; each circle opens the detailed list.
+const CB={rows:null,ev:{},t:null,busy:0};
+function cbName(wa,nat){ const norm=w=>w.toUpperCase().replace(/[^A-Z]/g,''); const sur=String(wa).split(' ').filter(w=>w.length>1&&w===w.toUpperCase()&&/[A-Z]/.test(w)).map(norm);
+  const m=sur.length?ENTRIES.filter(x=>x[0]===nat&&x[1].split(/[\s-]+/).map(norm).some(w=>sur.includes(w))):[];
+  if(m.length===1) return AR()?m[0][2]:m[0][1];
+  const p=String(wa).split(' '), up=p.filter(w=>w===w.toUpperCase()), lo=p.filter(w=>w!==w.toUpperCase());
+  const tc=w=>w.toLowerCase().replace(/(^|[-'\s])\p{L}/gu,s=>s.toUpperCase());
+  return [...lo,...up.map(tc)].join(' ')||wa; }
+function cbLoad(){ if(CB.busy) return; CB.busy=1;
+  const fin=[]; SCHED.forEach((S,i)=>S[3].forEach(([raw,ph])=>{ if(ph!=='F') return; const [c,tf]=raw.split('*');
+    if(/^R/.test(c)||(HEATS[c]&&HEATS[c].ar&&HEATS[c].ar.length)) fin.push({c,tf:!!tf,d:i+1}); }));
+  lvJSON('/status').then(j=>{ const st=j.ev||{};
+    const todo=fin.filter(f=>{ const hs=lvSel(f.tf,'F',st[f.c]); return hs.length&&hs.every(h=>h[2]==='OFFICIAL'); });
+    return Promise.all(todo.map(f=>CB.ev[f.c]?Promise.resolve([f,CB.ev[f.c]]):lvJSON('/event/'+f.c).then(e=>{CB.ev[f.c]=e;return [f,e];}).catch(()=>null)));
+  }).then(list=>{ const rows=[];
+    list.filter(Boolean).forEach(([f,e])=>{ const g=lvGroups(e,f.tf)[0]; if(!g||g[0]!==(f.tf?'TF':'F')) return;
+      g[1].r.forEach(x=>{ if(!ARAB.has(x[4])||x[0]==null) return; if(f.tf&&x[0]>10) return;
+        const m=String(x[8]||'').charAt(0).toUpperCase();
+        rows.push({c:f.c,d:f.d,tf:f.tf,nat:x[4],wa:x[3],relay:/^R/.test(f.c),rk:x[0],tm:x[5],rec:x[7],m:['G','S','B'].includes(m)?m:''}); }); });
+    rows.sort((a,b)=>a.d-b.d||a.rk-b.rk); CB.rows=rows; cbPaint();
+  }).catch(()=>{}).finally(()=>{ CB.busy=0; clearTimeout(CB.t); if(Date.now()<Date.parse('2026-12-07T00:00:00Z')) CB.t=setTimeout(cbLoad,120000); }); }
+function cbRecs(){ return RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').map(r=>({c:r[1]+r[2],d:+r[7].slice(8,10),dt:r[7],tm:r[3],nat:r[6],nm:AR()?r[5]:r[4]})); }
+function cbPaint(){ const el=document.getElementById('cote-bub'); if(!el) return; const R=CB.rows, n=k=>R?String(k):'…';
+  const med=R?R.filter(x=>x.m).length:0, fin=R?R.length:0, arec=cbRecs().length;
+  const b=(k,cls,v,lbl,ttl)=>`<button type="button" class="bub cbb${cls}" data-cb="${k}" aria-haspopup="dialog" title="${ttl}"><b>${v}</b><span>${lbl}</span><i class="cb-plus" aria-hidden="true">+</i></button>`;
+  el.innerHTML=b('m',' y',n(med),t('c_med'),t('cb_t_m'))+b('f','',n(fin),t('c_fin'),t('cb_t_f'))+b('r',' r',arec,arec===1?t('c_arec1'):t('c_arec'),t('c_arec_t'));
+  el.querySelectorAll('.cbb').forEach(x=>x.onclick=()=>cbOpen(x.dataset.cb));
+  const dl=document.getElementById('cb-dlg'); if(dl&&dl.open) cbOpen(dl.dataset.k); }
+function cbOpen(k){ let dl=document.getElementById('cb-dlg');
+  if(!dl){ dl=document.createElement('dialog'); dl.id='cb-dlg'; dl.setAttribute('aria-labelledby','cb-dlg-t'); document.body.appendChild(dl);
+    dl.onclick=e=>{ if(e.target===dl) dl.close(); }; dl.onclose=()=>document.documentElement.classList.remove('dp-lock'); }
+  const L=AR(), sup=(rk,c)=>L?'':`<sup>${rk===1?(/^R?W/.test(c)?'re':'er'):'e'}</sup>`;
+  let items;
+  if(k==='r') items=cbRecs().map(x=>({d:x.d,dt:x.dt,nat:x.nat,who:x.nm,c:x.c,tm:x.tm,ph:mdPhase(x.c,x.dt,x.tm,x.nat),tag:`<span class="pill sc">${t('cb_ar')}</span>`}));
+  else items=(CB.rows||[]).filter(x=>k==='f'||x.m).map(x=>({d:x.d,nat:x.nat,who:x.relay?mdName(x.nat,x.wa):cbName(x.wa,x.nat),c:x.c,tm:x.tm,rk:x.rk,
+    tag:(x.m?medal(x.m):'')+(x.tf?`<span class="cb-tf">${t('cb_tf')}</span>`:'')+(x.rec?` <em class="cb-rec">${x.rec}</em>`:'')}));
+  items.sort((a,b)=>a.d-b.d||(a.rk||0)-(b.rk||0));
+  const days=[...new Set(items.map(x=>x.d))];
+  const body=!CB.rows&&k!=='r'?`<p class="cb-empty">${t('lv_load')}</p>`:!items.length?`<p class="cb-empty">${t('cb_none_'+k)}</p>`:
+    days.map(d=>{ const g=items.filter(x=>x.d===d); return `<h4 class="cb-dh"><span>${mdDayLbl('2026-12-0'+d,L)}</span><b>${g.length}</b></h4><ul class="cb-l">${g.map(x=>
+      `<li>${x.rk!=null?`<span class="cb-rk">${x.rk}${sup(x.rk,x.c)}</span>`:x.ph?`<span class="ph ph-${x.ph}">${t('ph_'+x.ph)}</span>`:'<span class="ph"></span>'}<span class="cb-who">${FLAG(x.nat)} <b>${x.who}</b><span class="cb-ev">${evx(x.c,L)}</span></span><span class="cb-tm"><span class="num">${x.tm}</span>${x.tag||''}</span></li>`).join('')}</ul>`; }).join('');
+  const ttl={m:t('cb_t_m'),f:t('cb_t_f'),r:t('c_arec_t')}[k];
+  dl.dataset.k=k;
+  dl.innerHTML=`<div class="cb-bar cb-${k}"><b class="cb-n">${k==='r'?items.length:CB.rows?items.length:'…'}</b><span id="cb-dlg-t">${ttl}</span><button class="x" aria-label="${t('dp_close')}">✕</button></div><div class="cb-body">${body}${k==='f'?`<p class="cb-note">${t('cb_note_f')}</p>`:''}</div>`;
+  dl.querySelector('.x').onclick=()=>dl.close();
+  if(!dl.open){ dl.showModal(); document.documentElement.classList.add('dp-lock'); } }
 function renderCote(){
-  const med=RESULTS.filter(r=>['G','S','B'].includes(r[8])).length, fin=RESULTS.filter(r=>r[5]==='F'&&r[6]<=8).length, rec=RESULTS.filter(r=>['NR','AR'].includes(r[8])).length;
-  const arec=RECORDS.filter(r=>r[0]==='SC'&&r[7]>='2026-12-01'&&r[7]<='2026-12-06').length;
-  document.getElementById('cote-bub').innerHTML=`<div class="bub y"><b>${med}</b><span>${t('c_med')}</span></div><div class="bub"><b>${fin}</b><span>${t('c_fin')}</span></div><div class="bub r" title="${t('c_arec_t')}"><b>${arec}</b><span>${arec===1?t('c_arec1'):t('c_arec')}</span></div>`;
+  cbPaint(); if(!CB.rows&&!CB.busy) cbLoad();
   document.getElementById('cote-upd').textContent=COTE_UPDATED?t('c_upd')+' : '+pick(COTE_UPDATED):t('rmeta');
   const dep=document.getElementById('cote-dep');
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
