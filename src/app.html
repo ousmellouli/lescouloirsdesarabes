@@ -1754,15 +1754,35 @@ function mdDay(){ // last day whose finals produced medals: "(après le jour N)"
   const el=document.getElementById('md-day'); if(!el) return; const cs=new Set((MD.c||[]).flatMap(r=>r[7].map(x=>x[1]))); let n=0;
   SCHED.forEach((d,i)=>{ if(d[3].some(([raw,ph])=>ph==='F'&&cs.has(raw.split('*')[0]))) n=i+1; });
   el.textContent=n?t('md_after').replace('{n}',n):''; }
-// World-record counter: events whose current world record was set in Beijing (from the records feed, live)
-function mdWR(id='md-wr',K='WR',k1='md_wr1',kn='md_wrs'){ const el=document.getElementById(id); if(!el||!LV.rec) return;
+// Every world-record swim in Beijing, as the press counts them: each result marked WR in the official results
+// (heats, semis and finals), so a record broken twice counts twice and a new record shows as soon as the race is official.
+// Finished events are cached in localStorage; refreshed every 5 min during the meet. Until it is loaded, the records feed (LV.rec) is used.
+const WRS={on:0,busy:0,ev:{},l:null};
+const WR_EXTRA=[]; // lead-off splits recognised as world records but not marked WR in the results: {c,d,tm,nat,n,p}
+function wrsBuild(){ const l=[].concat(...Object.values(WRS.ev).map(e=>e.w||[]),WR_EXTRA);
+  WRS.l=l.length||Object.keys(WRS.ev).length?l:null; }
+function wrsLoad(){ if(WRS.busy) return; WRS.busy=1;
+  if(WRS.on===1){ WRS.on=2; try{ const m=JSON.parse(localStorage.getItem('tlna-wrs')||'null'); if(m&&m.ev&&Date.now()-m.t<86400000){ WRS.ev=m.ev; wrsBuild(); mdRecPaint(); } }catch(e){} }
+  const ph={Heats:'H',Semifinals:'S',Finals:'F'};
+  lvJSON('/status').then(s=>{ const S=s&&s.ev||{}; if(!Object.keys(S).length) throw 0;
+    const todo=Object.keys(S).filter(c=>S[c].some(h=>h[2]&&h[2]!=='START_LIST')&&!(WRS.ev[c]&&WRS.ev[c].done));
+    return Promise.all(todo.map(c=>lvJSON('/event/'+c).then(e=>{ const w=[];
+      (e.h||[]).filter(h=>ph[h.p]).forEach(h=>(h.r||[]).forEach(r=>{ if(r[7]==='WR') w.push({c,d:h.d,tm:String(r[5]||'').replace(/^0(?=\d:)/,''),nat:r[4],n:r[3],p:ph[h.p]}); }));
+      WRS.ev[c]={w,done:S[c].every(h=>h[2]==='OFFICIAL')}; }).catch(()=>{}))); })
+  .then(()=>{ wrsBuild(); try{ localStorage.setItem('tlna-wrs',JSON.stringify({t:Date.now(),ev:WRS.ev})); }catch(e){} mdRecPaint(); })
+  .catch(()=>{}).finally(()=>{ WRS.busy=0; if(Date.now()<Date.parse('2026-12-07T00:00:00Z')) setTimeout(wrsLoad,300000); }); }
+function wrsStart(){ if(!WRS.on&&(document.getElementById('md-wr')||document.getElementById('md-wrp'))){ WRS.on=1; wrsLoad(); } }
+const wrsList=()=>WRS.l&&WRS.l.map(x=>({c:x.c,d:x.d,tm:x.tm,nat:x.nat,p:x.p,raw:x.n,nm:/^R/.test(x.c)?mdName(x.nat,x.n):x.n}));
+// World-record counter: every WR swim in Beijing (WRS); falls back to the events whose current world record dates from Beijing (records feed)
+function mdWR(id='md-wr',K='WR',k1='md_wr1',kn='md_wrs'){ const el=document.getElementById(id); if(!el) return; if(K==='WR') wrsStart();
+  if(K==='WR'&&WRS.l){ mdRecBox(el,wrsList(),k1,kn); return; } if(!LV.rec) return;
   const w=Object.entries(LV.rec).filter(([c,r])=>r[K]&&r[K][3]>='2026-12-01').map(([c,r])=>{const x=r[K]; return {c,d:x[3],tm:x[0],nat:x[2],nm:/^R/.test(c)?mdName(x[2],x[1]):x[1]};});
   mdRecBox(el,w,k1,kn); }
 // World-record share per country: donut + legend (count, %, bar), from the same live feed as the counter (LV.rec).
-// The feed keeps the current record of each event, so an event counts once even if its record fell twice in Beijing.
+// Built from every WR swim (WRS), so an event whose record fell twice counts twice, as in the press.
 const WP_COL=['#003254','#00569C','#00A8DA','#6FA0CC','#D21F2B','#9AA5AD','#B7CDE0','#1E9A4A','#A8673A','#5B6670'];
-function mdWRPie(){ const el=document.getElementById('md-wrp'); if(!el||!LV.rec) return; const L=AR();
-  const w=Object.values(LV.rec).filter(r=>r.WR&&r.WR[3]>='2026-12-01').map(r=>r.WR);
+function mdWRPie(){ const el=document.getElementById('md-wrp'); if(el) wrsStart(); if(!el||!(WRS.l||LV.rec)) return; const L=AR();
+  const w=WRS.l?wrsList().map(x=>[x.tm,x.raw,x.nat,x.d]):Object.values(LV.rec).filter(r=>r.WR&&r.WR[3]>='2026-12-01').map(r=>r.WR);
   if(!w.length){ el.innerHTML=''; return; }
   const m={}; w.forEach(x=>{ const g=m[x[2]]=m[x[2]]||{nat:x[2],n:0,d:x[3],wa:/^[A-Z][a-z]/.test(x[1])?x[1]:''}; g.n++; if(x[3]<g.d) g.d=x[3]; });
   let k=0; const g=Object.values(m).sort((a,b)=>b.n-a.n||(a.d<b.d?-1:a.d>b.d?1:0));
@@ -1800,7 +1820,7 @@ function mdDayLbl(d,L){ const i=+d.slice(8,10), wd=new Date(d+'T12:00:00Z').getU
   return L? `اليوم ${i} · ${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][wd]} ${i} ديسمبر`
     : `${t('dp_day')} ${i} · ${['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][wd]} ${i===1?'1er':i} déc.`; }
 function mdRecBox(el,w,k1,kn){ const L=AR(); if(!w.length){ el.innerHTML=''; return; }
-  const po={H:0,S:1,F:2,'':3}; w.forEach(x=>x.p=mdPhase(x.c,x.d,x.tm,x.nat));
+  const po={H:0,S:1,F:2,'':3}; w.forEach(x=>x.p=x.p||mdPhase(x.c,x.d,x.tm,x.nat));
   w.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:po[a.p]-po[b.p]);
   const days=[...new Set(w.map(x=>x.d))], op=el.querySelector('details')?.open;
   el.innerHTML=`<details class="md-wr"${op?' open':''}><summary class="wrn"><b class="num">${w.length}</b><span>${t(w.length>1?kn:k1)}</span><i class="chev">▼</i></summary><ul>${days.map(d=>{ const g=w.filter(x=>x.d===d);
