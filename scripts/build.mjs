@@ -17,7 +17,7 @@ const B = new URL(SITE).pathname.replace(/\/$/, ''); // base path, '' at a domai
 // --preview : flat, relative-link copy of the multi-page site in dist-preview/ (for a private preview, not for deploy)
 const PREVIEW = process.argv.includes('--preview');
 // Cloudflare Web Analytics (private stats, cookie-free); not in previews
-const BEACON = cfg.cfBeacon && !PREVIEW ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cfg.cfBeacon}"}'></script>\n` : '';
+const BEACON = cfg.cfBeacon && !PREVIEW ? `<script>(function(){try{if(localStorage.getItem('tlna_moi')==='1'||/[?&]moi(=1)?(&|$)/.test(location.search))return}catch(e){}var s=document.createElement('script');s.defer=1;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "${cfg.cfBeacon}"}');document.head.appendChild(s)})()</script>\n` : '';
 const MULTI = PREVIEW || !!cfg.multipage;
 // "languages" in site.config.json: which language versions are published. ["ar","fr"] (default) = both;
 // ["fr"] = French only: Arabic stays in the source, its addresses forward to the French pages, no language switch.
@@ -27,7 +27,7 @@ if (!AR_ON && !MULTI) throw new Error('French-only mode needs multipage');
 const DIST = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const R = PREVIEW ? '' : B + '/'; // prefix for site files (relative in preview)
 // multi-page: one page per section. [id, slug]
-const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['palmares', 'palmares'], ['nations', 'nations'], ['records', 'records'],
+const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['palmares', 'palmares'], ['nations', 'nations'], ['records', 'records'],
   ['legendes', 'legendes'], ['finales', 'finales'], ['sources', 'sources'], ['contact', 'contact']];
 const pagePath = (lg, slug) => PREVIEW
   ? (lg === 'ar' ? (slug ? slug + '.html' : 'accueil.html') : (slug ? 'fr-' + slug + '.html' : 'fr.html'))
@@ -151,7 +151,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   full = full.replace(/ srcset="([^"]*)"/g, (m, v) => ` srcset="${v.replace(/(^|, )photos\//g, `$1${R}photos/`)}"`); // static photos baked into the page resolve from the site root
   if (!MULTI) { write(LANGS[lg].path + 'index.html', page(lg, full, site)); continue; }
   // section links point to their own page
-  full = full.replace(/href="#(pekin|programme|engagements|classement|cote|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
+  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
   const info = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('section.page')].map(s => [s.id, {
     nav: (document.querySelector(`nav.sections a[href="#${s.id}"]`) || {}).textContent || '',
     h2: (s.querySelector('h2') || {}).textContent || '', lead: (s.querySelector('.standfirst') || {}).textContent || '' }])));
