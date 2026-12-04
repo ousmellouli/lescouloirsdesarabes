@@ -252,9 +252,9 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #md-best .bs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #md-best .bs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--navy);color:#fff;min-height:420px}
 #md-best .bs .ph{position:relative;background:linear-gradient(180deg,#0B6BB8,#003254);overflow:hidden}
-#md-best .bs .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#md-best .bs .ph img{position:absolute;left:0;right:0;bottom:0;width:100%;height:96%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 #md-best .bs .ph svg{position:absolute;left:50%;bottom:0;height:92%;transform:translateX(-50%);fill:rgba(255,255,255,.16)}
-#md-best .bs .ph .pn{position:absolute;left:10px;right:10px;bottom:10px;font:600 .7rem var(--f-body);color:rgba(255,255,255,.75);text-align:center}
+#md-best .bs .ph .pn{position:absolute;right:8px;bottom:6px;font:600 .7rem var(--f-body);color:rgba(255,255,255,.75);text-align:center}
 #md-best .bs .ph .gl{position:absolute;top:10px;inset-inline-start:10px;background:var(--yellow);color:var(--ink);font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px}
 #md-best .bs .tx{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
 #md-best .bs .nm{font:900 clamp(1.5rem,2.6vw,2.1rem)/1 var(--f-head);text-transform:uppercase;letter-spacing:-.01em}#md-best .bs .nm small{display:block;font:600 .85rem var(--f-body);text-transform:none;letter-spacing:0;color:rgba(255,255,255,.8);margin-top:6px}
@@ -1849,7 +1849,7 @@ function mdChamps(){ const el=document.getElementById('md-ch'); if(!el) return; 
 // Ties: more individual golds, then more golds. Gender from the events swum (W/M); mixed relays count for the swimmer but don't set the gender.
 const MDPTS={i:{G:5,S:3,B:2},r:{G:2,S:1,B:1},wr:3};
 // Full-body photos, added by hand once Ous sends them: 'WA NAME': ['file.webp','© credit']
-const BEST_PH={};
+const BEST_PH={'DOUGLASS Kate':['kate-douglass-pekin.webp','© DR'],'MARCHAND Leon':['leon-marchand-pekin.webp','© DR']};
 function mdBest(){ const el=document.getElementById('md-best'); if(!el) return; const L=AR(), A={};
   mdMedals().forEach(x=>{ const rel=!!x.lg, sx=(x.c.match(/^R?([WMX])/)||[])[1];
     (rel?x.lg.map(l=>[l[0],l[1]]):[[x.nm,x.ag]]).forEach(([n,ag])=>{ const k=n+'|'+x.nat, a=A[k]||(A[k]={n,nat:x.nat,wa:x.wa,ag,sx:null,G:0,S:0,B:0,iG:0,wr:0,pts:0,ev:[]});
