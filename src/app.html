@@ -1862,7 +1862,7 @@ function mdBest(){ const el=document.getElementById('md-best'); if(!el) return; 
   const nmA=(n,nat)=>ARAB.has(nat)&&L?(arName(n,nat)||n):n;
   const card=sx=>{ const r=rank(sx), a=r[0]; if(!a) return ''; const ph=BEST_PH[a.n], s2=r[1];
     const ev=a.ev.slice().sort((p,q)=>p.o[0]-q.o[0]||p.o[1]-q.o[1]).map(x=>`<li><span class="md ${x.m}">${t('ch_'+x.m)}</span><span>${evx(x.c,L)}</span><span class="t">${x.tm}${mdRecs(x.rec)}</span></li>`).join('');
-    return `<article class="bs"><div class="ph">${ph?`<img src="photos/${ph[0]}" alt="${a.n}" loading="lazy" decoding="async"${ph[2]?` style="--z:${ph[2]}"`:''}>`:sil}<span class="gl">${t(sx==='W'?'bs_w':'bs_m')}</span>${ph?`<span class="pn">${ph[1]}</span>`:''}</div>
+    return `<article class="bs"><div class="ph">${ph?`<img src="${window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):''}photos/${ph[0]}" alt="${a.n}" loading="lazy" decoding="async"${ph[2]?` style="--z:${ph[2]}"`:''}>`:sil}<span class="gl">${t(sx==='W'?'bs_w':'bs_m')}</span>${ph?`<span class="pn">${ph[1]}</span>`:''}</div>
       <div class="tx"><div class="nm">${nmA(a.n,a.nat)}<small>${FLAG(a.nat)} ${mdName(a.nat,a.wa)}${a.ag!=null?` · ${a.ag} ${t('md_yrs')}`:''}</small></div>
       <div class="sc"><b>${a.pts}</b><span>${t('bs_pts')}</span></div>
       <div class="kp"><div class="G"><b>${a.G}</b><span>${t('md_G')}</span></div><div class="S"><b>${a.S}</b><span>${t('md_S')}</span></div><div class="B"><b>${a.B}</b><span>${t('md_B')}</span></div><div class="W"><b>${a.wr}</b><span>${t('bs_wr')}</span></div></div>
