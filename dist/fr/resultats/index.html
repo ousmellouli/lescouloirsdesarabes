@@ -233,6 +233,7 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #ev-dlg table.lv .legs{display:block;font-size:.72rem;color:var(--muted)}#ev-dlg table.lv .legs i{font-style:normal;font-weight:700;direction:ltr;unicode-bidi:isolate}
 #ev-dlg em.q,#ev-dlg em.rv,#ev-dlg em.rec{font:800 .62rem var(--f-body);font-style:normal;padding:1px 4px;vertical-align:2px}
 #ev-dlg em.q{background:var(--blue);color:#fff}#ev-dlg em.rv{border:1px solid var(--muted);color:var(--muted)}#ev-dlg em.rec{background:#D7263D;color:#fff}
+#ev-dlg em.rec.ar{background:#FFD400;color:#0B2545}
 #ev-dlg .lv-ours{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--navy);color:#fff;padding:8px 10px;margin:0 0 10px;font-size:.84rem}
 #ev-dlg .lv-ours>b{font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--yellow)}#ev-dlg .lv-ours>span{white-space:nowrap}#ev-dlg .lv-ours .num{direction:ltr;unicode-bidi:isolate}
 #ev-dlg .lv-st{margin-top:10px}#ev-dlg .lv-st.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D7263D;margin-inline-end:6px;animation:lvp 1.2s infinite}
@@ -774,7 +775,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 @media (max-width:380px){.mast .wrap{column-gap:8px}.mast .spec-col{gap:6px}.mast-wc{height:42px}.mast .flash{padding:5px 8px}.mast .flash b{font-size:1.25rem}.mast .flash .cd-cap{font-size:.58rem}}
 </style>
 
-<link rel="stylesheet" href="/assets/site.css?v=mx8z1vfn">
+<link rel="stylesheet" href="/assets/site.css?v=mx8zjkqq">
 <script>window.CA_SITE={"url":"https://www.sibeha.com","base":"","root":"/","pages":{"order":["home","pekin","programme","medailles","engagements","classement","cote","palmares","nations","records","legendes","finales","sources","contact"],"url":{"fr":{"home":"/fr/","pekin":"/fr/pekin-2026/","programme":"/fr/programme/","medailles":"/fr/resultats-pekin/","engagements":"/fr/engagements/","classement":"/fr/classement/","cote":"/fr/resultats/","palmares":"/fr/palmares/","nations":"/fr/nations/","records":"/fr/records/","legendes":"/fr/legendes/","finales":"/fr/finales/","sources":"/fr/sources/","contact":"/fr/contact/"},"ar":{"home":"/fr/","pekin":"/fr/pekin-2026/","programme":"/fr/programme/","medailles":"/fr/resultats-pekin/","engagements":"/fr/engagements/","classement":"/fr/classement/","cote":"/fr/resultats/","palmares":"/fr/palmares/","nations":"/fr/nations/","records":"/fr/records/","legendes":"/fr/legendes/","finales":"/fr/finales/","sources":"/fr/sources/","contact":"/fr/contact/"}}}}</script>
 <style>.lang{display:none!important}</style>
 <script>(function(){try{if(localStorage.getItem('tlna_moi')==='1'||/[?&]moi(=1)?(&|$)/.test(location.search))return}catch(e){}var s=document.createElement('script');s.defer=1;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "fa94482e642f41d58ae43a6e782523e2"}');document.head.appendChild(s)})()</script>
@@ -1878,15 +1879,17 @@ function lvRecs(){ const R=LV.rec&&LV.rec[LV.c]; if(!R) return ''; const L=AR(),
   if(!rows.length) return ''; const pend=rows.some(x=>x[5]);
   return `<div class="lv-recs"><b class="lv-rh">${t('lv_recs')}</b><div class="lv-rg">${rows.map(([k,tm,nm,nat,dt,pd])=>{const nw=dt>='2026-12-01';
     return `<div class="rc ${k}${nw?' new':''}"><span class="rk2">${t('lv_r'+k)}</span><span class="rt num">${tm}${pd?'*':''}</span><span class="rn">${FLAG(nat)} ${nm}</span><span class="rd">${nw?`<em>${t('lv_rnew')}</em>`:d(dt)}</span></div>`;}).join('')}</div>${pend?`<small class="lv-rp">${t('lv_rpend')}</small>`:''}</div>`; }
+// Arab record set at Pékin 2026: badge « RA » next to the time (RECORDS SC row for this event, dated 1–6 Dec, same nation + time)
+function lvAR(x){ if(!x||!x[5]||!ARAB.has(x[4])) return ''; const r=RECORDS.find(r=>r[0]==='SC'&&r[1]+r[2]===LV.c.replace(/^R/,'')&&r[7]>='2026-12-01'&&r[6]===x[4]&&r[3]===x[5]); return r?` <em class="rec ar" title="${AR()?'رقم عربي':'Record arabe'}">${AR()?'ر.ع':'RA'}</em>`:''; }
 // Séries / demi-finales not finished yet: one block per heat (start time, lanes), with the time once a heat is swum
 function lvHeats(ph,gr){ const L=AR(), iso='direction:ltr;unicode-bidi:isolate';
   const lab=h=>(/^Semi/.test(h.n)?t('sch_S'):t('ht_heat'))+' '+(h.n.match(/\d+$/)||[''])[0];
   const nm=x=>{const an=ARAB.has(x[4])&&L?arName(x[3],x[4]):''; return `<b>${x[3]}</b>${an?`<span class="arn">${an}</span>`:''}`;};
   const ours=gr.hs.flatMap(h=>h.r.filter(x=>ARAB.has(x[4])).map(x=>[h,x]));
-  const chip=ours.length?`<div class="lv-ours"><b>${t('lv_ours')}</b>${ours.map(([h,x])=>`<span>${FLAG(x[4])} ${(L&&arName(x[3],x[4]))||x[3]} · ${lab(h)} · ${t('ht_lane').toLowerCase()} ${x[2]??''}${x[5]?` · <b class="num">${x[5]}</b>${x[9]==='Q'?' <em class="q">Q</em>':''}`:` · <span class="num">${h.t||''}</span>`}</span>`).join('')}</div>`:'';
+  const chip=ours.length?`<div class="lv-ours"><b>${t('lv_ours')}</b>${ours.map(([h,x])=>`<span>${FLAG(x[4])} ${(L&&arName(x[3],x[4]))||x[3]} · ${lab(h)} · ${t('ht_lane').toLowerCase()} ${x[2]??''}${x[5]?` · <b class="num">${x[5]}</b>${lvAR(x)}${x[9]==='Q'?' <em class="q">Q</em>':''}`:` · <span class="num">${h.t||''}</span>`}</span>`).join('')}</div>`:'';
   const blk=h=>{ const r=[...h.r].sort((a,b)=>(a[2]??99)-(b[2]??99)), a=r.filter(x=>ARAB.has(x[4])).length;
     return `<tr class="sep heat"><td colspan="5">${lab(h)}${h.t?` · <span class="num" style="${iso}">${h.t}</span> ${t('sch_bj')} · <span class="num" style="${iso}">${tunis(h.t)}</span> ${t('sch_tn')}`:''}${h.st==='OFFICIAL'?` · ${t('lv_done')}`:h.st&&h.st!=='START_LIST'?` · ${t('lv_live')}`:''}<small>${r.length} ${t('ht_swn')}${a?` · ${a} ${t('ent_ar')}`:''}</small></td></tr>`+
-      r.map(x=>`<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="lnn">${x[2]??''}</span></td><td class="n hr">${x[1]!=null&&x[5]?`<b class="num" title="${t('lv_hp')}">${x[1]}</b>`:''}</td><td>${nm(x)}</td><td class="fc">${FLAGC(x[4])}</td><td class="tm"><span class="num">${x[5]||''}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}">${x[9]}</em>`:''}</td></tr>`).join(''); };
+      r.map(x=>`<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="lnn">${x[2]??''}</span></td><td class="n hr">${x[1]!=null&&x[5]?`<b class="num" title="${t('lv_hp')}">${x[1]}</b>`:''}</td><td>${nm(x)}</td><td class="fc">${FLAGC(x[4])}</td><td class="tm"><span class="num">${x[5]||''}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${lvAR(x)}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}">${x[9]}</em>`:''}</td></tr>`).join(''); };
   return chip+`<p class="lv-cap">${t('lv_sl')}</p><table class="lv"><thead><tr><th>${t('lv_ln')}</th><th class="hr">${t('lv_rk')}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th class="tm">${t('lv_tm')}</th></tr></thead><tbody>${gr.hs.filter(h=>h.r.length).map(blk).join('')}</tbody></table>${gr.r.some(x=>x[5])?`<p class="note" style="margin-top:6px">${t('lv_rknote')}</p>`:''}`; }
 function lvTable(ph,gr){ const L=AR(), done=gr.r.some(x=>x[5]);
   if(gr.hs&&gr.hs.length>1&&gr.st!=='OFFICIAL') return lvHeats(ph,gr);
@@ -1895,10 +1898,10 @@ function lvTable(ph,gr){ const L=AR(), done=gr.r.some(x=>x[5]);
   if(!done){ const r=[...gr.r].sort((a,b)=>(a[2]??99)-(b[2]??99));
     return rb+`<p class="lv-cap">${t('lv_sl')}</p><table class="lv"><thead><tr><th>${t('lv_ln')}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th></tr></thead><tbody>${r.map(x=>`<tr class="${ARAB.has(x[4])?'ar':''}"><td class="n"><span class="lnn">${x[2]??''}</span></td><td>${nm(x)}</td><td class="fc">${FLAGC(x[4])}</td></tr>`).join('')}</tbody></table>`; }
   const ours=gr.r.filter(x=>ARAB.has(x[4])&&x[5]);
-  const chip=ours.length?`<div class="lv-ours"><b>${t('lv_ours')}</b>${ours.map(x=>`<span>${FLAG(x[4])} ${(L&&!x[11]&&arName(x[3],x[4]))||x[3]} · <b>${x[0]??'—'}${L||x[0]==null?'':`<sup>${x[0]===1?(/^R?W/.test(LV.c)?'re':'er'):'e'}</sup>`}</b> · <span class="num">${x[5]}</span>${x[9]==='Q'?` <em class="q">Q</em>`:''}</span>`).join('')}</div>`:'';
+  const chip=ours.length?`<div class="lv-ours"><b>${t('lv_ours')}</b>${ours.map(x=>`<span>${FLAG(x[4])} ${(L&&!x[11]&&arName(x[3],x[4]))||x[3]} · <b>${x[0]??'—'}${L||x[0]==null?'':`<sup>${x[0]===1?(/^R?W/.test(LV.c)?'re':'er'):'e'}</sup>`}</b> · <span class="num">${x[5]}</span>${lvAR(x)}${x[9]==='Q'?` <em class="q">Q</em>`:''}</span>`).join('')}</div>`:'';
   return rb+chip+`<table class="lv"><thead><tr><th>${t('lv_rk')}</th><th>${t('ent_sw')}</th><th>${t('ent_nat')}</th><th class="tm">${t('lv_tm')}</th></tr></thead><tbody>${gr.r.map(x=>{
     const md=(ph==='F'||ph==='TF')&&x[8]?' md '+x[8]:'';
-    return `<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="rk${md}">${x[0]??'—'}</span></td><td>${nm(x)}</td><td class="fc">${FLAGC(x[4])}</td><td class="tm"><span class="num">${x[5]||'—'}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}" title="${t(x[9]==='Q'?'lv_q':'lv_r')}">${x[9]}</em>`:''}${x[10]?`<small>+${x[10].replace(/^0(?=\d)/,'')}</small>`:''}</td></tr>`;}).join('')}</tbody></table>`; }
+    return `<tr class="${ARAB.has(x[4])?'ar':''}${x[9]==='Q'?' qd':''}"><td class="n"><span class="rk${md}">${x[0]??'—'}</span></td><td>${nm(x)}</td><td class="fc">${FLAGC(x[4])}</td><td class="tm"><span class="num">${x[5]||'—'}</span>${x[7]?` <em class="rec">${x[7]}</em>`:''}${lvAR(x)}${x[9]?` <em class="${x[9]==='Q'?'q':'rv'}" title="${t(x[9]==='Q'?'lv_q':'lv_r')}">${x[9]}</em>`:''}${x[10]?`<small>+${x[10].replace(/^0(?=\d)/,'')}</small>`:''}</td></tr>`;}).join('')}</tbody></table>`; }
 function lvRender(){ const dlg=document.getElementById('ev-dlg'), box=dlg&&dlg.querySelector('#ev-live'), ent=dlg&&dlg.querySelector('#ev-ent'); if(!box||!LV.ev) return;
   // records banner also on a final/semi not swum yet (no line-up), above the entries
   const rb0=()=>['F','S','TF'].includes(LV.ph)?lvRecs():'';
@@ -1908,6 +1911,7 @@ function lvRender(){ const dlg=document.getElementById('ev-dlg'), box=dlg&&dlg.q
   const tabs=`<div class="lv-tabs" role="tablist">${g.map(([k,v])=>`<button role="tab" data-k="${k}" aria-selected="${k===LV.tab}">${t('lv_'+k)}${v.st!=='OFFICIAL'&&v.st!=='START_LIST'?' <i class="dot"></i>':''}</button>`).join('')}<button role="tab" data-k="E" aria-selected="${LV.tab==='E'}">${t('lv_E')}</button></div>`;
   box.innerHTML=tabs+(cur&&['F','S','TF'].includes(cur[0])?'':g.some(x=>x[0]===LV.ph)?'':rb0())+(cur?lvTable(cur[0],cur[1])+`<p class="note lv-st ${cur[1].st==='OFFICIAL'?'':'on'}">${cur[1].st==='OFFICIAL'?t('lv_off'):cur[1].r.some(x=>x[5])?t('lv_on').replace('{t}',now):t('lv_wait')} · ${t('lv_src')}</p>`:'');
   ent.hidden=!!cur;
+  const hp=dlg.querySelector('.hd p'); if(hp){ if(!hp.dataset.sub) hp.dataset.sub=hp.innerHTML; hp.innerHTML=LV.tab===LV.ph||LV.tab==='E'?hp.dataset.sub:t('lv_'+LV.tab); }
   box.querySelectorAll('.lv-tabs button').forEach(b=>b.onclick=()=>{LV.tab=b.dataset.k; lvRender();}); }
 function lvOpen(c,tf,ph){ clearTimeout(LV.timer); LV.ev=null; LV.c=c; LV.tab=tf?'TF':ph; LV.ph=tf?(ph==='H'?'H':'TF'):ph;
   const dlg=document.getElementById('ev-dlg'), box=dlg.querySelector('#ev-live'); box.innerHTML=(['F','S','TF'].includes(LV.ph)?lvRecs():'')+`<p class="note">${t('lv_load')}</p>`;
@@ -2537,6 +2541,6 @@ document.querySelectorAll('#seg-recmap button').forEach(b=>b.onclick=()=>{RECMAP
 document.querySelectorAll('#seg-rec button').forEach(b=>b.onclick=()=>{RECPOOL=b.dataset.v;document.querySelectorAll('#seg-rec button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
 renderAll();
 </script>
-<script src="/assets/site.js?v=mx8z1vfn" defer></script>
+<script src="/assets/site.js?v=mx8zjkqq" defer></script>
 </body>
 </html>
