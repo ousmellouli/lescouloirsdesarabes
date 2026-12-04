@@ -337,10 +337,10 @@ markReports();
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){loadTS();io.disconnect();}},{rootMargin:'600px'});io.observe($('#contact'));} else loadTS();
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
-const WC=['pekin','programme','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],engagements:['04','nav_eng','eng_card','eng_eyebrow'],classement:['05','nav_rank','rank_card','rank_eyebrow'],cote:['06','nav_cote','cote_card','cote_intro'],palmares:['07','nav_med','med_card','med_eyebrow'],
-  nations:['08','nav_nat','nat_card','nat_eyebrow'],records:['09','nav_rec','rec_card','rec_eyebrow'],legendes:['10','nav_leg','leg_title','leg_eyebrow'],
-  finales:['11','nav_fin','fin_card','fin_eyebrow'],sources:['12','nav_src','src_title','src_eyebrow'],contact:['13','*nav','*title','*eyebrow']};
+const WC=['pekin','programme','medailles','engagements','classement','cote'];
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],palmares:['08','nav_med','med_card','med_eyebrow'],
+  nations:['09','nav_nat','nat_card','nat_eyebrow'],records:['10','nav_rec','rec_card','rec_eyebrow'],legendes:['11','nav_leg','leg_title','leg_eyebrow'],
+  finales:['12','nav_fin','fin_card','fin_eyebrow'],sources:['13','nav_src','src_title','src_eyebrow'],contact:['14','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
           ar:{home:'الرئيسية',toc:'في هذا العدد',toc_s:'لكل قسم صفحته الخاصة.',prev:'السابق',next:'التالي',read:'اقرأ'}};
 const pl=k=>PL[LANG==='ar'?'ar':'fr'][k];
@@ -389,8 +389,22 @@ const nf=n=>Number(n||0).toLocaleString(LANG==='ar'?'ar-u-nu-latn':'fr-FR');
 let VDATA=null, VMAP=null;
 const DEMO={visitors:12480,views:41230,today:{visitors:612,views:1904},since:'2026-11-26',demo:1,
   countries:[['TN',3920,13100],['DZ',1710,5200],['EG',1390,4300],['MA',1120,3500],['SA',820,2600],['FR',760,2700],['QA',410,1300],['AE',380,1200],['KW',300,900],['JO',260,800],['LB',230,700],['US',220,650],['CN',210,700],['IQ',180,520],['OM',150,430],['BH',120,380],['LY',110,300],['DE',95,260],['CA',90,240],['SY',85,230],['PS',80,220],['GB',75,210],['IT',60,170],['SD',40,110],['ES',35,90]]};
+/* owner opt-out: open the site once with ?moi on each browser -> that browser is never counted again (?moi=0 undoes it) */
+function ownerFlag(){
+  let me=false; try{ me=localStorage.getItem('tlna_moi')==='1'; }catch(e){}
+  const q=new URLSearchParams(location.search); if(!q.has('moi')) return me;
+  me=q.get('moi')!=='0';
+  try{ me?localStorage.setItem('tlna_moi','1'):localStorage.removeItem('tlna_moi'); }catch(e){}
+  q.delete('moi'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+  const t=document.createElement('div'); t.className='ca-moi';
+  t.textContent=me?(LANG==='ar'?'✓ لن تُحتسب زياراتك من هذا المتصفح':'✓ Tes visites depuis ce navigateur ne sont plus comptées')
+                  :(LANG==='ar'?'تُحتسب زياراتك من جديد':'Tes visites sont de nouveau comptées');
+  t.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:9999;background:#003254;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center';
+  document.body.appendChild(t); setTimeout(()=>t.remove(),5000);
+  return me;
+}
 function countVisit(){
-  if(!LIVE_HOST) return;
+  if(ownerFlag()||!LIVE_HOST) return;
   let n=0; try{ if(!localStorage.getItem('tlna_v')){ n=1; localStorage.setItem('tlna_v','1'); } }catch(e){}
   try{ fetch(STATS_API+'/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({n}),keepalive:true}).catch(()=>{}); }catch(e){}
 }
