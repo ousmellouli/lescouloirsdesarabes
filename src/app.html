@@ -227,6 +227,22 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #md-map .tip{position:absolute;z-index:15;pointer-events:none;background:#fff;border:2px solid var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.15);padding:8px 10px;font-size:.84rem;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
 #md-map .tip b{display:block;margin-bottom:4px}#md-map .tip .disc{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:50%;font-size:.68rem;margin:0}#md-map .G{background:#F2C200;color:#3b2f00}#md-map .S{background:#C9CED6;color:#222}#md-map .B{background:#C98A4B;color:#fff}#md-map .tip span{display:inline-flex;align-items:center;gap:4px;margin-inline-end:10px;font-weight:800}
 
+/* World champions of Beijing, under the medal map: one row per title, grouped by day (live, from the medals feed) */
+#md-ch{margin:22px 0 6px;border-top:1px solid var(--hair);padding-top:12px}#md-ch:empty{display:none}
+#md-ch .ch-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin:0 0 8px;font:800 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--navy)}#md-ch .ch-hd span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600}
+#md-ch .ch-bar{height:6px;background:var(--hair);margin:0 0 14px}#md-ch .ch-bar s{display:block;height:100%;background:#F2C200}
+#md-ch ol{list-style:none;margin:0;padding:0}
+#md-ch li.dh{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;padding:6px 10px;background:var(--navy);color:#fff;font:800 .74rem var(--f-body);text-transform:uppercase;letter-spacing:.05em}#md-ch li.dh:first-child{margin-top:0}#md-ch li.dh b{font:800 .74rem var(--f-body);color:var(--yellow)}
+#md-ch li.ch{display:grid;grid-template-columns:28px 210px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--hair)}
+#md-ch li.ch>*{justify-self:stretch;text-align:start}#md-ch li.ch>.tm{text-align:end}#md-ch li.ch>.gd{justify-self:start}#md-ch li.ch.ar{background:#FFF6A8;box-shadow:inset 4px 0 0 var(--yellow)}[dir="rtl"] #md-ch li.ch.ar{box-shadow:inset -4px 0 0 var(--yellow)}
+#md-ch .gd{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F2C200;color:#3b2f00;font:800 .72rem var(--f-body)}
+#md-ch .ev{font:700 .9rem var(--f-body);color:var(--navy)}
+#md-ch .who{display:flex;flex-wrap:wrap;justify-content:flex-start;text-align:start;align-items:center;gap:2px 6px;min-width:0}#md-ch .who .flg{flex:none}#md-ch .who b{font-weight:800}#md-ch .who .ag{color:var(--muted);font-size:.8rem}
+#md-ch .who .nt{font-size:.8rem;color:var(--muted)}#md-ch .who .lg{flex-basis:100%;font-size:.78rem;color:var(--muted);line-height:1.35}
+#md-ch .who .x{font:700 .68rem var(--f-body);color:#3b2f00;background:#FFE9A0;padding:1px 5px;border-radius:8px;white-space:nowrap}#md-ch .who .x sup{font-size:.7em}
+#md-ch .tm{text-align:end;white-space:nowrap;font:800 1rem var(--f-head)}#md-ch .tm em{display:inline-block;font:800 .62rem var(--f-body);font-style:normal;padding:1px 4px;margin-inline-start:6px;vertical-align:2px;border:1px solid var(--muted);color:var(--muted)}#md-ch .tm em.wr{background:#D7263D;border-color:#D7263D;color:#fff}
+#md-ch .ch-nt{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
+@media (max-width:640px){#md-ch li.ch{grid-template-columns:28px minmax(0,1fr) auto;padding:8px 6px}#md-ch li.ch .gd{grid-row:1/3;grid-column:1}#md-ch li.ch .ev{grid-row:1;grid-column:2}#md-ch li.ch .tm{grid-row:1;grid-column:3}#md-ch li.ch .who{grid-row:2;grid-column:2/4}}
 /* World-record share per country (donut + legend), between the medal table and the medal map */
 #md-wrp{margin:22px 0 6px;border-top:1px solid var(--hair);padding-top:12px}#md-wrp:empty{display:none}
 #md-wrp .wp-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin:0 0 10px;font:800 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--navy)}#md-wrp .wp-hd span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600}
@@ -705,7 +721,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   </div></div>
   <div class="issue"><div class="wrap">
     <nav class="sections" aria-label="Sections">
-      <a href="#pekin" data-i="nav_bj"></a><a href="#programme" data-i="nav_prog"></a><a href="#engagements" data-i="nav_eng"></a><a href="#classement" data-i="nav_rank"></a><a href="#cote" data-i="nav_cote"></a><a href="#palmares" data-i="nav_med"></a><a href="#nations" data-i="nav_nat"></a><a href="#records" data-i="nav_rec"></a><a href="#legendes" data-i="nav_leg"></a><a href="#finales" data-i="nav_fin"></a><a href="#sources" data-i="nav_src"></a>
+      <a href="#pekin" data-i="nav_bj"></a><a href="#programme" data-i="nav_prog"></a><a href="#medailles" data-i="nav_res"></a><a href="#engagements" data-i="nav_eng"></a><a href="#classement" data-i="nav_rank"></a><a href="#cote" data-i="nav_cote"></a><a href="#palmares" data-i="nav_med"></a><a href="#nations" data-i="nav_nat"></a><a href="#records" data-i="nav_rec"></a><a href="#legendes" data-i="nav_leg"></a><a href="#finales" data-i="nav_fin"></a><a href="#sources" data-i="nav_src"></a>
     </nav>
     <span class="meta" data-i="issue_meta"></span>
     <div class="lang" role="group" aria-label="Langue / اللغة"><button id="btn-fr" aria-pressed="true">FR</button><button id="btn-ar" aria-pressed="false">عربي</button></div>
@@ -768,11 +784,6 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="sch-hd" style="margin-top:22px"><span class="sch-tt"><span class="lbl" data-i="sch_title"></span> <span class="sch-hint" data-i="sch_hint"></span></span><div class="seg" id="seg-day" role="group"></div></div>
   <div id="sched"></div>
   <p class="note" data-i="sch_note"></p>
-  <div class="sch-hd md-hd" style="margin-top:30px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span><div class="md-boxes"><div id="md-wr" class="md-box"></div><div id="md-ar" class="md-box"></div><div id="md-af" class="md-box"></div></div></div>
-  <div id="md-live"></div>
-  <div id="md-wrp"></div>
-  <div id="md-map"></div>
-  <p class="note" data-i="md_note"></p>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" id="ht-title"></span></div>
   <div id="heats-ar"></div>
   <p class="note" data-i="ht_note"></p>
@@ -780,8 +791,22 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="days" id="days"></div>
 </div></section>
 
+<section class="page" id="medailles"><div class="wrap">
+  <div class="runhead"><span class="pg">04</span><span class="sl">/</span><span class="ttl" data-i="nav_res"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="prog-head"><div><div class="kicker" data-i="res_eyebrow"></div>
+  <h2 class="big" data-i="res_title"></h2>
+  <p class="standfirst" data-i="res_intro"></p></div>
+  <img class="prog-logo" src="photos/wa-beijing26.svg" width="402" height="342" alt="World Aquatics Swimming Championships (25m) Beijing 26" decoding="async"></div>
+  <div class="sch-hd md-hd" style="margin-top:22px"><span class="lbl"><span data-i="md_title"></span> <span id="md-day"></span></span><div class="md-boxes"><div id="md-wr" class="md-box"></div><div id="md-ar" class="md-box"></div><div id="md-af" class="md-box"></div></div></div>
+  <div id="md-live"></div>
+  <div id="md-map"></div>
+  <div id="md-wrp"></div>
+  <div id="md-ch"></div>
+  <p class="note" data-i="md_note"></p>
+</div></section>
+
 <section class="page" id="engagements"><div class="wrap">
-  <div class="runhead"><span class="pg">04</span><span class="sl">/</span><span class="ttl" data-i="nav_eng"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">05</span><span class="sl">/</span><span class="ttl" data-i="nav_eng"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="eng_eyebrow"></div>
   <h2 class="big" data-i="eng_title"></h2>
@@ -803,7 +828,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="classement"><div class="wrap">
-  <div class="runhead"><span class="pg">05</span><span class="sl">/</span><span class="ttl" data-i="nav_rank"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">06</span><span class="sl">/</span><span class="ttl" data-i="nav_rank"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="rank-hd"><div><div class="kicker" data-i="rank_eyebrow"></div>
   <h2 class="big" data-i="rank_title"></h2>
   <p class="standfirst" data-i="rank_intro"></p></div>
@@ -812,7 +837,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="cote"><div class="wrap">
-  <div class="runhead"><span class="pg">06</span><span class="sl">/</span><span class="ttl" data-i="nav_cote"></span><span class="rmeta" id="cote-upd"></span></div>
+  <div class="runhead"><span class="pg">07</span><span class="sl">/</span><span class="ttl" data-i="nav_cote"></span><span class="rmeta" id="cote-upd"></span></div>
   <div class="cote-head"><span class="cote-ph" role="img" aria-label="Temple du Ciel, Pékin"></span><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
   <div class="cote-sum"><div class="bubbles" id="cote-bub"></div><p class="standfirst" style="margin:0" data-i="cote_intro"></p></div>
   <div id="cote-dep"></div>
@@ -821,7 +846,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="palmares"><div class="wrap">
-  <div class="runhead"><span class="pg">07</span><span class="sl">/</span><span class="ttl" data-i="nav_med"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_med"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="med_eyebrow"></div>
   <h2 class="big" data-i="med_title"></h2>
   <p class="standfirst" data-i="med_intro"></p>
@@ -846,7 +871,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="nations"><div class="wrap">
-  <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_nat"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">09</span><span class="sl">/</span><span class="ttl" data-i="nav_nat"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="nat_eyebrow"></div>
   <h2 class="big" data-i="nat_title"></h2>
   <p class="standfirst" data-i="nat_intro"></p>
@@ -855,7 +880,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="records"><div class="wrap">
-  <div class="runhead"><span class="pg">09</span><span class="sl">/</span><span class="ttl" data-i="nav_rec"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-i="nav_rec"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="rec_eyebrow"></div>
   <h2 class="big" data-i="rec_title"></h2>
@@ -875,7 +900,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="legendes"><div class="wrap">
-  <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-i="nav_leg"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">11</span><span class="sl">/</span><span class="ttl" data-i="nav_leg"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="leg_eyebrow"></div>
   <h2 class="big" data-i="leg_title"></h2>
   <div class="lgrid" id="lgrid" style="margin-top:20px"></div>
@@ -886,7 +911,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="finales"><div class="wrap">
-  <div class="runhead"><span class="pg">11</span><span class="sl">/</span><span class="ttl" data-i="nav_fin"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">12</span><span class="sl">/</span><span class="ttl" data-i="nav_fin"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="fin_eyebrow"></div>
   <h2 class="big" data-i="fin_title"></h2>
@@ -896,7 +921,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="sources"><div class="wrap">
-  <div class="runhead"><span class="pg">12</span><span class="sl">/</span><span class="ttl" data-i="nav_src"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">13</span><span class="sl">/</span><span class="ttl" data-i="nav_src"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="src_eyebrow"></div>
   <h2 class="big" data-i="src_title"></h2>
   <p class="standfirst" data-i="src_intro"></p>
@@ -1397,10 +1422,10 @@ Object.assign(T.ar,{ht_title:"سبّاحونا في التصفيات · {d}", ht
 Object.assign(T.ar,{sch_title:"البرنامج الكامل", sch_hint:"(جدول تفاعلي: انقر على كل سباق لمزيد من التفاصيل)", sch_arabs:"السبّاحون الذين نتابعهم يوماً بيوم", sch_am:"الفترة الصباحية · التصفيات", sch_pm:"الفترة المسائية · نصف النهائي والنهائي", sch_bj:"بتوقيت بكين", sch_tn:"بتوقيت تونس",
  sch_H:"تصفيات", sch_S:"نصف نهائي", sch_F:"نهائي", sch_tf:"نهائي بالتوقيت",
  sch_note:"المصدر: البرنامج الرسمي للاتحاد الدولي (نسخة 17 يونيو 2026)، مسبح المكعب المائي. التوقيت بتوقيت بكين (UTC+8) وتونس (UTC+1، أي 7 ساعات أقل). باللون الأصفر: التصفيات التي يشارك فيها سبّاح عربي واحد على الأقل. انقر على أي سباق لعرض القائمة الكاملة للمسجلين. النهائي بالتوقيت: لا نهائي مسائي، والترتيب حسب أزمنة التصفيات؛ أسرع مجموعة تسبح مساءً."});
-Object.assign(T.fr,{nav_prog:"Programme et Résultats", nav_eng:"Engagements", nav_rank:"Ranking 2026", rank_eyebrow:"Pékin 2026 · classements mondiaux World Aquatics", rank_title:"Le classement mondial 2026",rank_card:"Où se classent nos nageurs avant la compétition ?", rank_intro:"Où se situent nos nageurs engagés à Pékin dans le classement mondial 2026 en petit bassin (25 m) : leur rang, leur meilleur temps de la saison, et l'écart avec le n°1 mondial et le 8e mondial, la place qui mène en finale.", rank_why:"À noter : certains nageurs n'ont pas nagé en bassin de 25 m cette saison, pour diverses raisons (calendrier, blessure, saison en grand bassin, absence de compétition en petit bassin dans leur pays…). Ils n'ont donc pas de classement avant ces Championnats du monde.",
- prog_eyebrow:"Pékin 2026 · 1–6 décembre", prog_title:"Programme et résultats des Mondiaux Pékin 2026", prog_intro:"Toutes les sessions des Mondiaux en petit bassin, jour par jour, avec les heures de Pékin et de Tunis et les résultats en direct, puis les épreuves de nos nageurs à suivre.",
+Object.assign(T.fr,{nav_prog:"Programme", nav_res:"Résultats", res_eyebrow:"Pékin 2026 · 1–6 décembre", res_title:"Les résultats des Mondiaux Pékin 2026", res_intro:"Le tableau des médailles, la carte des pays médaillés, les records du monde pays par pays et la liste des champions du monde, épreuve par épreuve. Mis à jour en direct pendant les Mondiaux.", res_card:"Médailles, records et champions du monde, en direct", nav_eng:"Engagements", nav_rank:"Ranking 2026", rank_eyebrow:"Pékin 2026 · classements mondiaux World Aquatics", rank_title:"Le classement mondial 2026",rank_card:"Où se classent nos nageurs avant la compétition ?", rank_intro:"Où se situent nos nageurs engagés à Pékin dans le classement mondial 2026 en petit bassin (25 m) : leur rang, leur meilleur temps de la saison, et l'écart avec le n°1 mondial et le 8e mondial, la place qui mène en finale.", rank_why:"À noter : certains nageurs n'ont pas nagé en bassin de 25 m cette saison, pour diverses raisons (calendrier, blessure, saison en grand bassin, absence de compétition en petit bassin dans leur pays…). Ils n'ont donc pas de classement avant ces Championnats du monde.",
+ prog_eyebrow:"Pékin 2026 · 1–6 décembre", prog_title:"Le programme des Mondiaux Pékin 2026", prog_intro:"Toutes les sessions des Mondiaux en petit bassin, jour par jour, avec les heures de Pékin et de Tunis et les résultats en direct, puis les épreuves de nos nageurs à suivre.",
  eng_eyebrow:"Pékin 2026 · listes World Aquatics", eng_title:"Tous les engagés",eng_card:"Découvrez les nageurs de chaque épreuve", eng_intro:"Les 53 nageurs (39 garçons et 14 filles) de 20 pays inscrits aux Mondiaux en petit bassin, avec leurs épreuves et leurs records personnels. Filtrez par nation ou cherchez un nom."});
-Object.assign(T.ar,{nav_prog:"البرنامج والنتائج", nav_eng:"المشاركون", nav_rank:"الترتيب 2026", rank_eyebrow:"بكين 2026 · الترتيب العالمي للاتحاد الدولي", rank_title:"الترتيب العالمي 2026",rank_card:"أين يقع ترتيب سبّاحينا قبل المنافسة؟", rank_intro:"أين يقف سبّاحونا المسجلون في بكين في الترتيب العالمي 2026 للحوض القصير (25م): ترتيبهم، أفضل زمن لهم هذا الموسم، والفارق مع الأول عالمياً ومع الثامن عالمياً، وهو المركز المؤهل للنهائي.", rank_why:"ملاحظة: بعض السبّاحين لم يسبحوا في حوض 25م هذا الموسم لأسباب مختلفة (الروزنامة، الإصابة، موسم في الحوض الأولمبي، غياب منافسات الحوض القصير في بلدانهم…). لذلك ليس لهم ترتيب قبل بطولة العالم هذه.",
+Object.assign(T.ar,{nav_prog:"البرنامج", nav_res:"النتائج", res_eyebrow:"بكين 2026 · 1–6 ديسمبر", res_title:"نتائج بطولة العالم بكين 2026", res_intro:"جدول الميداليات وخريطة الدول الفائزة والأرقام القياسية العالمية حسب الدولة وقائمة أبطال العالم سباقًا بسباق. تحديث مباشر طوال البطولة.", res_card:"الميداليات والأرقام القياسية وأبطال العالم مباشرة", nav_eng:"المشاركون", nav_rank:"الترتيب 2026", rank_eyebrow:"بكين 2026 · الترتيب العالمي للاتحاد الدولي", rank_title:"الترتيب العالمي 2026",rank_card:"أين يقع ترتيب سبّاحينا قبل المنافسة؟", rank_intro:"أين يقف سبّاحونا المسجلون في بكين في الترتيب العالمي 2026 للحوض القصير (25م): ترتيبهم، أفضل زمن لهم هذا الموسم، والفارق مع الأول عالمياً ومع الثامن عالمياً، وهو المركز المؤهل للنهائي.", rank_why:"ملاحظة: بعض السبّاحين لم يسبحوا في حوض 25م هذا الموسم لأسباب مختلفة (الروزنامة، الإصابة، موسم في الحوض الأولمبي، غياب منافسات الحوض القصير في بلدانهم…). لذلك ليس لهم ترتيب قبل بطولة العالم هذه.",
  prog_eyebrow:"بكين 2026 · 1–6 ديسمبر", prog_title:"البرنامج المفصّل لبطولة العالم بكين 2026", prog_intro:"جميع فترات بطولة العالم للحوض القصير يوماً بيوم، بتوقيت بكين وتونس، ثم سباقات أبرز السبّاحين العرب.",
  eng_eyebrow:"بكين 2026 · قوائم الاتحاد الدولي", eng_title:"جميع المشاركين",eng_card:"اكتشفوا سبّاحي كل سباق", eng_intro:"السبّاحون الـ53 (39 سبّاحاً و14 سبّاحة) من 20 دولة المسجلون في بطولة العالم للحوض القصير، مع سباقاتهم وأزمنتهم الشخصية. اختر دولة أو ابحث عن اسم."});
 Object.assign(T.fr,{gb_title:"Hommes et femmes parmi les {n} engagés arabes", gb_m:"Hommes", gb_w:"Femmes", gb_note:"Cliquez sur « Hommes » ou « Femmes » pour afficher la liste détaillée dans le tableau ci-dessous ; cliquez à nouveau pour tout réafficher. Le choix de nation s'applique aussi à la barre.", gb_list_m:"Liste des {n} hommes engagés", gb_list_w:"Liste des {n} femmes engagées", gb_all:"Tout afficher"});
@@ -1587,9 +1612,9 @@ Object.assign(T.fr,{lv_done:"Terminé", lv_live:"En direct", lv_next:"À venir",
  lv_rk:"Rg", lv_hp:"Place dans la série", lv_rknote:"Rg : place dans la série.", lv_ln:"Couloir", lv_tm:"Temps", lv_sl:"Liste de départ · les couloirs", lv_ours:"Nos nageurs", lv_off:"Résultats officiels", lv_on:"En direct · actualisé à {t} (Tunis)", lv_wait:"Les résultats s'afficheront ici dès la course.",
  lv_src:"Source : World Aquatics, en direct.", lv_recs:"Les records · bassin de 25 m", lv_rpend:"* en attente d'homologation", lv_rnew:"Pékin 2026", lv_rWR:"Monde", lv_rAF:"Afrique", lv_rAM:"Amériques", lv_rAS:"Asie", lv_rER:"Europe", lv_rOC:"Océanie", lv_rAR:"Arabe", lv_q:"Qualifié", lv_r:"Réserve", lv_load:"Chargement des résultats…"});
 Object.assign(T.fr,{md_title:"Le tableau des médailles", md_note:"Toutes les nations médaillées à Pékin, classées par l'or, puis l'argent, puis le bronze. Cliquez sur un pays pour voir ses médaillés. En jaune, les pays arabes. Source : World Aquatics, mis à jour en direct.",
- md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_map:"La carte des médailles", wp_t:"Les records du monde de Pékin, pays par pays", wp_sub:"{n} records du monde · mis à jour en direct", wp_c1:"RECORDS", wp_c2:"DU MONDE", md_map_lg:"Médailles", md_map_ar:"Pays arabes", md_map_eu:"Europe", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
+ md_after:"(après le jour {n}/6)", md_wr1:"record du monde", md_wrs:"records du monde", md_ar1:"record arabe", md_ars:"records arabes", md_map:"La carte des médailles", ch_t:"Les champions du monde de Pékin", ch_sub:"{n} titres attribués sur {t} · mis à jour en direct", ch_n1:"titre", ch_ns:"titres", ch_nt:"Records : WR monde, CR championnats, ER Europe, AM Amériques, AS Asie, OC Océanie, AF Afrique, WJ monde junior. Les nageurs arabes sacrés apparaissent surlignés en jaune.", wp_t:"Les records du monde de Pékin, pays par pays", wp_sub:"{n} records du monde · mis à jour en direct", wp_c1:"RECORDS", wp_c2:"DU MONDE", md_map_lg:"Médailles", md_map_ar:"Pays arabes", md_map_eu:"Europe", md_af1:"record d'Afrique", md_afs:"records d'Afrique", md_c:"Pays", md_G:"Or", md_S:"Argent", md_B:"Bronze", md_T:"Total", md_tot:"Total", md_sw:"Nageur", md_age:"Âge", md_yrs:"ans", md_ev:"Épreuve", md_tm:"Temps", md_none:"Aucune médaille n'a encore été attribuée. Le tableau se remplira dès la première finale.", md_upd:"Mis à jour à {t} (heure de Tunis)"});
 Object.assign(T.ar,{md_title:"جدول الميداليات", md_note:"جميع الدول الفائزة بالميداليات في بكين، مرتبة حسب الذهب ثم الفضة ثم البرونز. انقر على الدولة لرؤية أبطالها. باللون الأصفر الدول العربية. المصدر: الاتحاد الدولي للألعاب المائية، تحديث مباشر.",
- md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_map:"خريطة الميداليات", wp_t:"الأرقام القياسية العالمية في بكين حسب الدولة", wp_sub:"{n} أرقام قياسية عالمية · تحديث مباشر", wp_c1:"أرقام قياسية", wp_c2:"عالمية", md_map_lg:"الميداليات", md_map_ar:"الدول العربية", md_map_eu:"أوروبا", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
+ md_after:"(بعد اليوم {n}/6)", md_wr1:"رقم قياسي عالمي في بكين", md_wrs:"أرقام قياسية عالمية في بكين", md_ar1:"رقم قياسي عربي في بكين", md_ars:"أرقام قياسية عربية في بكين", md_map:"خريطة الميداليات", ch_t:"أبطال العالم في بكين", ch_sub:"{n} لقبًا من أصل {t} · تحديث مباشر", ch_n1:"لقب", ch_ns:"ألقاب", ch_nt:"الأرقام: WR عالمي، CR البطولة، ER أوروبي، AM أمريكي، AS آسيوي، OC أوقيانوسي، AF أفريقي، WJ عالمي للناشئين. يظهر الأبطال العرب مظلَّلين بالأصفر.", wp_t:"الأرقام القياسية العالمية في بكين حسب الدولة", wp_sub:"{n} أرقام قياسية عالمية · تحديث مباشر", wp_c1:"أرقام قياسية", wp_c2:"عالمية", md_map_lg:"الميداليات", md_map_ar:"الدول العربية", md_map_eu:"أوروبا", md_af1:"رقم قياسي أفريقي في بكين", md_afs:"أرقام قياسية أفريقية في بكين", md_c:"الدولة", md_G:"ذهب", md_S:"فضة", md_B:"برونز", md_T:"المجموع", md_tot:"المجموع", md_sw:"السبّاح", md_age:"العمر", md_yrs:"سنة", md_ev:"السباق", md_tm:"الزمن", md_none:"لم تُمنح أي ميدالية بعد. سيمتلئ الجدول مع أول نهائي.", md_upd:"آخر تحديث {t} (بتوقيت تونس)"});
 Object.assign(T.ar,{lv_done:"انتهى", lv_live:"مباشر", lv_next:"لاحقاً", lv_res:"النتائج", lv_F:"النهائي", lv_S:"نصف النهائي", lv_H:"التصفيات", lv_TF:"الترتيب", lv_E:"المسجلون",
  lv_rk:"المركز", lv_hp:"المركز في المجموعة", lv_rknote:"المركز: الترتيب داخل المجموعة.", lv_ln:"الحارة", lv_tm:"الزمن", lv_sl:"قائمة الانطلاق · الحارات", lv_ours:"سبّاحونا", lv_off:"نتائج رسمية", lv_on:"مباشر · آخر تحديث {t} (بتوقيت تونس)", lv_wait:"ستظهر النتائج هنا فور انطلاق السباق.",
  lv_src:"المصدر: الاتحاد الدولي للألعاب المائية، مباشرة.", lv_recs:"الأرقام القياسية · مسبح 25 م", lv_rpend:"* في انتظار المصادقة", lv_rnew:"بكين 2026", lv_rWR:"العالم", lv_rAF:"أفريقيا", lv_rAM:"الأمريكتان", lv_rAS:"آسيا", lv_rER:"أوروبا", lv_rOC:"أوقيانوسيا", lv_rAR:"العرب", lv_q:"متأهل", lv_r:"احتياط", lv_load:"جارٍ تحميل النتائج…"});
@@ -1774,6 +1799,24 @@ function mdMap(){ const box=document.getElementById('md-map'); if(!box||!MD.c||!
   if(MM.ph!==undefined&&MM.ph!==ph) MM.el=null; MM.ph=ph;
   if(!MM.rz){ MM.rz=1; let w0=bw; addEventListener('resize',()=>{ const w=box.parentElement.clientWidth; if((w<640)!==(w0<640)||Math.abs(w-w0)>120){ w0=w; mdMap(); } }); }
   if(MM.sel&&by[MM.sel]) show(MM.sel,MM.el&&box.contains(MM.el)?MM.el:null); }
+// World champions list (under the medal map): every gold of the meet, grouped by day in the evening's race order (SCHED); Arab champions highlighted.
+function mdChamps(){ const el=document.getElementById('md-ch'); if(!el) return; const L=AR();
+  const ord={}, tot=SCHED.reduce((n,S,d)=>{ S[3].forEach(([c,p],k)=>{ if(p==='F') ord[c.split('*')[0]]=[d,k]; }); return n+S[3].filter(x=>x[1]==='F').length; },0);
+  const g=[]; (MD.c||[]).forEach(r=>r[7].forEach(x=>{ if(x[0]==='G') g.push({nat:r[0],wa:r[1],c:x[1],nm:x[2],ag:x[3],tm:x[4],rec:x[5],lg:x[6]||null,o:ord[x[1]]||[9,99]}); }));
+  if(!g.length){ el.innerHTML=''; return; }
+  g.sort((a,b)=>a.o[0]-b.o[0]||a.o[1]-b.o[1]);
+  const evs=new Set(g.map(x=>x.c)).size, cnt={}, nth={};
+  g.forEach(x=>(x.lg?x.lg.map(l=>l[0]):[x.nm]).forEach(n=>{ cnt[n]=(cnt[n]||0)+1; }));
+  const tag=n=>{ nth[n]=(nth[n]||0)+1; const k=nth[n]; return k>1?` <span class="x">${L?`اللقب ${k}`:`${k}<sup>e</sup> titre`}</span>`:''; };
+  const recs=r=>r?r.split(/,\s*/).map(k=>`<em${k==='WR'?' class="wr"':''}>${k}</em>`).join(''):'';
+  const nmA=(n,nat)=>ARAB.has(nat)&&L?(arName(n,nat)||n):n;
+  const row=x=>{ const ia=ARAB.has(x.nat); let who;
+    if(x.lg) who=`${FLAG(x.nat)} <b>${mdName(x.nat,x.wa)}</b><span class="lg">${x.lg.map(l=>nmA(l[0],x.nat)+(cnt[l[0]]>1?tag(l[0]):'')).join(' · ')}</span>`;
+    else who=`${FLAG(x.nat)} <b>${nmA(x.nm,x.nat)}</b>${x.ag!=null?`<span class="ag">${x.ag} ${t('md_yrs')}</span>`:''}${tag(x.nm)}<span class="nt">${mdName(x.nat,x.wa)}</span>`;
+    return `<li class="ch${ia?' ar':''}"><span class="gd">${L?'ذ':'OR'}</span><span class="ev">${evx(x.c,L)}</span><span class="who">${who}</span><span class="tm">${x.tm}${recs(x.rec)}</span></li>`; };
+  const days=[...new Set(g.map(x=>x.o[0]))];
+  el.innerHTML=`<div class="ch-hd">${t('ch_t')} <span>${t('ch_sub').replace('{n}',evs).replace('{t}',tot)}</span></div><div class="ch-bar"><s style="width:${(evs/tot*100).toFixed(1)}%"></s></div><ol>${days.map(d=>{ const r=g.filter(x=>x.o[0]===d);
+    return `<li class="dh"><span>${d<9?mdDayLbl('2026-12-0'+(d+1),L):''}</span><b>${r.length} ${t(r.length>1?'ch_ns':'ch_n1')}</b></li>`+r.map(row).join(''); }).join('')}</ol><p class="ch-nt">${t('ch_nt')}</p>`; }
 function mdRender(){ mdDay(); mdWR(); mdWRPie(); mdAR(); mdWR('md-af','AF','md_af1','md_afs'); const box=document.getElementById('md-live'); if(!box) return; const L=AR();
   if(!MD.c){ box.innerHTML=`<p class="note">${t('lv_load')}</p>`; return; }
   if(!MD.c.length){ box.innerHTML=`<p class="md-empty">${t('md_none')}</p>`; return; }
@@ -1787,7 +1830,7 @@ function mdRender(){ mdDay(); mdWR(); mdWRPie(); mdAR(); mdWR('md-af','AF','md_a
     return `<tr class="cty${ARAB.has(r[0])?' ar':''}" data-nat="${r[0]}" role="button" tabindex="0" aria-expanded="${o}"><td class="num">${r[2]}</td><td class="c">${FLAG(r[0])}<b>${mdName(r[0],r[1])}</b><span class="chev">▼</span></td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="tt">${r[6]}</td></tr>${o?det(r):''}`;}).join('')}</tbody>
     <tfoot><tr><td></td><td class="c">${t('md_tot')}</td>${tot.map((n,i)=>`<td class="${i===3?'tt':'num'}">${n}</td>`).join('')}</tr></tfoot></table>${MD.u?`<p class="md-st">${t('md_upd').replace('{t}',MD.u)}</p>`:''}`;
   box.querySelectorAll('tr.cty').forEach(tr=>{ const go=()=>{ const k=tr.dataset.nat; MD.open.has(k)?MD.open.delete(k):MD.open.add(k); mdRender(); };
-    tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); mdMap(); }
+    tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); mdMap(); mdChamps(); }
 function mdStart(){ if(MD.poll!==null){ mdRender(); return; } MD.poll=0;
   const go=()=>{ const end=Date.now()>Date.parse('2026-12-07T00:00:00Z');
     if(document.hidden&&MD.c){ MD.poll=setTimeout(go,60000); return; }
