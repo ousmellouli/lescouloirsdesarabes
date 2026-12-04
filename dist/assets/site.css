@@ -60,7 +60,7 @@ nav.sections a[aria-current="true"]{background:var(--navy);color:#fff}
   #ca-tabs a,#ca-tabs button{color:#fff;text-decoration:none;font:700 .66rem var(--f-body);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;background:none;cursor:pointer;min-width:0}
   #ca-tabs span{max-width:100%;font-stretch:75%;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #ca-tabs svg{width:20px;height:20px}
-  #ca-tabs a[aria-current="true"]{background:var(--yellow);color:var(--ink)}
+  #ca-tabs a[aria-current="true"],#ca-tabs button[aria-current="true"]{background:var(--yellow);color:var(--ink)}
   body{padding-bottom:64px}
   #ca-top{bottom:76px}
   #ca-toasts{bottom:76px}
