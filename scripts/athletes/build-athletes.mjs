@@ -188,6 +188,11 @@ for (const a of byId.values()) {
   if (a.worlds && a.worlds.finals) tag(a, 'finaliste-mondial');
 }
 
+// Arabic names still missing: transliterations made by hand (to be checked)
+const ARN = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/athletes/arabic-names.json'), 'utf8'));
+for (const a of [...byId.values(), ...extra.values()])
+  if (!a.name.ar && ARN[a.id]) { a.name.ar = ARN[a.id]; a.name.arCheck = true; }
+
 // order: Beijing 2026 entrants, then medals, finals, number of starts
 const score = a => [a.beijing2026 ? 1 : 0, a.worlds ? a.worlds.medals.G * 1e4 + a.worlds.medals.S * 1e2 + a.worlds.medals.B : 0,
   a.worlds ? a.worlds.finals : 0, a.worlds ? a.worlds.starts : 0];
@@ -209,7 +214,7 @@ const out = {
     'worlds.finals': 'finales individuelles avec une place de 1 à 8',
     'pb': 'meilleurs temps trouvés dans les résultats World Aquatics, par bassin (SC = 25 m, LC = 50 m) ; pas forcément exhaustif',
     'beijing2026.ambition': "estimation du site (medal, final, semi, heats)",
-    'name.ar': 'null = nom arabe encore à vérifier',
+    'name.arCheck': 'true = nom arabe translittéré à la main, à faire vérifier',
   },
   nations: Object.fromEntries(Object.entries(NATIONS).map(([k, v]) => [k, { fr: v[0], ar: v[1], athletes: byNat[k] || 0 }])),
   count: athletes.length,
