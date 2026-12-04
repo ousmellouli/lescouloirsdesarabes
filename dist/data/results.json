@@ -363,6 +363,214 @@
     }
    },
    "imgPos": "30% 50%"
+  },
+  {
+   "d": 3,
+   "when": "Pékin, jeudi 3 décembre · séries du matin|بكين، الخميس 3 ديسمبر · تصفيات الصباح",
+   "fr": {
+    "t": "La désillusion de Hafnaoui sur 400 m, Zain Ali à une seconde du record arabe",
+    "lead": "Pas de qualifications ce jeudi à Pékin. <b>Hafnaoui</b> termine 21<sup>e</sup> du 400 m nage libre, et le jeune prodige de la natation égyptienne <b>Zain Ali</b>, 17 ans, nage le 200 m papillon à une seconde du record arabe.",
+    "p": [
+     "<figure class=\"dp-inl dp-r\"><img src=\"photos/depeche-j3-zain-ali.webp\" alt=\"Zain Ali\" loading=\"lazy\" width=\"900\" height=\"610\"><figcaption>L'Égyptien Zain Ali, 17 ans, aux Jeux olympiques de la jeunesse de Dakar 2026 (photo d'archives).</figcaption></figure>",
+     "PÉKIN, 3 décembre – Champion olympique du 400 m nage libre en 2021, <b>Ahmed Ayoub Hafnaoui</b> boucle sa course en 3:41.96, à plus de 3 secondes de la qualif en finale. Le jeune <b>Rahmouni</b> n'est pas loin derrière à la 25<sup>e</sup> place en 3:43.07. Ainsi, il améliore de 76 centièmes son record personnel qui remonte à 2024.",
+     "Au 200 papillon, l'évolution de l'Égyptien <b>Zain Ali</b>, récemment ravageur des épreuves de papillon aux JOJ de Dakar, inspire confiance. Il boucle sa saison chez les seniors, où il a certainement pris de nouveaux repères et monté en expérience. Côté chrono, Zain ne grapille pas les centièmes. Il dévore les secondes et se rapproche du record arabe détenu par son compatriote Abdalla Nasr (1:54.42 vs. 1:53.42). Il est sur une trajectoire qui promet.",
+     "Côté sprint, Stepan Goncharov (Bahreïn) a pris la 32<sup>e</sup> place en 23.60 alors que Youssef Ramadan a opté pour un forfait.",
+     "À mi-chemin de la fin de ces championnats, le compteur est encore à zéro."
+    ],
+    "src": "Source : résultats officiels World Aquatics.",
+    "cap": "Le Tunisien Ahmed Ayoub Hafnaoui, champion olympique du 400 m nage libre en 2021, 21<sup>e</sup> des séries à Pékin."
+   },
+   "tab": {
+    "h": "Tableau récapitulatif",
+    "rows": [
+     [
+      "50 dos D",
+      "Amani Alobaidli",
+      "BRN",
+      "38e",
+      "28.84",
+      "28.76",
+      0,
+      "28.12",
+      "+0.72"
+     ],
+     [
+      "50 dos D",
+      "Seema Al Khalidi",
+      "JOR",
+      "49e",
+      "30.74",
+      "–",
+      1,
+      "28.12",
+      "+2.62"
+     ],
+     [
+      "50 dos M",
+      "Stepan Goncharov",
+      "BRN",
+      "32e",
+      "23.60",
+      "25.02",
+      1,
+      "23.22",
+      "+0.38"
+     ],
+     [
+      "50 dos M",
+      "Jaouad Syoud",
+      "ALG",
+      "58e",
+      "24.81",
+      "26.02",
+      1,
+      "23.22",
+      "+1.59"
+     ],
+     [
+      "50 dos M",
+      "Mohamad Zubaid",
+      "KUW",
+      "62e",
+      "25.22",
+      "25.06",
+      0,
+      "23.22",
+      "+2.00"
+     ],
+     [
+      "200 pap. D",
+      "Inana Soleman",
+      "SYR",
+      "31e",
+      "2:22.01",
+      "–",
+      1,
+      "2:13.41",
+      "+8.60"
+     ],
+     [
+      "200 pap. M",
+      "Zain Ali",
+      "EGY",
+      "23e",
+      "1:54.42",
+      "–",
+      1,
+      "1:53.42",
+      "+1.00"
+     ],
+     [
+      "200 pap. M",
+      "Fares Benzidoun",
+      "ALG",
+      "29e",
+      "1:57.44",
+      "1:56.03",
+      0,
+      "1:53.42",
+      "+4.02"
+     ],
+     [
+      "200 pap. M",
+      "Emile Fouzai",
+      "QAT",
+      "34e",
+      "1:59.47",
+      "2:00.27",
+      1,
+      "1:53.42",
+      "+6.05"
+     ],
+     [
+      "100 4N D",
+      "Valerie Tarazi",
+      "PLE",
+      "26e",
+      "1:03.22",
+      "1:02.00",
+      0,
+      "1:02.00",
+      "+1.22"
+     ],
+     [
+      "100 4N M",
+      "Zain Akram Salah",
+      "EGY",
+      "34e",
+      "55.75",
+      "–",
+      1,
+      "52.78",
+      "+2.97"
+     ],
+     [
+      "400 NL M",
+      "Ahmed Ayoub Hafnaoui",
+      "TUN",
+      "21e",
+      "3:41.96",
+      "3:40.30",
+      0,
+      "3:36.75",
+      "+5.21"
+     ],
+     [
+      "400 NL M",
+      "Rami Rahmouni",
+      "KSA",
+      "25e",
+      "3:43.07",
+      "3:43.83",
+      1,
+      "3:36.75",
+      "+6.32"
+     ],
+     [
+      "400 NL M",
+      "Saadeddin Saadeddin",
+      "QAT",
+      "36e",
+      "3:47.78",
+      "–",
+      1,
+      "3:36.75",
+      "+11.03"
+     ],
+     [
+      "400 NL M",
+      "Moaz Hussam Mahmoud",
+      "EGY",
+      "41e",
+      "3:49.64",
+      "–",
+      1,
+      "3:36.75",
+      "+12.89"
+     ],
+     [
+      "400 NL M",
+      "Khaled Alotaibi",
+      "KUW",
+      "44e",
+      "3:55.20",
+      "4:15.41",
+      1,
+      "3:36.75",
+      "+18.45"
+     ]
+    ],
+    "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. Aucun nageur arabe qualifié pour les demi-finales ou la finale. Youssef Ramadan (EGY) a déclaré forfait au 50 m dos.",
+    "split": 8
+   },
+   "img": "depeche-j3-hafnaoui.webp",
+   "slug": "jour-3-series",
+   "share": {
+    "kicker": "Pékin 2026 · Jour 3 · Séries",
+    "t": "La désillusion de Hafnaoui sur 400 m, Zain Ali à une seconde du record arabe",
+    "lead": "L'Égyptien de 17 ans signe 1:54.42 au 200 m papillon (record arabe : 1:53.42)."
+   },
+   "imgSmall": true
   }
  ]
 }
