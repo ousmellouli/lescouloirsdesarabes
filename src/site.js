@@ -5,9 +5,9 @@
 'use strict';
 const SITE = window.CA_SITE || {url: location.origin};
 const L = {
-  fr:{share:"Partager",share_t:"Partager cette page",copy:"Copier le lien",copied:"Lien copié",close:"Fermer",top:"Haut de page",menu:"Menu",menu_t:"Toutes les rubriques",
+  fr:{share:"Partager",share_t:"Partager cette page",copy:"Copier le lien",copied:"Lien copié",close:"Fermer",top:"Haut de page",menu:"Menu",more:"Plus",menu_t:"Toutes les rubriques",
       live:"En direct",new_res:"Nouveaux résultats",new_res_d:n=>`${n} nouvelle(s) ligne(s) dans Articles.`,upd:"Mise à jour"},
-  ar:{share:"مشاركة",share_t:"مشاركة هذه الصفحة",copy:"نسخ الرابط",copied:"تم نسخ الرابط",close:"إغلاق",top:"أعلى الصفحة",menu:"القائمة",menu_t:"كل الأقسام",
+  ar:{share:"مشاركة",share_t:"مشاركة هذه الصفحة",copy:"نسخ الرابط",copied:"تم نسخ الرابط",close:"إغلاق",top:"أعلى الصفحة",menu:"القائمة",more:"المزيد",menu_t:"كل الأقسام",
       live:"مباشر",new_res:"نتائج جديدة",new_res_d:n=>`${n} سطر(أسطر) جديدة في النتائج.`,upd:"تحديث"}
 };
 const l = k => L[LANG==='ar'?'ar':'fr'][k];
@@ -18,9 +18,11 @@ const ICON = {
   pekin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><circle cx="15" cy="6" r="2"/><path d="M5 13l5-4 4 3"/></svg>',
   programme:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M14 14h3M7 17.5h3"/></svg>',
   engagements:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.1 4.5 1.8 5 4.9"/></svg>',
-  cote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
-  palmares:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="15" r="6"/><path d="M8 3l4 6 4-6"/></svg>',
-  records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  cote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v11a2 2 0 0 1-2 2"/><path d="M7.5 8h6M7.5 12h6M7.5 16h4" stroke-linecap="round"/></svg>',
+  palmares:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H4.5v1.5A3.5 3.5 0 0 0 8 10M16 5h3.5v1.5A3.5 3.5 0 0 1 16 10M12 13v4M9 17h6v4H9z"/></svg>',
+  medailles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21h20M9 21V9h6v12M3 21v-7h6M15 21v-5h6"/><path d="M12 3.5l.9 1.8 2 .3-1.45 1.4.35 2L12 8l-1.8 1 .35-2L9.1 5.6l2-.3z"/></svg>',
+  records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   legendes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>'
 };
 
@@ -82,11 +84,13 @@ document.addEventListener('click',e=>{if(e.target.closest('#gbar,#bj-filt,#ath-l
 document.addEventListener('change',e=>{if(e.target.matches('select')) queueWrite();});
 document.addEventListener('input',e=>{if(e.target.id==='f-bj-q') queueWrite();});
 
+/* phone tab bar (4 Dec 2026): 6 sections + « Plus » (opens the full menu) */
+const TAB_IDS=['pekin','programme','medailles','cote','palmares','records'];
 /* ---------- chrome: progress, tools, tabs, share sheet, top button, toasts ---------- */
 document.body.insertAdjacentHTML('afterbegin','<div id="ca-progress" aria-hidden="true"></div>');
 document.body.insertAdjacentHTML('beforeend',`
 <nav id="ca-tabs" aria-label="Navigation">
-  ${['pekin','programme','engagements','cote','palmares','records','legendes'].map(id=>`<a href="#${id}" data-s="${id}" data-pg="${id}">${ICON[id]}<span></span></a>`).join('')}
+  ${TAB_IDS.map(id=>`<a href="#${id}" data-s="${id}" data-pg="${id}">${ICON[id]}<span></span></a>`).join('')}<button type="button" id="ca-tab-plus" aria-haspopup="dialog">${ICON.plus}<span></span></button>
 </nav>
 <div id="ca-share" role="dialog" aria-modal="true" aria-labelledby="ca-share-t"><div class="sheet">
   <h3 id="ca-share-t"></h3><p id="ca-share-u"></p><div class="grid">
@@ -102,10 +106,11 @@ const langBox=$('.issue .lang'); langBox.parentNode.insertBefore(tools,langBox);
 
 /* shorter labels for the 7-tab phone bar */
 const TAB_SHORT={fr:{pekin:'Pékin'},ar:{records:'الأرقام'}};
-const tabNames={pekin:'nav_bj',programme:'nav_prog',engagements:'nav_eng',cote:'nav_cote',palmares:'nav_med',records:'nav_rec',legendes:'nav_leg'};
+const tabNames={pekin:'nav_bj',medailles:'nav_res',programme:'nav_prog',engagements:'nav_eng',cote:'nav_cote',palmares:'nav_med',records:'nav_rec',legendes:'nav_leg'};
 function decorate(){
   const TS=TAB_SHORT[LANG==='ar'?'ar':'fr'];
   $$('#ca-tabs a').forEach(a=>a.querySelector('span').textContent=TS[a.dataset.s]||t(tabNames[a.dataset.s]));
+  $('#ca-tab-plus span').textContent=l('more');
   $('#ca-share-btn span').textContent=l('share');
   $('#ca-menu-btn span').textContent=l('menu'); $('#ca-menu-t').textContent=l('menu_t'); $('#ca-menu .close').textContent=l('close');
   $('#ca-share-t').textContent=l('share_t');
@@ -143,7 +148,7 @@ function openMenu(){
   $('#ca-menu').classList.add('on'); (list.querySelector('[aria-current]')||list.querySelector('a')||$('#ca-menu .close')).focus();
 }
 const closeMenu=()=>$('#ca-menu').classList.remove('on');
-$('#ca-menu-btn').onclick=openMenu;
+$('#ca-menu-btn').onclick=openMenu; $('#ca-tab-plus').onclick=openMenu;
 $('#ca-menu .close').onclick=closeMenu;
 $('#ca-menu').addEventListener('click',e=>{if(e.target.id==='ca-menu'||e.target.closest('#ca-menu .list a'))closeMenu();});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
@@ -175,7 +180,7 @@ const spy=new IntersectionObserver(es=>{
 },{rootMargin:'-45% 0px -50% 0px'});
 if(!MULTI) sections.forEach(s=>spy.observe(s));
 function markNav(){
-  if(MULTI){$$('nav.sections [data-pg], #ca-tabs [data-pg]').forEach(a=>a.setAttribute('aria-current',a.dataset.pg===PAGE)); return;}
+  if(MULTI){$$('nav.sections [data-pg], #ca-tabs [data-pg]').forEach(a=>a.setAttribute('aria-current',a.dataset.pg===PAGE)); $('#ca-tab-plus').setAttribute('aria-current',PAGE!=='home'&&!TAB_IDS.includes(PAGE)); return;}
   $$('nav.sections a, #ca-tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+current));
   const want=location.pathname+location.search+(current?'#'+current:'');
   if(want!==location.pathname+location.search+location.hash) history.replaceState(null,'',want);
