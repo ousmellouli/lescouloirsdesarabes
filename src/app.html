@@ -252,9 +252,9 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #md-best .bs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #md-best .bs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--navy);color:#fff;min-height:420px}
 #md-best .bs .ph{position:relative;background:linear-gradient(180deg,#0B6BB8,#003254);overflow:hidden}
-#md-best .bs .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#md-best .bs .ph img{position:absolute;left:0;right:0;bottom:0;width:100%;height:96%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 #md-best .bs .ph svg{position:absolute;left:50%;bottom:0;height:92%;transform:translateX(-50%);fill:rgba(255,255,255,.16)}
-#md-best .bs .ph .pn{position:absolute;left:10px;right:10px;bottom:10px;font:600 .7rem var(--f-body);color:rgba(255,255,255,.75);text-align:center}
+#md-best .bs .ph .pn{position:absolute;right:8px;bottom:6px;font:600 .7rem var(--f-body);color:rgba(255,255,255,.75);text-align:center}
 #md-best .bs .ph .gl{position:absolute;top:10px;inset-inline-start:10px;background:var(--yellow);color:var(--ink);font:800 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px}
 #md-best .bs .tx{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
 #md-best .bs .nm{font:900 clamp(1.5rem,2.6vw,2.1rem)/1 var(--f-head);text-transform:uppercase;letter-spacing:-.01em}#md-best .bs .nm small{display:block;font:600 .85rem var(--f-body);text-transform:none;letter-spacing:0;color:rgba(255,255,255,.8);margin-top:6px}
@@ -266,6 +266,7 @@ h2.big{font-size:clamp(1.8rem,3.8vw,2.7rem)}
 #md-best .bs ul .t{font:800 .9rem var(--f-head);white-space:nowrap}#md-best .bs ul em{font:800 .58rem var(--f-body);font-style:normal;padding:1px 3px;margin-inline-start:5px;border:1px solid rgba(255,255,255,.5);vertical-align:2px}#md-best .bs ul em.wr{background:#D7263D;border-color:#D7263D}
 #md-best .bs .rk{margin-top:auto;font-size:.78rem;color:rgba(255,255,255,.85)}#md-best .bs .rk b{color:#fff}
 #md-best .bs-nt{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
+@media (min-width:521px){#md-best .bs .ph img{transform:scale(var(--z,1));transform-origin:50% 100%}}
 @media (max-width:900px){#md-best .bs-g{grid-template-columns:1fr}}
 @media (max-width:520px){#md-best .bs{grid-template-columns:1fr}#md-best .bs .ph{min-height:300px}}
 /* World-record share per country (donut + legend), between the medal table and the medal map */
@@ -1848,8 +1849,8 @@ function mdChamps(){ const el=document.getElementById('md-ch'); if(!el) return; 
 // Best male / female swimmer, live. Score: individual gold 5, silver 3, bronze 2; relay gold 2, silver 1, bronze 1; +3 per individual world record.
 // Ties: more individual golds, then more golds. Gender from the events swum (W/M); mixed relays count for the swimmer but don't set the gender.
 const MDPTS={i:{G:5,S:3,B:2},r:{G:2,S:1,B:1},wr:3};
-// Full-body photos, added by hand once Ous sends them: 'WA NAME': ['file.webp','© credit']
-const BEST_PH={};
+// Full-body photos, added by hand once Ous sends them: 'WA NAME': ['file.webp','© credit', optional zoom so bodies look the same size]
+const BEST_PH={'DOUGLASS Kate':['kate-douglass-pekin.webp','© DR'],'MARCHAND Leon':['leon-marchand-pekin.webp','© DR',1.22]};
 function mdBest(){ const el=document.getElementById('md-best'); if(!el) return; const L=AR(), A={};
   mdMedals().forEach(x=>{ const rel=!!x.lg, sx=(x.c.match(/^R?([WMX])/)||[])[1];
     (rel?x.lg.map(l=>[l[0],l[1]]):[[x.nm,x.ag]]).forEach(([n,ag])=>{ const k=n+'|'+x.nat, a=A[k]||(A[k]={n,nat:x.nat,wa:x.wa,ag,sx:null,G:0,S:0,B:0,iG:0,wr:0,pts:0,ev:[]});
@@ -1861,7 +1862,7 @@ function mdBest(){ const el=document.getElementById('md-best'); if(!el) return; 
   const nmA=(n,nat)=>ARAB.has(nat)&&L?(arName(n,nat)||n):n;
   const card=sx=>{ const r=rank(sx), a=r[0]; if(!a) return ''; const ph=BEST_PH[a.n], s2=r[1];
     const ev=a.ev.slice().sort((p,q)=>p.o[0]-q.o[0]||p.o[1]-q.o[1]).map(x=>`<li><span class="md ${x.m}">${t('ch_'+x.m)}</span><span>${evx(x.c,L)}</span><span class="t">${x.tm}${mdRecs(x.rec)}</span></li>`).join('');
-    return `<article class="bs"><div class="ph">${ph?`<img src="photos/${ph[0]}" alt="${a.n}" loading="lazy" decoding="async">`:sil}<span class="gl">${t(sx==='W'?'bs_w':'bs_m')}</span>${ph?`<span class="pn">${ph[1]}</span>`:''}</div>
+    return `<article class="bs"><div class="ph">${ph?`<img src="photos/${ph[0]}" alt="${a.n}" loading="lazy" decoding="async"${ph[2]?` style="--z:${ph[2]}"`:''}>`:sil}<span class="gl">${t(sx==='W'?'bs_w':'bs_m')}</span>${ph?`<span class="pn">${ph[1]}</span>`:''}</div>
       <div class="tx"><div class="nm">${nmA(a.n,a.nat)}<small>${FLAG(a.nat)} ${mdName(a.nat,a.wa)}${a.ag!=null?` · ${a.ag} ${t('md_yrs')}`:''}</small></div>
       <div class="sc"><b>${a.pts}</b><span>${t('bs_pts')}</span></div>
       <div class="kp"><div class="G"><b>${a.G}</b><span>${t('md_G')}</span></div><div class="S"><b>${a.S}</b><span>${t('md_S')}</span></div><div class="B"><b>${a.B}</b><span>${t('md_B')}</span></div><div class="W"><b>${a.wr}</b><span>${t('bs_wr')}</span></div></div>
