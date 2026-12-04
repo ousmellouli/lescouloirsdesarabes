@@ -427,7 +427,14 @@ td.dd{white-space:nowrap}
 .depeche .dp-cols p:first-child::first-line{font-weight:700}
 @media (max-width:900px){.depeche .dp-cols{column-count:2}}
 @media (max-width:620px){.depeche{padding:14px 14px 12px}.depeche .dp-cols{column-count:1}.depeche p{text-align:left}}
-.depeche .dp-share{margin:10px 0 0}.depeche .dp-share a{display:inline-block;background:#1877F2;color:#fff;font:800 .85rem var(--f-head);padding:7px 14px;text-decoration:none}
+.depeche .dp-share{margin:10px 0 0}
+.depeche .dp-cols.dp-wr{column-count:1}
+.depeche .dp-wr p:first-of-type::first-line{font-weight:700}
+.depeche .dp-cols.dp-wr::after{content:"";display:block;clear:both}
+.depeche .dp-ph.dp-sm{float:left;width:min(32%,340px);margin:4px 22px 10px 0}
+.depeche .dp-ph.dp-sm img{max-height:none}
+.depeche .dp-ph.dp-sm figcaption{font-size:.75rem;line-height:1.35}
+@media (max-width:700px){.depeche .dp-ph.dp-sm{float:none;width:100%;margin:0 0 14px}}.depeche .dp-share a{display:inline-block;background:#1877F2;color:#fff;font:800 .85rem var(--f-head);padding:7px 14px;text-decoration:none}
 .depeche .dp-tab{margin:14px 0 4px;border-top:1px solid #D9DEE2;padding-top:12px}
 .depeche .dp-tab h4{font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--down);margin:0 0 8px}
 .depeche .dp-tws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;align-items:start}
@@ -2205,8 +2212,10 @@ function dpTab(T){const mk=v=>v===1?'<span class="dp-ok" title="oui">✓</span>'
 const dpC=x=>(AR()&&x.ar)?x.ar:x.fr;
 const dpId=(x,i)=>x.slug||('depeche-'+(i+1));
 function dpDay(x){const w=pick(x.when).split('·')[1];return `${t('dp_day')} ${x.d}${w?' · '+w.trim().replace(/ du (matin|soir)$/,''):''}`;}
+// main photo; imgSmall: a small photo floated left in the text (text wraps around it on laptop, full width on phone)
+function dpFig(x,c,PR,k){return `<figure class="dp-ph${k}"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><figcaption>${c.cap||''}</figcaption></figure>`;}
 function dpArticle(x){const c=dpC(x),C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3 id="dp-dlg-t">${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img?`<figure class="dp-ph"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><figcaption>${c.cap||''}</figcaption></figure>`:''}<div class="dp-cols">${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}
+  return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3 id="dp-dlg-t">${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img&&!x.imgSmall?dpFig(x,c,PR,''):''}<div class="dp-cols${x.imgSmall?' dp-wr':''}">${x.img&&x.imgSmall?dpFig(x,c,PR,' dp-sm'):''}${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}
 let dpPushed=false;
 function dpOpen(i,push){const dl=document.getElementById('dp-dlg'),x=DEPECHES[i]; if(!dl||!x) return;
   const pv=DEPECHES[i-1],nx=DEPECHES[i+1];
