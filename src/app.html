@@ -1658,15 +1658,23 @@ function lvState(raw,ph){ if(!LV.st) return ''; const [c,tf]=raw.split('*'); ret
 function lvPaint(){ const box=document.getElementById('sched'); if(!box||!LV.st) return;
   box.querySelectorAll('li.clk').forEach(li=>{ const s=lvState(li.dataset.ev,li.dataset.ph), el=li.querySelector('.lst'); if(!el) return;
     el.className='lst '+s; el.textContent=s?t('lv_'+s):''; const cn=li.querySelector('.cnt'); if(cn&&(s==='done'||s==='live')) cn.textContent=t('lv_res'); }); }
-// Records banner data: the site's own copy (data/records.json, instant) then the live one from the relay
-// (retried, refreshed every 10 min). The live copy only replaces the built-in one when it is complete.
+// Records data: the live feed from the relay (retried, refreshed every 10 min; only taken when complete).
+// The last live copy is kept in the browser (localStorage) and shown at once if under 30 min old. The site's own
+// copy (data/records.json, dated at build) is only a fallback, shown if nothing fresher has arrived after 5 s,
+// so the page never opens on old figures (Day 1) before jumping to the current ones.
 function lvRecLoad(){ if(LV.recT) return; LV.recT=1;
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
   const paint=()=>{ mdWR(); mdWR('md-af','AF','md_af1','md_afs'); mdWRPie(); const d=document.getElementById('ev-dlg'); if(!d||!d.open) return; if(LV.ev) lvRender();
     else if(['F','S','TF'].includes(LV.ph)){ const b=d.querySelector('#ev-live'), old=b.querySelector('.lv-recs'), n=lvRecs(); if(old) old.outerHTML=n; else b.insertAdjacentHTML('afterbegin',n); } };
-  fetch(PR+'data/records.json').then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.rec&&!LV.recLive){ LV.rec=j.rec; paint(); } }).catch(()=>{});
-  let tries=0; const live=()=>{ lvJSON('/records').then(j=>{ if(j&&j.rec&&Object.keys(j.rec).length>=40){ LV.rec=j.rec; LV.recLive=1; paint(); } else throw 0; tries=0; LV.recT=setTimeout(live,600000); })
-    .catch(()=>{ tries++; LV.recT=setTimeout(live,Math.min(60000,3000*2**tries)); }); };
+  const KS='tlna-rec'; let mem=null, fb=null; try{ mem=JSON.parse(localStorage.getItem(KS)||'null'); }catch(e){}
+  if(mem&&mem.rec&&Date.now()-mem.t<1800000){ LV.rec=mem.rec; paint(); }
+  const fall=()=>{ if(LV.recLive||LV.rec) return; const b=fb&&Date.parse(fb.u)||0, c=mem&&mem.rec?mem.t:0;
+    if(c>b) LV.rec=mem.rec; else if(fb) LV.rec=fb.rec; else return; paint(); };
+  fetch(PR+'data/records.json').then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.rec) fb=j; }).catch(()=>{});
+  setTimeout(fall,5000);
+  let tries=0; const live=()=>{ lvJSON('/records').then(j=>{ if(j&&j.rec&&Object.keys(j.rec).length>=40){ LV.rec=j.rec; LV.recLive=1; paint();
+      try{ localStorage.setItem(KS,JSON.stringify({t:Date.now(),rec:j.rec})); }catch(e){} } else throw 0; tries=0; LV.recT=setTimeout(live,600000); })
+    .catch(()=>{ tries++; if(tries>=2) fall(); LV.recT=setTimeout(live,Math.min(60000,3000*2**tries)); }); };
   live(); }
 function lvStart(){ lvRecLoad(); if(LV.poll!==null) return; LV.poll=0;
   const go=()=>{ if(document.hidden||Date.now()>Date.parse('2026-12-07T00:00:00Z')){ LV.poll=setTimeout(go,30000); return; }
