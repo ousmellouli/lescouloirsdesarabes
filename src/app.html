@@ -780,6 +780,10 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .tl-badge .in small{font:800 .52rem "Archivo",sans-serif;letter-spacing:.08em;color:var(--muted);margin-top:3px;text-transform:uppercase}
 .tl-badge .in i{font:italic 700 .62rem var(--f-serif);color:var(--ink);margin-bottom:2px;font-style:italic}
 .tl-badge.wa{background:#fff}.tl-badge.wa img{width:76%;height:auto}
+.tl-badge.logo{width:128px;height:128px;border-radius:16px;padding:10px;background:#fff;box-shadow:0 0 0 2px var(--navy),0 10px 20px -10px rgba(0,50,84,.55)}
+.tl-badge.logo img{position:static;display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform:none;min-width:0;min-height:0}
+.tl-badge.logo.dk{background:linear-gradient(160deg,#0B4F86,#003254)}
+.tl-it{grid-template-columns:1fr 150px 1fr}
 .tl-hd{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
 .tl-yr{font:900 clamp(2.6rem,5vw,3.6rem)/.86 "Archivo",sans-serif;font-stretch:70%;color:var(--navy);letter-spacing:-.02em}
 .tl-where{flex:1;min-width:150px}
@@ -823,12 +827,13 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   .tl-card,.tl-it:nth-child(even) .tl-card{grid-column:2}
   .tl-it:nth-child(even) .tl-card::before{inset-inline-start:-12px;inset-inline-end:auto}
   .tl-badge{width:78px;height:78px}.tl-badge .in{width:56px;height:56px}.tl-badge .in b{font-size:1.1rem}
+  .tl-badge.logo{width:84px;height:84px;padding:7px;border-radius:12px}
   .tl-kpis{grid-template-columns:repeat(2,1fr)}.tl-kpi:nth-child(3){border-inline-start:0}.tl-kpi:nth-child(n+3){border-top:1px solid var(--hair)}
 }
 @media (max-width:520px){
   .tl::before{inset-inline-start:30px;width:8px;margin-inline-start:-4px}
   .tl-it{grid-template-columns:60px 1fr;gap:0 10px}
-  .tl-badge{width:60px;height:60px}.tl-badge .in{width:44px;height:44px}.tl-badge .in b{font-size:.92rem}.tl-badge .in small,.tl-badge .in i{display:none}
+  .tl-badge{width:60px;height:60px}.tl-badge.logo{width:58px;height:58px;padding:4px;border-radius:10px}.tl-badge .in{width:44px;height:44px}.tl-badge .in b{font-size:.92rem}.tl-badge .in small,.tl-badge .in i{display:none}
   .tl-card{padding:14px 13px 12px}.tl-st b{font-size:1.8rem}
 }
 @media (prefers-reduced-motion:reduce){.tl.anim .tl-it:not(.in) .tl-card{opacity:1;transform:none}.tl-trend:not(.in) .bar{transform:none}.tl-rib.live::before{animation:none}}
@@ -2537,8 +2542,8 @@ function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; con
   const PHN={S:t('tl_ph_s'),D:t('tl_ph_d'),F:t('tl_ph_f')};
   ol.innerHTML=TL.map((e,i)=>{ const s=S[i], y=e[0], arab=TL_ARAB.includes(y), live=y===TL_LIVE, est=y<TL_EST;
     const badge= y===2026
-      ? `<span class="tl-badge wa"><img src="${R}photos/wa-beijing26.svg" alt="World Aquatics Swimming Championships (25m) Beijing 26" width="402" height="342" loading="lazy" decoding="async"></span>`
-      : `<span class="tl-badge" aria-hidden="true">${FLAG(e[3]).replace('class="flg"','class="bg"')}<span class="in"><i>${e[1]}<sup>e</sup></i><b>${TL_CODE[y]}</b><small>25 m</small></span></span>`;
+      ? `<span class="tl-badge logo"><img src="${R}photos/wa-beijing26.svg" alt="Logo des Mondiaux 25 m de Pékin 2026" width="402" height="342" loading="lazy" decoding="async"></span>`
+      : `<span class="tl-badge logo${y===2004?' dk':''}"><img src="${R}photos/logos/mondiaux-25m-${y}.webp" alt="Logo des Mondiaux 25 m de ${esc(e[2])} ${y}" loading="lazy" decoding="async"></span>`;
     const fins=e[10].slice().sort((a,b)=>a[6].localeCompare(b[6])||a[1]-b[1]).map(f=>`<li><span class="rk">${f[1]}<sup>${f[1]===1?(L?'':'er'):(L?'':'e')}</sup></span><span>${FLAG(f[5])}${who(f[4],f[5])} · ${tlEv(f[0])}${f[3]?medal(f[3]):''}</span><span class="tm">${f[2]}</span></li>`).join('');
     const recs=e[9].map(r=>`<li><span class="ph">${PHN[r[4]]}</span><span>${FLAG(r[3])}${esc(r[2])} · ${tlEv(r[0])}</span><span class="tm">${r[1]}</span></li>`).join('');
     const det=(fins||recs)?`<details name="tl-det"><summary>${t('tl_detail')}</summary>${fins?`<h4>${t('tl_k_fin')}</h4><ol class="tl-ls">${fins}</ol>`:''}${recs?`<h4>${t('tl_k_rec')}${est?' · '+t('tl_est'):''}</h4><ol class="tl-ls">${recs}</ol>`:''}</details>`:'';
@@ -2591,7 +2596,7 @@ Object.assign(T.fr,{nav_tl:"Frise 25 m",
  tl_nat:"nations arabes",
  tl_sw:"nageurs arabes",
  tl_how_lbl:"Comment nous comptons ",
- tl_how:"<b>Records arabes</b> : chaque nage qui améliore la meilleure performance arabe de tous les temps en bassin de 25 m, en séries, demi-finales ou finale (épreuves individuelles). <b>Finales</b> : chaque place en finale, médailles et relais compris ; pour les 800 et 1500 m nage libre, disputés au temps, les 8 meilleurs (les 10 meilleurs à Pékin, bassin de 10 couloirs). <b>Sources</b> : résultats World Aquatics des 1 171 nageurs arabes de sa base (lus le 5 décembre 2026) et notre liste des records arabes. Avant 2010, cette base couvre mal les meetings nationaux : les records comptés de 2000 à 2008 sont des estimations. Les badges des éditions sont des créations du site ; les logos officiels appartiennent à World Aquatics et aux organisateurs."});
+ tl_how:"<b>Records arabes</b> : chaque nage qui améliore la meilleure performance arabe de tous les temps en bassin de 25 m, en séries, demi-finales ou finale (épreuves individuelles). <b>Finales</b> : chaque place en finale, médailles et relais compris ; pour les 800 et 1500 m nage libre, disputés au temps, les 8 meilleurs (les 10 meilleurs à Pékin, bassin de 10 couloirs). <b>Sources</b> : résultats World Aquatics des 1 171 nageurs arabes de sa base (lus le 5 décembre 2026) et notre liste des records arabes. Avant 2010, cette base couvre mal les meetings nationaux : les records comptés de 2000 à 2008 sont des estimations. Logos : © World Aquatics (ex-FINA) et comités d'organisation de chaque édition."});
 Object.assign(T.ar,{nav_tl:"خط زمني 25م",
  tl_card:"الخط الزمني لبطولات العالم 25م",
  tl_eyebrow:"بطولات العالم في الحوض القصير · 2000–2026",
