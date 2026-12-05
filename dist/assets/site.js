@@ -343,9 +343,9 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
 const WC=['pekin','programme','medailles','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],palmares:['08','nav_med','med_card','med_eyebrow'],
-  nations:['09','nav_nat','nat_card','nat_eyebrow'],records:['10','nav_rec','rec_card','rec_eyebrow'],legendes:['11','nav_leg','leg_title','leg_eyebrow'],
-  finales:['12','nav_fin','fin_card','fin_eyebrow'],sources:['13','nav_src','src_title','src_eyebrow'],contact:['14','*nav','*title','*eyebrow']};
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],palmares:['08','nav_med','med_card','med_eyebrow'],frise:['09','nav_tl','tl_card','tl_eyebrow'],
+  nations:['10','nav_nat','nat_card','nat_eyebrow'],records:['11','nav_rec','rec_card','rec_eyebrow'],legendes:['12','nav_leg','leg_title','leg_eyebrow'],
+  finales:['13','nav_fin','fin_card','fin_eyebrow'],sources:['14','nav_src','src_title','src_eyebrow'],contact:['15','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
           ar:{home:'الرئيسية',toc:'في هذا العدد',toc_s:'لكل قسم صفحته الخاصة.',prev:'السابق',next:'التالي',read:'اقرأ'}};
 const pl=k=>PL[LANG==='ar'?'ar':'fr'][k];

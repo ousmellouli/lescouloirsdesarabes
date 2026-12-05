@@ -2541,7 +2541,7 @@ function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; con
       : `<span class="tl-badge" aria-hidden="true">${FLAG(e[3]).replace('class="flg"','class="bg"')}<span class="in"><i>${e[1]}<sup>e</sup></i><b>${TL_CODE[y]}</b><small>25 m</small></span></span>`;
     const fins=e[10].slice().sort((a,b)=>a[6].localeCompare(b[6])||a[1]-b[1]).map(f=>`<li><span class="rk">${f[1]}<sup>${f[1]===1?(L?'':'er'):(L?'':'e')}</sup></span><span>${FLAG(f[5])}${who(f[4],f[5])} · ${tlEv(f[0])}${f[3]?medal(f[3]):''}</span><span class="tm">${f[2]}</span></li>`).join('');
     const recs=e[9].map(r=>`<li><span class="ph">${PHN[r[4]]}</span><span>${FLAG(r[3])}${esc(r[2])} · ${tlEv(r[0])}</span><span class="tm">${r[1]}</span></li>`).join('');
-    const det=(fins||recs)?`<details><summary>${t('tl_detail')}</summary>${fins?`<h4>${t('tl_k_fin')}</h4><ol class="tl-ls">${fins}</ol>`:''}${recs?`<h4>${t('tl_k_rec')}${est?' · '+t('tl_est'):''}</h4><ol class="tl-ls">${recs}</ol>`:''}</details>`:'';
+    const det=(fins||recs)?`<details name="tl-det"><summary>${t('tl_detail')}</summary>${fins?`<h4>${t('tl_k_fin')}</h4><ol class="tl-ls">${fins}</ol>`:''}${recs?`<h4>${t('tl_k_rec')}${est?' · '+t('tl_est'):''}</h4><ol class="tl-ls">${recs}</ol>`:''}</details>`:'';
     const st=(cls,v,lbl,extra='')=>`<div class="${cls}${v?'':' zero'}"><b>${v}</b><span>${lbl}</span>${extra}</div>`;
     const dots=`<div class="tl-dots">${['G','S','B'].map(m=>('<i class="'+m+'"></i>').repeat(s[m])).join('')}</div>`;
     return `<li class="tl-it${arab?' arab':''}${live?' live':''}" id="tl-${y}"><div class="tl-node">${badge}</div><article class="tl-card">
@@ -2550,6 +2550,8 @@ function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; con
       <div class="tl-st">${st('s-rec',s.rec,s.rec>1?t('tl_s_recs'):t('tl_s_rec'),est&&s.rec?`<span class="est">${t('tl_est')}</span>`:'')}${st('s-fin',s.fin,s.fin>1?t('tl_s_fins'):t('tl_s_fin'))}${st('s-med',s.med,s.med>1?t('tl_s_meds'):t('tl_s_med'),dots)}</div>
       <p class="tl-hl">${esc(TL_HL[y]||'')}</p>
       <div class="tl-meta">${e[7]} ${t('tl_nat')} · ${e[8]} ${t('tl_sw')}</div>${det}</article></li>`; }).join('');
+  /* one « Le détail » open at a time (fallback for browsers without <details name>) */
+  ol.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) ol.querySelectorAll('details[open]').forEach(o=>{ if(o!==d) o.open=false; }); }));
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     ol.classList.add('anim'); const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{rootMargin:'0px 0px -8% 0px'});
     ol.querySelectorAll('.tl-it').forEach(li=>io.observe(li)); const fg=tr.closest('.tl-trend'); io.observe(fg);
