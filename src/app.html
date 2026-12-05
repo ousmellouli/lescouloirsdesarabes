@@ -772,6 +772,142 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 @media (max-width:600px){.mast-wc{height:46px;padding:4px 6px}.mast .spec-col .special{font-size:.76rem;padding:3px 6px;max-width:7.4em}.mast .spec-col{gap:8px}
  .mast .flash{padding:6px 10px}.mast .flash b{font-size:1.45rem}.mast .flash .cd-cap{font-size:.62rem;margin-bottom:2px}.mast .flash span{font-size:.7rem}}
 @media (max-width:380px){.mast .wrap{column-gap:8px}.mast .spec-col{gap:6px}.mast-wc{height:42px}.mast .flash{padding:5px 8px}.mast .flash b{font-size:1.25rem}.mast .flash .cd-cap{font-size:.58rem}}
+/* ===== Frise des Mondiaux 25 m ===== */
+.tl-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;border-block:3px solid var(--rule)}
+.tl-kpi{padding:14px 16px;border-inline-start:1px solid var(--hair)}.tl-kpi:first-child{border-inline-start:0}
+.tl-kpi b{display:block;font:900 clamp(2.2rem,5vw,3.4rem)/1 "Archivo",sans-serif;font-stretch:72%;color:var(--navy)}
+.tl-kpi span{display:block;font:800 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;margin-top:6px;color:var(--ink)}
+.tl-kpi small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.tl-kpi.k-rec b{color:#D7263D}.tl-kpi.k-med b{color:var(--gold)}
+.tl-trend{margin:26px 0 0;padding:16px 16px 10px;background:var(--panel)}
+.tl-trend svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.tl-trend .col{cursor:pointer}.tl-trend .col:hover .hov,.tl-trend .col:focus .hov{fill:#fff;opacity:.85}.tl-trend .col:focus{outline:none}
+.tl-trend text{font-family:"Archivo",sans-serif}
+.tl-trend .bar{transform-box:fill-box;transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tl-trend:not(.in) .bar{transform:scaleY(0)}
+.tl{list-style:none;margin:34px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:50%;width:10px;margin-inline-start:-5px;border-radius:5px;
+  background:repeating-linear-gradient(180deg,#D21F2B 0 14px,#fff 14px 18px,#00569C 18px 32px,#fff 32px 36px,#FFE500 36px 50px,#fff 50px 54px);
+  box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}
+.tl-it{position:relative;display:grid;grid-template-columns:1fr 112px 1fr;align-items:start;margin:0 0 26px}
+.tl-node{grid-column:2;justify-self:center;position:relative;z-index:1;margin-top:6px}
+.tl-card{grid-column:3;grid-row:1;background:#fff;border:1px solid var(--hair);border-top:5px solid var(--navy);padding:16px 18px 14px;position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 24px -18px rgba(0,50,84,.45);transition:opacity .6s,transform .6s}
+.tl-it:nth-child(even) .tl-card{grid-column:1}
+.tl-card::before{content:"";position:absolute;top:34px;inset-inline-start:-12px;width:12px;height:2px;background:var(--navy)}
+.tl-it:nth-child(even) .tl-card::before{inset-inline-start:auto;inset-inline-end:-12px}
+.tl.anim .tl-it:not(.in) .tl-card{opacity:0;transform:translateY(18px)}
+.tl-badge{position:relative;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--navy),0 8px 18px -8px rgba(0,0,0,.5)}
+.tl-badge>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.tl-badge .in{position:relative;display:grid;place-items:center;align-content:center;width:66px;height:66px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.7);text-align:center;line-height:1}
+.tl-badge .in b{font:900 1.3rem "Archivo",sans-serif;font-stretch:72%;color:var(--navy);letter-spacing:.02em}
+.tl-badge .in small{font:800 .52rem "Archivo",sans-serif;letter-spacing:.08em;color:var(--muted);margin-top:3px;text-transform:uppercase}
+.tl-badge .in i{font:italic 700 .62rem var(--f-serif);color:var(--ink);margin-bottom:2px;font-style:italic}
+.tl-badge.wa{background:#fff}.tl-badge.wa img{width:76%;height:auto}
+.tl-badge.logo{width:128px;height:128px;border-radius:16px;padding:10px;background:#fff;box-shadow:0 0 0 2px var(--navy),0 10px 20px -10px rgba(0,50,84,.55)}
+.tl-badge.logo img{position:static;display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform:none;min-width:0;min-height:0}
+.tl-badge.logo.dk{background:linear-gradient(160deg,#0B4F86,#003254)}
+.tl-it{grid-template-columns:1fr 150px 1fr}
+.tl-hd{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.tl-yr{font:900 clamp(2.6rem,5vw,3.6rem)/.86 "Archivo",sans-serif;font-stretch:70%;color:var(--navy);letter-spacing:-.02em}
+.tl-where{flex:1;min-width:150px}
+.tl-where b{display:block;font:900 1.35rem/1.05 var(--f-head);font-stretch:80%;text-transform:uppercase}
+.tl-where span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.84rem;margin-top:4px}
+.tl-where .flg{width:18px;height:auto}
+.tl-ed{font:italic 600 .86rem var(--f-serif);color:var(--muted);white-space:nowrap}
+.tl-rib{display:inline-block;margin-top:10px;background:var(--yellow);font:800 .7rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px}
+.tl-rib.live{background:#D7263D;color:#fff}.tl-rib.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-inline-end:6px;vertical-align:1px;animation:tlp 1.4s infinite}
+@keyframes tlp{50%{opacity:.25}}
+.tl-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:2px solid var(--rule)}
+.tl-st>div{padding:10px 8px 4px;border-inline-start:1px solid var(--hair);text-align:center}.tl-st>div:first-child{border-inline-start:0}
+.tl-st b{display:block;font:900 2.1rem/1 "Archivo",sans-serif;font-stretch:72%}
+.tl-st span{display:block;font:800 .66rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;margin-top:5px}
+.tl-st .s-rec b{color:#D7263D}.tl-st .s-fin b{color:var(--navy)}.tl-st .s-med b{color:var(--gold)}
+.tl-st .zero b{color:#C5CBD0}
+.tl-st .est{display:block;font:italic 600 .66rem var(--f-serif);color:var(--muted);text-transform:none;letter-spacing:0;margin-top:2px}
+.tl-dots{display:flex;justify-content:center;gap:3px;margin-top:5px;min-height:10px}.tl-dots i{width:10px;height:10px;border-radius:50%}
+.tl-dots .G{background:var(--gold)}.tl-dots .S{background:var(--silver)}.tl-dots .B{background:var(--bronze)}
+.tl-hl{margin:12px 0 0;font:1rem/1.45 var(--f-serif);color:#1F2A33}
+.tl-meta{margin-top:8px;font-size:.78rem;color:var(--muted)}
+.tl-card details{margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+.tl-card summary{cursor:pointer;font:800 .76rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--navy);list-style:none}
+.tl-card summary::-webkit-details-marker{display:none}.tl-card summary::after{content:" +";}.tl-card details[open] summary::after{content:" −"}
+.tl-card h4{margin:10px 0 4px;font:800 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tl-ls{list-style:none;margin:0;padding:0;font-size:.84rem}
+.tl-ls li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dotted var(--hair)}
+.tl-ls .rk{font:900 .95rem "Archivo",sans-serif;min-width:26px;color:var(--navy)}
+.tl-ls .tm{font-variant-numeric:tabular-nums;font-weight:700}
+.tl-ls .ph{color:var(--muted);font-size:.74rem}
+.tl-ls .flg{width:16px;height:auto;vertical-align:-2px;margin-inline-end:4px}
+.tl-ls .medal{margin-inline-start:6px}
+.tl-it.arab .tl-card{border-top-color:var(--yellow)}
+.tl-it.live .tl-card{border-top-color:#D7263D}
+.tl-how{margin-top:22px;line-height:1.55}
+.tl-sep{margin-top:34px;padding-top:16px;border-top:3px solid var(--rule)}.tl-sep .lbl{font-size:1rem}.tl-sep .note{margin-top:4px}
+@media (max-width:760px){#tl-trend{overflow-x:auto;-webkit-overflow-scrolling:touch}#tl-trend svg{min-width:720px}}
+@media (max-width:899px){
+  .tl::before{inset-inline-start:46px}
+  .tl-it{grid-template-columns:92px 1fr;gap:0 14px}
+  .tl-node{grid-column:1}
+  .tl-card,.tl-it:nth-child(even) .tl-card{grid-column:2}
+  .tl-it:nth-child(even) .tl-card::before{inset-inline-start:-12px;inset-inline-end:auto}
+  .tl-badge{width:78px;height:78px}.tl-badge .in{width:56px;height:56px}.tl-badge .in b{font-size:1.1rem}
+  .tl-badge.logo{width:84px;height:84px;padding:7px;border-radius:12px}
+  .tl-kpis{grid-template-columns:repeat(2,1fr)}.tl-kpi:nth-child(3){border-inline-start:0}.tl-kpi:nth-child(n+3){border-top:1px solid var(--hair)}
+}
+@media (max-width:520px){
+  .tl::before{inset-inline-start:30px;width:8px;margin-inline-start:-4px}
+  .tl-it{grid-template-columns:60px 1fr;gap:0 10px}
+  .tl-badge{width:60px;height:60px}.tl-badge.logo{width:58px;height:58px;padding:4px;border-radius:10px}.tl-badge .in{width:44px;height:44px}.tl-badge .in b{font-size:.92rem}.tl-badge .in small,.tl-badge .in i{display:none}
+  .tl-card{padding:14px 13px 12px}.tl-st b{font-size:1.8rem}
+}
+@media (prefers-reduced-motion:reduce){.tl.anim .tl-it:not(.in) .tl-card{opacity:1;transform:none}.tl-trend:not(.in) .bar{transform:none}.tl-rib.live::before{animation:none}}
+
+/* horizontal frise: one edition centred, neighbours fade */
+.tlh{margin-top:30px;position:relative}
+.tlh-rail{position:relative;display:flex;justify-content:space-between;margin:0 0 22px;padding:0 2px}
+.tlr-line{position:absolute;left:22px;right:22px;top:10px;height:8px}
+.tlr-line::before{content:"";position:absolute;inset:0;border-radius:4px;background:repeating-linear-gradient(90deg,#D21F2B 0 14px,#fff 14px 18px,#00569C 18px 32px,#fff 32px 36px,#FFE500 36px 50px,#fff 50px 54px);opacity:.28}
+.tlr-line i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:repeating-linear-gradient(90deg,#D21F2B 0 14px,#fff 14px 18px,#00569C 18px 32px,#fff 32px 36px,#FFE500 36px 50px,#fff 50px 54px);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.tlr-y{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;width:46px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--muted)}
+.tlr-y i{display:block;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #C5CBD0;transition:border-color .3s,background .3s,box-shadow .3s,transform .3s}
+.tlr-y b{font:800 .8rem "Archivo",sans-serif;transition:color .3s,font-size .3s}
+.tlr-y small{position:absolute;top:56px;font-size:.68rem;white-space:nowrap;opacity:0;transition:opacity .3s;color:var(--navy);font-weight:600}
+.tlr-y.arab i{border-color:var(--yellow)}.tlr-y.live i{border-color:#D7263D}
+.tlr-y:hover i,.tlr-y:focus-visible i{border-color:var(--navy)}.tlr-y:focus-visible{outline:none}
+.tlr-y.on i{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--navy);transform:scale(1.08)}
+.tlr-y.on b{color:var(--navy);font-size:.95rem}.tlr-y.on small{opacity:1}
+.tlh-stage{position:relative;margin-top:30px}
+#tl.tl{display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:8px max(16px,calc(50% - 390px)) 26px;align-items:flex-start;outline:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+#tl.tl::-webkit-scrollbar{display:none}
+#tl.tl::before{display:none}
+#tl .tl-it{flex:0 0 min(780px,calc(100% - 40px));scroll-snap-align:center;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 22px;margin:0;
+  transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+#tl .tl-it:not(.on){opacity:.2;transform:scale(.88);filter:grayscale(.7) blur(1.5px);cursor:pointer}
+#tl .tl-it:not(.on) *{pointer-events:none}
+#tl .tl-node{grid-column:1;justify-self:center;margin-top:0}
+#tl .tl-card,#tl .tl-it:nth-child(even) .tl-card{grid-column:2;grid-row:1;opacity:1;transform:none}
+#tl .tl-card::before{display:none}
+#tl .tl-badge.logo{width:146px;height:146px;padding:12px}
+#tl .tl-it.on .tl-badge{animation:tlpop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tlpop{from{transform:translateY(10px) scale(.94);opacity:.4}}
+.tlh-nav{position:absolute;top:150px;z-index:2;width:50px;height:50px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 2rem/1 "Archivo",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;box-shadow:0 8px 18px -10px rgba(0,50,84,.6)}
+.tlh-nav.prev{left:0}.tlh-nav.next{right:0}.tlh-nav:hover{background:var(--navy);color:#fff}.tlh-nav:disabled{opacity:.25;pointer-events:none}
+.tlh-foot{display:flex;justify-content:center;align-items:baseline;gap:12px;font-size:.82rem;color:var(--muted)}
+#tl-count{font:900 1rem "Archivo",sans-serif;color:var(--navy)}
+@media (max-width:899px){
+  .tlr-y{width:22px}.tlr-y i{width:18px;height:18px;border-width:2px}.tlr-line{top:6px;height:6px;left:11px;right:11px}
+  .tlr-y b{display:none;position:absolute;top:24px;white-space:nowrap}.tlr-y.on b{display:block}.tlr-y small{top:44px}
+  .tlh-stage{margin-top:44px}
+  #tl.tl{gap:14px;padding-inline:20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+  #tl .tl-it{flex-basis:calc(100% - 40px);grid-template-columns:1fr;gap:12px}
+  #tl .tl-node{justify-self:start}#tl .tl-badge.logo{width:76px;height:76px;padding:6px;border-radius:12px}
+  #tl .tl-card,#tl .tl-it:nth-child(even) .tl-card{grid-column:1;grid-row:2}
+  .tlh-nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){#tl .tl-it,.tlr-line i,.tlr-y i{transition:none}#tl .tl-it.on .tl-badge{animation:none}}
 </style>
 
 <header>
@@ -911,9 +1047,18 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 
 <section class="page" id="palmares"><div class="wrap">
   <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_med"></span><span class="rmeta" data-i="rmeta"></span></div>
-  <div class="kicker" data-i="med_eyebrow"></div>
-  <h2 class="big" data-i="med_title"></h2>
-  <p class="standfirst" data-i="med_intro"></p>
+<div id="frise">
+  <div class="kicker" data-i="tl_eyebrow"></div>
+  <h2 class="big" data-i="tl_title"></h2>
+  <p class="standfirst" data-i="tl_intro"></p>
+  <div class="tl-kpis" id="tl-kpis"></div>
+  <figure class="tl-trend"><figcaption class="lbl" data-i="tl_trend"></figcaption><div id="tl-trend"></div></figure>
+  <div class="tlh"><div class="tlh-rail" id="tl-rail"></div>
+  <div class="tlh-stage"><button type="button" class="tlh-nav prev" id="tl-prev" aria-label="Édition précédente">‹</button><ol class="tl" id="tl" tabindex="0" aria-label="Frise des éditions"></ol><button type="button" class="tlh-nav next" id="tl-next" aria-label="Édition suivante">›</button></div>
+  <div class="tlh-foot"><b id="tl-count"></b><span data-i="tl_swipe"></span></div></div>
+  <div class="encadre tl-how"><span class="lbl" data-i="tl_how_lbl"></span><span data-i="tl_how" data-html></span></div>
+</div>
+  <div class="tl-sep"><span class="lbl" data-i="med_all"></span><p class="note" data-i="med_intro"></p></div>
   <div class="pal" style="margin-top:22px">
     <div><span class="lbl" data-i="tally_title"></span><div style="overflow-x:auto;margin-top:6px"><table class="tally" id="tally"></table></div></div>
     <div><span class="lbl" data-i="chart_title"></span><div id="chart-svg" style="margin-top:6px"></div>
@@ -2487,7 +2632,179 @@ function renderMedPie(){
   document.getElementById('mpie-leg').innerHTML=list.map(([c,m,n])=>`<li data-n="${c}" class="${sel===c?'on':''}"><i style="background:${cols[c]}"></i><span>${NATIONS[c][AR()?1:0]}</span><span class="g">${dot('G')} ${m.G}</span><span class="g">${dot('S')} ${m.S}</span><span class="g">${dot('B')} ${m.B}</span><span class="c">${n}</span><span class="pc" style="direction:ltr">${(100*n/tot).toFixed(1).replace('.',AR()?'.':',')} %</span></li>`).join('');
   document.querySelectorAll('#mpie [data-n], #mpie-leg [data-n]').forEach(el=>el.onclick=()=>{const f=document.getElementById('f-med-nat'); f.value=(f.value===el.dataset.n)?'all':el.dataset.n; renderMedals(); renderMedPie(); document.getElementById('t-med').scrollIntoView({behavior:'smooth',block:'start'});});
 }
-function renderAll(){applyStatic(); countdown(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderSources();
+
+
+/* ===== Frise des Mondiaux 25 m (2000–2026) =====
+   TL rows: [year, edition no., city FR, host IOC, dates FR, start, end, Arab nations, Arab swimmers,
+   records [[event, time, name, nat, phase S/D/F, MM-DD]], finals [[event, rank, time, medal, name ('' = relay), nat, MM-DD]]]
+   Built from World Aquatics athlete results (read 5 Dec 2026) + the RECORDS list; see scripts note in the PR. */
+const TL=[[2000,5,"Athènes","GRE","16–19 mars","2000-03-16","2000-03-19",5,9,[["M200FR","1:55.43","Adil Bellaz","MAR","S","03-16"],["M50BK","27.81","Karim Jenhani","TUN","S","03-16"],["W50BR","36.60","Fatime Louhaichy","MAR","S","03-16"],["M100IM","1:00.09","Saad Khalloqi","MAR","S","03-17"],["M200BK","2:07.94","Karim Jenhani","TUN","S","03-17"],["W200BR","2:56.54","Fatime Louhaichy","MAR","S","03-17"],["M50FR","22.27","Salim Iles","ALG","D","03-17"],["W100BR","1:21.44","Fatime Louhaichy","MAR","S","03-18"],["M200BR","2:50.00","Iyad Housheyeh","PLE","S","03-19"],["M200IM","2:10.21","Fares Attar","ALG","S","03-19"],["M100FR","48.36","Salim Iles","ALG","F","03-19"]],[["M100FR",4,"48.36","","Salim Iles","ALG","03-19"]]],[2002,6,"Moscou","RUS","3–7 avril","2002-04-03","2002-04-07",6,14,[["M100BR","1:01.36","Sofiane Daïd","ALG","S","04-03"],["M100FL","55.76","Aghiles Slimani","ALG","S","04-03"],["M200FR","1:48.00","Oussama Mellouli","TUN","S","04-03"],["W100BK","1:04.89","Selma Beji","TUN","S","04-03"],["M400IM","4:14.83","Oussama Mellouli","TUN","S","04-04"],["M200BR","2:12.16","Sofiane Daïd","ALG","S","04-05"],["M200IM","2:03.10","Oussama Mellouli","TUN","S","04-05"],["M400FR","3:49.37","Oussama Mellouli","TUN","S","04-05"],["W200BK","2:20.69","Selma Beji","TUN","S","04-05"],["W50BK","30.57","Selma Beji","TUN","S","04-06"],["W200BR","2:44.85","Selma Beji","TUN","S","04-07"]],[["M100FR",3,"47.66","B","Salim Iles","ALG","04-07"]]],[2004,7,"Indianapolis","USA","7–11 octobre","2004-10-07","2004-10-11",6,18,[["M200FR","1:47.45","Oussama Mellouli","TUN","S","10-07"],["W200FL","2:22.66","Sarah Hadj Abderrahmane","ALG","S","10-07"],["W400IM","5:01.02","Sabria Dahane","ALG","S","10-07"],["W50FL","29.36","Fella Bennaceur","ALG","S","10-08"],["M400IM","4:07.02","Oussama Mellouli","TUN","F","10-08"],["M400FR","3:49.02","Oussama Mellouli","TUN","S","10-09"],["M200IM","1:56.23","Oussama Mellouli","TUN","F","10-09"],["W100FL","1:04.63","Fella Bennaceur","ALG","S","10-10"],["W200IM","2:20.82","Sabria Dahane","ALG","S","10-10"],["M1500FR","14:57.57","Oussama Mellouli","TUN","F","10-11"]],[["M400IM",1,"4:07.02","G","Oussama Mellouli","TUN","10-08"],["RM4X200FR",8,"7:23.30","","","ALG","10-08"],["M200IM",3,"1:56.23","B","Oussama Mellouli","TUN","10-09"],["M50FR",5,"21.72","","Salim Iles","ALG","10-09"],["M1500FR",4,"14:57.57","","Oussama Mellouli","TUN","10-11"],["M100FR",2,"48.07","S","Salim Iles","ALG","10-11"]]],[2006,8,"Shanghai","CHN","5–9 avril","2006-04-05","2006-04-09",11,25,[["W400IM","4:51.50","Maroua Mathlouthi","TUN","S","04-05"],["W400FR","4:23.19","Maroua Mathlouthi","TUN","S","04-07"],["M50BR","28.54","Sofiane Daïd","ALG","S","04-08"],["W200IM","2:19.71","Maroua Mathlouthi","TUN","S","04-08"]],[]],[2008,9,"Manchester","GBR","9–13 avril","2008-04-09","2008-04-13",11,42,[["M100BR","1:01.17","Sofiane Daïd","ALG","S","04-09"],["W400IM","4:46.25","Maroua Mathlouthi","TUN","S","04-09"],["W100IM","1:05.43","Sara El Bekri","MAR","S","04-10"],["W50FL","29.29","Myriam Meddeb","TUN","S","04-10"],["M50FL","24.97","Ahmed Nada","EGY","S","04-11"],["M100IM","56.91","Basel Kaaki","LBN","S","04-12"],["W100FL","1:03.11","Myriam Meddeb","TUN","S","04-12"],["W200IM","2:16.71","Maroua Mathlouthi","TUN","S","04-12"]],[["M100FR",5,"47.60","","Nabil Kebbab","ALG","04-13"]]],[2010,10,"Dubaï","UAE","15–19 décembre","2010-12-15","2010-12-19",18,53,[["M100BR","1:00.70","Nabil Kebbab","ALG","S","12-15"],["M100FL","53.55","Marwan Hellal","EGY","S","12-15"],["W400IM","4:45.40","Sarra Lajnef","TUN","S","12-15"],["W50BR","31.85","Sara El Bekri","MAR","S","12-15"],["M200FR","1:42.02","Oussama Mellouli","TUN","F","12-15"],["W100IM","1:02.98","Sara El Bekri","MAR","S","12-16"],["W50FL","27.48","Farida Osman","EGY","S","12-16"],["M400IM","3:57.40","Oussama Mellouli","TUN","F","12-16"],["W800FR","9:01.27","Malia Mghezzi Bekhouche","ALG","F","12-16"],["M50BK","25.76","Abdullah Altuwaini","KUW","S","12-17"],["M50FL","24.60","Marwan Hellal","EGY","S","12-17"],["W400FR","4:21.74","Malia Mghezzi Bekhouche","ALG","S","12-17"],["M50BR","27.80","Nabil Kebbab","ALG","S","12-18"],["W200IM","2:13.76","Sarra Lajnef","TUN","S","12-18"],["W50BK","30.49","Farida Osman","EGY","S","12-18"],["M200BK","1:59.57","Mohamed Khaled Hussein","EGY","S","12-19"],["M200FL","1:59.49","Marwan Hellal","EGY","S","12-19"],["M1500FR","14:24.16","Oussama Mellouli","TUN","F","12-19"]],[["M200FR",3,"1:42.02","B","Oussama Mellouli","TUN","12-15"],["M400IM",2,"3:57.40","S","Oussama Mellouli","TUN","12-16"],["M400FR",3,"3:38.17","B","Oussama Mellouli","TUN","12-17"],["M400FR",8,"3:40.33","","Ahmed Mathlouthi","TUN","12-17"],["M1500FR",1,"14:24.16","G","Oussama Mellouli","TUN","12-19"],["M1500FR",7,"14:43.25","","Ahmed Mathlouthi","TUN","12-19"]]],[2012,11,"Istanbul","TUR","12–16 décembre","2012-12-12","2012-12-16",12,34,[],[["M400FR",6,"3:42.48","","Ahmed Mathlouthi","TUN","12-14"]]],[2014,12,"Doha","QAT","3–7 décembre","2014-12-03","2014-12-07",16,58,[["M50BK","25.39","Riyad Djendouci","ALG","S","12-05"],["M50FL","24.21","Jugurtha Boumali","ALG","S","12-05"],["M1500FR","14:18.79","Oussama Mellouli","TUN","F","12-07"]],[["M400FR",4,"3:39.05","","Oussama Mellouli","TUN","12-05"],["M1500FR",2,"14:18.79","S","Oussama Mellouli","TUN","12-07"]]],[2016,13,"Windsor","CAN","6–11 décembre","2016-12-06","2016-12-11",11,23,[["M100BR","59.55","Azad Al-Barazi","SYR","S","12-06"],["W100BK","1:02.03","Amel Melih","ALG","S","12-06"],["W800FR","8:45.40","Souad Cherouati","ALG","S","12-07"],["W400FR","4:15.72","Souad Cherouati","ALG","S","12-09"],["W50BK","28.62","Amel Melih","ALG","S","12-09"],["M50BR","27.17","Youssef Elkamash","EGY","S","12-10"],["M100FR","47.39","Oussama Sahnoune","ALG","D","12-10"]],[]],[2018,14,"Hangzhou","CHN","11–16 décembre","2018-12-11","2018-12-16",19,54,[["W800FR","8:44.73","Souad Cherouati","ALG","S","12-12"],["M50BR","26.97","Youssef Elkamash","EGY","S","12-15"]],[]],[2021,15,"Abou Dhabi","UAE","16–21 décembre","2021-12-16","2021-12-21",20,69,[["M100BR","59.18","Youssef Elkamash","EGY","S","12-16"],["W100FR","54.42","Farida Osman","EGY","S","12-17"],["M50BK","23.54","Mohamed Samy","EGY","S","12-18"],["M100FL","49.50","Youssef Ramadan","EGY","F","12-18"],["M50FL","22.83","Abdelrahman Sameh","EGY","D","12-19"],["M50BR","26.90","Youssef Elkamash","EGY","S","12-20"],["M1500FR","14:10.94","Ahmed Ayoub Hafnaoui","TUN","F","12-21"]],[["M100FL",4,"49.50","","Youssef Ramadan","EGY","12-18"],["RM4X50IM",5,"1:32.56","","","EGY","12-20"],["W100FL",8,"57.01","","Farida Osman","EGY","12-21"],["M1500FR",2,"14:10.94","S","Ahmed Ayoub Hafnaoui","TUN","12-21"]]],[2022,16,"Melbourne","AUS","13–18 décembre","2022-12-13","2022-12-18",14,29,[["M50FL","22.32","Youssef Ramadan","EGY","D","12-13"],["M800FR","7:36.01","Marwan Elkamash","EGY","F","12-17"]],[["M800FR",7,"7:36.01","","Marwan Elkamash","EGY","12-17"],["M100FL",8,"49.84","","Youssef Ramadan","EGY","12-18"]]],[2024,17,"Budapest","HUN","10–15 décembre","2024-12-10","2024-12-15",20,47,[["M100FR","46.24","Youssef Ramadan","EGY","S","12-11"],["M200FL","1:53.42","Abdalla Nasr","EGY","S","12-12"],["W100IM","1:02.00","Valerie Tarazi","PLE","S","12-12"],["M100FL","49.37","Youssef Ramadan","EGY","S","12-13"],["M100FL","49.31","Youssef Ramadan","EGY","D","12-13"],["M50BR","26.81","Samy Boutouil","MAR","S","12-14"],["M800FR","7:31.93","Ahmed Jaouadi","TUN","F","12-14"]],[["M1500FR",1,"14:16.40","G","Ahmed Jaouadi","TUN","12-10"],["M400FR",7,"3:39.32","","Ahmed Jaouadi","TUN","12-12"],["M800FR",3,"7:31.93","B","Ahmed Jaouadi","TUN","12-14"]]],[2026,18,"Pékin","CHN","1–6 décembre","2026-12-01","2026-12-06",20,53,[["M100BK","51.10","Stepan Goncharov","BRN","S","12-01"],["M50FL","21.77","Michel Arkhangelsky","BRN","D","12-01"],["M100FL","49.00","Youssef Ramadan","EGY","D","12-04"],["W50BR","31.16","Imane Houda El Barodi","MAR","S","12-05"],["M100FL","48.68","Youssef Ramadan","EGY","F","12-05"],["M800FR","7:31.87","Ahmed Jaouadi","TUN","F","12-05"]],[["M1500FR",10,"14:34.00","","Ahmed Ayoub Hafnaoui","TUN","12-01"],["M1500FR",4,"14:18.49","","Ahmed Jaouadi","TUN","12-01"],["M50FL",7,"21.78","","Michel Arkhangelsky","BRN","12-02"],["M100FL",7,"48.68","","Youssef Ramadan","EGY","12-05"],["M800FR",8,"7:31.87","","Ahmed Jaouadi","TUN","12-05"]]]];
+const TL_HOST={GRE:["Grèce","اليونان"],RUS:["Russie","روسيا"],USA:["États-Unis","الولايات المتحدة"],CHN:["Chine","الصين"],GBR:["Grande-Bretagne","بريطانيا"],UAE:["Émirats arabes unis","الإمارات"],TUR:["Turquie","تركيا"],QAT:["Qatar","قطر"],CAN:["Canada","كندا"],AUS:["Australie","أستراليا"],HUN:["Hongrie","المجر"]};
+const TL_CODE={2000:"ATH",2002:"MOS",2004:"IND",2006:"SHA",2008:"MAN",2010:"DXB",2012:"IST",2014:"DOH",2016:"WIN",2018:"HGH",2021:"AUH",2022:"MEL",2024:"BUD",2026:"PEK"};
+const TL_ARAB=[2010,2014,2021], TL_LIVE=2026, TL_EST=2010; // editions before TL_EST: record counts are estimates
+const TL_HL={
+ 2000:"Salim Iles (ALG) 4e du 100 m nage libre : la seule finale arabe à Athènes.",
+ 2002:"Salim Iles en bronze sur 100 m nage libre : la première médaille arabe des Mondiaux en petit bassin.",
+ 2004:"Oussama Mellouli remporte le 400 m 4 nages, premier titre mondial de la Tunisie. Iles en argent sur 100 m libre, à 0.10 du vainqueur.",
+ 2006:"Aucune finale arabe. Maroua Mathlouthi (TUN) améliore les meilleures marques arabes du 400 m nage libre et des 4 nages.",
+ 2008:"Nabil Kebbab (ALG) 5e du 100 m nage libre. 42 nageurs arabes engagés, deux fois plus qu'en 2004.",
+ 2010:"Premiers Mondiaux en terre arabe : Mellouli remporte 4 médailles, dont l'or du 1500 m. 18 records arabes battus.",
+ 2012:"Ahmed Mathlouthi (TUN) 6e du 400 m nage libre, seule finale arabe.",
+ 2014:"Mellouli en argent sur 1500 m, record d'Afrique à la clé, et 4e du 400 m.",
+ 2016:"Pas de finale, mais 7 records arabes, dont 5 pour l'Algérie (Melih, Cherouati, Sahnoune).",
+ 2018:"Aucune finale. Youssef Elkamash (EGY) et Souad Cherouati (ALG) améliorent leurs records arabes.",
+ 2021:"Ahmed Ayoub Hafnaoui en argent sur 1500 m. L'Égypte atteint 3 finales, dont le relais 4×50 m 4 nages.",
+ 2022:"Marwan Elkamash 7e du 800 m nage libre, Youssef Ramadan 8e du 100 m papillon.",
+ 2024:"Ahmed Jaouadi champion du monde du 1500 m et bronze sur 800 m, record d'Afrique.",
+ 2026:"Bilan provisoire après 5 journées : 6 records arabes, dont Youssef Ramadan sous les 49 secondes au 100 m papillon (48.68)."
+};
+function tlEv(c){ const r=c.match(/^R([MWX])4X(\d+)(FR|IM)$/); if(!r) return ev(c,AR());
+  const g=r[1]==='M'?(AR()?'رجال':'H'):(AR()?'سيدات':'F'), s=r[3]==='FR'?STROKE.FR[AR()?1:0]:STROKE.IM[AR()?1:0];
+  return AR()?`تتابع 4×${r[2]}م ${s} ${g}`:`Relais 4×${r[2]} m ${s} ${g}`; }
+function tlStats(e){ const med=e[10].filter(f=>f[3]); return {rec:e[9].length,fin:e[10].length,med:med.length,
+  G:med.filter(f=>f[3]==='G').length,S:med.filter(f=>f[3]==='S').length,B:med.filter(f=>f[3]==='B').length}; }
+function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; let goTo=()=>{}; const L=AR(), R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
+  const S=TL.map(tlStats), sum=k=>S.reduce((a,s)=>a+s[k],0);
+  const nf=n=>String(n);
+  document.getElementById('tl-kpis').innerHTML=[
+    ['',TL.length,t('tl_k_ed'),`${TL[0][0]}–${TL[TL.length-1][0]}`],
+    ['k-rec',sum('rec'),t('tl_k_rec'),t('tl_k_rec_s')],
+    ['k-fin',sum('fin'),t('tl_k_fin'),t('tl_k_fin_s')],
+    ['k-med',sum('med'),t('tl_k_med'),`${sum('G')} ${t('tl_or')} · ${sum('S')} ${t('tl_ar')} · ${sum('B')} ${t('tl_br')}`]
+  ].map(([c,v,l,s])=>`<div class="tl-kpi ${c}"><b>${nf(v)}</b><span>${l}</span><small>${s}</small></div>`).join('');
+  /* trend: three small-multiple rows, one column per edition */
+  const W=1000, X0=118, cw=(W-X0)/TL.length, rows=[['rec','#D7263D',t('tl_k_rec')],['fin','#003254',t('tl_k_fin')],['med','#C9A227',t('tl_k_med')]], RH=64, GAP=16;
+  const mx=k=>Math.max(1,...S.map(s=>s[k])), H=rows.length*(RH+GAP)+26;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('tl_trend'))}"><defs><pattern id="tl-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F3B9C0"/><rect width="3" height="6" fill="#D7263D"/></pattern></defs>`;
+  rows.forEach(([k,col,lbl],ri)=>{ const y0=ri*(RH+GAP), m=mx(k);
+    svg+=`<text x="0" y="${y0+RH-4}" font-size="13" font-weight="800" fill="${col}" style="text-transform:uppercase">${esc(lbl)}</text><line x1="${X0}" x2="${W}" y1="${y0+RH}" y2="${y0+RH}" stroke="#9AA5AD" stroke-width="1"/>`; });
+  TL.forEach((e,i)=>{ const x=X0+i*cw, s=S[i];
+    svg+=`<g class="col" tabindex="0" role="link" data-y="${e[0]}" aria-label="${e[2]} ${e[0]}"><rect class="hov" x="${x}" y="-4" width="${cw}" height="${H-18}" fill="transparent"/>`;
+    rows.forEach(([k,col],ri)=>{ const y0=ri*(RH+GAP), v=s[k], h=v?Math.max(4,(RH-16)*v/mx(k)):0, bw=Math.min(34,cw*.56), bx=x+(cw-bw)/2;
+      if(k==='med'&&v){ let yy=y0+RH; ['B','S','G'].forEach(m=>{ for(let j=0;j<s[m];j++){ const hh=(RH-16)/mx(k); yy-=hh; svg+=`<rect class="bar" x="${bx}" y="${yy+1}" width="${bw}" height="${hh-2}" rx="2" fill="${m==='G'?'#C9A227':m==='S'?'#9AA5AD':'#A8673A'}"/>`; } }); }
+      else if(v) svg+=`<rect class="bar" x="${bx}" y="${y0+RH-h}" width="${bw}" height="${h}" rx="2" fill="${k==='rec'&&e[0]<TL_EST?'url(#tl-hatch)':col}"/>`;
+      svg+=`<text x="${x+cw/2}" y="${y0+RH-h-5}" text-anchor="middle" font-size="13" font-weight="900" fill="${v?'#111417':'#B5BDC3'}">${v}</text>`; });
+    svg+=`<text x="${x+cw/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="800" fill="${TL_ARAB.includes(e[0])?'#003254':'#5B6670'}">${e[0]}</text>`;
+    if(TL_ARAB.includes(e[0])) svg+=`<rect x="${x+cw/2-14}" y="${H-24}" width="28" height="4" fill="#FFE500"/>`;
+    svg+='</g>'; });
+  svg+='</svg>';
+  const tr=document.getElementById('tl-trend'); tr.innerHTML=svg+`<p class="note" style="margin-top:6px">${t('tl_trend_note')}</p>`;
+  tr.querySelectorAll('.col').forEach(g=>{ const go=()=>{ document.querySelector('.tlh').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); goTo(TL.findIndex(e=>String(e[0])===g.dataset.y)); };
+    g.onclick=go; g.onkeydown=ev2=>{ if(ev2.key==='Enter'||ev2.key===' '){ ev2.preventDefault(); go(); } }; });
+  /* cards */
+  const who=(n,nat)=>n?esc(n):(L?'تتابع ':'Relais ')+(NATIONS[nat]?NATIONS[nat][L?1:0]:nat);
+  const PHN={S:t('tl_ph_s'),D:t('tl_ph_d'),F:t('tl_ph_f')};
+  ol.innerHTML=TL.map((e,i)=>{ const s=S[i], y=e[0], arab=TL_ARAB.includes(y), live=y===TL_LIVE, est=y<TL_EST;
+    const badge= y===2026
+      ? `<span class="tl-badge logo"><img src="${R}photos/wa-beijing26.svg" alt="Logo des Mondiaux 25 m de Pékin 2026" width="402" height="342" loading="lazy" decoding="async"></span>`
+      : `<span class="tl-badge logo${y===2004?' dk':''}"><img src="${R}photos/logos/mondiaux-25m-${y}.webp" alt="Logo des Mondiaux 25 m de ${esc(e[2])} ${y}" loading="lazy" decoding="async"></span>`;
+    const fins=e[10].slice().sort((a,b)=>a[6].localeCompare(b[6])||a[1]-b[1]).map(f=>`<li><span class="rk">${f[1]}<sup>${f[1]===1?(L?'':'er'):(L?'':'e')}</sup></span><span>${FLAG(f[5])}${who(f[4],f[5])} · ${tlEv(f[0])}${f[3]?medal(f[3]):''}</span><span class="tm">${f[2]}</span></li>`).join('');
+    const recs=e[9].map(r=>`<li><span class="ph">${PHN[r[4]]}</span><span>${FLAG(r[3])}${esc(r[2])} · ${tlEv(r[0])}</span><span class="tm">${r[1]}</span></li>`).join('');
+    const det=(fins||recs)?`<details name="tl-det"><summary>${t('tl_detail')}</summary>${fins?`<h4>${t('tl_k_fin')}</h4><ol class="tl-ls">${fins}</ol>`:''}${recs?`<h4>${t('tl_k_rec')}${est?' · '+t('tl_est'):''}</h4><ol class="tl-ls">${recs}</ol>`:''}</details>`:'';
+    const st=(cls,v,lbl,extra='')=>`<div class="${cls}${v?'':' zero'}"><b>${v}</b><span>${lbl}</span>${extra}</div>`;
+    const dots=`<div class="tl-dots">${['G','S','B'].map(m=>('<i class="'+m+'"></i>').repeat(s[m])).join('')}</div>`;
+    return `<li class="tl-it${arab?' arab':''}${live?' live':''}" id="tl-${y}"><div class="tl-node">${badge}</div><article class="tl-card">
+      <div class="tl-hd"><span class="tl-yr">${y}</span><div class="tl-where"><b>${esc(e[2])}</b><span>${FLAG(e[3])}${TL_HOST[e[3]][L?1:0]} · ${esc(e[4])}</span></div><span class="tl-ed">${e[1]}<sup>e</sup> ${t('tl_edition')}</span></div>
+      ${live?`<span class="tl-rib live">${t('tl_live')}</span> `:''}${arab?`<span class="tl-rib">${t('tl_arab')}</span>`:''}
+      <div class="tl-st">${st('s-rec',s.rec,s.rec>1?t('tl_s_recs'):t('tl_s_rec'),est&&s.rec?`<span class="est">${t('tl_est')}</span>`:'')}${st('s-fin',s.fin,s.fin>1?t('tl_s_fins'):t('tl_s_fin'))}${st('s-med',s.med,s.med>1?t('tl_s_meds'):t('tl_s_med'),dots)}</div>
+      <p class="tl-hl">${esc(TL_HL[y]||'')}</p>
+      <div class="tl-meta">${e[7]} ${t('tl_nat')} · ${e[8]} ${t('tl_sw')}</div>${det}</article></li>`; }).join('');
+  /* one « Le détail » open at a time (fallback for browsers without <details name>) */
+  ol.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) ol.querySelectorAll('details[open]').forEach(o=>{ if(o!==d) o.open=false; }); }));
+  /* horizontal stage: year rail, centred edition, neighbours faded */
+  const rail=document.getElementById('tl-rail'), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rail.innerHTML='<div class="tlr-line"><i id="tl-prog"></i></div>'+TL.map((e,i)=>`<button type="button" class="tlr-y${TL_ARAB.includes(e[0])?' arab':''}${e[0]===TL_LIVE?' live':''}" data-n="${i}" aria-label="${esc(e[2])} ${e[0]}"><i></i><b>${e[0]}</b><small>${esc(e[2])}</small></button>`).join('');
+  const items=[...ol.children], prev=document.getElementById('tl-prev'), next=document.getElementById('tl-next');
+  let cur=-1;
+  goTo=(i,smooth=true)=>{ i=Math.max(0,Math.min(items.length-1,i)); const it=items[i]; ol.scrollTo({left:it.offsetLeft-(ol.clientWidth-it.offsetWidth)/2,behavior:smooth&&!RM?'smooth':'auto'}); };
+  const upd=()=>{ const c=ol.scrollLeft+ol.clientWidth/2; let bi=0,bd=1e9;
+    items.forEach((it,i)=>{ const d=Math.abs(it.offsetLeft+it.offsetWidth/2-c); if(d<bd){ bd=d; bi=i; } });
+    if(bi===cur) return; cur=bi;
+    items.forEach((it,i)=>{ it.classList.toggle('on',i===bi); it.setAttribute('aria-hidden',i===bi?'false':'true'); });
+    rail.querySelectorAll('.tlr-y').forEach((b,i)=>{ b.classList.toggle('on',i===bi); b.setAttribute('aria-current',i===bi?'true':'false'); });
+    document.getElementById('tl-prog').style.width=(bi/(items.length-1)*100)+'%';
+    document.getElementById('tl-count').textContent=`${items[bi].id.slice(3)} · ${bi+1} / ${items.length}`;
+    prev.disabled=bi===0; next.disabled=bi===items.length-1; };
+  let raf=0; ol.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(upd); },{passive:true});
+  rail.querySelectorAll('.tlr-y').forEach(b=>b.onclick=()=>goTo(+b.dataset.n));
+  items.forEach((it,i)=>it.addEventListener('click',ev2=>{ if(i!==cur){ ev2.preventDefault(); goTo(i); } }));
+  prev.onclick=()=>goTo(cur-1); next.onclick=()=>goTo(cur+1);
+  ol.onkeydown=ev2=>{ if(ev2.target!==ol) return; if(ev2.key==='ArrowRight'){ ev2.preventDefault(); goTo(cur+(L?-1:1)); } else if(ev2.key==='ArrowLeft'){ ev2.preventDefault(); goTo(cur-(L?-1:1)); } };
+  if(!window.__tlRs){ window.__tlRs=1; let rt=0; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const c=cur; cur=-1; goTo(c<0?0:c,false); upd(); },150); }); }
+  requestAnimationFrame(()=>{ goTo(cur<0?0:cur,false); cur=-1; upd(); });
+  if('IntersectionObserver' in window && !RM){ const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{rootMargin:'0px 0px -8% 0px'}); io.observe(tr.closest('.tl-trend')); }
+  else tr.closest('.tl-trend').classList.add('in');
+}
+
+Object.assign(T.fr,{nav_tl:"Frise 25 m",
+ tl_card:"La frise des Mondiaux 25 m",
+ tl_eyebrow:"Mondiaux en petit bassin · 2000–2026",
+ tl_title:"D'Athènes à Pékin, la montée de la natation arabe",
+ tl_intro:"Quatorze éditions des championnats du monde en bassin de 25 m, de 2000 à 2026. Pour chacune : la ville hôte, les dates et le bilan arabe en trois chiffres, records arabes battus, finales et médailles.",
+ tl_k_ed:"éditions",
+ tl_k_rec:"records arabes",
+ tl_k_rec_s:"battus pendant les Mondiaux",
+ tl_k_fin:"finales",
+ tl_k_fin_s:"médailles et relais compris",
+ tl_k_med:"médailles",
+ tl_or:"or",
+ tl_ar:"argent",
+ tl_br:"bronze",
+ tl_trend:"La progression en un coup d'œil",
+ tl_trend_note:"Touchez une année pour ouvrir l'édition dans la frise (sur téléphone, faites glisser le graphique). Hachures : records estimés (avant 2010). Trait jaune : Mondiaux en terre arabe.",
+ tl_ph_s:"Séries",
+ tl_ph_d:"Demi",
+ tl_ph_f:"Finale",
+ tl_detail:"Le détail", med_all:"Tous les Mondiaux depuis 1973 : 50 m, 25 m et eau libre", tl_swipe:"Faites glisser, touchez une année ou utilisez les flèches.",
+ tl_est:"estimation",
+ tl_edition:"édition",
+ tl_live:"En cours",
+ tl_arab:"En terre arabe",
+ tl_s_rec:"record arabe",
+ tl_s_recs:"records arabes",
+ tl_s_fin:"finale",
+ tl_s_fins:"finales",
+ tl_s_med:"médaille",
+ tl_s_meds:"médailles",
+ tl_nat:"nations arabes",
+ tl_sw:"nageurs arabes",
+ tl_how_lbl:"Comment nous comptons ",
+ tl_how:"<b>Records arabes</b> : chaque nage qui améliore la meilleure performance arabe de tous les temps en bassin de 25 m, en séries, demi-finales ou finale (épreuves individuelles). <b>Finales</b> : chaque place en finale, médailles et relais compris ; pour les 800 et 1500 m nage libre, disputés au temps, les 8 meilleurs (les 10 meilleurs à Pékin, bassin de 10 couloirs). <b>Sources</b> : résultats World Aquatics des 1 171 nageurs arabes de sa base (lus le 5 décembre 2026) et notre liste des records arabes. Avant 2010, cette base couvre mal les meetings nationaux : les records comptés de 2000 à 2008 sont des estimations. Logos : © World Aquatics (ex-FINA) et comités d'organisation de chaque édition."});
+Object.assign(T.ar,{nav_tl:"خط زمني 25م",
+ tl_card:"الخط الزمني لبطولات العالم 25م",
+ tl_eyebrow:"بطولات العالم في الحوض القصير · 2000–2026",
+ tl_title:"من أثينا إلى بكين، صعود السباحة العربية",
+ tl_intro:"أربع عشرة نسخة من بطولة العالم في حوض 25م، من 2000 إلى 2026: المدينة المضيفة والتواريخ والحصيلة العربية في ثلاثة أرقام.",
+ tl_k_ed:"نسخة",
+ tl_k_rec:"أرقام عربية",
+ tl_k_rec_s:"خلال بطولات العالم",
+ tl_k_fin:"نهائيات",
+ tl_k_fin_s:"بما فيها الميداليات والتتابع",
+ tl_k_med:"ميداليات",
+ tl_or:"ذهب",
+ tl_ar:"فضة",
+ tl_br:"برونز",
+ tl_trend:"التطور في لمحة",
+ tl_trend_note:"المس سنة للانتقال إلى النسخة. التظليل: أرقام تقديرية (قبل 2010). الخط الأصفر: بطولات على أرض عربية.",
+ tl_ph_s:"تصفيات",
+ tl_ph_d:"نصف نهائي",
+ tl_ph_f:"نهائي",
+ tl_detail:"التفاصيل",
+ tl_est:"تقدير",
+ tl_edition:"نسخة",
+ tl_live:"جارية",
+ tl_arab:"على أرض عربية",
+ tl_s_rec:"رقم عربي",
+ tl_s_recs:"أرقام عربية",
+ tl_s_fin:"نهائي",
+ tl_s_fins:"نهائيات",
+ tl_s_med:"ميدالية",
+ tl_s_meds:"ميداليات",
+ tl_nat:"دولة عربية",
+ tl_sw:"سباحا عربيا",
+ tl_how_lbl:"طريقة الحساب ",
+ tl_how:"الأرقام العربية: كل سباق حسّن أفضل أداء عربي في حوض 25م. النهائيات: كل مركز في نهائي. المصدر: نتائج World Aquatics. الأرقام قبل 2010 تقديرية."});
+function renderAll(){applyStatic(); countdown(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
 document.getElementById('btn-ar').onclick=()=>{LANG='ar';try{localStorage.setItem('ca-lang','ar')}catch(e){};renderAll();};
