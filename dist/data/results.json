@@ -611,15 +611,15 @@
    "when": "Pékin, samedi 5 décembre · séries du matin|بكين، السبت 5 ديسمبر · تصفيات الصباح",
    "fr": {
     "t": "Record d'Afrique pour Jaouadi au 800 m, record arabe pour El Barodi au 50 m brasse",
-    "lead": "Relégué dans les séries du matin, le Tunisien <b>Ahmed Jaouadi</b> signe le meilleur temps provisoire du 800 m nage libre en <b>7:31.87</b>, record d'Afrique et record arabe. La Marocaine <b>Imane Houda El Barodi</b> bat le record arabe du 50 m brasse en <b>31.16</b>.",
+    "lead": "Relégué dans les séries du matin, le Tunisien <b>Ahmed Jaouadi</b> bat le record d'Afrique et le record arabe du 800 m nage libre en <b>7:31.87</b> et finit 8<sup>e</sup> du classement. La Marocaine <b>Imane Houda El Barodi</b> bat le record arabe du 50 m brasse en <b>31.16</b>.",
     "p": [
-     "PÉKIN, 5 décembre – Privé de la série rapide du soir à cause de son temps d'engagement, <b>Ahmed Jaouadi</b> a répondu dans l'eau. Le Tunisien a touché en <b>7:31.87</b>, six centièmes sous son propre record d'Afrique (7:31.93, médaille de bronze à Budapest en 2024). Il devance de plus de cinq secondes l'Irlandais Nathan Wiffen (7:37.37) et l'Italien Francesco Volpe (7:37.80). Son classement final dépend de la série rapide de ce soir (20 h 31 à Pékin, 13 h 31 à Tunis), avec l'Australien Samuel Short, le Japonais Kaito Tabuchi et l'Américain Ryan Erisman. Sur Instagram, Jaouadi a reconnu l'erreur des temps d'engagement : « Mauvaise gestion de ma part, de mon équipe et de mes entraîneurs. […] Je ne blâme personne d'autre que moi-même. »",
-     "Le Saoudien <b>Rami Rahmouni</b> est provisoirement 6<sup>e</sup> en 7:41.15, à quinze centièmes de son record personnel. <b>Ahmed Ayoub Hafnaoui</b> termine en 7:50.29 (16<sup>e</sup> provisoire). Les Qataris Saadeddin Saadeddin (7:53.98) et Emile Fouzai (8:00.14) et l'Égyptien Moaz Hussam Mahmoud (8:02.32) suivent.",
+     "PÉKIN, 5 décembre – Privé de la série rapide du soir à cause de son temps d'engagement, <b>Ahmed Jaouadi</b> a répondu dans l'eau. Le Tunisien a touché en <b>7:31.87</b>, six centièmes sous son propre record d'Afrique (7:31.93, médaille de bronze à Budapest en 2024). Il devance de plus de cinq secondes l'Irlandais Nathan Wiffen (7:37.37) et l'Italien Francesco Volpe (7:37.80). Le soir, dans la série rapide, sept nageurs font mieux, dont l'Australien Samuel Short, champion du monde en 7:23.18 : Jaouadi termine 8<sup>e</sup>. Sur Instagram, Jaouadi a reconnu l'erreur des temps d'engagement : « Mauvaise gestion de ma part, de mon équipe et de mes entraîneurs. […] Je ne blâme personne d'autre que moi-même. »",
+     "Le Saoudien <b>Rami Rahmouni</b> finit 15<sup>e</sup> en 7:41.15, à quinze centièmes de son record personnel. <b>Ahmed Ayoub Hafnaoui</b> termine en 7:50.29 (26<sup>e</sup>). Les Qataris Saadeddin Saadeddin (7:53.98) et Emile Fouzai (8:00.14) et l'Égyptien Moaz Hussam Mahmoud (8:02.32) suivent.",
      "<figure class=\"dp-inl dp-r\"><img src=\"photos/imane-houda-el-barodi.webp\" alt=\"Imane Houda El Barodi\" loading=\"lazy\" width=\"360\" height=\"360\"><figcaption>La Marocaine Imane Houda El Barodi, nouvelle recordwoman arabe du 50 m brasse en 25 m (photo d'archives).</figcaption></figure>",
      "Au 50 m brasse, <b>Imane Houda El Barodi</b> améliore de cinq centièmes son propre record arabe (31.21 en 2024). Elle prend la 31<sup>e</sup> place, à 95 centièmes de la qualification pour les demi-finales. La Palestinienne Marina Abu Shamaleh bat son record personnel en 33.34. Chez les hommes, le Marocain <b>Samy Boutouil</b>, recordman arabe (26.81), finit 39<sup>e</sup> en 27.06, et le Qatari Mohamed Mahmoud bat son record personnel en 27.21.",
      "Au 50 m nage libre, l'Algérien <b>Mehdi Charef Benfekih</b> (21.70, 39<sup>e</sup>) et le Marocain <b>Marwane Sebbata</b> (21.77, 42<sup>e</sup>, record personnel) sont les meilleurs Arabes. Youssef Ramadan, finaliste du 100 m papillon ce soir, a déclaré forfait. Chez les femmes, l'Algérienne <b>Amel Melih</b> prend la 36<sup>e</sup> place en 25.35, dans des séries marquées par le record du monde de l'Américaine Kate Douglass (22.69).",
      "Au 400 m 4 nages, le Libanais <b>Munzer Kabbara</b> (23<sup>e</sup>, 4:12.02) améliore de neuf secondes et demie son record personnel en 25 m, qui datait de 2018.",
-     "Le compteur des records arabes passe à cinq. Ce soir, Ramadan nage la finale du 100 m papillon, et Jaouadi attend le verdict de la série rapide du 800 m."
+     "Le compteur des records arabes passe à six : le soir, <b>Youssef Ramadan</b> a encore amélioré son record du 100 m papillon en finale (48.68, 7<sup>e</sup>)."
     ],
     "src": "Source : résultats officiels World Aquatics.",
     "cap": "Le Tunisien Ahmed Jaouadi, nouveau recordman d'Afrique du 800 m nage libre en 25 m (photo d'archives)."
@@ -631,7 +631,7 @@
       "800 NL M",
       "Ahmed Jaouadi",
       "TUN",
-      "1er*",
+      "8e",
       "7:31.87",
       "7:31.93",
       1,
@@ -642,7 +642,7 @@
       "800 NL M",
       "Rami Rahmouni",
       "KSA",
-      "6e*",
+      "15e",
       "7:41.15",
       "7:41.00",
       0,
@@ -653,7 +653,7 @@
       "800 NL M",
       "Ahmed Ayoub Hafnaoui",
       "TUN",
-      "16e*",
+      "26e",
       "7:50.29",
       "7:33.69",
       0,
@@ -664,7 +664,7 @@
       "800 NL M",
       "Saadeddin Saadeddin",
       "QAT",
-      "19e*",
+      "29e",
       "7:53.98",
       "–",
       1,
@@ -675,7 +675,7 @@
       "800 NL M",
       "Emile Fouzai",
       "QAT",
-      "23e*",
+      "33e",
       "8:00.14",
       "7:57.73",
       0,
@@ -686,7 +686,7 @@
       "800 NL M",
       "Moaz Hussam Mahmoud",
       "EGY",
-      "24e*",
+      "34e",
       "8:02.32",
       "–",
       1,
@@ -958,7 +958,7 @@
       "+22.17"
      ]
     ],
-    "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. RA : nouveau record arabe (en attente d'homologation). Rec. arabe : record arabe actuel. * 800 m : classement provisoire, avant la série rapide du soir. Aucun nageur arabe qualifié pour les demi-finales. Forfaits : Youssef Ramadan (EGY) et Sudais Bashir (SOM) au 50 m nage libre.",
+    "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. RA : nouveau record arabe (en attente d'homologation). Rec. arabe : record arabe actuel. 800 m : classement final, série rapide du soir comprise. Aucun nageur arabe qualifié pour les demi-finales. Forfaits : Youssef Ramadan (EGY) et Sudais Bashir (SOM) au 50 m nage libre.",
     "split": 15
    },
    "img": "depeche-j1-jaouadi.webp",
@@ -967,7 +967,7 @@
    "share": {
     "kicker": "Pékin 2026 · Jour 5 · Séries",
     "t": "Record d'Afrique pour Jaouadi au 800 m, record arabe pour El Barodi",
-    "lead": "7:31.87 pour le Tunisien, meilleur temps provisoire avant la série rapide du soir."
+    "lead": "7:31.87 pour le Tunisien, 8e du 800 m. El Barodi signe 31.16."
    }
   }
  ]
