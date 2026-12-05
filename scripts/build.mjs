@@ -27,7 +27,7 @@ if (!AR_ON && !MULTI) throw new Error('French-only mode needs multipage');
 const DIST = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const R = PREVIEW ? '' : B + '/'; // prefix for site files (relative in preview)
 // multi-page: one page per section. [id, slug]
-const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['palmares', 'palmares'], ['nations', 'nations'], ['records', 'records'],
+const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['palmares', 'palmares'], ['frise', 'frise-mondiaux-25m'], ['nations', 'nations'], ['records', 'records'],
   ['legendes', 'legendes'], ['finales', 'finales'], ['sources', 'sources'], ['contact', 'contact']];
 const pagePath = (lg, slug) => PREVIEW
   ? (lg === 'ar' ? (slug ? slug + '.html' : 'accueil.html') : (slug ? 'fr-' + slug + '.html' : 'fr.html'))
@@ -151,7 +151,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   full = full.replace(/ srcset="([^"]*)"/g, (m, v) => ` srcset="${v.replace(/(^|, )photos\//g, `$1${R}photos/`)}"`); // static photos baked into the page resolve from the site root
   if (!MULTI) { write(LANGS[lg].path + 'index.html', page(lg, full, site)); continue; }
   // section links point to their own page
-  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
+  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|palmares|frise|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
   const info = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('section.page')].map(s => [s.id, {
     nav: (document.querySelector(`nav.sections a[href="#${s.id}"]`) || {}).textContent || '',
     h2: (s.querySelector('h2') || {}).textContent || '', lead: (s.querySelector('.standfirst') || {}).textContent || '' }])));
