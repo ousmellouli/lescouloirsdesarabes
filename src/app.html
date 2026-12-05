@@ -1761,7 +1761,8 @@ function mdDay(){ // last day whose finals produced medals: "(après le jour N)"
 // (heats, semis and finals), so a record broken twice counts twice and a new record shows as soon as the race is official.
 // Finished events are cached in localStorage; refreshed every 5 min during the meet. Until it is loaded, the records feed (LV.rec) is used.
 const WRS={on:0,busy:0,ev:{},l:null};
-const WR_EXTRA=[]; // lead-off splits recognised as world records but not marked WR in the results: {c,d,tm,nat,n,p}
+const WR_EXTRA=[ // lead-off splits recognised as world records (World Aquatics records list) but not marked WR in the results: {c,d,tm,nat,n,p}
+  {c:'M200FR',d:'2026-12-04',tm:'1:38.42',nat:'FRA',n:'MARCHAND Leon',p:'F'}]; // 1er relayeur du 4 × 200 m NL (finale)
 function wrsBuild(){ const l=[].concat(...Object.values(WRS.ev).map(e=>e.w||[]),WR_EXTRA);
   WRS.l=l.length||Object.keys(WRS.ev).length?l:null; }
 function wrsLoad(){ if(WRS.busy) return; WRS.busy=1;
