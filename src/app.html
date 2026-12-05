@@ -818,7 +818,8 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .tl-ls .medal{margin-inline-start:6px}
 .tl-it.arab .tl-card{border-top-color:var(--yellow)}
 .tl-it.live .tl-card{border-top-color:#D7263D}
-.tl-how{margin-top:30px;line-height:1.55}
+.tl-how{margin-top:22px;line-height:1.55}
+.tl-sep{margin-top:34px;padding-top:16px;border-top:3px solid var(--rule)}.tl-sep .lbl{font-size:1rem}.tl-sep .note{margin-top:4px}
 @media (max-width:760px){#tl-trend{overflow-x:auto;-webkit-overflow-scrolling:touch}#tl-trend svg{min-width:720px}}
 @media (max-width:899px){
   .tl::before{inset-inline-start:46px}
@@ -893,7 +894,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   </div></div>
   <div class="issue"><div class="wrap">
     <nav class="sections" aria-label="Sections">
-      <a href="#pekin" data-i="nav_bj"></a><a href="#programme" data-i="nav_prog"></a><a href="#medailles" data-i="nav_res"></a><a href="#engagements" data-i="nav_eng"></a><a href="#classement" data-i="nav_rank"></a><a href="#cote" data-i="nav_cote"></a><a href="#palmares" data-i="nav_med"></a><a href="#frise" data-i="nav_tl"></a><a href="#nations" data-i="nav_nat"></a><a href="#records" data-i="nav_rec"></a><a href="#legendes" data-i="nav_leg"></a><a href="#finales" data-i="nav_fin"></a><a href="#sources" data-i="nav_src"></a>
+      <a href="#pekin" data-i="nav_bj"></a><a href="#programme" data-i="nav_prog"></a><a href="#medailles" data-i="nav_res"></a><a href="#engagements" data-i="nav_eng"></a><a href="#classement" data-i="nav_rank"></a><a href="#cote" data-i="nav_cote"></a><a href="#palmares" data-i="nav_med"></a><a href="#nations" data-i="nav_nat"></a><a href="#records" data-i="nav_rec"></a><a href="#legendes" data-i="nav_leg"></a><a href="#finales" data-i="nav_fin"></a><a href="#sources" data-i="nav_src"></a>
     </nav>
     <span class="meta" data-i="issue_meta"></span>
     <div class="lang" role="group" aria-label="Langue / اللغة"><button id="btn-fr" aria-pressed="true">FR</button><button id="btn-ar" aria-pressed="false">عربي</button></div>
@@ -1020,9 +1021,18 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 
 <section class="page" id="palmares"><div class="wrap">
   <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_med"></span><span class="rmeta" data-i="rmeta"></span></div>
-  <div class="kicker" data-i="med_eyebrow"></div>
-  <h2 class="big" data-i="med_title"></h2>
-  <p class="standfirst" data-i="med_intro"></p>
+<div id="frise">
+  <div class="kicker" data-i="tl_eyebrow"></div>
+  <h2 class="big" data-i="tl_title"></h2>
+  <p class="standfirst" data-i="tl_intro"></p>
+  <div class="tl-kpis" id="tl-kpis"></div>
+  <figure class="tl-trend"><figcaption class="lbl" data-i="tl_trend"></figcaption><div id="tl-trend"></div></figure>
+  <div class="tlh"><div class="tlh-rail" id="tl-rail"></div>
+  <div class="tlh-stage"><button type="button" class="tlh-nav prev" id="tl-prev" aria-label="Édition précédente">‹</button><ol class="tl" id="tl" tabindex="0" aria-label="Frise des éditions"></ol><button type="button" class="tlh-nav next" id="tl-next" aria-label="Édition suivante">›</button></div>
+  <div class="tlh-foot"><b id="tl-count"></b><span data-i="tl_swipe"></span></div></div>
+  <div class="encadre tl-how"><span class="lbl" data-i="tl_how_lbl"></span><span data-i="tl_how" data-html></span></div>
+</div>
+  <div class="tl-sep"><span class="lbl" data-i="med_all"></span><p class="note" data-i="med_intro"></p></div>
   <div class="pal" style="margin-top:22px">
     <div><span class="lbl" data-i="tally_title"></span><div style="overflow-x:auto;margin-top:6px"><table class="tally" id="tally"></table></div></div>
     <div><span class="lbl" data-i="chart_title"></span><div id="chart-svg" style="margin-top:6px"></div>
@@ -1043,21 +1053,8 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="encadre"><span class="lbl" data-i="annul_lbl"></span><span data-i="annul_note"></span></div>
 </div></section>
 
-<section class="page" id="frise"><div class="wrap">
-  <div class="runhead"><span class="pg">09</span><span class="sl">/</span><span class="ttl" data-i="nav_tl"></span><span class="rmeta" data-i="rmeta"></span></div>
-  <div class="kicker" data-i="tl_eyebrow"></div>
-  <h2 class="big" data-i="tl_title"></h2>
-  <p class="standfirst" data-i="tl_intro"></p>
-  <div class="tl-kpis" id="tl-kpis"></div>
-  <figure class="tl-trend"><figcaption class="lbl" data-i="tl_trend"></figcaption><div id="tl-trend"></div></figure>
-  <div class="tlh"><div class="tlh-rail" id="tl-rail"></div>
-  <div class="tlh-stage"><button type="button" class="tlh-nav prev" id="tl-prev" aria-label="Édition précédente">‹</button><ol class="tl" id="tl" tabindex="0" aria-label="Frise des éditions"></ol><button type="button" class="tlh-nav next" id="tl-next" aria-label="Édition suivante">›</button></div>
-  <div class="tlh-foot"><b id="tl-count"></b><span data-i="tl_swipe"></span></div></div>
-  <div class="encadre tl-how"><span class="lbl" data-i="tl_how_lbl"></span><span data-i="tl_how" data-html></span></div>
-</div></section>
-
 <section class="page" id="nations"><div class="wrap">
-  <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-i="nav_nat"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">09</span><span class="sl">/</span><span class="ttl" data-i="nav_nat"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="nat_eyebrow"></div>
   <h2 class="big" data-i="nat_title"></h2>
   <p class="standfirst" data-i="nat_intro"></p>
@@ -1066,7 +1063,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="records"><div class="wrap">
-  <div class="runhead"><span class="pg">11</span><span class="sl">/</span><span class="ttl" data-i="nav_rec"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-i="nav_rec"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="rec_eyebrow"></div>
   <h2 class="big" data-i="rec_title"></h2>
@@ -1086,7 +1083,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="legendes"><div class="wrap">
-  <div class="runhead"><span class="pg">12</span><span class="sl">/</span><span class="ttl" data-i="nav_leg"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">11</span><span class="sl">/</span><span class="ttl" data-i="nav_leg"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="leg_eyebrow"></div>
   <h2 class="big" data-i="leg_title"></h2>
   <div class="lgrid" id="lgrid" style="margin-top:20px"></div>
@@ -1097,7 +1094,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="finales"><div class="wrap">
-  <div class="runhead"><span class="pg">13</span><span class="sl">/</span><span class="ttl" data-i="nav_fin"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">12</span><span class="sl">/</span><span class="ttl" data-i="nav_fin"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="fin_eyebrow"></div>
   <h2 class="big" data-i="fin_title"></h2>
@@ -1107,7 +1104,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="sources"><div class="wrap">
-  <div class="runhead"><span class="pg">14</span><span class="sl">/</span><span class="ttl" data-i="nav_src"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">13</span><span class="sl">/</span><span class="ttl" data-i="nav_src"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="src_eyebrow"></div>
   <h2 class="big" data-i="src_title"></h2>
   <p class="standfirst" data-i="src_intro"></p>
@@ -2648,7 +2645,7 @@ Object.assign(T.fr,{nav_tl:"Frise 25 m",
  tl_ph_s:"Séries",
  tl_ph_d:"Demi",
  tl_ph_f:"Finale",
- tl_detail:"Le détail", tl_swipe:"Faites glisser, touchez une année ou utilisez les flèches.",
+ tl_detail:"Le détail", med_all:"Tous les Mondiaux depuis 1973 : 50 m, 25 m et eau libre", tl_swipe:"Faites glisser, touchez une année ou utilisez les flèches.",
  tl_est:"estimation",
  tl_edition:"édition",
  tl_live:"En cours",
