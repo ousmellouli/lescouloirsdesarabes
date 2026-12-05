@@ -837,6 +837,51 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   .tl-card{padding:14px 13px 12px}.tl-st b{font-size:1.8rem}
 }
 @media (prefers-reduced-motion:reduce){.tl.anim .tl-it:not(.in) .tl-card{opacity:1;transform:none}.tl-trend:not(.in) .bar{transform:none}.tl-rib.live::before{animation:none}}
+
+/* horizontal frise: one edition centred, neighbours fade */
+.tlh{margin-top:30px;position:relative}
+.tlh-rail{position:relative;display:flex;justify-content:space-between;margin:0 0 22px;padding:0 2px}
+.tlr-line{position:absolute;left:22px;right:22px;top:10px;height:8px}
+.tlr-line::before{content:"";position:absolute;inset:0;border-radius:4px;background:repeating-linear-gradient(90deg,#D21F2B 0 14px,#fff 14px 18px,#00569C 18px 32px,#fff 32px 36px,#FFE500 36px 50px,#fff 50px 54px);opacity:.28}
+.tlr-line i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:repeating-linear-gradient(90deg,#D21F2B 0 14px,#fff 14px 18px,#00569C 18px 32px,#fff 32px 36px,#FFE500 36px 50px,#fff 50px 54px);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.tlr-y{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;width:46px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--muted)}
+.tlr-y i{display:block;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #C5CBD0;transition:border-color .3s,background .3s,box-shadow .3s,transform .3s}
+.tlr-y b{font:800 .8rem "Archivo",sans-serif;transition:color .3s,font-size .3s}
+.tlr-y small{position:absolute;top:56px;font-size:.68rem;white-space:nowrap;opacity:0;transition:opacity .3s;color:var(--navy);font-weight:600}
+.tlr-y.arab i{border-color:var(--yellow)}.tlr-y.live i{border-color:#D7263D}
+.tlr-y:hover i,.tlr-y:focus-visible i{border-color:var(--navy)}.tlr-y:focus-visible{outline:none}
+.tlr-y.on i{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--navy);transform:scale(1.08)}
+.tlr-y.on b{color:var(--navy);font-size:.95rem}.tlr-y.on small{opacity:1}
+.tlh-stage{position:relative;margin-top:30px}
+#tl.tl{display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:8px max(16px,calc(50% - 390px)) 26px;align-items:flex-start;outline:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+#tl.tl::-webkit-scrollbar{display:none}
+#tl.tl::before{display:none}
+#tl .tl-it{flex:0 0 min(780px,calc(100% - 40px));scroll-snap-align:center;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 22px;margin:0;
+  transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+#tl .tl-it:not(.on){opacity:.2;transform:scale(.88);filter:grayscale(.7) blur(1.5px);cursor:pointer}
+#tl .tl-it:not(.on) *{pointer-events:none}
+#tl .tl-node{grid-column:1;justify-self:center;margin-top:0}
+#tl .tl-card,#tl .tl-it:nth-child(even) .tl-card{grid-column:2;grid-row:1;opacity:1;transform:none}
+#tl .tl-card::before{display:none}
+#tl .tl-badge.logo{width:146px;height:146px;padding:12px}
+#tl .tl-it.on .tl-badge{animation:tlpop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tlpop{from{transform:translateY(10px) scale(.94);opacity:.4}}
+.tlh-nav{position:absolute;top:150px;z-index:2;width:50px;height:50px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 2rem/1 "Archivo",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;box-shadow:0 8px 18px -10px rgba(0,50,84,.6)}
+.tlh-nav.prev{left:0}.tlh-nav.next{right:0}.tlh-nav:hover{background:var(--navy);color:#fff}.tlh-nav:disabled{opacity:.25;pointer-events:none}
+.tlh-foot{display:flex;justify-content:center;align-items:baseline;gap:12px;font-size:.82rem;color:var(--muted)}
+#tl-count{font:900 1rem "Archivo",sans-serif;color:var(--navy)}
+@media (max-width:899px){
+  .tlr-y{width:22px}.tlr-y i{width:18px;height:18px;border-width:2px}.tlr-line{top:6px;height:6px;left:11px;right:11px}
+  .tlr-y b{display:none;position:absolute;top:24px;white-space:nowrap}.tlr-y.on b{display:block}.tlr-y small{top:44px}
+  .tlh-stage{margin-top:44px}
+  #tl.tl{gap:14px;padding-inline:20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+  #tl .tl-it{flex-basis:calc(100% - 40px);grid-template-columns:1fr;gap:12px}
+  #tl .tl-node{justify-self:start}#tl .tl-badge.logo{width:76px;height:76px;padding:6px;border-radius:12px}
+  #tl .tl-card,#tl .tl-it:nth-child(even) .tl-card{grid-column:1;grid-row:2}
+  .tlh-nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){#tl .tl-it,.tlr-line i,.tlr-y i{transition:none}#tl .tl-it.on .tl-badge{animation:none}}
 </style>
 
 <header>
@@ -1005,7 +1050,9 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <p class="standfirst" data-i="tl_intro"></p>
   <div class="tl-kpis" id="tl-kpis"></div>
   <figure class="tl-trend"><figcaption class="lbl" data-i="tl_trend"></figcaption><div id="tl-trend"></div></figure>
-  <ol class="tl" id="tl"></ol>
+  <div class="tlh"><div class="tlh-rail" id="tl-rail"></div>
+  <div class="tlh-stage"><button type="button" class="tlh-nav prev" id="tl-prev" aria-label="Édition précédente">‹</button><ol class="tl" id="tl" tabindex="0" aria-label="Frise des éditions"></ol><button type="button" class="tlh-nav next" id="tl-next" aria-label="Édition suivante">›</button></div>
+  <div class="tlh-foot"><b id="tl-count"></b><span data-i="tl_swipe"></span></div></div>
   <div class="encadre tl-how"><span class="lbl" data-i="tl_how_lbl"></span><span data-i="tl_how" data-html></span></div>
 </div></section>
 
@@ -2509,7 +2556,7 @@ function tlEv(c){ const r=c.match(/^R([MWX])4X(\d+)(FR|IM)$/); if(!r) return ev(
   return AR()?`تتابع 4×${r[2]}م ${s} ${g}`:`Relais 4×${r[2]} m ${s} ${g}`; }
 function tlStats(e){ const med=e[10].filter(f=>f[3]); return {rec:e[9].length,fin:e[10].length,med:med.length,
   G:med.filter(f=>f[3]==='G').length,S:med.filter(f=>f[3]==='S').length,B:med.filter(f=>f[3]==='B').length}; }
-function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; const L=AR(), R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
+function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; let goTo=()=>{}; const L=AR(), R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
   const S=TL.map(tlStats), sum=k=>S.reduce((a,s)=>a+s[k],0);
   const nf=n=>String(n);
   document.getElementById('tl-kpis').innerHTML=[
@@ -2535,7 +2582,7 @@ function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; con
     svg+='</g>'; });
   svg+='</svg>';
   const tr=document.getElementById('tl-trend'); tr.innerHTML=svg+`<p class="note" style="margin-top:6px">${t('tl_trend_note')}</p>`;
-  tr.querySelectorAll('.col').forEach(g=>{ const go=()=>{ const it=document.getElementById('tl-'+g.dataset.y); if(it){ it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); const d=it.querySelector('details'); } };
+  tr.querySelectorAll('.col').forEach(g=>{ const go=()=>{ document.querySelector('.tlh').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); goTo(TL.findIndex(e=>String(e[0])===g.dataset.y)); };
     g.onclick=go; g.onkeydown=ev2=>{ if(ev2.key==='Enter'||ev2.key===' '){ ev2.preventDefault(); go(); } }; });
   /* cards */
   const who=(n,nat)=>n?esc(n):(L?'تتابع ':'Relais ')+(NATIONS[nat]?NATIONS[nat][L?1:0]:nat);
@@ -2557,10 +2604,29 @@ function renderTL(){ const ol=document.getElementById('tl'); if(!ol) return; con
       <div class="tl-meta">${e[7]} ${t('tl_nat')} · ${e[8]} ${t('tl_sw')}</div>${det}</article></li>`; }).join('');
   /* one « Le détail » open at a time (fallback for browsers without <details name>) */
   ol.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) ol.querySelectorAll('details[open]').forEach(o=>{ if(o!==d) o.open=false; }); }));
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    ol.classList.add('anim'); const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{rootMargin:'0px 0px -8% 0px'});
-    ol.querySelectorAll('.tl-it').forEach(li=>io.observe(li)); const fg=tr.closest('.tl-trend'); io.observe(fg);
-  } else { tr.closest('.tl-trend').classList.add('in'); }
+  /* horizontal stage: year rail, centred edition, neighbours faded */
+  const rail=document.getElementById('tl-rail'), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rail.innerHTML='<div class="tlr-line"><i id="tl-prog"></i></div>'+TL.map((e,i)=>`<button type="button" class="tlr-y${TL_ARAB.includes(e[0])?' arab':''}${e[0]===TL_LIVE?' live':''}" data-n="${i}" aria-label="${esc(e[2])} ${e[0]}"><i></i><b>${e[0]}</b><small>${esc(e[2])}</small></button>`).join('');
+  const items=[...ol.children], prev=document.getElementById('tl-prev'), next=document.getElementById('tl-next');
+  let cur=-1;
+  goTo=(i,smooth=true)=>{ i=Math.max(0,Math.min(items.length-1,i)); const it=items[i]; ol.scrollTo({left:it.offsetLeft-(ol.clientWidth-it.offsetWidth)/2,behavior:smooth&&!RM?'smooth':'auto'}); };
+  const upd=()=>{ const c=ol.scrollLeft+ol.clientWidth/2; let bi=0,bd=1e9;
+    items.forEach((it,i)=>{ const d=Math.abs(it.offsetLeft+it.offsetWidth/2-c); if(d<bd){ bd=d; bi=i; } });
+    if(bi===cur) return; cur=bi;
+    items.forEach((it,i)=>{ it.classList.toggle('on',i===bi); it.setAttribute('aria-hidden',i===bi?'false':'true'); });
+    rail.querySelectorAll('.tlr-y').forEach((b,i)=>{ b.classList.toggle('on',i===bi); b.setAttribute('aria-current',i===bi?'true':'false'); });
+    document.getElementById('tl-prog').style.width=(bi/(items.length-1)*100)+'%';
+    document.getElementById('tl-count').textContent=`${items[bi].id.slice(3)} · ${bi+1} / ${items.length}`;
+    prev.disabled=bi===0; next.disabled=bi===items.length-1; };
+  let raf=0; ol.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(upd); },{passive:true});
+  rail.querySelectorAll('.tlr-y').forEach(b=>b.onclick=()=>goTo(+b.dataset.n));
+  items.forEach((it,i)=>it.addEventListener('click',ev2=>{ if(i!==cur){ ev2.preventDefault(); goTo(i); } }));
+  prev.onclick=()=>goTo(cur-1); next.onclick=()=>goTo(cur+1);
+  ol.onkeydown=ev2=>{ if(ev2.target!==ol) return; if(ev2.key==='ArrowRight'){ ev2.preventDefault(); goTo(cur+(L?-1:1)); } else if(ev2.key==='ArrowLeft'){ ev2.preventDefault(); goTo(cur-(L?-1:1)); } };
+  if(!window.__tlRs){ window.__tlRs=1; let rt=0; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const c=cur; cur=-1; goTo(c<0?0:c,false); upd(); },150); }); }
+  requestAnimationFrame(()=>{ goTo(cur<0?0:cur,false); cur=-1; upd(); });
+  if('IntersectionObserver' in window && !RM){ const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{rootMargin:'0px 0px -8% 0px'}); io.observe(tr.closest('.tl-trend')); }
+  else tr.closest('.tl-trend').classList.add('in');
 }
 
 Object.assign(T.fr,{nav_tl:"Frise 25 m",
@@ -2578,11 +2644,11 @@ Object.assign(T.fr,{nav_tl:"Frise 25 m",
  tl_ar:"argent",
  tl_br:"bronze",
  tl_trend:"La progression en un coup d'œil",
- tl_trend_note:"Touchez une année pour aller à l'édition (sur téléphone, faites glisser le graphique). Hachures : records estimés (avant 2010). Trait jaune : Mondiaux en terre arabe.",
+ tl_trend_note:"Touchez une année pour ouvrir l'édition dans la frise (sur téléphone, faites glisser le graphique). Hachures : records estimés (avant 2010). Trait jaune : Mondiaux en terre arabe.",
  tl_ph_s:"Séries",
  tl_ph_d:"Demi",
  tl_ph_f:"Finale",
- tl_detail:"Le détail",
+ tl_detail:"Le détail", tl_swipe:"Faites glisser, touchez une année ou utilisez les flèches.",
  tl_est:"estimation",
  tl_edition:"édition",
  tl_live:"En cours",
