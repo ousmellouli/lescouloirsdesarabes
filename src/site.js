@@ -554,18 +554,22 @@ const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin
     b:['Chaque nageur arabe à la loupe : temps, progression, rang mondial','Ceux qui sont passés tout près d’une finale ou d’un record','Pékin 2026 face aux éditions précédentes','Les objectifs pour Budapest 2027 et Los Angeles 2028'],
     em:'Votre adresse e-mail',ct:'Votre pays (facultatif)',go:'Recevoir le rapport',
     cs:'J’accepte de recevoir le rapport et la lettre d’information de « La natation du monde arabe ». Je peux me désabonner à tout moment, en un clic.',
-    pv:'Données personnelles',ok_t:'Vérifiez votre boîte mail',ok_d:e=>`Nous venons d’envoyer un lien de confirmation à ${e}. Cliquez dessus pour télécharger le rapport.`,
+    tz:'Nouveau · Le rapport complet Pékin 2026, gratuit pour nos abonnés',tzb:'Le recevoir',pv:'Données personnelles',ok_t:'Vérifiez votre boîte mail',ok_d:e=>`Nous venons d’envoyer un lien de confirmation à ${e}. Cliquez dessus pour télécharger le rapport.`,
     err_em:'Adresse e-mail invalide.',err_cs:'Merci de cocher la case de consentement.',
     pv_t:'Vos données personnelles',
     pv_p:['Nous enregistrons seulement votre adresse e-mail, votre pays si vous le donnez, ainsi que la date et le texte de votre consentement.','Elles servent uniquement à vous envoyer le rapport et notre lettre d’information. Elles ne sont jamais vendues ni partagées.','Elles sont conservées sur l’infrastructure Cloudflare du site, tant que vous restez abonné. Chaque e-mail contient un lien de désinscription en un clic, qui efface vos données.','Pour toute question ou pour exercer vos droits (accès, rectification, suppression) : contact@sibeha.com.'],close:'Fermer'},
   ar:{k:'للمشتركين · مجاناً',t:'التقرير الكامل لبكين 2026',d:'تحليل لن تجده في مكان آخر، يصلك بصيغة PDF على بريدك:',
     b:['كل سبّاح عربي تحت المجهر: الأزمنة، التطور، الترتيب العالمي','من اقترب من النهائي أو من الرقم القياسي','بكين 2026 مقارنةً بالنسخ السابقة','الأهداف لبودابست 2027 ولوس أنجلوس 2028'],
     em:'بريدك الإلكتروني',ct:'بلدك (اختياري)',go:'استلم التقرير',cs:'أوافق على استلام التقرير والنشرة الإخبارية. يمكنني إلغاء الاشتراك في أي وقت بنقرة واحدة.',
-    pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_cs:'يرجى تأكيد الموافقة.',
+    tz:'جديد · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'استلمه',pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_cs:'يرجى تأكيد الموافقة.',
     pv_t:'بياناتك الشخصية',pv_p:['نحفظ بريدك الإلكتروني وبلدك إن ذكرته، وتاريخ موافقتك ونصّها.','نستعملها فقط لإرسال التقرير والنشرة. لا تُباع ولا تُشارك أبداً.','يمكنك إلغاء الاشتراك بنقرة واحدة في كل رسالة، فتُحذف بياناتك.','للاستفسار: contact@sibeha.com'],close:'إغلاق'}};
 const rp=k=>RP[LANG==='ar'?'ar':'fr'][k];
 function buildRapport(){
-  if(!APRES||PAGE!=='pekin') return;
+  if(!APRES) return;
+  const rpURL=pageURL('pekin')+'#rapport';
+  const tz=c=>`<a class="rp-tz ${c}" href="${rpURL}"><span class="rp-tz-k">PDF</span><span class="rp-tz-t"></span><span class="rp-tz-b"></span></a>`;
+  if(PAGE==='home'){ const side=$('.ap-une .ap-side'); if(side&&!side.querySelector('.rp-tz')) side.insertAdjacentHTML('afterbegin',tz('home')); rapportLang(); return; }
+  if(PAGE!=='pekin') return;
   const w=$('#pekin > .wrap'); if(!w||w.querySelector('.rp-box')) return;
   const box=document.createElement('section'); box.className='rp-box'; box.id='rapport';
   box.innerHTML=`<div class="rp-l"><span class="lbl rp-k"></span><h3 class="rp-t"></h3><p class="rp-d"></p><ul class="rp-b"></ul></div>
@@ -576,6 +580,7 @@ function buildRapport(){
       <div class="rp-ok" hidden><b></b><p></p></div></form>
     <dialog class="rp-dlg"><h4></h4><div></div><button type="button"></button></dialog>`;
   const pager=w.querySelector('.ca-pager'); w.insertBefore(box,pager||null);
+  const dos=w.querySelector('.ap-dos'); if(dos&&!w.querySelector('.rp-tz')){ dos.insertAdjacentHTML('afterend',tz('top')); w.querySelector('.rp-tz').addEventListener('click',e=>{e.preventDefault(); box.scrollIntoView({behavior:'smooth'}); setTimeout(()=>box.querySelector('input[type=email]').focus({preventScroll:true}),600);}); }
   const f=box.querySelector('form');
   f.addEventListener('submit',async e=>{e.preventDefault(); const err=box.querySelector('.rp-err'); err.textContent='';
     const em=f.email.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent=rp('err_em'); return;}
@@ -589,6 +594,7 @@ function buildRapport(){
   rapportLang();
 }
 function rapportLang(){
+  $$('.rp-tz-t').forEach(e=>e.textContent=rp('tz')); $$('.rp-tz-b').forEach(e=>e.textContent=rp('tzb')+' →');
   const box=$('.rp-box'); if(!box) return;
   box.querySelector('.rp-k').textContent=rp('k'); box.querySelector('.rp-t').textContent=rp('t'); box.querySelector('.rp-d').textContent=rp('d');
   box.querySelector('.rp-b').innerHTML=rp('b').map(x=>`<li>${x}</li>`).join('');

@@ -332,3 +332,10 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .rp-dlg button{background:var(--navy);color:#fff;border:0;padding:9px 16px;font-weight:700;cursor:pointer}
 .ap-sub a.ap-rp{background:var(--yellow);color:var(--ink);font-weight:800}
 @media (max-width:760px){.rp-box{grid-template-columns:1fr}.rp-l{padding:20px}.rp-t{font-size:1.4rem}.rp-f{padding:18px}}
+.rp-tz{display:flex;align-items:center;gap:14px;background:var(--yellow);color:var(--ink);text-decoration:none;padding:12px 16px;margin:-8px 0 22px;font-weight:700;border:2px solid var(--navy)}
+.rp-tz:hover{background:var(--navy);color:#fff}
+.rp-tz-k{background:var(--navy);color:var(--yellow);font:800 .75rem var(--f-body);padding:4px 7px;letter-spacing:.05em}
+.rp-tz:hover .rp-tz-k{background:var(--yellow);color:var(--ink)}
+.rp-tz-t{flex:1}.rp-tz-b{font-weight:800;white-space:nowrap;text-decoration:underline}
+.rp-tz.home{margin:0 0 14px}
+@media (max-width:760px){.rp-tz{flex-wrap:wrap;gap:8px 10px}.rp-tz-b{flex-basis:100%}}
