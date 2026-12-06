@@ -223,7 +223,7 @@ h1{font:500 56px/1.05 Newsreader,serif;margin-top:22px;letter-spacing:-.01em}
 .brand{position:absolute;right:28px;bottom:26px;display:flex;align-items:center;gap:12px;background:rgba(0,50,84,.82);padding:10px 16px;font:800 20px Archivo;font-stretch:85%}
 .brand svg{width:64px;height:auto}
 </style></head><body><div class="ph"></div><div class="fade"></div><div class="in">
-<div class="k"><span class="t">Dépêche</span><span class="w">${esc(strip(d.share && d.share.kicker || 'Pékin 2026'))}</span></div>
+<div class="k"><span class="t">${esc(d.tag || 'Dépêche')}</span><span class="w">${esc(strip(d.share && d.share.kicker || 'Pékin 2026'))}</span></div>
 <h1>${esc(strip(d.share && d.share.t || c.t))}</h1>
 ${d.share && d.share.lead ? `<p class="lead">${esc(strip(d.share.lead))}</p>` : ''}
 <div class="cta"><div class="y">Lire la suite sur sibeha.com →</div></div>
@@ -246,7 +246,7 @@ h1{font:500 31px/1.12 Newsreader,serif;margin-top:20px}
 .y{background:#FFE500;color:#0E1A24;font:900 22px Archivo;font-stretch:82%;padding:11px 16px}
 .brand{display:flex;align-items:center;gap:10px;font:800 16px Archivo;font-stretch:85%}.brand svg{width:48px;height:auto}
 </style></head><body><div class="ph"></div><div class="fade"></div><div class="in">
-<div class="k"><span class="t">Dépêche</span><span class="w">${esc(strip(d.share.kicker || ''))}</span></div>
+<div class="k"><span class="t">${esc(d.tag || 'Dépêche')}</span><span class="w">${esc(strip(d.share.kicker || ''))}</span></div>
 <div class="ark"><div class="c"></div><div class="big">${sp.big}</div></div>
 <div class="s">${sp.line}</div>
 <h1>${esc(strip(sp.t))}</h1>
