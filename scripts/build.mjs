@@ -68,7 +68,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 
 function head(lg, pg) {
   const L0 = LANGS[lg];
-  const L = pg ? { ...L0, title: pg.title, desc: pg.desc || L0.desc, path: pg.path, og: pg.og || L0.og, ogType: pg.ogType } : L0, url = SITE + L.path;
+  const L = pg ? { ...L0, title: pg.title, desc: pg.desc || L0.desc, path: pg.path, og: pg.og || L0.og, ogType: pg.ogType, v: pg.v } : L0, url = SITE + L.path;
   const alt = pg ? pg.alt : { ar: SITE + '/', fr: SITE + '/fr/' };
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: lg === 'ar' ? 'السباحة العربية' : 'Toute la Natation Arabe', url, inLanguage: lg, description: L.desc },
     { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'World Aquatics Swimming Championships (25m) Beijing 2026', sport: 'Swimming',
@@ -93,9 +93,9 @@ ${AR_ON ? `<link rel="alternate" hreflang="ar" href="${alt.ar}">
 <meta property="og:site_name" content="Toute la Natation Arabe">
 <meta property="og:title" content="${esc(L.title)}">
 <meta property="og:description" content="${esc(L.desc)}">
-<meta property="og:url" content="${url}">
+<meta property="og:url" content="${url}${L.v ? '?v=' + L.v : ''}">
 <meta property="og:locale" content="${L.locale}">
-${AR_ON ? `<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">\n` : ''}<meta property="og:image" content="${SITE}${L.og}">
+${AR_ON ? `<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">\n` : ''}<meta property="og:image" content="${SITE}${L.og}${L.v ? '?v=' + L.v : ''}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(L.ogAlt || L.title)}">
@@ -172,7 +172,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
     if (id === 'cote' && lg === 'fr' && !PREVIEW) for (const d of (results.depeches || []).filter(d => d.slug)) {
       const c = d.fr, sp = ppath + d.slug + '/';
       write(sp + 'index.html', page(lg, full.replace('<body', '<body'), site, { ...pgm, path: sp,
-        title: strip(c.t), desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article' }));
+        title: strip(c.t), desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article', v: d.shareV }));
     }
   }
 }
