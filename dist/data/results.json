@@ -958,7 +958,8 @@
      ]
     ],
     "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. RA : nouveau record arabe (en attente d'homologation). Rec. arabe : record arabe actuel. 800 m : classement final, série rapide du soir comprise. Aucun nageur arabe qualifié pour les demi-finales. Forfaits : Youssef Ramadan (EGY) et Sudais Bashir (SOM) au 50 m nage libre.",
-    "split": 15
+    "split": 15,
+    "arRank": true
    },
    "img": "depeche-j5-jaouadi-lucas.webp",
    "imgSmall": true,
