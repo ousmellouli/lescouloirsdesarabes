@@ -24,6 +24,7 @@ const ICON = {
   records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
   calendrier:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg>',
   nations:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3.5 21 11"/><path d="M5.5 9.5V20.5h13V9.5"/><path d="M10 20.5v-6h4v6"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   legendes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>'
 };
@@ -87,7 +88,8 @@ document.addEventListener('change',e=>{if(e.target.matches('select')) queueWrite
 document.addEventListener('input',e=>{if(e.target.id==='f-bj-q') queueWrite();});
 
 /* phone tab bar (6 Dec 2026, after Beijing): 6 sections + « Plus » (opens the full menu) */
-const TAB_IDS=(window.CA_TABS||['calendrier','medailles','cote','palmares','records','legendes']);
+const APRES=true; // 6 Dec 2026: site after Beijing (dossier Pékin 2026, menu en rubriques, compte à rebours vers le prochain rendez-vous)
+const TAB_IDS=(window.CA_TABS||(APRES?['home','calendrier','cote','palmares','records']:['calendrier','medailles','cote','palmares','records','legendes']));
 /* ---------- chrome: progress, tools, tabs, share sheet, top button, toasts ---------- */
 document.body.insertAdjacentHTML('afterbegin','<div id="ca-progress" aria-hidden="true"></div>');
 document.body.insertAdjacentHTML('beforeend',`
@@ -107,8 +109,8 @@ tools.innerHTML=`<span class="ca-live" id="ca-live"><i></i><b></b></span><button
 const langBox=$('.issue .lang'); langBox.parentNode.insertBefore(tools,langBox); tools.appendChild(langBox);
 
 /* shorter labels for the 7-tab phone bar */
-const TAB_SHORT={fr:{pekin:'Pékin'},ar:{records:'الأرقام'}};
-const tabNames={calendrier:'nav_cal',nations:'nav_nat',pekin:'nav_bj',medailles:'nav_res',programme:'nav_prog',engagements:'nav_eng',cote:'nav_cote',palmares:'nav_med',records:'nav_rec',legendes:'nav_leg'};
+const TAB_SHORT={fr:{pekin:'Pékin',home:'Accueil'},ar:{records:'الأرقام',home:'الرئيسية'}};
+const tabNames={cote:(APRES?'nav_news':'nav_cote'),calendrier:'nav_cal',nations:'nav_nat',pekin:'nav_bj',medailles:'nav_res',programme:'nav_prog',engagements:'nav_eng',palmares:'nav_med',records:'nav_rec',legendes:'nav_leg'};
 function decorate(){
   const TS=TAB_SHORT[LANG==='ar'?'ar':'fr'];
   $$('#ca-tabs a').forEach(a=>a.querySelector('span').textContent=TS[a.dataset.s]||t(tabNames[a.dataset.s]));
@@ -120,7 +122,7 @@ function decorate(){
   $('#ca-share .close').textContent=l('close');
   $('#ca-top').setAttribute('aria-label',l('top'));
   $('#ca-live b').textContent=l('live');
-  labelTables(); fixLinks();
+  labelTables(); fixLinks(); if(typeof apLang==='function') apLang();
 }
 
 function shareData(){
@@ -146,7 +148,13 @@ $('[data-net="copy"]').onclick=async()=>{try{await navigator.clipboard.writeText
 /* phone: full section menu (the tab bar only holds 7 sections) */
 function openMenu(){
   const list=$('#ca-menu .list'); list.innerHTML='';
-  $$('nav.sections a').forEach(a=>{const c=a.cloneNode(true); c.id=''; list.appendChild(c);});
+  const nv=$('nav.sections');
+  if(nv&&nv.querySelector('.ca-grp')) [...nv.children].forEach(ch=>{
+    if(ch.matches('a')){const c=ch.cloneNode(true); c.id=''; list.appendChild(c); return;}
+    const h=document.createElement('div'); h.className='ca-mh'; h.textContent=ch.querySelector('button').textContent.replace('▾','').trim(); list.appendChild(h);
+    ch.querySelectorAll('.ca-ddm a').forEach(a=>{const c=a.cloneNode(true); c.id=''; list.appendChild(c);});
+  });
+  else $$('nav.sections a').forEach(a=>{const c=a.cloneNode(true); c.id=''; list.appendChild(c);});
   $('#ca-menu').classList.add('on'); (list.querySelector('[aria-current]')||list.querySelector('a')||$('#ca-menu .close')).focus();
 }
 const closeMenu=()=>$('#ca-menu').classList.remove('on');
@@ -469,9 +477,78 @@ async function openVMap(){
 }
 const closeVMap=()=>{const m=$('#ca-vmap'); if(m) m.classList.remove('on');};
 
+
+/* ---------- après Pékin (6 Dec 2026): menu en rubriques, dossier Pékin 2026, bandeau, accueil ---------- */
+const AP={fr:{news:'Actualités',bj:'Pékin 2026',hist:'Histoire',bilan:'Le bilan',dossier:'Dossier',dossier_t:'Pékin 2026 · le bilan',
+    une:'À la une',une_t:'Pékin 2026 : le bilan arabe',une_d:'Sept records arabes, cinq finales et 53 nageurs de 20 pays : tout ce qu’il faut retenir des Mondiaux 25 m, avec les résultats, le programme et les engagés, rangés dans un dossier.',
+    open:'Ouvrir le dossier',recs:'records arabes',fins:'finales',swims:'nageurs arabes',nats:'nations',next:'Prochain rendez-vous',in:'dans',days:'jours',
+    cal:'Tout le calendrier',latest:'Derniers articles',all:'Tous les articles',cdlbl:'dans',arch:'Archives · 1–6 décembre 2026'},
+  ar:{news:'الأخبار',bj:'بكين 2026',hist:'التاريخ',bilan:'الحصيلة',dossier:'ملف',dossier_t:'بكين 2026 · الحصيلة',
+    une:'في الواجهة',une_t:'بكين 2026: الحصيلة العربية',une_d:'سبعة أرقام قياسية عربية وخمسة نهائيات و53 سباحاً من 20 دولة.',
+    open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً عربياً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
+    cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026'}};
+const ap=k=>AP[LANG==='ar'?'ar':'fr'][k];
+const BJ_IDS=['pekin','programme','medailles','engagements','classement'];
+const BJ_FIG=[[7,'recs'],[5,'fins'],[53,'swims'],[20,'nats']]; // final figures, Beijing 1–6 Dec 2026
+function apNext(){ if(typeof CAL==='undefined') return null; const today=new Date().toISOString().slice(0,10);
+  return CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0]||null; }
+const apDays=s=>Math.ceil((Date.parse(s+'T00:00:00Z')-Date.now())/864e5);
+function apresPekin(){
+  if(!APRES) return;
+  document.documentElement.classList.add('ca-apres');
+  // 1. desktop menu in rubriques
+  const nav=$('nav.sections');
+  if(nav&&!nav.querySelector('.ca-grp')){
+    const A=id=>nav.querySelector(`a[data-pg="${id}"]`);
+    const grp=(key,ids)=>{const g=document.createElement('div'); g.className='ca-grp'; g.dataset.k=key;
+      g.innerHTML=`<button type="button" aria-haspopup="true"><span data-ap="${key}"></span> ▾</button><div class="ca-ddm"></div>`;
+      ids.forEach(id=>{const a=A(id); if(a) g.lastChild.appendChild(a);}); return g;};
+    const order=[A('home'),A('cote'),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes','nations']),A('records'),A('sources')].filter(Boolean);
+    const rest=[...nav.querySelectorAll(':scope > a')].filter(a=>!order.includes(a));
+    order.concat(rest).forEach(x=>nav.appendChild(x));
+    const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
+    nav.addEventListener('click',e=>{const b=e.target.closest('.ca-grp > button'); if(!b) return; const g=b.parentNode, on=!g.classList.contains('open'); $$('.ca-grp.open',nav).forEach(x=>x.classList.toggle('open',false)); g.classList.toggle('open',on);});
+    document.addEventListener('click',e=>{if(!e.target.closest('.ca-grp')) $$('.ca-grp.open').forEach(x=>x.classList.toggle('open',false));});
+  }
+  // 2. masthead: next event countdown instead of « Numéro spécial » + session clock
+  const nx=apNext(), fl=$('.mast .flash');
+  if(nx&&fl){ fl.classList.add('ap-flash'); fl.innerHTML=`<i class="cd-cap" data-ap-nx="1"></i><b class="ap-cd">${apDays(nx.d1)} <small data-ap="days"></small></b><span class="ap-cd-d"></span>`; }
+  const sc=$('.mast .spec-col'); if(sc) sc.classList.add('ap-hide');
+  const live=$('#ca-live'); if(live) live.classList.add('ap-hide');
+  // 3. Pékin 2026 dossier strip on its pages
+  if(BJ_IDS.includes(PAGE)){ const w=$(`#${PAGE} > .wrap`); if(w&&!w.querySelector('.ap-dos')){
+    const d=document.createElement('div'); d.className='ap-dos';
+    d.innerHTML=`<div class="ap-dos-h"><img src="${ROOT}photos/wa-beijing26.svg" alt="" width="60" height="51"><div><span class="lbl" data-ap="dossier"></span><b data-ap="dossier_t"></b><small data-ap="arch"></small></div>
+      <div class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</div></div>
+      <nav class="ap-sub">${BJ_IDS.map(id=>`<a data-pg="${id}" href="#${id}" ${id==='pekin'?'data-ap="bilan"':`data-tk="${PG_INFO[id][1]}"`}${id===PAGE?' aria-current="true"':''}></a>`).join('')}<a data-pg="cote" href="#cote" data-ap="news"></a></nav>`;
+    const rh=w.querySelector('.runhead'); w.insertBefore(d,rh?rh.nextSibling:w.firstChild); }}
+  // 4. home: « À la une »
+  if(PAGE==='home'&&!$('.ap-une')){ const front=$('main > .wrap'); const u=document.createElement('div'); u.className='wrap ap-une';
+    const deps=(typeof DEPECHES!=='undefined'?DEPECHES:[]).filter(d=>d.slug).slice(-3).reverse();
+    u.innerHTML=`<a class="ap-hero" data-pg="pekin" href="#pekin"><div class="ap-hero-t"><span class="lbl" data-ap="une"></span><h2 data-ap="une_t"></h2><p data-ap="une_d"></p>
+        <div class="ap-figs big">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</div><span class="ap-go"><span data-ap="open"></span> →</span></div>
+        <img src="${ROOT}photos/wa-beijing26.svg" alt="" width="402" height="342"></a>
+      <div class="ap-side">${nx?`<a class="ap-next" data-pg="calendrier" href="#calendrier"><span class="lbl" data-ap="next"></span><b class="ap-nx-t"></b><span class="ap-nx-d"></span><span class="ap-go"><span data-ap="cal"></span> →</span></a>`:''}
+        <div class="ap-latest"><span class="lbl" data-ap="latest"></span>${deps.map(d=>`<a href="${pageURL('cote')}${d.slug}/"><img src="${ROOT}photos/${d.img}" alt="" loading="lazy"><span><small>${(d.when||'').split('|')[0]}</small><b>${d.fr.t}</b></span></a>`).join('')}
+        <a class="ap-go" data-pg="cote" href="#cote"><span data-ap="all"></span> →</a></div></div>`;
+    front.parentNode.insertBefore(u,front); }
+  apLang();
+}
+function apLang(){
+  if(!APRES) return;
+  $$('[data-ap]').forEach(e=>e.textContent=ap(e.dataset.ap));
+  const nx=apNext(); if(!nx) return; const L=LANG==='ar'?'ar':'fr';
+  const ms=CAL_T[L].ms, [y,m,d]=nx.d1.split('-').map(Number), [,,d2]=nx.d2.split('-').map(Number);
+  const city=nx[L][1].split(',')[0].split('·')[0].trim();
+  $$('[data-ap-nx]').forEach(e=>e.textContent=`${city} ${y} ${ap('cdlbl')}`);
+  $$('.ap-cd-d').forEach(e=>e.textContent=`${d}–${d2} ${ms[m-1]} ${y}`.toUpperCase());
+  $$('.ap-nx-t').forEach(e=>e.textContent=nx[L][0]);
+  $$('.ap-nx-d').forEach(e=>e.innerHTML=`${d}–${d2} ${ms[m-1]} ${y} · ${nx[L][1]} · <em>${ap('in')} ${apDays(nx.d1)} ${ap('days')}</em>`);
+}
+
 /* ---------- boot ---------- */
 if(MULTI && location.hash){const h=location.hash.slice(1); if(PAGES.order.includes(h) && h!==PAGE){location.replace(pageURL(h,pathLang())+location.search); return;}}
-if(MULTI) buildPages();
+if(MULTI){ buildPages(); apresPekin(); }
 if(LANG!==pathLang()){LANG=pathLang(); renderAll();}
 buildVisits();
 readURL();
