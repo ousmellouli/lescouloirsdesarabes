@@ -608,7 +608,7 @@
   },
   {
    "d": 5,
-   "when": "Pékin, samedi 5 décembre · séries du matin|بكين، السبت 5 ديسمبر · تصفيات الصباح",
+   "when": "Pékin, samedi 5 décembre · récap de la journée|بكين، السبت 5 ديسمبر · حصيلة اليوم",
    "fr": {
     "t": "Trois records arabes : Ramadan au 100 m papillon, Jaouadi au 800 m, El Barodi au 50 m brasse",
     "lead": "Relégué dans les séries du matin, le Tunisien <b>Ahmed Jaouadi</b> bat le record d'Afrique et le record arabe du 800 m nage libre en <b>7:31.87</b> et finit 8<sup>e</sup> du classement. La Marocaine <b>Imane Houda El Barodi</b> bat le record arabe du 50 m brasse en <b>31.16</b>. Le soir, l'Égyptien <b>Youssef Ramadan</b> améliore encore son record arabe du 100 m papillon en finale (<b>48.68</b>, 7<sup>e</sup>).",
@@ -963,10 +963,11 @@
    "imgSmall": true,
    "slug": "jour-5-series",
    "share": {
-    "kicker": "Pékin 2026 · Jour 5 · Séries",
+    "kicker": "Pékin 2026 · Jour 5",
     "t": "Trois records arabes : Ramadan, Jaouadi et El Barodi",
     "lead": "Ramadan 48.68 au 100 m papillon, Jaouadi 7:31.87 au 800 m (record d'Afrique), El Barodi 31.16 au 50 m brasse."
-   }
+   },
+   "tag": "Récap"
   }
  ]
 }
