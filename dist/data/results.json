@@ -619,7 +619,7 @@
      "Au soir de l'avant-dernière journée, le bilan arabe à Pékin compte <b>six records arabes</b> : Goncharov au 100 m dos, Arkhangelsky au 50 m papillon, Ramadan deux fois au 100 m papillon (49.00 en demi-finales, puis 48.68 en finale), Jaouadi au 800 m et El Barodi au 50 m brasse. Il compte aussi <b>cinq finales</b> : Jaouadi 4<sup>e</sup> du 1500 m et 8<sup>e</sup> du 800 m, Hafnaoui 10<sup>e</sup> du 1500 m, Arkhangelsky 7<sup>e</sup> du 50 m papillon et Ramadan 7<sup>e</sup> du 100 m papillon."
     ],
     "src": "Source : résultats officiels World Aquatics.",
-    "cap": "Le Tunisien Ahmed Jaouadi, nouveau recordman d'Afrique du 800 m nage libre en 25 m (photo d'archives)."
+    "cap": "Ahmed Jaouadi, drapeau tunisien sur les épaules, dans les bras de Philippe Lucas (photo d'archives)."
    },
    "tab": {
     "h": "Tableau récapitulatif",
@@ -958,7 +958,7 @@
     "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. RA : nouveau record arabe (en attente d'homologation). Rec. arabe : record arabe actuel. 800 m : classement final, série rapide du soir comprise. Aucun nageur arabe qualifié pour les demi-finales. Forfaits : Youssef Ramadan (EGY) et Sudais Bashir (SOM) au 50 m nage libre.",
     "split": 15
    },
-   "img": "depeche-j1-jaouadi.webp",
+   "img": "depeche-j5-jaouadi-lucas.webp",
    "imgSmall": true,
    "slug": "jour-5-series",
    "share": {
@@ -966,7 +966,8 @@
     "t": "Trois records arabes : Ramadan, Jaouadi et El Barodi",
     "lead": "Ramadan 48.68 au 100 m papillon, Jaouadi 7:31.87 au 800 m (record d'Afrique), El Barodi 31.16 au 50 m brasse."
    },
-   "tag": "Récap"
+   "tag": "Récap",
+   "imgPos": "65% center"
   }
  ]
 }
