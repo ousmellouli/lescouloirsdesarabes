@@ -916,6 +916,76 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .tl-sub{margin-top:56px;padding-top:22px;border-top:3px solid var(--navy)}
 .tl-sub .big{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 @media (max-width:899px){.tlh-rail.many .tlr-y{flex:1 1 0;width:auto;min-width:0}.tlh-rail.many .tlr-y i{width:13px;height:13px}.tlh-rail.many .tlr-line{top:4px;height:5px}}
+/* ---- Calendrier ---- */
+.cal-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;margin-top:22px}
+.cal-cd{background:linear-gradient(150deg,#003254,#00569C);color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.cal-cd .lbl{color:#FFE500}
+.cal-cd b{display:block;font:900 clamp(3rem,7vw,4.6rem)/1 "Archivo",sans-serif;font-stretch:72%;margin:8px 0 4px}
+.cal-cd span{font:700 .9rem var(--f-body);opacity:.9}
+.cal-next{border:3px solid var(--navy);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cal-next h3{font:900 clamp(1.4rem,2.6vw,1.9rem)/1.1 var(--f-head);margin:2px 0 0;font-stretch:80%}
+.cal-next .cn-d{font:800 1rem var(--f-head);color:var(--blue)}
+.cal-next .cn-in{font-weight:800;color:var(--down)}
+.cal-legend{display:inline-flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.cal-legend i{display:inline-block;width:12px;height:12px;margin-inline-end:5px;vertical-align:-1px}
+.cal-legend i.dash{background:#fff;border:2px dashed var(--muted)}
+.lv-int{--lv:#003254;--lvt:#fff}.lv-cont{--lv:#FFE500;--lvt:#111417}.lv-nat{--lv:#9AA5AD;--lvt:#fff}
+.cal-legend i.lv-int,.cal-legend i.lv-cont,.cal-legend i.lv-nat{background:var(--lv)}
+.cal-rail-wrap{position:relative;margin-top:12px}
+.cal-rail{display:flex;overflow-x:auto;scroll-snap-type:x proximity;border-top:3px solid var(--navy);scrollbar-width:thin}
+.cal-m{flex:0 0 auto;width:178px;border-inline-start:1px solid var(--hair);padding:0 8px 12px;scroll-snap-align:start;position:relative}
+.cal-m.empty{width:64px}
+.cal-m.tbcol{background:repeating-linear-gradient(135deg,#fff 0 8px,#F6F6F4 8px 16px);width:196px}
+.cal-m.tbcol h4 small{font-size:.74rem;color:var(--muted);text-transform:none}
+.cal-m.y0{border-inline-start:3px solid var(--navy)}
+.cal-m h4{font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 10px;color:var(--navy);white-space:nowrap}
+.cal-m h4 small{display:block;font-weight:900;font-size:1.1rem;color:var(--ink)}
+.cal-m.empty h4{color:var(--muted)}.cal-m.empty h4 small{color:var(--muted)}
+.cal-m.now h4::after{content:"";position:absolute;top:-8px;inset-inline-start:-7px;width:13px;height:13px;border-radius:50%;background:var(--down);box-shadow:0 0 0 3px #fff}
+.cal-chip{display:block;background:var(--lv);color:var(--lvt);padding:7px 8px 8px;margin-bottom:7px;font-size:.78rem;line-height:1.25;cursor:pointer;border:2px solid var(--lv);text-decoration:none}
+.cal-chip:hover{filter:brightness(1.08)}
+.cal-chip b{display:block;font:800 .7rem var(--f-head);opacity:.9;margin-bottom:2px}
+.cal-chip.tbc{background:#fff;color:var(--ink);border:2px dashed var(--lv)}
+.cal-chip.lv-nat.tbc{border-color:#7d8890}
+.cal-chip .flg{width:16px;height:12px;vertical-align:-1px;margin-inline-end:3px}
+.cal-chip.olymp{box-shadow:inset 0 -4px 0 #FFE500}
+.cal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:900 1.3rem/1 Arial;cursor:pointer}
+.cal-nav.prev{inset-inline-start:-14px}.cal-nav.next{inset-inline-end:-14px}
+.cal-filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 6px}
+.cal-flags{display:flex;gap:4px;flex-wrap:wrap}
+.cal-flags button{border:2px solid transparent;background:none;padding:2px;cursor:pointer;line-height:0;opacity:.75}
+.cal-flags button:hover{opacity:1}
+.cal-flags button[aria-pressed="true"]{border-color:var(--navy);opacity:1}
+.cal-flags .flg{width:24px;height:18px}
+.cal-flags .all{font:800 .74rem var(--f-body);line-height:1;padding:5px 8px;border:1px solid var(--rule);opacity:1}
+.cal-flags .all[aria-pressed="true"]{background:var(--navy);color:#fff}
+.cal-mo{margin-top:20px}
+.cal-mo > h4{font:900 1.15rem var(--f-head);text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:4px;margin:0 0 8px;font-stretch:80%}
+.cal-ev{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px 16px;padding:12px 0 12px 14px;border-bottom:1px solid var(--hair);border-inline-start:6px solid var(--lv);padding-inline-start:12px;margin-bottom:6px;background:#fff}
+.cal-ev.tbc{border-inline-start-style:dashed}
+.cal-ev .ce-d{font:900 1rem/1.15 var(--f-head);color:var(--navy)}
+.cal-ev .ce-d small{display:block;font:700 .72rem var(--f-body);color:var(--muted);margin-top:3px}
+.cal-ev h5{font:800 1.02rem/1.25 var(--f-head);margin:0}
+.cal-ev .ce-w{font-size:.86rem;color:var(--muted);margin-top:3px}
+.cal-ev .ce-w .flg{vertical-align:-2px;margin-inline-end:4px}
+.cal-ev .ce-n{font-size:.84rem;margin-top:5px}
+.cal-ev .ce-nats{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;align-items:center}
+.cal-ev .ce-nats em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--blue)}
+.cal-ev .ce-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:end}
+.cal-badge{font:800 .66rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;white-space:nowrap}
+.cal-badge.ok{background:#E3F3E8;color:#14703A}.cal-badge.tbc{background:#FFF6B8;color:#6B5A00}
+.cal-badge.lvb{background:var(--lv);color:var(--lvt)}
+.cal-ev .ce-src{font-size:.76rem;color:var(--blue)}
+.cal-empty{padding:20px 0;color:var(--muted)}
+@media (max-width:899px){
+  .cal-top{grid-template-columns:1fr}
+  .cal-cd{min-height:0}
+  .cal-rail-wrap{display:none}
+  .cal-frise-hd{display:none!important}
+  .cal-ev{grid-template-columns:1fr;gap:4px}
+  .cal-ev .ce-r{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+  .cal-flags .flg{width:22px;height:16px}
+}
 </style>
 
 <header>
@@ -927,7 +997,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   </div></div>
   <div class="issue"><div class="wrap">
     <nav class="sections" aria-label="Sections">
-      <a href="#pekin" data-i="nav_bj"></a><a href="#programme" data-i="nav_prog"></a><a href="#medailles" data-i="nav_res"></a><a href="#engagements" data-i="nav_eng"></a><a href="#classement" data-i="nav_rank"></a><a href="#cote" data-i="nav_cote"></a><a href="#palmares" data-i="nav_med"></a><a href="#nations" data-i="nav_nat"></a><a href="#records" data-i="nav_rec"></a><a href="#legendes" data-i="nav_leg"></a><a href="#finales" data-i="nav_fin"></a><a href="#sources" data-i="nav_src"></a>
+      <a href="#pekin" data-i="nav_bj"></a><a href="#programme" data-i="nav_prog"></a><a href="#medailles" data-i="nav_res"></a><a href="#engagements" data-i="nav_eng"></a><a href="#classement" data-i="nav_rank"></a><a href="#cote" data-i="nav_cote"></a><a href="#calendrier" data-i="nav_cal"></a><a href="#palmares" data-i="nav_med"></a><a href="#nations" data-i="nav_nat"></a><a href="#records" data-i="nav_rec"></a><a href="#legendes" data-i="nav_leg"></a><a href="#finales" data-i="nav_fin"></a><a href="#sources" data-i="nav_src"></a>
     </nav>
     <span class="meta" data-i="issue_meta"></span>
     <div class="lang" role="group" aria-label="Langue / اللغة"><button id="btn-fr" aria-pressed="true">FR</button><button id="btn-ar" aria-pressed="false">عربي</button></div>
@@ -1053,8 +1123,22 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div id="cote-body"></div>
 </div></section>
 
+<section class="page" id="calendrier"><div class="wrap">
+  <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_cal"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="kicker" data-i="cal_eyebrow"></div>
+  <h2 class="big" data-i="cal_title"></h2>
+  <p class="standfirst" data-i="cal_intro"></p>
+  <div class="cal-top" id="cal-top"></div>
+  <div class="sch-hd cal-frise-hd" style="margin-top:30px"><span class="lbl" data-i="cal_frise"></span><span class="cal-legend" id="cal-legend"></span></div>
+  <div class="cal-rail-wrap"><button class="cal-nav prev" type="button" aria-label="&lt;">‹</button><div class="cal-rail" id="cal-rail"></div><button class="cal-nav next" type="button" aria-label="&gt;">›</button></div>
+  <div class="sch-hd" style="margin-top:34px"><span class="lbl" data-i="cal_list"></span></div>
+  <div class="cal-filters"><div class="seg" id="cal-lvl" role="group"></div><div class="cal-flags" id="cal-flags"></div></div>
+  <div id="cal-list"></div>
+  <p class="note" id="cal-note"></p>
+</div></section>
+
 <section class="page" id="palmares"><div class="wrap">
-  <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_med"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">09</span><span class="sl">/</span><span class="ttl" data-i="nav_med"></span><span class="rmeta" data-i="rmeta"></span></div>
 <div id="frise">
   <div class="kicker" data-i="tl_eyebrow"></div>
   <h2 class="big" data-i="tl_title"></h2>
@@ -1099,7 +1183,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="nations"><div class="wrap">
-  <div class="runhead"><span class="pg">09</span><span class="sl">/</span><span class="ttl" data-i="nav_nat"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-i="nav_nat"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="nat_eyebrow"></div>
   <h2 class="big" data-i="nat_title"></h2>
   <p class="standfirst" data-i="nat_intro"></p>
@@ -1108,7 +1192,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="records"><div class="wrap">
-  <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-i="nav_rec"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">11</span><span class="sl">/</span><span class="ttl" data-i="nav_rec"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="rec_eyebrow"></div>
   <h2 class="big" data-i="rec_title"></h2>
@@ -1128,7 +1212,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="legendes"><div class="wrap">
-  <div class="runhead"><span class="pg">11</span><span class="sl">/</span><span class="ttl" data-i="nav_leg"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">12</span><span class="sl">/</span><span class="ttl" data-i="nav_leg"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="leg_eyebrow"></div>
   <h2 class="big" data-i="leg_title"></h2>
   <div class="lgrid" id="lgrid" style="margin-top:20px"></div>
@@ -1139,7 +1223,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="finales"><div class="wrap">
-  <div class="runhead"><span class="pg">12</span><span class="sl">/</span><span class="ttl" data-i="nav_fin"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">13</span><span class="sl">/</span><span class="ttl" data-i="nav_fin"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="fin-head"><div>
   <div class="kicker" data-i="fin_eyebrow"></div>
   <h2 class="big" data-i="fin_title"></h2>
@@ -1149,7 +1233,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 </div></section>
 
 <section class="page" id="sources"><div class="wrap">
-  <div class="runhead"><span class="pg">13</span><span class="sl">/</span><span class="ttl" data-i="nav_src"></span><span class="rmeta" data-i="rmeta"></span></div>
+  <div class="runhead"><span class="pg">14</span><span class="sl">/</span><span class="ttl" data-i="nav_src"></span><span class="rmeta" data-i="rmeta"></span></div>
   <div class="kicker" data-i="src_eyebrow"></div>
   <h2 class="big" data-i="src_title"></h2>
   <p class="standfirst" data-i="src_intro"></p>
@@ -1523,7 +1607,7 @@ const rkWhere=(code,i)=>{const w=(RK26W[code]||[])[i]; if(!w) return ''; const d
 /* ===================== I18N ===================== */
 const T = {
  fr:{
-  brand:"Toute la Natation Arabe", nav_bj:"Pékin 2026", nav_med:"Palmarès", nav_nat:"Nations", nav_leg:"Légendes", nav_fin:"Finalistes", nav_src:"Sources",
+  brand:"Toute la Natation Arabe", nav_bj:"Pékin 2026", nav_med:"Palmarès", nav_nat:"Nations", nav_leg:"Légendes", nav_fin:"Finalistes", nav_src:"Sources", nav_cal:"Calendrier", cal_eyebrow:"De Pékin 2026 à Los Angeles 2028", cal_title:"Le calendrier des compétitions", cal_intro:"Tous les rendez-vous des nageurs arabes jusqu'aux Jeux de Los Angeles : compétitions internationales, arabes et continentales, et championnats nationaux.", cal_frise:"La frise, mois par mois", cal_list:"Toutes les compétitions",
   hero_eyebrow:"Histoire des Nations Arabes aux championnats du Monde de Natation (25 m, 50 m, eau libre) · 1973–2026",
   hero_title:"De Mellouli à Jaouadi, le compteur est à <em>29 podiums</em> mondiaux, et Pékin promet davantage.",
   hero_lead:"Historique, statistiques et grands noms des 22 pays du monde arabe en Natation, avec la liste des nageurs engagés et leurs résultats à Pékin 2026 (25 m).",
@@ -1560,7 +1644,7 @@ const T = {
   n_TUN:"Tunisie", n_EGY:"Égypte", n_ALG:"Algérie"
  },
  ar:{
-  brand:"السباحة العربية", nav_bj:"بكين 2026", nav_med:"السجل", nav_nat:"الدول", nav_leg:"الأساطير", nav_fin:"المتأهلون للنهائي", nav_src:"المصادر",
+  brand:"السباحة العربية", nav_bj:"بكين 2026", nav_med:"السجل", nav_nat:"الدول", nav_leg:"الأساطير", nav_fin:"المتأهلون للنهائي", nav_src:"المصادر", nav_cal:"الروزنامة", cal_eyebrow:"من بكين 2026 إلى لوس أنجلوس 2028", cal_title:"روزنامة البطولات", cal_intro:"كل مواعيد السباحين العرب حتى ألعاب لوس أنجلوس: البطولات الدولية والعربية والقارية والبطولات الوطنية.", cal_frise:"الخط الزمني، شهراً بشهر", cal_list:"كل البطولات",
   hero_eyebrow:"تاريخ العرب في بطولات العالم للسباحة (25م، 50م، المياه المفتوحة) · 1973–2026",
   hero_title:"من الملولي إلى الجوادي، العدّاد واقف عند <em>29 تتويجاً</em> عالمياً، وننتظر المزيد من بكين.",
   hero_lead:"تاريخ وإحصائيات وأبرز أسماء العرب في السباحة، مع قائمة السباحين المسجلين ونتائجهم في بكين 2026 (25م).",
@@ -2906,7 +2990,111 @@ Object.assign(T.ar,{
  tlow_k_sw:"مشاركات", tlow_k_sw_s:"سباحون عرب في كل نسخة", tlow_k_top:"أول 8", tlow_k_top_s:"مع الميداليات والفرق",
  tlow_s_sw:"سباح", tlow_s_sws:"سباحون", tlow_s_top:"أول 8", tlow_s_tops:"أول 8",
  tlow_ed_c:"بطولة العالم", tlow_ed_e:"بطولة العالم للمياه المفتوحة", tlow_res:"النتائج العربية", tlow_nc:"غير مصنف", tlow_none:"لا سباح عربي مصنف"});
-function renderAll(){applyStatic(); countdown(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
+/* ===================== CALENDRIER (Pékin 2026 → LA 2028) ===================== */
+// d1/d2 = dates (YYYY-MM-DD); m = month to place an unconfirmed event (YYYY-MM, or YYYY for "sometime in the year")
+// ok: true = official dates · 'd' = dates official, programme not yet · false = to be confirmed
+// lv: int | cont | nat ; n: Arab nations concerned ('ALL' = all 22)
+const CAL_UPDATED="2026-12-06";
+const CAL_ALL='ALL';
+const CAL=[
+ {d1:"2026-12-29",d2:"2027-01-02",ok:false,lv:"nat",n:["ALG"],w:"ALG",fr:["Championnat d'Algérie d'hiver","Oran"],ar:["بطولة الجزائر الشتوية","وهران"],nfr:"Période habituelle (édition précédente : 29 déc. – 2 janv. à Oran).",nar:"الفترة المعتادة (الدورة السابقة: 29 ديسمبر – 2 يناير في وهران).",src:""},
+ {d1:"2027-03-01",d2:"2028-06-18",ok:true,lv:"int",n:CAL_ALL,w:"",win:1,fr:["Ouverture de la qualification olympique (natation)","Toutes compétitions homologuées"],ar:["انطلاق فترة التأهل الأولمبي (السباحة)","جميع البطولات المعتمدة"],nfr:"Les temps réalisés du 1er mars 2027 au 18 juin 2028 comptent pour Los Angeles.",nar:"الأزمنة المسجلة من 1 مارس 2027 إلى 18 يونيو 2028 تُحتسب للوس أنجلوس.",src:"https://thebridge.in/swimming/how-to-qualify-for-2028-la-olympics-swimming-55957"},
+ {m:"2027-06",ok:false,lv:"nat",n:["UAE"],w:"UAE",fr:["Coupe des Émirats","Émirats arabes unis"],ar:["كأس الإمارات للسباحة","الإمارات"],nfr:"Période habituelle (juin 2026 au club Al Madam).",nar:"الفترة المعتادة (يونيو 2026 في نادي المدام).",src:"https://www.alkhaleej.ae/2026-05-19/"},
+ {d1:"2027-07-03",d2:"2027-07-08",ok:true,lv:"int",n:CAL_ALL,w:"HUN",fr:["Championnats du monde · eau libre","Budapest, Hongrie"],ar:["بطولة العالم · المياه المفتوحة","بودابست، المجر"],nfr:"",nar:"",src:"https://en.wikipedia.org/wiki/2027_World_Aquatics_Championships"},
+ {d1:"2027-07-10",d2:"2027-07-18",ok:true,lv:"int",n:CAL_ALL,w:"HUN",big:1,fr:["Championnats du monde · grand bassin (50 m)","Budapest, Hongrie · MVM Dome"],ar:["بطولة العالم · الحوض الكبير (50م)","بودابست، المجر"],nfr:"Les 12 meilleurs relais des séries se qualifient pour les JO.",nar:"أفضل 12 فريق تتابع في التصفيات يتأهلون للأولمبياد.",src:"https://en.wikipedia.org/wiki/2027_World_Aquatics_Championships"},
+ {m:"2027-07",ok:false,lv:"nat",n:["TUN"],w:"TUN",fr:["Championnats de Tunisie d'été","Tunisie"],ar:["البطولة الوطنية الصيفية","تونس"],nfr:"Période habituelle : fin juillet – début août.",nar:"الفترة المعتادة: أواخر يوليو – أوائل أغسطس.",src:""},
+ {m:"2027-07",ok:false,lv:"nat",n:["EGY"],w:"EGY",fr:["Championnat de la République (été)","Égypte"],ar:["بطولة الجمهورية الصيفية","مصر"],nfr:"Période habituelle : été.",nar:"الفترة المعتادة: الصيف.",src:""},
+ {m:"2027-07",ok:false,lv:"nat",n:["MAR"],w:"MAR",fr:["Championnats du Maroc d'été","Maroc"],ar:["البطولة الوطنية الصيفية","المغرب"],nfr:"Période habituelle : été.",nar:"الفترة المعتادة: الصيف.",src:""},
+ {m:"2027-08",ok:false,lv:"nat",n:["ALG"],w:"ALG",fr:["Championnat d'Algérie d'été","Oran"],ar:["بطولة الجزائر الصيفية","وهران"],nfr:"Période habituelle : juillet – août.",nar:"الفترة المعتادة: يوليو – أغسطس.",src:""},
+ {d1:"2027-08-05",d2:"2027-08-11",ok:true,lv:"int",n:CAL_ALL,w:"KOR",fr:["Universiade (Jeux mondiaux universitaires)","Daejeon, Corée du Sud"],ar:["الألعاب الجامعية العالمية","دايجون، كوريا الجنوبية"],nfr:"Pour les nageurs étudiants.",nar:"للسباحين الطلاب.",src:"https://en.wikipedia.org/wiki/2027_Summer_World_University_Games"},
+ {d1:"2027-08-16",d2:"2027-08-21",ok:true,lv:"int",n:CAL_ALL,w:"POR",fr:["Championnats du monde juniors","Oeiras, Portugal · Jamor"],ar:["بطولة العالم للناشئين","أويراس، البرتغال"],nfr:"",nar:"",src:"https://www.swimmingworldmagazine.com/news/world-aquatics-names-host-of-2027-world-junior-championships/"},
+ {d1:"2027-08-27",d2:"2027-09-10",ok:"d",lv:"cont",n:["EGY","TUN","ALG","MAR","LBA","SUD","MTN","DJI","SOM","COM"],w:"EGY",big:1,fr:["Jeux africains","Le Caire, Égypte"],ar:["الألعاب الإفريقية","القاهرة، مصر"],nfr:"Dates confirmées par l'Union africaine ; la liste des sports n'est pas encore publiée.",nar:"التواريخ أكدها الاتحاد الإفريقي؛ قائمة الرياضات لم تُنشر بعد.",src:"https://obusports.org/2026/07/01/au-confirms-dates-for-2027-african-games-in-cairo/"},
+ {d1:"2027-10-15",d2:"2027-10-17",ok:true,lv:"int",n:CAL_ALL,w:"GER",fr:["Coupe du monde · étape 1","Berlin, Allemagne"],ar:["كأس العالم · المحطة 1","برلين، ألمانيا"],nfr:"Qualificative pour les JO : 50 m dos hommes, 50 m papillon dames (6 premiers).",nar:"مؤهلة للأولمبياد: 50م ظهر رجال، 50م فراشة سيدات (أول 6).",src:"https://www.worldaquatics.com/news/4596230/swc-2027"},
+ {d1:"2027-10-22",d2:"2027-10-24",ok:true,lv:"int",n:CAL_ALL,w:"FRA",fr:["Coupe du monde · étape 2","Paris, France"],ar:["كأس العالم · المحطة 2","باريس، فرنسا"],nfr:"Qualificative pour les JO : 50 m papillon hommes, 50 m brasse dames (6 premiers).",nar:"مؤهلة للأولمبياد: 50م فراشة رجال، 50م صدر سيدات (أول 6).",src:"https://www.worldaquatics.com/news/4596230/swc-2027"},
+ {d1:"2027-10-29",d2:"2027-10-31",ok:true,lv:"int",n:CAL_ALL,w:"GBR",fr:["Coupe du monde · étape 3","Londres, Royaume-Uni"],ar:["كأس العالم · المحطة 3","لندن، المملكة المتحدة"],nfr:"Qualificative pour les JO : 50 m brasse hommes, 50 m dos dames (6 premiers).",nar:"مؤهلة للأولمبياد: 50م صدر رجال، 50م ظهر سيدات (أول 6).",src:"https://www.worldaquatics.com/news/4596230/swc-2027"},
+ {m:"2027-10",ok:false,lv:"nat",n:["UAE"],w:"UAE",fr:["Coupe de la Fédération (plusieurs phases)","Abu Dhabi"],ar:["كأس الاتحاد للسباحة","أبوظبي"],nfr:"Période habituelle : octobre – novembre.",nar:"الفترة المعتادة: أكتوبر – نوفمبر.",src:"https://www.alkhaleej.ae/2026-11-08/"},
+ {m:"2027",ok:false,lv:"cont",n:CAL_ALL,w:"KSA",big:1,fr:["Jeux arabes (16e édition)","Riyad, Arabie saoudite"],ar:["الدورة الرياضية العربية الـ16","الرياض، السعودية"],nfr:"Prévus en 2027, dates pas encore publiées.",nar:"مقررة في 2027، التواريخ لم تُعلن بعد.",src:"https://www.lapresse.tn/2026/06/19/jeux-africains-et-panarabes-en-2027-le-caire-et-riyad-reviennent-en-jeu/"},
+ {m:"2027",ok:false,lv:"cont",n:CAL_ALL,w:"TUN",fr:["Championnat arabe d'eau libre","Tunisie"],ar:["البطولة العربية للمياه المفتوحة","تونس"],nfr:"Reporté (il était prévu du 2 au 4 oct. 2026), nouvelle date pas encore fixée.",nar:"تأجلت (كانت مقررة 2–4 أكتوبر 2026)، لم يُحدد موعد جديد.",src:"https://www.lapresse.tn/2026/09/26/natation-le-championnat-arabe-de-nage-en-eau-libre-reporte-en-raison-des-tensions-regionales/"},
+ {m:"2027",ok:false,lv:"cont",n:CAL_ALL,w:"",fr:["Championnats arabes (grand bassin)","Lieu à confirmer"],ar:["البطولة العربية (الحوض الكبير)","المكان لم يُحدد"],nfr:"Pas encore annoncés (dernière édition : Abu Dhabi, juillet 2025).",nar:"لم تُعلن بعد (آخر نسخة: أبوظبي، يوليو 2025).",src:""},
+ {m:"2027",ok:false,lv:"cont",n:CAL_ALL,w:"",fr:["Championnats arabes des catégories d'âge","Lieu à confirmer"],ar:["البطولة العربية للفئات العمرية","المكان لم يُحدد"],nfr:"Pas encore annoncés (2026 : Bahreïn, fin août).",nar:"لم تُعلن بعد (2026: البحرين، أواخر أغسطس).",src:""},
+ {m:"2028",ok:false,lv:"cont",n:["EGY","TUN","ALG","MAR","LBA","SUD","MTN","DJI","SOM","COM"],w:"",fr:["Championnats d'Afrique","Lieu à confirmer"],ar:["البطولة الإفريقية","المكان لم يُحدد"],nfr:"Pas encore annoncés (dernière édition : Oran, mai 2026).",nar:"لم تُعلن بعد (آخر نسخة: وهران، مايو 2026).",src:"https://en.wikipedia.org/wiki/2026_African_Swimming_Championships"},
+ {m:"2028",ok:false,lv:"cont",n:["KSA","KUW","QAT","UAE","BRN","OMA","JOR","LBN","IRQ","SYR","PLE","YEM"],w:"",fr:["Championnats d'Asie","Lieu à confirmer"],ar:["البطولة الآسيوية","المكان لم يُحدد"],nfr:"Pas encore annoncés (dernière édition : Ahmedabad, 2025).",nar:"لم تُعلن بعد (آخر نسخة: أحمد آباد، 2025).",src:"https://en.wikipedia.org/wiki/Asian_Aquatics_Championships"},
+ {d1:"2028-07-22",d2:"2028-07-30",ok:true,lv:"int",n:CAL_ALL,w:"USA",big:1,olymp:1,fr:["Jeux olympiques · natation","Los Angeles · SoFi Stadium"],ar:["الألعاب الأولمبية · السباحة","لوس أنجلوس · ملعب سوفاي"],nfr:"Cérémonie d'ouverture le 14 juillet 2028. Neuf jours de natation, finales à 18 h (heure de LA).",nar:"حفل الافتتاح في 14 يوليو 2028. تسعة أيام من السباحة.",src:"https://www.swimmingworldmagazine.com/news/la2028-reveals-2028-olympic-schedule-with-swimming-from-july-22-30/"}
+];
+const CAL_T={
+ fr:{mo:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],ms:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
+  cd:"Jours avant la natation aux JO", cdsub:"Los Angeles 2028 · 22–30 juillet", next:"Prochain grand rendez-vous", inn:"dans", days:"jours", today:"aujourd'hui",
+  lv:{all:"Tout",int:"International",cont:"Arabe et continental",nat:"National"}, lg_tbc:"Date à confirmer",
+  ok:"Dates officielles", okd:"Dates officielles · programme à venir", tbc:"À confirmer", allN:"Toutes les nations arabes", allF:"Tous", src:"Source",
+  tbcY:"Date à confirmer en", none:"Aucune compétition pour ce filtre.", upd:"Mise à jour le", usual:"Période habituelle",
+  note:"Les championnats nationaux n'ont pas encore publié leurs dates 2027 : nous indiquons la période habituelle, d'après les éditions précédentes. Pas d'édition avant LA 2028 pour les Jeux de la Solidarité islamique (2029), les Jeux méditerranéens (2030), les JOJ (2030) et les Jeux asiatiques (Doha 2030)."},
+ ar:{mo:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],ms:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+  cd:"يوماً قبل سباحة الأولمبياد", cdsub:"لوس أنجلوس 2028 · 22–30 يوليو", next:"الموعد الكبير القادم", inn:"بعد", days:"يوماً", today:"اليوم",
+  lv:{all:"الكل",int:"دولي",cont:"عربي وقاري",nat:"وطني"}, lg_tbc:"موعد غير مؤكد",
+  ok:"تواريخ رسمية", okd:"تواريخ رسمية · البرنامج لاحقاً", tbc:"غير مؤكد", allN:"كل الدول العربية", allF:"الكل", src:"المصدر",
+  tbcY:"موعد غير مؤكد في", none:"لا توجد بطولات لهذا الاختيار.", upd:"آخر تحديث", usual:"الفترة المعتادة",
+  note:"لم تنشر البطولات الوطنية مواعيد 2027 بعد: نذكر الفترة المعتادة حسب النسخ السابقة."}
+};
+let CAL_LV='all', CAL_NAT='';
+function calT(k){return CAL_T[AR()?'ar':'fr'][k];}
+function calKey(e){return e.d1?e.d1:(e.m.length===4?e.m+'-12-31':e.m+'-28');}
+function calFmt(e){
+  const ms=calT('ms'), mo=calT('mo');
+  if(!e.d1){ if(e.m.length===4) return `<span>${calT('tbcY')} ${e.m}</span>`; const [y,m]=e.m.split('-'); return `${mo[+m-1]} ${y}`; }
+  const [y1,m1,a]=e.d1.split('-').map(Number), [y2,m2,b]=e.d2.split('-').map(Number);
+  if(y1===y2&&m1===m2) return `${a}–${b} ${ms[m1-1]} ${y1}`;
+  if(y1===y2) return `${a} ${ms[m1-1]} – ${b} ${ms[m2-1]} ${y1}`;
+  return `${a} ${ms[m1-1]} ${y1} – ${b} ${ms[m2-1]} ${y2}`;
+}
+function calVisible(e){
+  if(CAL_LV!=='all'&&e.lv!==CAL_LV) return false;
+  if(CAL_NAT&&!(e.n===CAL_ALL||e.n.includes(CAL_NAT))) return false;
+  return true;
+}
+function calBadge(e){return e.ok===true?`<span class="cal-badge ok">${calT('ok')}</span>`:e.ok==='d'?`<span class="cal-badge ok">${calT('okd')}</span>`:`<span class="cal-badge tbc">${calT('tbc')}</span>`;}
+function renderCal(){
+  const top=document.getElementById('cal-top'); if(!top) return;
+  const L=AR()?'ar':'fr', now=new Date(), today=now.toISOString().slice(0,10);
+  const dd=(s)=>Math.ceil((Date.parse(s+'T00:00:00Z')-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/864e5);
+  const nx=CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0];
+  top.innerHTML=`<div class="cal-cd"><span class="lbl">LA 2028</span><b class="num">${dd('2028-07-22')}</b><span>${calT('cd')}<br>${calT('cdsub')}</span></div>`+
+   (nx?`<div class="cal-next lv-${nx.lv}"><span class="lbl">${calT('next')}</span><h3>${nx[L][0]}</h3><div class="cn-d">${calFmt(nx)} · <span class="cn-in">${calT('inn')} ${dd(nx.d1)} ${calT('days')}</span></div><div>${FLAG(nx.w)} ${nx[L][1]}</div><p class="note" style="margin-top:4px">${nx['n'+L]||''}</p></div>`:'');
+  document.getElementById('cal-legend').innerHTML=['int','cont','nat'].map(l=>`<span><i class="lv-${l}"></i>${calT('lv')[l]}</span>`).join('')+`<span><i class="dash"></i>${calT('lg_tbc')}</span>`;
+  // frise: one column per month, Dec 2026 → Jul 2028
+  const rail=document.getElementById('cal-rail'); let h='';
+  const tm=today.slice(0,7);
+  for(let y=2026,m=12;y<2028||(y===2028&&m<=7);m++){ if(m>12){m=1;y++;}
+    const k=`${y}-${String(m).padStart(2,'0')}`;
+    const ev=CAL.filter(e=>!e.win&&(e.d1?e.d1.slice(0,7)===k:e.m===k)&&calVisible(e));
+
+    const chip=e=>`<a class="cal-chip lv-${e.lv}${e.ok?'':' tbc'}${e.olymp?' olymp':''}" href="#cal-${CAL.indexOf(e)}"><b>${e.d1?calFmt(e):(e.m.length===4?calT('tbcY')+' '+e.m:calT('usual'))}</b>${e.w?FLAG(e.w):''}${e[L][0]}</a>`;
+    const all=ev;
+    h+=`<div class="cal-m${all.length?'':' empty'}${m===1?' y0':''}${k===tm?' now':''}"><h4>${calT('ms')[m-1]}<small>${m===1||k==='2026-12'?y:'&nbsp;'}</small></h4>${all.map(chip).join('')}</div>`;
+    if(k==='2027-12'||k==='2028-07'){const Y=k.slice(0,4), yr=CAL.filter(e=>!e.d1&&e.m===Y&&calVisible(e));
+      if(yr.length) h+=`<div class="cal-m tbcol"><h4>${Y}<small>${calT('lg_tbc')}</small></h4>${yr.map(chip).join('')}</div>`;}
+  }
+  rail.innerHTML=h;
+  // filters
+  const seg=document.getElementById('cal-lvl');
+  seg.innerHTML=['all','int','cont','nat'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${CAL_LV===l}">${calT('lv')[l]}</button>`).join('');
+  seg.onclick=ev=>{const b=ev.target.closest('button'); if(!b) return; CAL_LV=b.dataset.l; renderCal();};
+  const fl=document.getElementById('cal-flags');
+  fl.innerHTML=`<button type="button" class="all" data-nat="" aria-pressed="${!CAL_NAT}">${calT('allF')}</button>`+Object.keys(NATIONS).map(c=>`<button type="button" data-nat="${c}" aria-pressed="${CAL_NAT===c}">${FLAG(c)}</button>`).join('');
+  fl.onclick=ev=>{const b=ev.target.closest('button'); if(!b) return; CAL_NAT=b.dataset.nat; renderCal();};
+  // list by month
+  const vis=CAL.filter(calVisible).sort((a,b)=>calKey(a)<calKey(b)?-1:1);
+  const grp=new Map(); vis.forEach(e=>{const g=e.d1?e.d1.slice(0,7):e.m; if(!grp.has(g)) grp.set(g,[]); grp.get(g).push(e);});
+  const gName=g=>g.length===4?`${calT('tbcY')} ${g}`:`${calT('mo')[+g.slice(5)-1]} ${g.slice(0,4)}`;
+  document.getElementById('cal-list').innerHTML=vis.length?[...grp.keys()].map(g=>`<div class="cal-mo"><h4>${gName(g)}</h4>${grp.get(g).map(e=>{
+    const nats=e.n===CAL_ALL?`<em>${calT('allN')}</em>`:e.n.map(FLAG).join('');
+    return `<div class="cal-ev lv-${e.lv}${e.ok?'':' tbc'}" id="cal-${CAL.indexOf(e)}"><div class="ce-d">${e.d1?calFmt(e):(e.m.length===4?e.m:calFmt(e))}${e.d1?'':`<small>${e.m.length===4?calT('tbc'):calT('usual')}</small>`}</div>
+     <div><h5>${e[L][0]}</h5><div class="ce-w">${e.w?FLAG(e.w):''}${e[L][1]}</div>${e['n'+L]?`<div class="ce-n">${e['n'+L]}</div>`:''}<div class="ce-nats">${nats}</div></div>
+     <div class="ce-r"><span class="cal-badge lvb">${calT('lv')[e.lv]}</span>${calBadge(e)}${e.src?`<a class="ce-src" href="${e.src}" target="_blank" rel="noopener">${calT('src')} ↗</a>`:''}</div></div>`;}).join('')}</div>`).join(''):`<p class="cal-empty">${calT('none')}</p>`;
+  document.getElementById('cal-note').textContent=calT('note')+' '+calT('upd')+' '+CAL_UPDATED.split('-').reverse().join('/')+'.';
+  const wrap=rail.parentNode; wrap.querySelectorAll('.cal-nav').forEach(b=>b.onclick=()=>{const dir=(b.classList.contains('next')?1:-1)*(AR()?-1:1); rail.scrollBy({left:dir*rail.clientWidth*.8,behavior:'smooth'});});
+}
+
+function renderAll(){applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
 document.getElementById('btn-ar').onclick=()=>{LANG='ar';try{localStorage.setItem('ca-lang','ar')}catch(e){};renderAll();};
