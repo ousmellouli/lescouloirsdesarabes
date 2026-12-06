@@ -608,7 +608,7 @@
   },
   {
    "d": 6,
-   "when": "Pékin, dimanche 6 décembre · bilan|بكين، الأحد 6 ديسمبر · حصيلة",
+   "when": "Pékin, dimanche 6 décembre · récap de la journée|بكين، الأحد 6 ديسمبر · حصيلة اليوم",
    "fr": {
     "t": "Record arabe pour Ben Abbes au 200 m dos, Pékin se referme sur sept records et cinq finales",
     "lead": "Pour la dernière journée des Mondiaux en petit bassin, le Tunisien <b>Mohamed Yassine Ben Abbes</b> bat le record arabe du 200 m dos en <b>1:53.87</b>. Les nageurs arabes quittent Pékin sans médaille, mais avec <b>sept records arabes</b> et <b>cinq finales</b>.",
@@ -690,10 +690,11 @@
    "imgSmall": true,
    "slug": "jour-6",
    "share": {
-    "kicker": "Pékin 2026 · Jour 6 · Bilan",
+    "kicker": "Pékin 2026 · Jour 6",
     "t": "Record arabe pour Ben Abbes, sept records arabes à Pékin",
     "lead": "1:53.87 au 200 m dos. Cinq finales et sept records arabes en six jours."
-   }
+   },
+   "tag": "Récap"
   }
  ]
 }
