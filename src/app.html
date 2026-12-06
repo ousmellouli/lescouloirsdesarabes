@@ -456,6 +456,7 @@ td.dd{white-space:nowrap}
 .depeche .dp-share{margin:10px 0 0}
 .depeche .dp-cols.dp-wr{column-count:1}
 .depeche .dp-wr p:first-of-type::first-line{font-weight:700}
+.depeche.dp-plain p::first-line{font-weight:inherit!important}
 .depeche .dp-cols.dp-wr::after{content:"";display:block;clear:both}
 .depeche .dp-ph.dp-sm{float:left;width:min(30%,330px);margin:4px 22px 10px 0}
 .depeche .dp-ph.dp-sm img{max-height:none}
@@ -2604,7 +2605,7 @@ function dpDay(x){const w=pick(x.when).split('·')[1];return `${t('dp_day')} ${x
 // main photo; imgSmall: a small photo floated left in the text (text wraps around it on laptop, full width on phone)
 function dpFig(x,c,PR,k){return `<figure class="dp-ph${k}"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><figcaption>${c.cap||''}</figcaption></figure>`;}
 function dpArticle(x){const c=dpC(x),C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
-  return `<article class="depeche"><div class="dp-k"><span class="dp-tag">${x.tag||t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3 id="dp-dlg-t">${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img&&!x.imgSmall?dpFig(x,c,PR,''):''}<div class="dp-cols${x.imgSmall?' dp-wr':''}">${x.img&&x.imgSmall?dpFig(x,c,PR,' dp-sm'):''}${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}
+  return `<article class="depeche${x.plain?' dp-plain':''}"><div class="dp-k"><span class="dp-tag">${x.tag||t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3 id="dp-dlg-t">${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img&&!x.imgSmall?dpFig(x,c,PR,''):''}<div class="dp-cols${x.imgSmall?' dp-wr':''}">${x.img&&x.imgSmall?dpFig(x,c,PR,' dp-sm'):''}${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/')}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}
 let dpPushed=false;
 function dpOpen(i,push){const dl=document.getElementById('dp-dlg'),x=DEPECHES[i]; if(!dl||!x) return;
   const pv=DEPECHES[i-1],nx=DEPECHES[i+1];
