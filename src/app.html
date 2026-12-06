@@ -506,7 +506,7 @@ td.dd{white-space:nowrap}
 .dp-card .dpc-l{font-size:.9rem;line-height:1.4;color:#2C3740;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dp-card .dpc-go{margin-top:auto;padding-top:6px;font:800 .8rem var(--f-head);color:var(--down);text-transform:uppercase;letter-spacing:.04em}
 .dp-card.top{grid-column:1/-1;flex-direction:row}
-.dp-card.top .dpc-im{flex:0 0 58%;aspect-ratio:auto;min-height:300px}
+.dp-card.top .dpc-im{flex:0 0 58%;aspect-ratio:auto;min-height:300px}.dp-card.top .dpc-im img{position:absolute;inset:0;object-position:50% 25%}@media (min-width:621px){.dp-card.top.nw .dpc-im{flex-basis:34%}.dp-card.top.nw .dpc-im img{object-position:50% 15%}}
 .dp-card.top .dpc-b{padding:20px 24px;gap:10px;justify-content:center}
 .dp-card.top h3{font-size:clamp(1.4rem,2.4vw,2rem);-webkit-line-clamp:4}
 .dp-card.top .dpc-l{font-size:1.05rem;-webkit-line-clamp:4}
@@ -2680,7 +2680,7 @@ function renderCote(){
   const dep=document.getElementById('cote-dep');
   const C=window.CA_SITE, PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
   dep.innerHTML=DEPECHES.length?`<div class="dp-sec"><h4>${t('dp_all')}</h4><div class="dp-cards">${DEPECHES.map((x,i)=>[x,i]).reverse().map(([x,i],k)=>{const c=dpC(x);
-    return `<a class="dp-card${k===0?' top':''}" href="#${dpId(x,i)}" data-dp="${i}">${x.img?`<span class="dpc-im"><img src="${PR}photos/${x.img}" alt="" loading="${k<2?'eager':'lazy'}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><span class="dpc-day">${dpDay(x)}</span>${k===0?`<span class="dpc-new">${t('dp_new')}</span>`:''}</span>`:''}<span class="dpc-b"><span class="dpc-w">${pick(x.when)}</span><h3>${c.t}</h3><p class="dpc-l">${c.lead}</p><span class="dpc-go">${t('dp_read')} →</span></span></a>`;}).join('')}</div></div>`:'';
+    return `<a class="dp-card${k===0?' top':''}${x.cardNarrow?' nw':''}" href="#${dpId(x,i)}" data-dp="${i}">${x.img?`<span class="dpc-im"><img src="${PR}photos/${x.img}" alt="" loading="${k<2?'eager':'lazy'}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><span class="dpc-day">${dpDay(x)}</span>${k===0?`<span class="dpc-new">${t('dp_new')}</span>`:''}</span>`:''}<span class="dpc-b"><span class="dpc-w">${pick(x.when)}</span><h3>${c.t}</h3><p class="dpc-l">${c.lead}</p><span class="dpc-go">${t('dp_read')} →</span></span></a>`;}).join('')}</div></div>`:'';
   dep.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});
   const dl=document.getElementById('dp-dlg'); if(dl&&dl.open&&DEPECHES[+dl.dataset.i]){const sc=dl.scrollTop;dpOpen(+dl.dataset.i,false);dl.scrollTop=sc;} else dpRoute();
   const body=document.getElementById('cote-body');
