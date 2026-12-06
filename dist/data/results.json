@@ -985,7 +985,8 @@
    },
    "tag": "Récap",
    "imgPos": "65% center",
-   "noFig": true
+   "noFig": true,
+   "shareV": "2"
   }
  ]
 }
