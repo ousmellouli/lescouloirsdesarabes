@@ -1074,7 +1074,8 @@
    },
    "tag": "Récap",
    "plain": true,
-   "shareV": "2"
+   "shareV": "2",
+   "cardNarrow": true
   }
  ]
 }
