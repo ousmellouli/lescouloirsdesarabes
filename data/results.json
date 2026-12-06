@@ -605,6 +605,372 @@
      "t": "Avec son 14:29.94 d'octobre, il aurait nagé la série rapide du soir"
     }
    }
+  },
+  {
+   "d": 5,
+   "when": "Pékin, samedi 5 décembre · récap de la journée|بكين، السبت 5 ديسمبر · حصيلة اليوم",
+   "fr": {
+    "t": "Jaouadi répond dans l'eau : record d'Afrique au 800 m, Ramadan et El Barodi en record arabe",
+    "lead": "Mis à côté dans les séries du matin, le Tunisien Ahmed Jaouadi bat le record d'Afrique et le record arabe du 800 en 7:31.87 et finit 8<sup>e</sup> du classement général. Il détenait l'ancien record en 7:31.93 depuis le 14 décembre 2024. Compte tenu des circonstances de cette course, une légère progression tout de même appréciée et qui mérite d'être célébrée. La Marocaine Imane Houda bat le record arabe du 50 brasse en 31.16 contre l'ancien de 31.21, son propre record établi le 31 octobre 2024. Le soir, l'Égyptien Youssef Ramadan améliore encore son record arabe du 100 m papillon en finale (48.68, 7<sup>e</sup>).",
+    "p": [
+     "<figure class=\"dp-inl dp-l\"><img src=\"photos/depeche-j5-jaouadi-lucas-detoure.webp\" alt=\"Ahmed Jaouadi dans les bras de Philippe Lucas\" loading=\"lazy\" width=\"508\" height=\"832\"><figcaption>Ahmed Jaouadi, drapeau tunisien sur les épaules, dans les bras de Philippe Lucas (photo d'archives).</figcaption></figure>",
+     "<figure class=\"dp-inl dp-r dp-ig\"><img src=\"photos/depeche-j5-jaouadi-instagram.webp\" alt=\"Déclaration d'Ahmed Jaouadi sur Instagram, 5 décembre 2026\" loading=\"lazy\" width=\"900\" height=\"1418\"><figcaption>La déclaration d'Ahmed Jaouadi sur Instagram (@ahmed__jaouadi), 5 décembre 2026 (capture d'écran).</figcaption></figure>",
+     "<b>PÉKIN, 5 décembre –</b> Ahmed Jaouadi a répondu dans l'eau du mieux qu'il ait pu. Son effort était mieux de 6 centièmes par rapport à son ancien record d'Afrique. Une maigre consolation pour le champion du monde en titre qui finit, malgré tout, dans la 8<sup>e</sup> place mondiale. Sur Instagram, Jaouadi a reconnu l'erreur des temps d'engagement : « Mauvaise gestion de ma part, de mon équipe et de mes entraîneurs […] je ne blâme personne d'autre que moi-même », a-t-il déclaré à chaud. La bienveillance du champion ne nous surprend point.",
+     "Le champion du monde de la distance est l'Australien Sam Short qui détrône le légendaire Grant Hackett et le gomme complètement de la tablette des records australiens après une domination qui a duré plus de 18 ans. En 7:23.18, « Mr Shorty », comme on le surnomme affectueusement <i>down under</i>, finit son assaut foudroyant des épreuves de fond à Pékin. Sur 400 m NL, il a dû se contenter du bronze : le jeune Chinois Zhang Zhanshuo (19 ans) s'impose avec un expéditif 3:31.81 et le jeune Russe Grigorii Vekovishchev (18 ans) arrache la deuxième place avec un record du monde junior de 3:33.50, dans le 400 le plus rapide de l'histoire des Mondiaux. Devant son public, le prodige chinois efface ainsi des tablettes le plus vieux record du monde du Français Yannick Agnel, un 3:32.25 qui tenait depuis 2012.",
+     "Au 50 m brasse, Imane Houda El Barodi améliore de cinq centièmes son propre record arabe (31.21 en 2024). Elle prend la 31<sup>e</sup> place, à 95 centièmes de la qualification pour les demi-finales. Presque une seconde sur un 50 m, ce n'est pas peu. La Palestinienne Marina Abu Shamaleh bat son record personnel en 33.34. Chez les hommes, le Marocain Samy Boutouil, recordman arabe (26.81), finit 39<sup>e</sup> en 27.06, et le Qatari Mohamed Mahmoud bat son record personnel en 27.21."
+    ],
+    "src": "Source : résultats officiels World Aquatics.",
+    "cap": "Ahmed Jaouadi, drapeau tunisien sur les épaules, dans les bras de Philippe Lucas (photo d'archives)."
+   },
+   "tab": {
+    "h": "Tous les résultats du jour 5",
+    "rows": [
+     [
+      "800 NL M",
+      "Ahmed Jaouadi",
+      "TUN",
+      "8e",
+      "7:31.87",
+      "7:31.93",
+      1,
+      "7:31.87",
+      "RA"
+     ],
+     [
+      "800 NL M",
+      "Rami Rahmouni",
+      "KSA",
+      "15e",
+      "7:41.15",
+      "7:41.00",
+      0,
+      "7:31.87",
+      "+9.28"
+     ],
+     [
+      "800 NL M",
+      "Ahmed Ayoub Hafnaoui",
+      "TUN",
+      "26e",
+      "7:50.29",
+      "7:33.69",
+      0,
+      "7:31.87",
+      "+18.42"
+     ],
+     [
+      "800 NL M",
+      "Saadeddin Saadeddin",
+      "QAT",
+      "29e",
+      "7:53.98",
+      "–",
+      1,
+      "7:31.87",
+      "+22.11"
+     ],
+     [
+      "800 NL M",
+      "Emile Fouzai",
+      "QAT",
+      "33e",
+      "8:00.14",
+      "7:57.73",
+      0,
+      "7:31.87",
+      "+28.27"
+     ],
+     [
+      "800 NL M",
+      "Moaz Hussam Mahmoud",
+      "EGY",
+      "34e",
+      "8:02.32",
+      "–",
+      1,
+      "7:31.87",
+      "+30.45"
+     ],
+     [
+      "50 br. D",
+      "Imane Houda El Barodi",
+      "MAR",
+      "31e",
+      "31.16",
+      "31.21",
+      1,
+      "31.16",
+      "RA"
+     ],
+     [
+      "50 br. D",
+      "Marina Abu Shamaleh",
+      "PLE",
+      "41e",
+      "33.34",
+      "33.49",
+      1,
+      "31.16",
+      "+2.18"
+     ],
+     [
+      "50 br. D",
+      "Aicha Ali Adabo",
+      "DJI",
+      "54e",
+      "1:02.00",
+      "–",
+      1,
+      "31.16",
+      "+30.84"
+     ],
+     [
+      "50 br. M",
+      "Samy Boutouil",
+      "MAR",
+      "39e",
+      "27.06",
+      "26.81",
+      0,
+      "26.81",
+      "+0.25"
+     ],
+     [
+      "50 br. M",
+      "Mohamed Mahmoud",
+      "QAT",
+      "42e",
+      "27.21",
+      "27.74",
+      1,
+      "26.81",
+      "+0.40"
+     ],
+     [
+      "50 br. M",
+      "Rashed Altarmoom",
+      "KUW",
+      "53e",
+      "27.85",
+      "27.66",
+      0,
+      "26.81",
+      "+1.04"
+     ],
+     [
+      "50 br. M",
+      "Amro Al-Wir",
+      "JOR",
+      "58e",
+      "28.00",
+      "–",
+      1,
+      "26.81",
+      "+1.19"
+     ],
+     [
+      "50 br. M",
+      "Mohammedsadeq Al-Khalidi",
+      "IRQ",
+      "63e",
+      "28.79",
+      "–",
+      1,
+      "26.81",
+      "+1.98"
+     ],
+     [
+      "50 br. M",
+      "Mustafa Bafadhal",
+      "YEM",
+      "76e",
+      "32.69",
+      "–",
+      1,
+      "26.81",
+      "+5.88"
+     ],
+     [
+      "50 NL D",
+      "Amel Melih",
+      "ALG",
+      "36e",
+      "25.35",
+      "25.09",
+      0,
+      "24.37",
+      "+0.98"
+     ],
+     [
+      "50 NL D",
+      "Mashael Alayed",
+      "KSA",
+      "61e",
+      "28.02",
+      "29.87",
+      1,
+      "24.37",
+      "+3.65"
+     ],
+     [
+      "50 NL D",
+      "Seema Al Khalidi",
+      "JOR",
+      "63e",
+      "28.17",
+      "–",
+      1,
+      "24.37",
+      "+3.80"
+     ],
+     [
+      "50 NL D",
+      "Yasmine Alsabih",
+      "KUW",
+      "72e",
+      "28.91",
+      "–",
+      1,
+      "24.37",
+      "+4.54"
+     ],
+     [
+      "50 NL D",
+      "Aicha Ali Adabo",
+      "DJI",
+      "87e",
+      "40.44",
+      "–",
+      1,
+      "24.37",
+      "+16.07"
+     ],
+     [
+      "50 NL M",
+      "Mehdi Charef Benfekih",
+      "ALG",
+      "39e",
+      "21.70",
+      "21.44",
+      0,
+      "21.03",
+      "+0.67"
+     ],
+     [
+      "50 NL M",
+      "Marwane Sebbata",
+      "MAR",
+      "42e",
+      "21.77",
+      "22.12",
+      1,
+      "21.03",
+      "+0.74"
+     ],
+     [
+      "50 NL M",
+      "Emad Addin Zapen",
+      "KSA",
+      "49e",
+      "22.03",
+      "22.01",
+      0,
+      "21.03",
+      "+1.00"
+     ],
+     [
+      "50 NL M",
+      "Shihab Al-Battashi",
+      "OMA",
+      "76e",
+      "23.98",
+      "–",
+      1,
+      "21.03",
+      "+2.95"
+     ],
+     [
+      "50 NL M",
+      "Houmed Houssein Barkat",
+      "DJI",
+      "79e",
+      "24.22",
+      "25.09",
+      1,
+      "21.03",
+      "+3.19"
+     ],
+     [
+      "50 NL M",
+      "Camil Doua",
+      "MTN",
+      "84e",
+      "25.14",
+      "25.54",
+      1,
+      "21.03",
+      "+4.11"
+     ],
+     [
+      "50 NL M",
+      "Hadji Hassane",
+      "COM",
+      "87e",
+      "25.91",
+      "–",
+      1,
+      "21.03",
+      "+4.88"
+     ],
+     [
+      "50 NL M",
+      "Abdullah Alchaabawi",
+      "IRQ",
+      "90e",
+      "26.70",
+      "–",
+      1,
+      "21.03",
+      "+5.67"
+     ],
+     [
+      "400 4N M",
+      "Munzer Kabbara",
+      "LBN",
+      "23e",
+      "4:12.02",
+      "4:21.59",
+      1,
+      "3:57.40",
+      "+14.62"
+     ],
+     [
+      "400 4N M",
+      "Khaled Alotaibi",
+      "KUW",
+      "29e",
+      "4:19.57",
+      "–",
+      1,
+      "3:57.40",
+      "+22.17"
+     ]
+    ],
+    "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. RA : nouveau record arabe (en attente d'homologation). Rec. arabe : record arabe actuel. 800 m : classement final, série rapide du soir comprise. Aucun de nos nageurs qualifié pour les demi-finales. Forfaits : Youssef Ramadan (EGY) et Sudais Bashir (SOM) au 50 m nage libre.",
+    "split": 15,
+    "arRank": true
+   },
+   "img": "depeche-j5-jaouadi-lucas.webp",
+   "imgSmall": true,
+   "slug": "jour-5-series",
+   "share": {
+    "kicker": "Pékin 2026 · Jour 5",
+    "t": "Jaouadi répond dans l'eau : record d'Afrique au 800 m, Ramadan et El Barodi en record arabe",
+    "lead": "Jaouadi 7:31.87 au 800 m (record d'Afrique), Ramadan 48.68 au 100 m papillon, El Barodi 31.16 au 50 m brasse."
+   },
+   "tag": "Récap",
+   "imgPos": "65% center",
+   "noFig": true
   }
  ]
 }
