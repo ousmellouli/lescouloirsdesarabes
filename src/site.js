@@ -22,6 +22,8 @@ const ICON = {
   palmares:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H4.5v1.5A3.5 3.5 0 0 0 8 10M16 5h3.5v1.5A3.5 3.5 0 0 1 16 10M12 13v4M9 17h6v4H9z"/></svg>',
   medailles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21h20M9 21V9h6v12M3 21v-7h6M15 21v-5h6"/><path d="M12 3.5l.9 1.8 2 .3-1.45 1.4.35 2L12 8l-1.8 1 .35-2L9.1 5.6l2-.3z"/></svg>',
   records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  calendrier:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg>',
+  nations:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   legendes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>'
 };
@@ -84,12 +86,12 @@ document.addEventListener('click',e=>{if(e.target.closest('#gbar,#bj-filt,#ath-l
 document.addEventListener('change',e=>{if(e.target.matches('select')) queueWrite();});
 document.addEventListener('input',e=>{if(e.target.id==='f-bj-q') queueWrite();});
 
-/* phone tab bar (4 Dec 2026): 6 sections + « Plus » (opens the full menu) */
-const TAB_IDS=['pekin','programme','medailles','cote','palmares','records'];
+/* phone tab bar (6 Dec 2026, after Beijing): 6 sections + « Plus » (opens the full menu) */
+const TAB_IDS=(window.CA_TABS||['calendrier','medailles','cote','palmares','records','legendes']);
 /* ---------- chrome: progress, tools, tabs, share sheet, top button, toasts ---------- */
 document.body.insertAdjacentHTML('afterbegin','<div id="ca-progress" aria-hidden="true"></div>');
 document.body.insertAdjacentHTML('beforeend',`
-<nav id="ca-tabs" aria-label="Navigation">
+<nav id="ca-tabs" aria-label="Navigation" style="grid-template-columns:repeat(${TAB_IDS.length+1},1fr)">
   ${TAB_IDS.map(id=>`<a href="#${id}" data-s="${id}" data-pg="${id}">${ICON[id]}<span></span></a>`).join('')}<button type="button" id="ca-tab-plus" aria-haspopup="dialog">${ICON.plus}<span></span></button>
 </nav>
 <div id="ca-share" role="dialog" aria-modal="true" aria-labelledby="ca-share-t"><div class="sheet">
@@ -106,7 +108,7 @@ const langBox=$('.issue .lang'); langBox.parentNode.insertBefore(tools,langBox);
 
 /* shorter labels for the 7-tab phone bar */
 const TAB_SHORT={fr:{pekin:'Pékin'},ar:{records:'الأرقام'}};
-const tabNames={pekin:'nav_bj',medailles:'nav_res',programme:'nav_prog',engagements:'nav_eng',cote:'nav_cote',palmares:'nav_med',records:'nav_rec',legendes:'nav_leg'};
+const tabNames={calendrier:'nav_cal',nations:'nav_nat',pekin:'nav_bj',medailles:'nav_res',programme:'nav_prog',engagements:'nav_eng',cote:'nav_cote',palmares:'nav_med',records:'nav_rec',legendes:'nav_leg'};
 function decorate(){
   const TS=TAB_SHORT[LANG==='ar'?'ar':'fr'];
   $$('#ca-tabs a').forEach(a=>a.querySelector('span').textContent=TS[a.dataset.s]||t(tabNames[a.dataset.s]));
