@@ -611,12 +611,12 @@
    "when": "Pékin, vendredi 4 décembre · séries et demi-finales|بكين، الجمعة 4 ديسمبر · التصفيات ونصف النهائي",
    "fr": {
     "t": "Youssef Ramadan, record arabe et finale du 100 m papillon",
-    "lead": "En demi-finales du 100 m papillon, l'Égyptien <b>Youssef Ramadan</b> a battu le record arabe en <b>49.00</b>. Il nagera la finale samedi, cinq ans après sa 4<sup>e</sup> place mondiale d'Abou Dhabi.",
+    "lead": "En demi-finales du 100 m papillon, l'Égyptien Youssef Ramadan a battu le record arabe en 49.00. Il nagera la finale samedi, cinq ans après sa 4<sup>e</sup> place mondiale d'Abou Dhabi.",
     "p": [
-     "PÉKIN, 4 décembre – Qualifié le matin avec le 8<sup>e</sup> temps des séries (49.43), <b>Youssef Ramadan</b> a frappé fort le soir. En demi-finales du 100 m papillon, l'Égyptien a touché en <b>49.00</b>, nouveau record arabe, 14 centièmes sous son propre record réalisé à Madrid le 14 novembre (49.14). Avec le 9<sup>e</sup> temps, à un centième du Japonais Tomonobu Gomi (48.99), il entre dans la finale à dix couloirs. Il nagera samedi dans le couloir 0.",
+     "<b>PÉKIN, 4 décembre –</b> Qualifié le matin avec le 8<sup>e</sup> temps des séries (49.43), Youssef Ramadan a frappé fort le soir. En demi-finales du 100 m papillon, l'Égyptien a touché en 49.00, nouveau record arabe, 14 centièmes sous son propre record réalisé à Madrid le 14 novembre (49.14). Avec le 9<sup>e</sup> temps, à un centième du Japonais Tomonobu Gomi (48.99), il entre dans la finale à dix couloirs. Il nagera samedi dans le couloir 0.",
      "Ce sera sa deuxième finale mondiale du 100 m papillon en petit bassin, après sa 4<sup>e</sup> place d'Abou Dhabi en 2021 (49.50). Le Hongrois Hubert Kós a réussi le meilleur temps des demi-finales, devant le Français Maxime Grousset et le Suisse Noè Ponti.",
-     "Dans les séries de la même épreuve, le Bahreïni <b>Michel Arkhangelsky</b>, finaliste du 50 m papillon, a pris la 24<sup>e</sup> place en 50.61, plus de deux secondes sous son meilleur temps en 25 m (52.92 en 2023).",
-     "Chez les femmes, la Libanaise <b>Lynn El Hajj</b>, 19 ans, termine 28<sup>e</sup> du 200 m brasse en 2:26.12, à 2.58 du record arabe de la Marocaine Sara El Bekri (2:23.54, depuis 2011). La Bahreïnie <b>Sana Lefalher</b>, 19 ans aussi, boucle le 1500 m nage libre en 17:49.30 (21<sup>e</sup> sur 22), à huit secondes de son record personnel. Le titre revient à l'Australienne Lani Pallister en 15:09.27, record des championnats.",
+     "Dans les séries de la même épreuve, le Bahreïni Michel Arkhangelsky, finaliste du 50 m papillon, a pris la 24<sup>e</sup> place en 50.61, plus de deux secondes sous son meilleur temps en 25 m (52.92 en 2023).",
+     "Chez les femmes, la Libanaise Lynn El Hajj, 19 ans, termine 28<sup>e</sup> du 200 m brasse en 2:26.12, à 2.58 du record arabe de la Marocaine Sara El Bekri (2:23.54, depuis 2011). La Bahreïnie Sana Lefalher, 19 ans aussi, boucle le 1500 m nage libre en 17:49.30 (21<sup>e</sup> sur 22), à huit secondes de son record personnel. Le titre revient à l'Australienne Lani Pallister en 15:09.27, record des championnats.",
      "Toujours pas de médaille arabe à Pékin, mais le compteur des records passe à trois : Goncharov au 100 m dos, Arkhangelsky au 50 m papillon et Ramadan au 100 m papillon."
     ],
     "src": "Source : résultats officiels World Aquatics.",
@@ -692,7 +692,8 @@
     "t": "Youssef Ramadan, record arabe et finale du 100 m papillon",
     "lead": "L'Égyptien signe 49.00 en demi-finales et nagera la finale samedi."
    },
-   "tag": "Récap"
+   "tag": "Récap",
+   "plain": true
   }
  ]
 }
