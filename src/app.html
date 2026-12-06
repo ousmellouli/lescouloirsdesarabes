@@ -471,6 +471,7 @@ td.dd{white-space:nowrap}
 .depeche .dp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .depeche .dp-fe{display:block;font-size:.72rem;color:var(--muted)}
 .depeche .dp-tab td.dp-st{white-space:nowrap}.depeche .dp-fev{font-size:.74rem;color:var(--muted)}.depeche .dp-tab .dp-nm>span{line-height:1.2}
+.dp-tab .dp-pos{display:inline-block;min-width:1.3em;text-align:right;font:800 .8rem var(--f-head);color:var(--down);font-variant-numeric:tabular-nums;margin-inline-end:2px;line-height:1.2}
 .depeche .dp-tab td,.depeche .dp-tab th{padding-left:4px;padding-right:4px}.depeche .dp-tab th{letter-spacing:.01em;white-space:normal;line-height:1.1;vertical-align:bottom}
 @media (max-width:1000px){.depeche .dp-tws{grid-template-columns:1fr}}
 .depeche .dp-tab table{width:100%;border-collapse:collapse;font-size:.8rem;white-space:nowrap}
@@ -2595,8 +2596,8 @@ function renderSources(){document.getElementById('srclist').innerHTML=SOURCES.ma
 // recap table under a dépêche: rows [épreuve, nom, NAT, rang, temps, ancien RP, RP battu 1/0/null, record arabe, écart, qualifié 1/0/null]
 function dpTab(T){const mk=v=>v===1?'<span class="dp-ok" title="oui">✓</span>':v===0?'<span class="dp-no" title="non">✗</span>':v==='?'?'<span class="dp-na">?</span>':'<span class="dp-na">–</span>';
   const head=`<thead><tr><th class="dp-st">Nageur</th><th class="n"><span class="dp-l">Rang</span><span class="dp-s">Rg</span></th><th class="n">Temps<small class="dp-m">ancien RP</small></th><th class="n dp-d">Ancien RP</th><th class="c">RP</th><th class="n"><span class="dp-l">Rec. arabe</span><span class="dp-s">Rec.<br>arabe</span><small class="dp-m">écart</small></th><th class="n dp-d">Écart</th></tr></thead>`;
-  const tb=rows=>{let ev='';return `<table>${head}<tbody>${rows.map(r=>{const fo=r[3]==='forfait',k=fo?'Forfaits':r[0];const g=k!==ev?`<tr class="dp-ev"><td colspan="7">${fo?'Forfaits <small>(absents de la liste de départ)</small>':r[0]}</td></tr>`:'';ev=k;
-    return g+`<tr${fo?' class="dp-fo"':''}><td class="dp-st"><span class="dp-nm">${FLAG(r[2])}<span>${r[1]} <small>${r[2]}</small></span></span></td><td class="n">${fo?'forf.':r[3]}</td><td class="n">${fo?`<span class="dp-fev">${r[0].replace('brasse','br.')}</span>`:`<b>${r[4]}</b>`}<small class="dp-m">RP ${r[5]}</small></td><td class="n dp-d">${r[5]}</td><td class="c">${mk(r[6])}</td><td class="n">${r[7]}<small class="dp-m">${r[8]}</small></td><td class="n dp-d">${r[8]}</td></tr>`;}).join('')}</tbody></table>`;};
+  const tb=rows=>{let ev='',pos=0;return `<table>${head}<tbody>${rows.map(r=>{const fo=r[3]==='forfait',k=fo?'Forfaits':r[0];const g=k!==ev?`<tr class="dp-ev"><td colspan="7">${fo?'Forfaits <small>(absents de la liste de départ)</small>':r[0]}</td></tr>`:'';ev=k;pos=g?1:pos+1;
+    return g+`<tr${fo?' class="dp-fo"':''}><td class="dp-st"><span class="dp-nm">${T.num&&!fo?`<span class="dp-pos">${pos}</span>`:''}${FLAG(r[2])}<span>${r[1]} <small>${r[2]}</small></span></span></td><td class="n">${fo?'forf.':r[3]}</td><td class="n">${fo?`<span class="dp-fev">${r[0].replace('brasse','br.')}</span>`:`<b>${r[4]}</b>`}<small class="dp-m">RP ${r[5]}</small></td><td class="n dp-d">${r[5]}</td><td class="c">${mk(r[6])}</td><td class="n">${r[7]}<small class="dp-m">${r[8]}</small></td><td class="n dp-d">${r[8]}</td></tr>`;}).join('')}</tbody></table>`;};
   const sp=T.split||T.rows.length;
   return `<div class="dp-tab"><h4>${T.h}</h4><div class="dp-tws"><div class="dp-tw">${tb(T.rows.slice(0,sp))}</div>${sp<T.rows.length?`<div class="dp-tw">${tb(T.rows.slice(sp))}</div>`:''}</div>${T.note?`<p class="dp-tn">${T.note}</p>`:''}</div>`;}
 const dpC=x=>(AR()&&x.ar)?x.ar:x.fr;
