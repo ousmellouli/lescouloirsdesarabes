@@ -122,7 +122,7 @@ function decorate(){
   $('#ca-share .close').textContent=l('close');
   $('#ca-top').setAttribute('aria-label',l('top'));
   $('#ca-live b').textContent=l('live');
-  labelTables(); fixLinks(); if(typeof apLang==='function') apLang();
+  labelTables(); fixLinks(); if(typeof apLang==='function') apLang(); if(typeof rapportLang==='function') rapportLang();
 }
 
 function shareData(){
@@ -482,11 +482,11 @@ const closeVMap=()=>{const m=$('#ca-vmap'); if(m) m.classList.remove('on');};
 const AP={fr:{news:'Actualités',bj:'Pékin 2026',hist:'Histoire',bilan:'Le bilan',dossier:'Dossier',dossier_t:'Pékin 2026 · le bilan',
     une:'À la une',une_t:'Pékin 2026 : le bilan arabe',une_d:'Sept records arabes, cinq finales et 53 nageurs de 20 pays : tout ce qu’il faut retenir des Mondiaux 25 m, avec les résultats, le programme et les engagés, rangés dans un dossier.',
     open:'Ouvrir le dossier',recs:'records arabes',fins:'finales',swims:'nageurs arabes',nats:'nations',next:'Prochain rendez-vous',in:'dans',days:'jours',
-    cal:'Tout le calendrier',latest:'Derniers articles',all:'Tous les articles',cdlbl:'dans',arch:'Archives · 1–6 décembre 2026'},
+    cal:'Tout le calendrier',latest:'Derniers articles',all:'Tous les articles',cdlbl:'dans',arch:'Archives · 1–6 décembre 2026',rapport:'★ Le rapport complet'},
   ar:{news:'الأخبار',bj:'بكين 2026',hist:'التاريخ',bilan:'الحصيلة',dossier:'ملف',dossier_t:'بكين 2026 · الحصيلة',
     une:'في الواجهة',une_t:'بكين 2026: الحصيلة العربية',une_d:'سبعة أرقام قياسية عربية وخمسة نهائيات و53 سباحاً من 20 دولة.',
     open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً عربياً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
-    cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026'}};
+    cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026',rapport:'★ التقرير الكامل'}};
 const ap=k=>AP[LANG==='ar'?'ar':'fr'][k];
 const BJ_IDS=['pekin','programme','medailles','engagements','classement'];
 const BJ_FIG=[[7,'recs'],[5,'fins'],[53,'swims'],[20,'nats']]; // final figures, Beijing 1–6 Dec 2026
@@ -520,7 +520,7 @@ function apresPekin(){
     const d=document.createElement('div'); d.className='ap-dos';
     d.innerHTML=`<div class="ap-dos-h"><img src="${ROOT}photos/wa-beijing26.svg" alt="" width="60" height="51"><div><span class="lbl" data-ap="dossier"></span><b data-ap="dossier_t"></b><small data-ap="arch"></small></div>
       <div class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</div></div>
-      <nav class="ap-sub">${BJ_IDS.map(id=>`<a data-pg="${id}" href="#${id}" ${id==='pekin'?'data-ap="bilan"':`data-tk="${PG_INFO[id][1]}"`}${id===PAGE?' aria-current="true"':''}></a>`).join('')}<a data-pg="cote" href="#cote" data-ap="news"></a></nav>`;
+      <nav class="ap-sub">${BJ_IDS.map(id=>`<a data-pg="${id}" href="#${id}" ${id==='pekin'?'data-ap="bilan"':`data-tk="${PG_INFO[id][1]}"`}${id===PAGE?' aria-current="true"':''}></a>`).join('')}<a data-pg="cote" href="#cote" data-ap="news"></a><a class="ap-rp" href="${pageURL('pekin')}#rapport" data-ap="rapport"></a></nav>`;
     const rh=w.querySelector('.runhead'); w.insertBefore(d,rh?rh.nextSibling:w.firstChild); }}
   // 4. home: « À la une »
   if(PAGE==='home'&&!$('.ap-une')){ const front=$('main > .wrap'); const u=document.createElement('div'); u.className='wrap ap-une';
@@ -546,9 +546,60 @@ function apLang(){
   $$('.ap-nx-d').forEach(e=>e.innerHTML=`${d}–${d2} ${ms[m-1]} ${y} · ${nx[L][1]} · <em>${ap('in')} ${apDays(nx.d1)} ${ap('days')}</em>`);
 }
 
+
+/* ---------- « Le rapport complet Pékin 2026 » : inscription (6 Dec 2026, aperçu ; Worker « abonnés » pas encore en ligne) ---------- */
+const SUB_API=''; // https://tlna-abonnes.<compte>.workers.dev une fois le Worker en ligne
+const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin 2026',
+    d:'Une analyse que vous ne trouverez nulle part ailleurs, envoyée en PDF dans votre boîte mail :',
+    b:['Chaque nageur arabe à la loupe : temps, progression, rang mondial','Ceux qui sont passés tout près d’une finale ou d’un record','Pékin 2026 face aux éditions précédentes','Les objectifs pour Budapest 2027 et Los Angeles 2028'],
+    em:'Votre adresse e-mail',ct:'Votre pays (facultatif)',go:'Recevoir le rapport',
+    cs:'J’accepte de recevoir le rapport et la lettre d’information de « La natation du monde arabe ». Je peux me désabonner à tout moment, en un clic.',
+    pv:'Données personnelles',ok_t:'Vérifiez votre boîte mail',ok_d:e=>`Nous venons d’envoyer un lien de confirmation à ${e}. Cliquez dessus pour télécharger le rapport.`,
+    err_em:'Adresse e-mail invalide.',err_cs:'Merci de cocher la case de consentement.',
+    pv_t:'Vos données personnelles',
+    pv_p:['Nous enregistrons seulement votre adresse e-mail, votre pays si vous le donnez, ainsi que la date et le texte de votre consentement.','Elles servent uniquement à vous envoyer le rapport et notre lettre d’information. Elles ne sont jamais vendues ni partagées.','Elles sont conservées sur l’infrastructure Cloudflare du site, tant que vous restez abonné. Chaque e-mail contient un lien de désinscription en un clic, qui efface vos données.','Pour toute question ou pour exercer vos droits (accès, rectification, suppression) : contact@sibeha.com.'],close:'Fermer'},
+  ar:{k:'للمشتركين · مجاناً',t:'التقرير الكامل لبكين 2026',d:'تحليل لن تجده في مكان آخر، يصلك بصيغة PDF على بريدك:',
+    b:['كل سبّاح عربي تحت المجهر: الأزمنة، التطور، الترتيب العالمي','من اقترب من النهائي أو من الرقم القياسي','بكين 2026 مقارنةً بالنسخ السابقة','الأهداف لبودابست 2027 ولوس أنجلوس 2028'],
+    em:'بريدك الإلكتروني',ct:'بلدك (اختياري)',go:'استلم التقرير',cs:'أوافق على استلام التقرير والنشرة الإخبارية. يمكنني إلغاء الاشتراك في أي وقت بنقرة واحدة.',
+    pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_cs:'يرجى تأكيد الموافقة.',
+    pv_t:'بياناتك الشخصية',pv_p:['نحفظ بريدك الإلكتروني وبلدك إن ذكرته، وتاريخ موافقتك ونصّها.','نستعملها فقط لإرسال التقرير والنشرة. لا تُباع ولا تُشارك أبداً.','يمكنك إلغاء الاشتراك بنقرة واحدة في كل رسالة، فتُحذف بياناتك.','للاستفسار: contact@sibeha.com'],close:'إغلاق'}};
+const rp=k=>RP[LANG==='ar'?'ar':'fr'][k];
+function buildRapport(){
+  if(!APRES||PAGE!=='pekin') return;
+  const w=$('#pekin > .wrap'); if(!w||w.querySelector('.rp-box')) return;
+  const box=document.createElement('section'); box.className='rp-box'; box.id='rapport';
+  box.innerHTML=`<div class="rp-l"><span class="lbl rp-k"></span><h3 class="rp-t"></h3><p class="rp-d"></p><ul class="rp-b"></ul></div>
+    <form class="rp-f" novalidate><label><span class="rp-em-l"></span><input type="email" name="email" autocomplete="email" required></label>
+      <label><span class="rp-ct-l"></span><select name="country"><option value=""></option>${Object.keys(NATIONS).map(c=>`<option value="${c}">${NATIONS[c][0]}</option>`).join('')}<option value="OTH">Autre pays</option></select></label>
+      <label class="rp-cs"><input type="checkbox" name="consent"><span></span></label>
+      <p class="rp-err" role="alert"></p><button type="submit" class="rp-go"></button><button type="button" class="rp-pv"></button>
+      <div class="rp-ok" hidden><b></b><p></p></div></form>
+    <dialog class="rp-dlg"><h4></h4><div></div><button type="button"></button></dialog>`;
+  const pager=w.querySelector('.ca-pager'); w.insertBefore(box,pager||null);
+  const f=box.querySelector('form');
+  f.addEventListener('submit',async e=>{e.preventDefault(); const err=box.querySelector('.rp-err'); err.textContent='';
+    const em=f.email.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent=rp('err_em'); return;}
+    if(!f.consent.checked){err.textContent=rp('err_cs'); return;}
+    const body={email:em,country:f.country.value,consent:rp('cs'),source:'rapport-pekin-2026',lang:LANG};
+    if(SUB_API){ try{ const r=await fetch(SUB_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); if(!r.ok) throw 0; }catch(x){ err.textContent='Erreur, réessayez plus tard.'; return; } }
+    [...f.querySelectorAll('label,.rp-go,.rp-pv')].forEach(x=>x.hidden=true);
+    const ok=box.querySelector('.rp-ok'); ok.hidden=false; ok.querySelector('b').textContent=rp('ok_t'); ok.querySelector('p').textContent=rp('ok_d')(em);});
+  box.querySelector('.rp-pv').onclick=()=>box.querySelector('.rp-dlg').showModal();
+  box.querySelector('.rp-dlg button').onclick=()=>box.querySelector('.rp-dlg').close();
+  rapportLang();
+}
+function rapportLang(){
+  const box=$('.rp-box'); if(!box) return;
+  box.querySelector('.rp-k').textContent=rp('k'); box.querySelector('.rp-t').textContent=rp('t'); box.querySelector('.rp-d').textContent=rp('d');
+  box.querySelector('.rp-b').innerHTML=rp('b').map(x=>`<li>${x}</li>`).join('');
+  box.querySelector('.rp-em-l').textContent=rp('em'); box.querySelector('.rp-ct-l').textContent=rp('ct');
+  box.querySelector('.rp-cs span').textContent=rp('cs'); box.querySelector('.rp-go').textContent=rp('go'); box.querySelector('.rp-pv').textContent=rp('pv');
+  const d=box.querySelector('.rp-dlg'); d.querySelector('h4').textContent=rp('pv_t'); d.querySelector('div').innerHTML=rp('pv_p').map(p=>`<p>${p}</p>`).join(''); d.querySelector('button').textContent=rp('close');
+}
+
 /* ---------- boot ---------- */
 if(MULTI && location.hash){const h=location.hash.slice(1); if(PAGES.order.includes(h) && h!==PAGE){location.replace(pageURL(h,pathLang())+location.search); return;}}
-if(MULTI){ buildPages(); apresPekin(); }
+if(MULTI){ buildPages(); apresPekin(); buildRapport(); }
 if(LANG!==pathLang()){LANG=pathLang(); renderAll();}
 buildVisits();
 readURL();

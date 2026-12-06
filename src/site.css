@@ -310,3 +310,25 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 }
 .ap-hero h2{color:#fff}
 @media (max-width:899px){.ap-hero .ap-figs,.ap-dos .ap-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.ap-figs small{font-size:.6rem;text-align:center}.ap-hero .ap-figs b{font-size:1.8rem}}
+/* rapport complet Pékin 2026 : inscription (aperçu 6 déc. 2026) */
+.rp-box{display:grid;grid-template-columns:1.1fr 1fr;gap:0;margin:34px 0 26px;border:2px solid var(--navy);background:var(--paper)}
+.rp-l{background:var(--navy);color:#fff;padding:26px 26px 22px}
+.rp-k{display:inline-block;background:var(--yellow);color:var(--ink);padding:3px 8px;font-weight:800}
+.rp-t{font:800 1.7rem/1.15 var(--f-head,var(--f-body));margin:12px 0 8px;color:#fff}
+.rp-d{margin:0 0 10px;opacity:.9}
+.rp-b{margin:0;padding-inline-start:20px}.rp-b li{margin:5px 0}.rp-b li::marker{color:var(--yellow)}
+.rp-f{padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.rp-f label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.85rem}
+.rp-f input[type=email],.rp-f select{font:inherit;font-weight:400;padding:10px;border:1px solid var(--rule);background:#fff;color:var(--ink)}
+.rp-f .rp-cs{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;font-size:.8rem;line-height:1.4}
+.rp-cs input{margin-top:3px;flex:none;width:18px;height:18px}
+.rp-err{color:#b3261e;font-weight:700;margin:0;min-height:0}.rp-err:empty{display:none}
+.rp-go{background:var(--yellow);color:var(--ink);border:0;padding:13px;font:800 1rem var(--f-body);cursor:pointer}
+.rp-go:hover{background:var(--navy);color:#fff}
+.rp-pv{background:none;border:0;color:var(--navy);text-decoration:underline;font-size:.8rem;cursor:pointer;align-self:flex-start;padding:0}
+.rp-ok{border-inline-start:6px solid var(--yellow);background:#f4f6fa;padding:14px}.rp-ok b{font-size:1.1rem}.rp-ok p{margin:6px 0 0}
+.rp-dlg{max-width:520px;border:2px solid var(--navy);padding:22px}.rp-dlg::backdrop{background:rgba(0,0,0,.5)}
+.rp-dlg h4{margin:0 0 10px;font-size:1.2rem}.rp-dlg p{font-size:.9rem;line-height:1.5}
+.rp-dlg button{background:var(--navy);color:#fff;border:0;padding:9px 16px;font-weight:700;cursor:pointer}
+.ap-sub a.ap-rp{background:var(--yellow);color:var(--ink);font-weight:800}
+@media (max-width:760px){.rp-box{grid-template-columns:1fr}.rp-l{padding:20px}.rp-t{font-size:1.4rem}.rp-f{padding:18px}}
