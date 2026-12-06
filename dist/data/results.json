@@ -605,6 +605,95 @@
      "t": "Avec son 14:29.94 d'octobre, il aurait nagé la série rapide du soir"
     }
    }
+  },
+  {
+   "d": 6,
+   "when": "Pékin, dimanche 6 décembre · bilan|بكين، الأحد 6 ديسمبر · حصيلة",
+   "fr": {
+    "t": "Record arabe pour Ben Abbes au 200 m dos, Pékin se referme sur sept records et cinq finales",
+    "lead": "Pour la dernière journée des Mondiaux en petit bassin, le Tunisien <b>Mohamed Yassine Ben Abbes</b> bat le record arabe du 200 m dos en <b>1:53.87</b>. Les nageurs arabes quittent Pékin sans médaille, mais avec <b>sept records arabes</b> et <b>cinq finales</b>.",
+    "p": [
+     "PÉKIN, 6 décembre – Le dernier mot arabe de ces Mondiaux revient à <b>Mohamed Yassine Ben Abbes</b>. Dans les séries du 200 m dos, le Tunisien de 21 ans a touché en <b>1:53.87</b>, 40 centièmes sous son propre record arabe, établi fin octobre aux Championnats de France à Angers (1:54.27). Il prend la 29<sup>e</sup> place. Le Soudanais <b>Ziyad Saleem</b> le suit à la 33<sup>e</sup> place en 1:56.13, record personnel battu de 1.31. Le titre revient au Hongrois Hubert Kós, qui pulvérise le record du monde en 1:44.40.",
+     "Au 200 m nage libre, l'Égyptien <b>Zain Akram Salah</b>, 17 ans, retranche plus de deux secondes à son record personnel : 1:49.07 contre 1:51.18 (48<sup>e</sup>). L'Algérien Fares Benzidoun est 47<sup>e</sup> en 1:48.35 et le Palestinien Mahmoud Abu Gharbieh 53<sup>e</sup> en 1:51.59, bien sous son meilleur temps en grand bassin (1:56.37). L'Américain Luke Hobson est sacré en 1:39.39.",
+     "<figure class=\"dp-inl dp-r dp-nbox\"><div><b>7</b>records arabes</div><div><b>5</b>finales</div><p>Bilan arabe à Pékin, du 1<sup>er</sup> au 6 décembre.</p></figure>",
+     "<b>Sept records arabes.</b> Bahreïn a ouvert le compteur dès le premier jour avec <b>Stepan Goncharov</b> au 100 m dos (51.10) et <b>Michel Arkhangelsky</b> au 50 m papillon (21.77, également record d'Asie). L'Égyptien <b>Youssef Ramadan</b> a battu deux fois le record du 100 m papillon (49.00 en demi-finales, puis 48.68 en finale). <b>Ahmed Jaouadi</b> a ajouté le record d'Afrique du 800 m nage libre (7:31.87), la Marocaine <b>Imane Houda El Barodi</b> celui du 50 m brasse (31.16), et Ben Abbes ferme la marche au 200 m dos.",
+     "<b>Cinq finales.</b> Ahmed Jaouadi a été le meilleur nageur arabe de la semaine : 4<sup>e</sup> du 1500 m (14:18.49) et 8<sup>e</sup> du 800 m, deux classements obtenus depuis les séries du matin. Son compatriote <b>Ahmed Ayoub Hafnaoui</b> termine 10<sup>e</sup> du 1500 m. Arkhangelsky est devenu le premier nageur du Golfe en finale mondiale (7<sup>e</sup> du 50 m papillon), et Ramadan a pris la 7<sup>e</sup> place du 100 m papillon, cinq ans après sa 4<sup>e</sup> place d'Abou Dhabi.",
+     "<b>Si près du but.</b> Jaouadi a terminé à 4.12 du bronze du 1500 m, Arkhangelsky à 33 centièmes du podium du 50 m papillon. Ramadan a manqué les demi-finales du 100 m nage libre pour huit centièmes et a été premier remplaçant de la finale du 50 m papillon. La Libanaise <b>Lynn El Hajj</b> a nagé le 100 m brasse à 56 centièmes du record arabe, l'Égyptien <b>Zain Ali</b>, 17 ans, le 200 m papillon à une seconde de celui d'Abdalla Nasr, et El Barodi a manqué les demi-finales du 50 m brasse pour 95 centièmes.",
+     "<b>Rendez-vous à Budapest.</b> Pas de médaille arabe cette fois, mais de vraies raisons d'y croire. Les records personnels sont tombés tout au long de la semaine, souvent chez des nageurs de 17 à 21 ans : Rami Rahmouni, Zain Ali, Zain Akram Salah, Lynn El Hajj, Mashael Alayed… Pour tous ceux qui ont quitté Pékin dès les séries, un Mondial est une expérience qui forge. Prochain grand rendez-vous : les Mondiaux de Budapest en grand bassin, du 10 au 18 juillet 2027.",
+     "<b>Le bilan mondial.</b> Les États-Unis dominent le classement final avec 22 titres et 39 médailles, devant l'Australie (8 titres, 15 médailles) et la France (4 titres). Pour la dernière soirée, l'Américaine Kate Douglass a encore battu le record du monde du 50 m nage libre (22.57) et sa compatriote Claire Curzan celui du 200 m dos (1:56.85)."
+    ],
+    "src": "Source : résultats officiels World Aquatics.",
+    "cap": "Le Tunisien Mohamed Yassine Ben Abbes, nouveau recordman arabe du 200 m dos en 25 m (photo d'archives)."
+   },
+   "tab": {
+    "h": "Tableau récapitulatif",
+    "rows": [
+     [
+      "200 dos M",
+      "Mohamed Yassine Ben Abbes",
+      "TUN",
+      "29e",
+      "1:53.87",
+      "1:54.27",
+      1,
+      "1:53.87",
+      "RA"
+     ],
+     [
+      "200 dos M",
+      "Ziyad Saleem",
+      "SUD",
+      "33e",
+      "1:56.13",
+      "1:57.44",
+      1,
+      "1:53.87",
+      "+2.26"
+     ],
+     [
+      "200 NL M",
+      "Fares Benzidoun",
+      "ALG",
+      "47e",
+      "1:48.35",
+      "1:46.97",
+      0,
+      "1:42.02",
+      "+6.33"
+     ],
+     [
+      "200 NL M",
+      "Zain Akram Salah",
+      "EGY",
+      "48e",
+      "1:49.07",
+      "1:51.18",
+      1,
+      "1:42.02",
+      "+7.05"
+     ],
+     [
+      "200 NL M",
+      "Mahmoud Abu Gharbieh",
+      "PLE",
+      "53e",
+      "1:51.59",
+      "–",
+      1,
+      "1:42.02",
+      "+9.57"
+     ]
+    ],
+    "note": "RP : meilleur temps en 25 m avant Pékin (base World Aquatics). ✓ RP battu (ou premier temps en 25 m), ✗ RP manqué. RA : nouveau record arabe (en attente d'homologation). Rec. arabe : record arabe actuel. Aucun nageur arabe qualifié pour les finales. Absents des listes de départ : Ali Sayed (QAT) au 200 m nage libre, Abdellah Ardjoune (ALG) au 200 m dos."
+   },
+   "img": "mohamed-yassine-ben-abbes.webp",
+   "imgSmall": true,
+   "slug": "jour-6",
+   "share": {
+    "kicker": "Pékin 2026 · Jour 6 · Bilan",
+    "t": "Record arabe pour Ben Abbes, sept records arabes à Pékin",
+    "lead": "1:53.87 au 200 m dos. Cinq finales et sept records arabes en six jours."
+   }
   }
  ]
 }
