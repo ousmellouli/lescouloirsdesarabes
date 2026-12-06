@@ -968,7 +968,20 @@
    "share": {
     "kicker": "Pékin 2026 · Jour 5",
     "t": "Jaouadi répond dans l'eau : record d'Afrique au 800 m, Ramadan et El Barodi en record arabe",
-    "lead": "Jaouadi 7:31.87 au 800 m (record d'Afrique), Ramadan 48.68 au 100 m papillon, El Barodi 31.16 au 50 m brasse."
+    "lead": "Jaouadi 7:31.87 au 800 m (record d'Afrique), Ramadan 48.68 au 100 m papillon, El Barodi 31.16 au 50 m brasse.",
+    "duo": {
+     "img": "depeche-j5-ramadan-papillon.webp",
+     "pos1": "65% 30%",
+     "pos2": "70% 45%",
+     "l1": {
+      "name": "Jaouadi",
+      "time": "7:31.87"
+     },
+     "l2": {
+      "name": "Ramadan",
+      "time": "48.68"
+     }
+    }
    },
    "tag": "Récap",
    "imgPos": "65% center",
