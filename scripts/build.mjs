@@ -89,6 +89,10 @@ ${AR_ON ? `<link rel="alternate" hreflang="ar" href="${alt.ar}">
 <link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
 <link rel="manifest" href="${R}manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Sibeha">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="${L.ogType || 'website'}">
 <meta property="og:site_name" content="Toute la Natation Arabe">
 <meta property="og:title" content="${esc(L.title)}">
@@ -288,9 +292,22 @@ if (!AR_ON && !PREVIEW) {
 write('ar/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>السباحة العربية</title><link rel="canonical" href="${SITE}/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${B}/"><script>location.replace(${JSON.stringify(B + '/')}+location.search+location.hash)</script></head><body><a href="${B}/">السباحة العربية</a></body></html>\n`);
 
 // ---------- 5. manifest, sitemap, robots, headers, 404 ----------
-write('manifest.webmanifest', JSON.stringify({ name: 'Toute la Natation Arabe', short_name: 'Natation Arabe', start_url: B + (AR_ON ? '/' : '/fr/'), display: 'standalone', dir: AR_ON ? 'rtl' : 'ltr',
-  background_color: '#FFFFFF', theme_color: '#00569C', lang: AR_ON ? 'ar' : 'fr',
-  icons: [{ src: B + '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
+// installable app (PWA, 9 Dec 2026): « Installer l'app » in the phone bar, no App Store
+write('manifest.webmanifest', JSON.stringify({ id: B + '/fr/', name: 'Sibeha · La natation du monde arabe', short_name: 'Sibeha',
+  description: 'La natation du monde arabe : résultats, records, palmarès et articles.',
+  start_url: B + (AR_ON ? '/' : '/fr/') , scope: B + '/', display: 'standalone', orientation: 'portrait', dir: AR_ON ? 'rtl' : 'ltr',
+  background_color: '#003254', theme_color: '#00569C', lang: AR_ON ? 'ar' : 'fr', categories: ['sports', 'news'],
+  icons: [{ src: B + '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: B + '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
+// service worker: always the network first (fresh results), the last copy only when offline
+write('sw.js', `/* sibeha.com app: network first, cached copy only when offline (${new Date().toISOString()}) */
+const C='sibeha-v1', HOME='${B}/fr/';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add(HOME)).catch(()=>{})); self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{const r=e.request; if(r.method!=='GET'||new URL(r.url).origin!==location.origin) return;
+  e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==='navigate'||/\\/assets\\//.test(r.url))){const cp=res.clone(); caches.open(C).then(c=>c.put(r,cp));} return res;})
+    .catch(()=>caches.match(r,{ignoreSearch:r.mode==='navigate'}).then(m=>m||(r.mode==='navigate'?caches.match(HOME):Response.error()))));});
+`);
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

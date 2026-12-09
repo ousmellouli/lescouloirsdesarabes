@@ -248,3 +248,36 @@ html:not([dir="rtl"]) nav.sections{gap:0}html:not([dir="rtl"]) nav.sections a{pa
   .mast .flash{min-width:0;flex:none;flex-direction:column;align-items:flex-start;padding:6px 10px;order:6}
   .mast .flash b{font-size:1.45rem}
 }
+
+/* « Installer l'app » (9 Dec 2026): strip on top of the phone tab bar, menu entry, step-by-step sheet */
+#ca-inst-strip{display:none}
+@media (max-width:760px){
+  #ca-inst-strip{display:flex;grid-column:1/-1;align-items:stretch;background:var(--yellow);color:var(--ink);border-bottom:2px solid var(--navy)}
+  #ca-tabs #ca-inst-strip button{flex-direction:row;color:var(--ink);font:inherit;padding:0}
+  #ca-inst-strip .go{flex:1;display:flex;align-items:center;gap:10px;padding:7px 4px 7px 12px!important;text-align:left;min-width:0}
+  #ca-inst-strip .go svg{width:24px;height:24px;flex:none}
+  #ca-inst-strip .tx{display:flex;flex-direction:column;min-width:0;max-width:none;flex:1;line-height:1.15;white-space:normal}
+  #ca-inst-strip .tx b{font:900 .95rem var(--f-head);letter-spacing:.01em}
+  #ca-inst-strip .tx small{font:600 .72rem var(--f-body);opacity:.8}
+  #ca-inst-strip .btn{flex:none;background:var(--navy);color:#fff;font:800 .8rem var(--f-body);padding:7px 12px;border-radius:999px;max-width:none}
+  #ca-inst-strip .x{flex:none;width:40px;justify-content:center;font:400 1.5rem/1 var(--f-body)!important;align-items:center}
+  html.ca-inst-on body{padding-bottom:112px}
+  html.ca-inst-on #ca-top,html.ca-inst-on #ca-toasts{bottom:124px}
+}
+#ca-menu .list .ca-inst-item{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px;border:0;background:var(--yellow);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+#ca-menu .list .ca-inst-item svg{width:26px;height:26px;flex:none}
+#ca-menu .list .ca-inst-item b{display:block;font:900 1.05rem var(--f-head)}
+#ca-menu .list .ca-inst-item small{display:block;font:600 .8rem var(--f-body);opacity:.8}
+#ca-inst{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(0,20,40,.5)}
+#ca-inst.on{display:flex}
+#ca-inst .sheet{background:var(--paper);width:min(520px,100%);max-height:90vh;overflow:auto;border-top:6px solid var(--yellow);padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+#ca-inst h3{margin:0 0 6px;font:900 1.35rem var(--f-head)}
+#ca-inst .intro{margin:0 0 14px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+#ca-inst .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#ca-inst .steps li{display:grid;grid-template-columns:28px 46px 1fr;align-items:center;gap:10px;padding:10px;border:1px solid var(--rule)}
+#ca-inst .steps .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:900 .95rem var(--f-head)}
+#ca-inst .steps .ic{width:46px;height:46px;border-radius:10px;background:#EEF3F8;color:#007AFF;display:grid;place-items:center}
+#ca-inst .steps .ic svg{width:26px;height:26px}
+#ca-inst .steps .tx{font:700 .95rem/1.35 var(--f-body)}
+#ca-inst .steps small{display:block;font-weight:500;font-size:.8rem;opacity:.75;margin-top:2px}
+#ca-inst .close{margin-top:14px;width:100%;justify-content:center;padding:11px;background:var(--navy);color:#fff}
