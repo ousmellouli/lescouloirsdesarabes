@@ -209,7 +209,8 @@ for (const lg of ['fr', 'ar']) {
   await p2.screenshot({ path: path.join(DIST, `og-${lg}.png`) });
   await p2.close();
 }
-const LOGO = fs.readFileSync(path.join(DIST, 'logo-mark.svg'), 'utf8');
+// share cards keep the map-only mark (the header logo with the swimmer has a header-blue outline)
+const LOGO = fs.readFileSync(path.join(ROOT, 'scripts/assets/logo-map-only.svg'), 'utf8');
 for (const d of (results.depeches || []).filter(d => d.slug && d.img)) {
   const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', d.img)).toString('base64');
   // duo layout (share.duo): two stacked photos on the right, each with a name/time label
