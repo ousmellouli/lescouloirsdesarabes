@@ -42,7 +42,7 @@ function setLang(lg,push){
   if(push) history.pushState(null,'',langURL(lg));
   const sec=MULTI&&PAGE!=='home'?document.getElementById(PAGE):null, h2=sec&&(PAGE==='contact'?CT[lg].title:(sec.querySelector('h2')||{}).textContent);
   document.title = h2 ? h2.trim()+' — '+t('brand') : (lg==='ar'?t('brand')+' — السبّاحون العرب في بطولات العالم للسباحة':'La natation du monde arabe');
-  decorate(); contactLang(); visitsLang();
+  decorate(); contactLang(); visitsLang(); installLang();
 }
 $('#btn-fr').onclick=()=>setLang('fr',true);
 $('#btn-ar').onclick=()=>setLang('ar',true);
@@ -467,11 +467,73 @@ async function openVMap(){
 }
 const closeVMap=()=>{const m=$('#ca-vmap'); if(m) m.classList.remove('on');};
 
+/* ---------- « Installer l'app » (9 Dec 2026): PWA install, no App Store ----------
+   Android/Chrome/Edge/Samsung: native prompt (beforeinstallprompt). iPhone/iPad: illustrated steps.
+   Shown as a yellow strip on top of the phone tab bar (closable) + first entry of the « Plus » menu. */
+const IL={fr:{t:"Installer l’app",s:"Gratuite · sans App Store",go:"Installer",x:"Masquer",done:"App installée",done_d:"Retrouvez Sibeha sur votre écran d’accueil.",
+  h:"Installer l’app Sibeha",intro:"Gratuite, sans App Store ni Play Store : l’app s’ouvre en plein écran depuis votre écran d’accueil, comme une vraie application.",
+  ios:[["Dans Safari, touchez le bouton Partager en bas de l’écran.","Si vous ne le voyez pas, touchez d’abord ••• à droite de la barre d’adresse."],
+       ["Faites défiler et touchez « Sur l’écran d’accueil ».","Au besoin, touchez « Plus » pour afficher la suite de la liste."],
+       ["Touchez « Ajouter » en haut à droite.","L’icône jaune Sibeha apparaît sur votre écran d’accueil."]],
+  and:[["Touchez le menu ⋮ en haut à droite du navigateur.",""],["Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».",""],["Confirmez avec « Installer ».","L’icône jaune Sibeha apparaît sur votre écran d’accueil."]],
+  ok:"J’ai compris"},
+ ar:{t:"ثبّت التطبيق",s:"مجاني · دون متجر التطبيقات",go:"تثبيت",x:"إخفاء",done:"تم تثبيت التطبيق",done_d:"ستجد التطبيق على شاشتك الرئيسية.",
+  h:"ثبّت التطبيق",intro:"مجاني ودون متجر التطبيقات: يفتح التطبيق بملء الشاشة من شاشتك الرئيسية.",
+  ios:[["في سفاري، المس زر المشاركة أسفل الشاشة.","إن لم تجده، المس ••• بجانب شريط العنوان أولاً."],["مرّر والمس «إضافة إلى الشاشة الرئيسية».",""],["المس «إضافة».",""]],
+  and:[["المس القائمة ⋮ أعلى المتصفح.",""],["المس «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",""],["أكّد بـ«تثبيت».",""]],ok:"فهمت"}};
+const il=k=>IL[LANG==='ar'?'ar':'fr'][k];
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferredPrompt=null;
+const IC_APP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>';
+const IC_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg>';
+const IC_ADD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+const IC_DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+const IC_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const IC_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function instDismissed(){try{return +localStorage.getItem('ca-inst-x')>Date.now();}catch(e){return false;}}
+function buildInstall(){
+  if(STANDALONE) return;
+  document.body.insertAdjacentHTML('beforeend',`<div id="ca-inst" role="dialog" aria-modal="true" aria-labelledby="ca-inst-h"><div class="sheet">
+    <h3 id="ca-inst-h"></h3><p class="intro"></p><ol class="steps"></ol><button class="ca-btn close"></button></div></div>`);
+  const tabs=$('#ca-tabs');
+  if(tabs && !instDismissed()){
+    tabs.insertAdjacentHTML('afterbegin',`<div id="ca-inst-strip"><button type="button" class="go">${IC_APP}<span class="tx"><b></b><small></small></span><span class="btn"></span></button><button type="button" class="x" aria-label="">×</button></div>`);
+    document.documentElement.classList.add('ca-inst-on');
+    $('#ca-inst-strip .go').onclick=installApp;
+    $('#ca-inst-strip .x').onclick=()=>{try{localStorage.setItem('ca-inst-x',Date.now()+30*864e5);}catch(e){} $('#ca-inst-strip').remove(); document.documentElement.classList.remove('ca-inst-on');};
+  }
+  $('#ca-inst .close').onclick=closeInst;
+  $('#ca-inst').addEventListener('click',e=>{if(e.target.id==='ca-inst')closeInst();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeInst();});
+  const om=()=>{openMenu(); const list=$('#ca-menu .list'); if(list&&!list.querySelector('.ca-inst-item')){const b=document.createElement('button'); b.type='button'; b.className='ca-inst-item'; b.innerHTML=`${IC_APP}<span><b>${escI(il('t'))}</b><small>${escI(il('s'))}</small></span>`; b.onclick=()=>{closeMenu(); installApp();}; list.prepend(b);}};
+  $('#ca-tab-plus').onclick=om; $('#ca-menu-btn').onclick=om;
+  installLang();
+}
+const escI=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function installLang(){
+  const st=$('#ca-inst-strip'); if(st){st.querySelector('b').textContent=il('t'); st.querySelector('small').textContent=il('s'); st.querySelector('.btn').textContent=il('go'); st.querySelector('.x').setAttribute('aria-label',il('x'));}
+  const it=$('#ca-menu .ca-inst-item'); if(it) it.remove();
+}
+function fillSteps(kind){
+  const icons=kind==='ios'?[IC_SHARE,IC_ADD,IC_OK]:[IC_DOTS,IC_DL,IC_OK];
+  $('#ca-inst-h').textContent=il('h'); $('#ca-inst .intro').textContent=il('intro'); $('#ca-inst .close').textContent=il('ok');
+  $('#ca-inst .steps').innerHTML=il(kind).map(([a,b],i)=>`<li><span class="n">${i+1}</span><span class="ic">${icons[i]}</span><span class="tx">${escI(a)}${b?`<small>${escI(b)}</small>`:''}</span></li>`).join('');
+}
+function closeInst(){const m=$('#ca-inst'); if(m) m.classList.remove('on');}
+async function installApp(){
+  if(deferredPrompt){const p=deferredPrompt; deferredPrompt=null; try{await p.prompt(); const r=await p.userChoice; if(r&&r.outcome==='accepted') return;}catch(e){} return;}
+  fillSteps(IOS?'ios':'and'); $('#ca-inst').classList.add('on'); $('#ca-inst .close').focus();
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault(); deferredPrompt=e;});
+addEventListener('appinstalled',()=>{deferredPrompt=null; const s=$('#ca-inst-strip'); if(s) s.remove(); document.documentElement.classList.remove('ca-inst-on'); toast(il('done'),il('done_d'));});
+if('serviceWorker' in navigator && isSecureContext && !/claude|claudeusercontent/.test(location.hostname)) addEventListener('load',()=>{navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT}).catch(()=>{});});
+
 /* ---------- boot ---------- */
 if(MULTI && location.hash){const h=location.hash.slice(1); if(PAGES.order.includes(h) && h!==PAGE){location.replace(pageURL(h,pathLang())+location.search); return;}}
 if(MULTI) buildPages();
 if(LANG!==pathLang()){LANG=pathLang(); renderAll();}
-buildVisits();
+buildVisits(); buildInstall();
 readURL();
 setLang(LANG,false);
 countVisit(); loadVisits().then(visitsLang);
