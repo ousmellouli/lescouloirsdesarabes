@@ -3247,7 +3247,7 @@ function tnClubs(){const el=document.getElementById('tn-cl'); if(!el) return;
   const img=(f,c,l,cls)=>`<a class="${cls}" href="${l}" target="_blank" rel="noopener" title="${cr(c)}"><img src="photos/clubs/${f}" alt="${cr(c)}" loading="lazy" decoding="async"><span class="tn-cr">${c}</span></a>`;
   if(v==='c'){const hd=document.querySelector('#tunisie25 .tn-head');
     const HC=[['ESS','https://www.facebook.com/photo.php?fbid=122181814064717497']];
-    if(hd){hd.classList.add('tn-hero'); const fl=hd.querySelector('.tn-logo img'); if(fl) fl.src='/photos/ftn-logo-blanc.png'; hd.style.setProperty('--hero','url("/photos/clubs/hero-ess.webp")');
+    if(hd){hd.classList.add('tn-hero'); const fl=hd.querySelector('.tn-logo img'); if(fl) fl.src='/photos/ftn-logo-detoure.png'; hd.style.setProperty('--hero','url("/photos/clubs/hero-ess.webp")');
       let c=hd.querySelector('.tn-hcr'); if(!c){c=document.createElement('div');c.className='tn-hcr';hd.appendChild(c);}
       c.innerHTML=(AR()?'صورة: صفحة فيسبوك ':'Photo : page Facebook ')+HC.map(h=>`<a href="${h[1]}" target="_blank" rel="noopener">${h[0]}</a>`).join(', ');}
     if(!TN_LOGOS){[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&(x.style.display='none')); el.style.display='none'; return;}
