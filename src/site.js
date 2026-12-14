@@ -716,6 +716,9 @@ if('serviceWorker' in navigator && isSecureContext && !/claude|claudeusercontent
 
 /* ---------- boot ---------- */
 if(MULTI && location.hash){const h=location.hash.slice(1); if(PAGES.order.includes(h) && h!==PAGE){location.replace(pageURL(h,pathLang())+location.search); return;}}
+/* Colonnes publicitaires (sponsors) : passer PUB à true pour réserver deux colonnes de 160 px sur les grands écrans (≥ 1500 px). */
+const PUB=false;
+if(PUB){ document.documentElement.classList.add('ca-pub'); ['l','r'].forEach(x=>document.body.insertAdjacentHTML('beforeend',`<aside class="ca-pub-${x}" aria-label="Publicité"><span>Publicité</span></aside>`)); }
 if(MULTI){ buildPages(); apresPekin(); buildRapport(); }
 if(LANG!==pathLang()){LANG=pathLang(); renderAll();}
 buildVisits(); buildInstall();
