@@ -515,7 +515,7 @@ function tnCard(){
   const figs=[[5,L?'أيام':'jours'],[nInd,L?'سباقاً':'épreuves'],[TN25_CLUBS.length,L?'نادياً':'clubs'],[nEn,L?'تسجيلاً':'engagés']];
   const dn=i=>(L?TN25_T.ar:TN25_T.fr).day[i]+' '+(L?TN25_T.ar:TN25_T.fr).dd[i];
   const evs=d=>[...new Set(d.ev.filter(e=>e[0][0]!=='R').map(e=>tnEv(e[0]).replace(/ [HF]$/,'')))].join(' · ');
-  return `<section class="tc-tn${today>d1?' done':''}"><a class="tc-tn-l" data-pg="tunisie25" href="#tunisie25"><img src="${ROOT}photos/ftn-logo-240.webp" alt="Fédération tunisienne de natation" width="240" height="240" loading="lazy">
+  return `<section class="tc-tn${today>d1?' done':''}"><a class="tc-tn-l" data-pg="tunisie25" href="#tunisie25"><img src="${ROOT}photos/ftn-logo-blanc.png" alt="Fédération tunisienne de natation" width="324" height="360" loading="lazy">
       <span class="lbl" data-tt="tn_k"></span><b data-tt="tn_t"></b><small data-tt="tn_d"></small><span class="tc-tn-st">${st}</span>
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span data-tt="tn_go"></span> →</span></a>
     <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="tunisie25" href="#tunisie25"><span class="n">${dn(i)}</span><span class="s">${evs(d)}</span><i>${i===di?`<em data-tt="tn_today"></em>`:'→'}</i></a></li>`).join('')}</ol></section>`;
@@ -607,7 +607,7 @@ function mastX(nx,fl){
   let side=w.querySelector('.mx-side'); if(!side){ side=document.createElement('div'); side.className='mx-side'; w.insertBefore(side,fl); side.appendChild(fl); }
   const tn=mxTN(); let a=w.querySelector('.mx-tn');
   if(tn&&!a){ a=document.createElement('a'); a.className='mx-tn'+(tn.live?' on':''); a.dataset.pg='tunisie25'; a.href='#tunisie25';
-    a.innerHTML=`<span class="mx-tn-logo"><img src="${ROOT}photos/ftn-logo-240.webp" alt="Fédération tunisienne de natation" width="240" height="240" decoding="async"></span>
+    a.innerHTML=`<span class="mx-tn-logo"><img src="${ROOT}photos/ftn-logo-blanc.png" alt="Fédération tunisienne de natation" width="324" height="360" decoding="async"></span>
       <span class="mx-tn-tx"><span class="mx-live"><i></i><b data-mx="${tn.live?'live':'soon'}"></b></span><b class="mx-tn-t" data-mx="tn"></b><small class="mx-tn-d"></small></span>`;
     side.insertBefore(a,fl); }
   // 2. Budapest 2027, tout à droite

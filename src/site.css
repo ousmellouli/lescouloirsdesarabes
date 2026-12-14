@@ -647,10 +647,12 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-strip a:hover img{transform:translateY(-3px) scale(1.06)}
 .tn-strip span{font:800 .62rem var(--f-head);letter-spacing:.04em}
 @media(max-width:700px){.tn-head.tn-hero{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(6,22,44,.55),rgba(6,22,44,.92)),var(--hero) center/cover}.tn-strip{justify-content:flex-start}}
-.tn-hero .tn-logo img{background:#fff;border-radius:50%;padding:6px}
 @media(max-width:700px){.tn-hero .tn-logo img{width:84px}.tn-hero .big{font-size:2rem}}
 .tn-hcr a{color:#fff;text-decoration:none}.tn-hcr a:hover{text-decoration:underline}
 @media(max-width:700px){.tn-head.tn-hero{padding-top:min(62vw,300px);background:linear-gradient(180deg,rgba(6,22,44,0) 0%,rgba(6,22,44,.2) 22%,rgba(6,22,44,.85) 36%,#06162c 46%),var(--hero) 96% 0/auto min(78vw,380px) no-repeat,#06162c}}
 /* Carte Tunisie 25 m : photo ESS en fond, rouge conservé */
 .tc-tn-l{background:linear-gradient(90deg,rgba(179,18,30,.95) 0%,rgba(190,22,34,.86) 38%,rgba(210,31,43,.5) 72%,rgba(226,65,75,.38)),url("/photos/clubs/ess-bonnet.webp") right 40%/auto 165% no-repeat,#B3121E}
 @media (max-width:640px){.tc-tn-l{background:linear-gradient(90deg,rgba(179,18,30,.94) 0%,rgba(190,22,34,.82) 50%,rgba(210,31,43,.5)),url("/photos/clubs/ess-bonnet.webp") 70% 30%/cover no-repeat,#B3121E}}
+/* Logo FTN détouré blanc (PNG transparent), sans pastille blanche */
+.tc-tn-l img{background:none;padding:0;box-shadow:none;border-radius:0;height:auto;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
+.mast.mx .mx-tn-logo{background:none;border-radius:0}.mast.mx .mx-tn-logo img{border-radius:0;height:auto;object-fit:contain}

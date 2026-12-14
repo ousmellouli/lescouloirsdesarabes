@@ -1022,7 +1022,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 }
 </style>
 
-<link rel="stylesheet" href="/assets/site.css?v=mxmp91b0">
+<link rel="stylesheet" href="/assets/site.css?v=mxmpexjr">
 <script>window.CA_SITE={"url":"https://www.sibeha.com","base":"","root":"/","pages":{"order":["home","pekin","programme","medailles","engagements","classement","cote","tunisie25","calendrier","palmares","nations","records","legendes","finales","sources","contact"],"url":{"fr":{"home":"/fr/","pekin":"/fr/pekin-2026/","programme":"/fr/programme/","medailles":"/fr/resultats-pekin/","engagements":"/fr/engagements/","classement":"/fr/classement/","cote":"/fr/resultats/","tunisie25":"/fr/championnats-tunisie-25m/","calendrier":"/fr/calendrier/","palmares":"/fr/palmares/","nations":"/fr/nations/","records":"/fr/records/","legendes":"/fr/legendes/","finales":"/fr/finales/","sources":"/fr/sources/","contact":"/fr/contact/"},"ar":{"home":"/fr/","pekin":"/fr/pekin-2026/","programme":"/fr/programme/","medailles":"/fr/resultats-pekin/","engagements":"/fr/engagements/","classement":"/fr/classement/","cote":"/fr/resultats/","tunisie25":"/fr/championnats-tunisie-25m/","calendrier":"/fr/calendrier/","palmares":"/fr/palmares/","nations":"/fr/nations/","records":"/fr/records/","legendes":"/fr/legendes/","finales":"/fr/finales/","sources":"/fr/sources/","contact":"/fr/contact/"}}}}</script>
 <style>.lang{display:none!important}</style>
 <script>(function(){try{if(localStorage.getItem('tlna_moi')==='1'||/[?&]moi(=1)?(&|$)/.test(location.search))return}catch(e){}var s=document.createElement('script');s.defer=1;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "fa94482e642f41d58ae43a6e782523e2"}');document.head.appendChild(s)})()</script>
@@ -1202,7 +1202,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 
 <section class="page" id="tunisie25"><div class="wrap">
   <div class="runhead"><span class="pg">08</span><span class="sl">/</span><span class="ttl" data-i="nav_tn">Tunisie 25 m</span><span class="rmeta" data-i="rmeta">Toute la Natation Arabe / N° 1 / 25 novembre 2026</span></div>
-  <div class="tn-head tn-hero" style="--hero: url(&quot;/photos/clubs/hero-ess.webp&quot;);"><figure class="tn-logo"><img src="/photos/ftn-logo-detoure.png" width="500" height="500" alt="Fédération tunisienne de natation" decoding="async"><figcaption data-i="tn_logo_cap">Fédération tunisienne de natation</figcaption></figure><div class="tn-head-t">
+  <div class="tn-head tn-hero" style="--hero: url(&quot;/photos/clubs/hero-ess.webp&quot;);"><figure class="tn-logo"><img src="/photos/ftn-logo-blanc.png" width="500" height="500" alt="Fédération tunisienne de natation" decoding="async"><figcaption data-i="tn_logo_cap">Fédération tunisienne de natation</figcaption></figure><div class="tn-head-t">
   <div class="kicker" data-i="tn_eyebrow">El Menzah, Tunis · 14–18 décembre 2026</div>
   <h2 class="big" data-i="tn_title">Les Championnats de Tunisie en petit bassin</h2>
   <p class="standfirst" data-i="tn_intro">Une semaine après les Mondiaux de Pékin, les meilleurs nageurs du pays se retrouvent à la piscine olympique d'El Menzah pour les Championnats de Tunisie toutes catégories en bassin de 25 m. Ahmed Ayoub Hafnaoui et Mohamed Yassine Ben Abbes, de retour de Pékin, sont au départ.</p>
@@ -3617,7 +3617,7 @@ function tnClubs(){const el=document.getElementById('tn-cl'); if(!el) return;
   const img=(f,c,l,cls)=>`<a class="${cls}" href="${l}" target="_blank" rel="noopener" title="${cr(c)}"><img src="/photos/clubs/${f}" alt="${cr(c)}" loading="lazy" decoding="async"><span class="tn-cr">${c}</span></a>`;
   if(v==='c'){const hd=document.querySelector('#tunisie25 .tn-head');
     const HC=[['ESS','https://www.facebook.com/photo.php?fbid=122181814064717497']];
-    if(hd){hd.classList.add('tn-hero'); const fl=hd.querySelector('.tn-logo img'); if(fl) fl.src='/photos/ftn-logo-detoure.png'; hd.style.setProperty('--hero','url("/photos/clubs/hero-ess.webp")');
+    if(hd){hd.classList.add('tn-hero'); const fl=hd.querySelector('.tn-logo img'); if(fl) fl.src='/photos/ftn-logo-blanc.png'; hd.style.setProperty('--hero','url("/photos/clubs/hero-ess.webp")');
       let c=hd.querySelector('.tn-hcr'); if(!c){c=document.createElement('div');c.className='tn-hcr';hd.appendChild(c);}
       c.innerHTML=(AR()?'صورة: صفحة فيسبوك ':'Photo : page Facebook ')+HC.map(h=>`<a href="${h[1]}" target="_blank" rel="noopener">${h[0]}</a>`).join(', ');}
     if(!TN_LOGOS){[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&(x.style.display='none')); el.style.display='none'; return;}
@@ -3685,6 +3685,6 @@ document.querySelectorAll('#seg-recmap button').forEach(b=>b.onclick=()=>{RECMAP
 document.querySelectorAll('#seg-rec button').forEach(b=>b.onclick=()=>{RECPOOL=b.dataset.v;document.querySelectorAll('#seg-rec button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
 renderAll();
 </script>
-<script src="/assets/site.js?v=mxmp91b0" defer></script>
+<script src="/assets/site.js?v=mxmpexjr" defer></script>
 </body>
 </html>
