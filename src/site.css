@@ -651,7 +651,23 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @media(max-width:700px){.tn-hero .tn-logo img{width:84px}.tn-hero .big{font-size:2rem}}
 .tn-hcr a{color:#fff;text-decoration:none}.tn-hcr a:hover{text-decoration:underline}
 @media(max-width:700px){.tn-head.tn-hero{padding-top:min(62vw,300px);background:linear-gradient(180deg,rgba(6,22,44,0) 0%,rgba(6,22,44,.2) 22%,rgba(6,22,44,.85) 36%,#06162c 46%),var(--hero) 96% 0/auto min(78vw,380px) no-repeat,#06162c}}
+/* Carte Tunisie 25 m : photo ESS en fond, rouge conservé */
+.tc-tn-l{background:linear-gradient(90deg,rgba(179,18,30,.95) 0%,rgba(190,22,34,.86) 38%,rgba(210,31,43,.5) 72%,rgba(226,65,75,.38)),url("/photos/clubs/ess-bonnet.webp") right 40%/auto 165% no-repeat,#B3121E}
+@media (max-width:640px){.tc-tn-l{background:linear-gradient(90deg,rgba(179,18,30,.94) 0%,rgba(190,22,34,.82) 50%,rgba(210,31,43,.5)),url("/photos/clubs/ess-bonnet.webp") 70% 30%/cover no-repeat,#B3121E}}
 
 /* bloc « Le dossier Pékin 2026 » du sommaire : fond Water Cube + dragon d'or (14 déc. 2026) */
 .tc-dos-l.tc-dos-ill{background-color:#003254;background-size:cover;background-position:right 40%;background-repeat:no-repeat}
 .tc-dos-l.tc-dos-ill > b,.tc-dos-l.tc-dos-ill .ap-figs b{text-shadow:0 1px 10px rgba(0,30,55,.6)}
+/* Carte Tunisie 25 m : même taille que la carte « Pékin 2026 » (règle : tailles uniformes) */
+@media (min-width:901px){
+ .tc-dos,.tc-tn{height:258px}
+ .tc-dos-l,.tc-tn-l{overflow:hidden}
+ .tc-tn-l{gap:2px;padding:18px 22px}
+ .tc-tn-l img{width:86px;height:86px;top:12px}
+ .tc-tn-l > small{padding-inline-end:112px;max-width:none;line-height:1.35}
+ .tc-tn-st{margin-top:6px}
+ .tc-tn-l .ap-figs{margin-top:8px}.tc-tn-l .ap-figs b{font-size:1.8rem}
+ .tc-tn-go{margin-top:auto}
+ .tc-tn-r{padding:0;justify-content:stretch}.tc-tn-r li{flex:1;display:flex}.tc-tn-r li a{flex:1;align-items:center;padding-block:0}
+ .tc-dos-r{padding:0;justify-content:stretch}.tc-dos-r li{flex:1;display:flex}.tc-dos-r li a{flex:1;align-items:center;padding-block:0}
+}
