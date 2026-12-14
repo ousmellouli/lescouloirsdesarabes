@@ -4,6 +4,7 @@
 // one request per URL every ~20 s whatever the number of visitors.
 //   GET /status        -> {u, ev:{CODE:[[heatName, phase, status, beijingTime], ...]}}  (every event, every heat)
 //   GET /medals        -> {u, c:[[NAT, waName, rank, G, S, B, T, [[medal, CODE, name, age, time, record, [[leg, age]]?]]]]}
+//   GET /ftntv         -> FTN TV live session + sessions of the Championnats de Tunisie (see ftnTV)
 //   GET /event/CODE    -> {u, code, name, h:[{n, p, st, t, r:[[rank, heatRank, lane, name, nat, time, rt, record, medal, q, behind, [relay legs]]]}]}
 // CODE is the site's event code: W400FR, M1500FR, RW4x100FR, RX4x50MED ...
 
@@ -116,6 +117,49 @@ async function medals(ctx) {
   return c;
 }
 
+// ---- FTN TV (Fédération tunisienne de natation) -------------------------------------------------
+// ftndigital.com/ftn-tv refuses to be framed (X-Frame-Options: SAMEORIGIN) and sends no CORS header,
+// but each session there is a public Facebook video of the page ftndigital.tn, embeddable with
+// Facebook's video plugin. /ftntv returns the current live session + every session of the
+// competition so the Tunisie 25 m page can embed the right video without manual updates.
+//   GET /ftntv -> {u, live:{title, day, slug, fb}|null, s:[[day, name, slug, fb, live]]}
+const FTN = "https://ftndigital.com";
+const FTN_COMP = "championnat-de-tunisie-tc-2026";
+const TVMEM = new Map(); // url -> [time, text]
+async function ftnGet(path, ttl) {
+  const hit = TVMEM.get(path); if (hit && Date.now() - hit[0] < ttl * 1000) return hit[1];
+  const r = await fetch(FTN + path, { headers: { "User-Agent": "Mozilla/5.0 (sibeha.com FTN TV relay)", Accept: "text/html" } });
+  if (!r.ok) { if (hit) return hit[1]; throw new Error("ftn " + r.status); }
+  const t = await r.text(); TVMEM.set(path, [Date.now(), t]); return t;
+}
+const fbId = (h) => { const m = h && h.match(/facebook\.com%2F[^"&]*?%2Fvideos%2F(\d+)/); return m ? m[1] : null; };
+const txt = (s) => s.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").trim();
+async function ftnTV() {
+  const h = await ftnGet("/ftn-tv", 45);
+  let live = null;
+  const L = h.match(/<section class="tv-live"[\s\S]*?<\/section>/);
+  if (L) {
+    const t = L[0].match(/<h2[^>]*>([\s\S]*?)<\/h2>\s*<p>([\s\S]*?)<\/p>/), a = L[0].match(/class="tv-live-link" href="\/ftn-tv\/([^"]+)"/);
+    live = { title: t ? txt(t[1]) : "", day: t ? txt(t[2]) : "", slug: a ? a[1] : null, fb: fbId(L[0]) };
+  }
+  const s = [];
+  const G = h.match(new RegExp(`<section id="collection-${FTN_COMP}"[\\s\\S]*?<\\/section>`));
+  if (G) for (const d of G[0].split('<div class="tv-day">').slice(1)) {
+    const day = txt((d.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [, ""])[1]);
+    for (const li of d.split("<li>").slice(1)) {
+      const a = li.match(/href="\/ftn-tv\/([^"]+)"/); if (!a) continue;
+      const name = txt((li.match(/tv-session-name">([\s\S]*?)<\/span>/) || [, ""])[1]);
+      s.push([day, name, a[1], null, /tv-live-badge/.test(li) ? 1 : 0]);
+    }
+  }
+  // video id of each session page (cached 10 min; the live one comes from the main page)
+  await Promise.all(s.map(async (x) => {
+    if (live && x[2] === live.slug) { x[3] = live.fb; return; }
+    try { x[3] = fbId(await ftnGet("/ftn-tv/" + x[2], 600)); } catch (e) {}
+  }));
+  return { live, s };
+}
+
 export default {
   async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin");
@@ -126,6 +170,7 @@ export default {
     });
     try {
       if (url.pathname === "/medals") return out({ u: new Date().toISOString(), c: await medals(ctx) }, 30);
+      if (url.pathname === "/ftntv") return out({ u: new Date().toISOString(), ...(await ftnTV()) }, 30);
       if (url.pathname === "/records") return out({ u: new Date().toISOString(), rec: await records(ctx) }, 300);
       const comp = slimStatus(await wa(`competitions/${COMP}/events`, 20, ctx));
       if (url.pathname === "/status") {
@@ -141,7 +186,7 @@ export default {
         const ttl = busy ? 15 : done ? 300 : 30;
         return out({ u: new Date().toISOString(), code: m[1], ...slimEvent(await wa(`events/${e.id}`, ttl, ctx)) }, Math.min(ttl, 60));
       }
-      return out({ ok: true, routes: ["/status", "/event/CODE", "/records", "/medals"] }, 60);
+      return out({ ok: true, routes: ["/ftntv", "/status", "/event/CODE", "/records", "/medals"] }, 60);
     } catch (err) {
       return out({ error: String(err.message || err) }, 5, 502);
     }

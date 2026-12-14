@@ -826,6 +826,84 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* Actualités : rubrique Tunisie 25 m en tête de page, au-dessus du bloc Pékin */
 #cote-tn .dp-sec{margin:0 0 30px}
 #cote-tn .dp-sec h4{font-size:1.05rem}
+/* ---- FTN TV : le direct des Championnats de Tunisie (renderTV, src/app.html) ---- */
+.tvf{--tvr:#d62828;margin:26px 0 8px;color:var(--ink)}
+.tvf[hidden]{display:none}
+.tvf-k{display:inline-flex;align-items:center;gap:8px;font:800 .72rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--tvr)}
+.tvf-k::before{content:"";width:18px;height:12px;border-radius:2px;background:var(--tvr);clip-path:polygon(0 0,100% 50%,0 100%);transform:scaleX(.8)}
+.tvf-hd h3{color:inherit;font:800 clamp(1.3rem,2.4vw,1.9rem)/1.1 var(--f-head,var(--f-body));margin:6px 0 6px}
+.tvf-hd p{margin:0;font-size:.93rem;line-height:1.45;opacity:.85}
+.tvf-scr{position:relative;aspect-ratio:16/9;background:#06162c var(--ill) center/cover no-repeat;overflow:hidden;color:#fff}
+.tvf-scr::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,22,44,.88) 0%,rgba(6,22,44,.25) 48%,rgba(6,22,44,.05) 100%)}
+.tvf-scr.on{background:#000}.tvf-scr.on::before{display:none}
+.tvf-scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tvf-go{position:absolute;inset:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tvf-go:disabled{cursor:default}
+.tvf-pl{width:clamp(64px,8vw,96px);aspect-ratio:1;border-radius:50%;background:var(--tvr);box-shadow:0 0 0 10px rgba(214,40,40,.25),0 10px 30px rgba(0,0,0,.35);position:relative;transition:transform .2s}
+.tvf-pl::after{content:"";position:absolute;inset:30% 30% 30% 38%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.tvf-go:hover .tvf-pl{transform:scale(1.07)}.tvf-go:disabled .tvf-pl{background:#5b6b80;box-shadow:none}
+.tvf-cap{position:absolute;left:clamp(14px,2.4vw,28px);bottom:clamp(12px,2.2vw,24px);display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.tvf-cap b{font:800 clamp(1.05rem,2vw,1.6rem) var(--f-body)}
+.tvf-cap small{font-size:.85rem;opacity:.85}
+.tvf-ftn{position:absolute;right:clamp(12px,2vw,22px);top:clamp(12px,2vw,22px);width:clamp(44px,5vw,64px);height:auto;border-radius:50%;background:#fff;padding:3px}
+.tvf-live,.tvf-rep{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font:800 .72rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;background:var(--tvr);color:#fff}
+.tvf-rep{background:var(--yellow);color:var(--navy)}
+.tvf-live i,.tvf-ses .st-live .s i{width:8px;height:8px;border-radius:50%;background:#fff;animation:tvfP 1.4s ease-in-out infinite}
+@keyframes tvfP{50%{opacity:.25}}
+.tvf-ses{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tvf-ses button{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:600 .85rem var(--f-body);text-align:start;cursor:pointer}
+.tvf-ses .d{font-weight:800}.tvf-ses .n em{font-style:normal;opacity:.6;font-size:.78rem}
+.tvf-ses .s{display:inline-flex;align-items:center;gap:6px;font:800 .66rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;background:var(--hair,#e6e6e6)}
+.tvf-ses .st-live button{border-color:var(--tvr);box-shadow:inset 4px 0 0 var(--tvr)}.tvf-ses .st-live .s{background:var(--tvr);color:#fff}
+.tvf-ses .st-rep .s{background:var(--yellow);color:var(--navy)}
+.tvf-ses button:disabled{cursor:default;opacity:.55}
+.tvf-ses .cur button{background:var(--navy);color:#fff;border-color:var(--navy)}.tvf-ses .cur .n em{opacity:.75}
+.tvf-out{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;background:var(--tvr);color:#fff;font:800 .9rem var(--f-body);text-decoration:none}
+.tvf-out:hover{filter:brightness(1.08)}
+.tvf-cr{margin:0;font-size:.74rem;opacity:.7;line-height:1.4}
+/* B « Régie » : écran 2/3 + colonne sessions */
+.tvf.tv-b{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);border:1px solid var(--navy);background:var(--navy)}
+.tv-b .tvf-side{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;color:#fff;background:linear-gradient(180deg,rgba(6,22,44,.94),rgba(6,22,44,.86)),var(--ill) center/cover}
+.tv-b .tvf-side .tvf-k{color:#ff8a80}.tv-b .tvf-side .tvf-k::before{background:#ff8a80}
+.tv-b .tvf-ses{grid-template-columns:1fr 1fr;flex:1;align-content:start}
+.tv-b .tvf-ses button{grid-template-columns:1fr auto;grid-template-areas:"d s" "n n";border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;padding:8px 9px;gap:3px 6px}
+.tv-b .tvf-ses .d{grid-area:d}.tv-b .tvf-ses .n{grid-area:n}.tv-b .tvf-ses .s{grid-area:s;background:rgba(255,255,255,.14)}
+.tv-b .tvf-ses .cur button{background:#fff;color:var(--navy)}
+.tv-b .tvf-ses .st-rep .s{background:var(--yellow);color:var(--navy)}.tv-b .tvf-ses .st-live .s{background:var(--tvr)}
+.tv-b .tvf-main{position:relative;min-height:clamp(300px,30vw,520px)}
+.tv-b .tvf-main .tvf-scr{position:absolute;inset:0;aspect-ratio:auto}
+/* A « Écran géant » : bandeau-titre, écran pleine largeur, rail de 10 sessions */
+.tvf.tv-a{border-top:4px solid var(--tvr)}
+.tv-a .tvf-hd{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:end;padding:14px 0}
+.tv-a .tvf-hd .tvf-k{grid-column:1/-1}.tv-a .tvf-hd h3{margin:0}.tv-a .tvf-hd p{max-width:70ch}
+.tv-a .tvf-scr{max-height:72vh;width:100%}
+.tv-a .tvf-ses{grid-template-columns:repeat(10,1fr);margin-top:6px}
+.tv-a .tvf-ses button{grid-template-columns:1fr;gap:2px;padding:8px}
+.tv-a .tvf-ses .s{justify-self:start}
+.tv-a .tvf-ft{display:flex;align-items:center;gap:18px;margin-top:10px}
+/* C « Affiche » : grande affiche lavis, lecteur en fenêtre */
+.tv-c .tvf-poster{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;min-height:clamp(260px,30vw,400px);padding:clamp(18px,3vw,40px);background:linear-gradient(90deg,rgba(255,252,245,.97) 0%,rgba(255,252,245,.86) 38%,rgba(255,252,245,0) 70%),var(--ill) center/cover;border-bottom:4px solid var(--tvr)}
+.tv-c .tvf-ph{align-self:center;max-width:520px}
+.tv-c .tvf-ph h3{font-size:clamp(1.6rem,3.2vw,2.6rem)}
+.tv-c .tvf-pact{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:260px}
+.tv-c .tvf-go.big{position:static;gap:12px;justify-content:flex-start;padding:10px 16px 10px 10px;background:var(--navy);color:#fff;font:800 1rem var(--f-body)}
+.tv-c .tvf-go.big .tvf-pl{width:44px;box-shadow:none}
+.tv-c .tvf-ses{grid-template-columns:repeat(10,1fr);margin:8px 0}
+.tv-c .tvf-ses button{grid-template-columns:1fr;gap:2px;padding:8px}.tv-c .tvf-ses .s{justify-self:start}
+.tvf-dlg{width:min(1100px,96vw);padding:0;border:0;background:#000}
+.tvf-dlg::backdrop{background:rgba(6,22,44,.85)}
+.tvf-x{position:absolute;right:6px;top:2px;z-index:2;border:0;background:none;color:#fff;font-size:2rem;cursor:pointer}
+@media (max-width:1100px){.tv-a .tvf-ses,.tv-c .tvf-ses{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:900px){.tvf.tv-b{grid-template-columns:1fr}.tv-b .tvf-main{aspect-ratio:16/9}}
+@media (max-width:620px){
+  .tv-a .tvf-ses,.tv-c .tvf-ses,.tv-b .tvf-ses{grid-template-columns:1fr 1fr}
+  .tv-a .tvf-hd{grid-template-columns:1fr}.tv-a .tvf-ft{flex-direction:column;align-items:stretch}
+  .tv-c .tvf-poster{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(255,252,245,.96) 0%,rgba(255,252,245,.9) 55%,rgba(255,252,245,.4) 100%),var(--ill) center/cover}
+  .tv-c .tvf-pact{min-width:0}
+  .tvf-cap small{display:none}
+  .tvf-ses .s{white-space:nowrap}
+  .tv-b .tvf-ses button{grid-template-columns:1fr;grid-template-areas:"d" "n" "s"}.tv-b .tvf-ses .s{justify-self:start;margin-top:3px}
+}
 /* Tunisie 25 m : pastille « Finale directe » (épreuves sans séries) */
 .tn-ev h5 .tn-fd{display:inline-block;margin:0 auto 0 8px;align-self:center;padding:2px 7px;border-radius:999px;background:transparent;border:1.5px solid #c8102e;color:#c8102e;font:700 10px/1.3 var(--f-body);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
 .tn-ev h5:has(.tn-fd){flex-wrap:wrap;row-gap:2px}.tn-ev h5 small{white-space:nowrap}
