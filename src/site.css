@@ -717,3 +717,5 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* titres courants de magazine (« 09 / CALENDRIER | … N° 1 ») retirés partout (Ous, 14 déc. 2026) */
 .runhead{display:none!important}
 .page > .wrap > .ap-dos:first-child,.page > .wrap > .ap-dos{margin-top:22px}
+/* bandeau photo Tunisie 25 m : 20 % moins haut sur ordinateur (Ous, 14 déc.) */
+@media(min-width:701px){.tn-head.tn-hero{min-height:clamp(224px,27vw,368px);padding:clamp(22px,4vw,51px) clamp(16px,3vw,40px)}}
