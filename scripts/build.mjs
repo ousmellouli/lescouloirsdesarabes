@@ -243,7 +243,7 @@ h1{font:500 56px/1.05 Newsreader,serif;margin-top:22px;letter-spacing:-.01em}
 <h1>${esc(strip(d.share && d.share.t || c.t))}</h1>
 ${d.share && d.share.lead ? `<p class="lead">${esc(strip(d.share.lead))}</p>` : ''}
 <div class="cta"><div class="y">Lire la suite sur sibeha.com →</div></div>
-</div>${duoHTML}<div class="brand"${du ? ' style="left:490px;right:auto;bottom:46px;width:150px;padding:0;background:none;font-size:16px;line-height:1.1;gap:8px"' : ''}>${LOGO}<span>La natation du monde arabe</span></div></body></html>`;
+</div>${duoHTML}${d.share && d.share.cr ? `<div style="position:absolute;right:12px;top:10px;font:600 13px Archivo;background:rgba(0,0,0,.55);padding:4px 8px">${esc(d.share.cr)}</div>` : ''}<div class="brand"${du ? ' style="left:490px;right:auto;bottom:46px;width:150px;padding:0;background:none;font-size:16px;line-height:1.1;gap:8px"' : ''}>${LOGO}<span>La natation du monde arabe</span></div></body></html>`;
   // split layout (share.split): photo on the left, narrow navy panel on the right with a round inset photo and a big figure
   const sp = d.share && d.share.split;
   const htmlSplit = sp && `<!doctype html><html lang="fr"><head><meta charset="utf-8">

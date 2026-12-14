@@ -675,11 +675,18 @@ const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin
     em:'بريدك الإلكتروني',ct:'بلدك (اختياري)',go:'استلم التقرير',cs:'أوافق على استلام التقرير والنشرة الإخبارية. يمكنني إلغاء الاشتراك في أي وقت بنقرة واحدة.',
     tz:'جديد · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'استلمه',pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_ts:'يرجى تأكيد أنك لست روبوتاً.',err_x:'حدث خطأ، أعد المحاولة لاحقاً.',err_cs:'يرجى تأكيد الموافقة.',
     pv_t:'بياناتك الشخصية',pv_p:['نحفظ بريدك الإلكتروني وبلدك إن ذكرته، وتاريخ موافقتك ونصّها.','نستعملها فقط لإرسال التقرير والنشرة. لا تُباع ولا تُشارك أبداً.','يمكنك إلغاء الاشتراك بنقرة واحدة في كل رسالة، فتُحذف بياناتك.','للاستفسار: contact@sibeha.com'],close:'إغلاق'}};
+/* Icône « Bientôt » du bandeau jaune (14 Dec 2026, aperçu) : a « Longueur » (nageur qui fait l'aller-retour dans un couloir),
+   b « Vague » (ondes qui avancent), c « Rédaction » (page qui s'écrit). */
+const RP_V='b'; // choix d'Ous le 14 Dec 2026 : « Vague » (les styles a et c restent dans site.css)
+const RP_WAVE='M0 0q5-4 10 0t10 0t10 0t10 0t10 0t10 0';
+const RP_ICO={a:'<i class="rp-lap"><b></b></i>',
+  b:`<svg class="rp-wave" viewBox="0 0 40 20" aria-hidden="true"><path class="w1" transform="translate(0 7)" d="${RP_WAVE}"/><path class="w2" transform="translate(0 13)" d="${RP_WAVE}"/></svg>`,
+  c:'<i class="rp-doc"><b></b><b></b><b></b></i>'};
 const rp=k=>{const L=LANG==='ar'?'ar':'fr'; return (!RP_READY&&k in RP_SOON[L])?RP_SOON[L][k]:RP[L][k];};
 function buildRapport(){
   if(!APRES) return;
   const rpURL=pageURL('pekin')+'#rapport';
-  const tz=c=>`<a class="rp-tz ${c}" href="${rpURL}"><span class="rp-tz-k">${RP_READY?'PDF':'<i class="rp-spin"></i>'}</span><span class="rp-tz-t"></span><span class="rp-tz-b"></span></a>`;
+  const tz=c=>`<a class="rp-tz ${c}" href="${rpURL}"><span class="rp-tz-k${RP_READY?'':' rp-ico rp-ico-'+RP_V}">${RP_READY?'PDF':RP_ICO[RP_V]}</span><span class="rp-tz-t"></span><span class="rp-tz-b"></span></a>`;
   if(PAGE==='home'){ const side=$('.ap-une .ap-side'); if(side&&!side.querySelector('.rp-tz')) side.insertAdjacentHTML('afterbegin',tz('home')); rapportLang(); return; }
   if(PAGE!=='pekin') return;
   const w=$('#pekin > .wrap'); if(!w||w.querySelector('.rp-box')) return;
