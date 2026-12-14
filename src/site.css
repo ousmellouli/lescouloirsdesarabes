@@ -826,3 +826,27 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* Actualités : rubrique Tunisie 25 m en tête de page, au-dessus du bloc Pékin */
 #cote-tn .dp-sec{margin:0 0 30px}
 #cote-tn .dp-sec h4{font-size:1.05rem}
+/* Tunisie 25 m : pastille « Finale directe » (épreuves sans séries) */
+.tn-ev h5 .tn-fd{display:inline-block;margin:0 auto 0 8px;align-self:center;padding:2px 7px;border-radius:999px;background:transparent;border:1.5px solid #c8102e;color:#c8102e;font:700 10px/1.3 var(--f-body);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
+.tn-ev h5:has(.tn-fd){flex-wrap:wrap;row-gap:2px}.tn-ev h5 small{white-space:nowrap}
+/* Tunisie 25 m : onglet « Résultats » dans chaque épreuve */
+.tn-sl-r{display:none}.tn-sl[data-v="r"] .tn-sl-r{display:block}.tn-sl[data-v="r"] .tn-sl-h{display:none}
+.tn-rr+.tn-rr{margin-top:10px}.tn-rr .hh{font:800 .7rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--navy);padding:4px 0}
+.tn-res td.pt{width:40px;text-align:end;color:var(--muted);font-size:.68rem;font-variant-numeric:tabular-nums}
+.tn-res td.q{width:22px;text-align:center;font:800 .66rem var(--f-head);color:#c8102e}
+.tn-res tr.x td{color:var(--muted)}.tn-res .tld{font:700 .56rem var(--f-body);font-style:normal;color:var(--muted)}
+.tn-res tr:nth-child(-n+3) td.ln{color:var(--navy)}
+.tn-ev h5 .tn-fd.tn-fin{background:#c8102e;color:#fff}
+.tn-ev.fin .tn-fin-h{display:grid;margin:6px 0 0}
+.tn-ev.fin table{width:100%;border-collapse:collapse;font-size:.76rem;table-layout:fixed}
+.tn-ev.fin td{padding:3px 6px;border-top:1px solid var(--hair);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-ev.fin td.ln{width:24px;text-align:center;font:800 .72rem var(--f-head);color:var(--muted)}
+.tn-ev.fin td.cl{width:98px}.tn-ev.fin td.t{width:58px;text-align:end;font:800 .76rem var(--f-head);font-variant-numeric:tabular-nums}
+.tn-ev.fin td.cl{width:74px}.tn-ev.fin td.t{width:62px;overflow:visible}.tn-ev.fin td.ln{width:20px}
+/* temps complets (m:ss.cc) jamais tronqués */
+.tn-sl td.t,.tn-ev.fin td.t{width:74px;overflow:visible;text-overflow:clip}
+.tn-slt{max-width:100%}@media(max-width:760px){.tn-slt{width:100%}.tn-slt button{flex:1 1 auto;padding:6px 5px;font-size:.62rem;letter-spacing:.02em}}
+.tn-ev h5 .tn-fd{background:#c8102e;color:#fff}
+@media(max-width:760px){.tn-sl td.cl,.tn-ev.fin td.cl{width:30px}.tn-sl td.cl .tn-club>span,.tn-ev.fin td.cl .tn-club>span{display:none}.tn-sl td.t,.tn-ev.fin td.t{width:62px}.tn-sl td.sr{width:38px}}
+.tn-ag{font-size:.62rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.tn-res td.ln,.tn-ev.fin .tn-res td.ln{width:30px;overflow:visible}
