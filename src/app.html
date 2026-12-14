@@ -3302,14 +3302,14 @@ const TN25_CLUBS=["ACADEM","ASCNS","ASM","CA","CNBA","CNM","CSEP BIZERTE","CSUIP
 const TN25_T={
  fr:{day:["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],dd:["14 déc.","15 déc.","16 déc.","17 déc.","18 déc."],m:"Matin · 9 h",s:"Soir · 17 h",
   sw:"engagés",none:"Aucun engagé pour l'instant",seeds:"Têtes de série (temps d'engagement)",relay:"Relais",
-  k_days:"jours",k_ev:"épreuves individuelles",k_cl:"clubs",k_en:"engagements",
+  k_days:"jours",k_ev:"épreuves individuelles",k_cl:"clubs",k_sw:"nageurs",k_en:"engagements",
   ev:"Épreuve",rec:"Record de Tunisie",who:"Détenteur",best:"Meilleur engagé",gap:"Écart",pek:"Pékin 2026, pas encore sur la liste FTN (ancien : {x})",
   wDames:"Dames",wMess:"Messieurs",res_wait:"Les résultats seront publiés chaque soir, à partir du lundi 14 décembre.",
   podium:"Podiums du jour",clubs:"Classement des clubs",club:"Club",g:"Or",s2:"Argent",b:"Bronze",tot:"Total",
   rt:"record(s) de Tunisie",ra:"record(s) arabe(s)",abs:"Les absents",heat:"Série",nt:"s.t.",sl_open:"Voir les {h} séries · {n} engagés",sl_h:"Séries",sl_p:"Classement des engagés",sl_note:"Liste de départ de la FTN : séries dans l'ordre de nage (la plus rapide en dernier), couloirs 1 à 6, temps d'engagement. s.t. = sans temps. En gras : nageurs à suivre.",ra_b:"Record arabe",af_b:"Record d'Afrique",ra_t:"Ce record de Tunisie est aussi le record arabe en 25 m",af_t:"Ce record de Tunisie est aussi le record d'Afrique en 25 m"},
  ar:{day:["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],dd:["14 ديسمبر","15 ديسمبر","16 ديسمبر","17 ديسمبر","18 ديسمبر"],m:"صباحاً · 9:00",s:"مساءً · 17:00",
   sw:"مسجلاً",none:"لا مسجلين حتى الآن",seeds:"أفضل أزمنة التسجيل",relay:"تتابع",
-  k_days:"أيام",k_ev:"سباقاً فردياً",k_cl:"نادياً",k_en:"تسجيلاً",
+  k_days:"أيام",k_ev:"سباقاً فردياً",k_cl:"نادياً",k_sw:"سباحاً",k_en:"تسجيلاً",
   ev:"السباق",rec:"الرقم التونسي",who:"صاحب الرقم",best:"أفضل مسجل",gap:"الفارق",pek:"بكين 2026، لم يُسجل بعد في قائمة الجامعة (السابق: {x})",
   wDames:"سيدات",wMess:"رجال",res_wait:"تُنشر النتائج كل مساء ابتداءً من الإثنين 14 ديسمبر.",
   podium:"منصات اليوم",clubs:"ترتيب الأندية",club:"النادي",g:"ذهب",s2:"فضة",b:"برونز",tot:"المجموع",
@@ -3368,7 +3368,7 @@ function renderTN(){
   const L=AR()?'ar':'fr';
   const nInd=TN25_DAYS.reduce((a,d)=>a+d.ev.filter(e=>e[0][0]!=='R').length,0), nEn=TN25_DAYS.reduce((a,d)=>a+d.ev.reduce((b,e)=>b+e[2],0),0);
   tnClubs();
-  root.innerHTML=[[5,'k_days'],[nInd,'k_ev'],[TN25_CLUBS.length,'k_cl'],[nEn,'k_en']].map(([n,k])=>`<div class="tn-kpi"><b>${n}</b><span>${tnT(k)}</span></div>`).join('');
+  root.innerHTML=[[5,'k_days'],[nInd,'k_ev'],[TN25_CLUBS.length,'k_cl'],[TN25_EFF.reduce((a,c)=>a+c[1]+c[2],0),'k_sw'],[nEn,'k_en']].map(([n,k])=>`<div class="tn-kpi"><b>${n}</b><span>${tnT(k)}</span></div>`).join('');
   // swimmers to watch
   document.getElementById('tn-stars').innerHTML=TN25_STARS.map(s=>`<article class="tn-star"><h4>${s[0]}</h4><div class="tn-sc">${tnClub(s[1])}${s[4]?`<span class="tn-age">${s[4]}</span>`:''}</div><p>${s[2]}</p><div class="tn-evs">${s[3].map(c=>`<span>${tnEv(c).replace(/ [HF]$/,'')}</span>`).join('')}</div></article>`).join('');
   // programme: day tabs
