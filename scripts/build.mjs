@@ -148,7 +148,11 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   const body = await pg.evaluate(() => document.body.innerHTML);
   const siteCfg = { url: SITE, base: B, root: R };
   if (MULTI) siteCfg.pages = { order: PAGES.map(p => p[0]), url: AR_ON ? PURL : { fr: PURL.fr, ar: PURL.fr } };
-  const site = `<link rel="stylesheet" href="${R}assets/site.css?v=${v}">\n<script>window.CA_SITE=${JSON.stringify(siteCfg)}</script>\n`;
+  // 14 Dec 2026: anti-flash. The baked HTML still holds the old masthead (Pékin countdown), menu and home layout that site.js rebuilds;
+  // ca-boot hides only those blocks until site.js has run (removed at the end of its boot, or after 4 s as a safety net).
+  const tnEnd = await pg.evaluate(() => typeof TN25_DAYS !== 'undefined' && TN25_DAYS.length ? TN25_DAYS[TN25_DAYS.length - 1].d : '');
+  const boot = `(function(){var h=document.documentElement;h.classList.add('ca-boot');${tnEnd ? `try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date())<='${tnEnd}')h.classList.add('ca-boot-tn')}catch(e){}` : ''}setTimeout(function(){h.classList.remove('ca-boot')},4000)})()`;
+  const site = `<script>${boot}</script>\n<link rel="preload" href="${R}assets/site.js?v=${v}" as="script">\n<link rel="stylesheet" href="${R}assets/site.css?v=${v}">\n<script>window.CA_SITE=${JSON.stringify(siteCfg)}</script>\n`;
   let full = body.replace(/<\/script>\s*$/, '</script>') + `\n<script src="${R}assets/site.js?v=${v}" defer></script>`;
   full = full.replace(/ src="photos\//g, ` src="${R}photos/`);
   full = full.replace(/ href="docs\//g, ` href="${R}docs/`); // documents (PDF) live at the site root

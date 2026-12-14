@@ -719,3 +719,15 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .page > .wrap > .ap-dos:first-child,.page > .wrap > .ap-dos{margin-top:22px}
 /* bandeau photo Tunisie 25 m : 20 % moins haut sur ordinateur (Ous, 14 déc.) */
 @media(min-width:701px){.tn-head.tn-hero{min-height:clamp(224px,27vw,368px);padding:clamp(22px,4vw,51px) clamp(16px,3vw,40px)}}
+
+/* ---------- anti-flash (14 Dec 2026) : tant que site.js n'a pas reconstruit le bandeau, le menu et l'accueil, on n'affiche pas l'ancienne version ---------- */
+.ca-boot .mast .spec-col,.ca-boot #ca-live{display:none!important}
+.ca-boot .mast .flash,.ca-boot nav.sections,.ca-boot[data-page="home"] main{visibility:hidden!important}
+.ca-boot .mast .flash{flex:none;align-self:center;height:104px;width:450px;margin-inline-start:auto}
+.ca-boot-tn.ca-boot .mast .flash{height:160px}
+@media (max-width:1240px){.ca-boot .mast .flash{height:90px}.ca-boot-tn.ca-boot .mast .flash{height:146px}}
+@media (max-width:900px){.ca-boot .mast .flash{flex:1 1 100%;width:auto;margin-inline-start:0;height:112px}.ca-boot-tn.ca-boot .mast .flash{height:168px}}
+@media (max-width:600px){.ca-boot .mast .flash{height:97px}.ca-boot-tn.ca-boot .mast .flash{height:145px}}
+@media (max-width:360px){.ca-boot .mast .flash{height:110px}.ca-boot-tn.ca-boot .mast .flash{height:158px}}
+.ca-boot .wrap:has(> nav.sections){min-height:56px}
+@media (min-width:1000px){.ca-boot nav.sections{max-height:35px;overflow:hidden}}

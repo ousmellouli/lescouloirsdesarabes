@@ -796,6 +796,7 @@ if(LANG!==pathLang()){LANG=pathLang(); renderAll();}
 buildVisits(); buildInstall();
 readURL();
 setLang(LANG,false);
+document.documentElement.classList.remove('ca-boot'); // anti-flash : le nouveau bandeau, le menu et l'accueil sont prêts
 countVisit(); loadVisits().then(visitsLang);
 if(MULTI){markNav(); if(PAGE==='contact'){let i=null; try{i=JSON.parse(sessionStorage.getItem('ca-prefill')||'null'); sessionStorage.removeItem('ca-prefill');}catch(e){} if(i) prefill(i);}}
 if(location.hash){const tg=document.getElementById(location.hash.slice(1));
