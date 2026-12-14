@@ -1,4 +1,4 @@
-/* sibeha.com app: network first, cached copy only when offline (2026-12-14T00:09:50.346Z) */
+/* sibeha.com app: network first, cached copy only when offline (2026-12-14T00:21:48.283Z) */
 const C='sibeha-v1', HOME='/fr/';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add(HOME)).catch(()=>{})); self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});

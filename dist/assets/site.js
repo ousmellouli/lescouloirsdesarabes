@@ -481,11 +481,11 @@ const closeVMap=()=>{const m=$('#ca-vmap'); if(m) m.classList.remove('on');};
 /* ---------- après Pékin (6 Dec 2026): menu en rubriques, dossier Pékin 2026, bandeau, accueil ---------- */
 const AP={fr:{news:'Actualités',bj:'Pékin 2026',hist:'Histoire',bilan:'Le bilan',dossier:'Dossier',dossier_t:'Pékin 2026 · le bilan',
     une:'À la une',une_t:'Pékin 2026 : la remise en question',une_d:'Zéro médaille, sept records régionaux, cinq finales. Une présence importante avec 53 nageurs de 20 pays : tout ce qu’il faut retenir des Mondiaux du Water Cube rangé dans ce dossier 👇',
-    open:'Ouvrir le dossier',recs:'records arabes',fins:'finales',swims:'nageurs arabes',nats:'nations',next:'Prochain rendez-vous',in:'dans',days:'jours',
+    open:'Ouvrir le dossier',recs:'records arabes',fins:'finales',swims:'nageurs',nats:'nations',next:'Prochain rendez-vous',in:'dans',days:'jours',
     cal:'Tout le calendrier',latest:'Derniers articles',all:'Tous les articles',cdlbl:'dans',arch:'Archives · 1–6 décembre 2026',rapport:'★ Le rapport complet'},
   ar:{news:'الأخبار',bj:'بكين 2026',hist:'التاريخ',bilan:'الحصيلة',dossier:'ملف',dossier_t:'بكين 2026 · الحصيلة',
     une:'في الواجهة',une_t:'بكين 2026: وقفة مراجعة',une_d:'صفر ميدالية، سبعة أرقام قياسية إقليمية، خمسة نهائيات. حضور مهم بـ53 سباحاً من 20 دولة: كل ما يجب تذكّره من بطولة العالم في المكعب المائي في هذا الملف 👇',
-    open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً عربياً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
+    open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
     cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026',rapport:'★ التقرير الكامل'}};
 const ap=k=>AP[LANG==='ar'?'ar':'fr'][k];
 const BJ_IDS=['pekin','programme','medailles','engagements','classement'];
@@ -493,6 +493,39 @@ const BJ_FIG=[[7,'recs'],[5,'fins'],[53,'swims'],[20,'nats']]; // final figures,
 function apNext(){ if(typeof CAL==='undefined') return null; const today=new Date().toISOString().slice(0,10);
   return CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0]||null; }
 const apDays=s=>Math.ceil((Date.parse(s+'T00:00:00Z')-Date.now())/864e5);
+
+/* ---------- sommaire de l'accueil, après Pékin (14 Dec 2026) : par rubriques, comme le menu ---------- */
+const TOC_T={fr:{lede:'Tout le site, rubrique par rubrique.',dos_k:'Le dossier',dos_t:'Pékin 2026',dos_d:'Mondiaux 25 m · Water Cube · 1–\u20606\u00a0décembre 2026',
+    s_bilan:'Records, finales, primes : ce qu’il faut retenir',s_prog:'Les épreuves jour par jour, séries et finales',s_res:'Tous les résultats et les champions du monde',
+    s_eng:'Les 53 nageurs engagés, épreuve par épreuve',s_rank:'Le classement mondial 2026 de nos nageurs',
+    g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
+  ar:{lede:'كل الموقع، قسماً بقسم.',dos_k:'الملف',dos_t:'بكين 2026',dos_d:'بطولة العالم 25م · المكعب المائي · 1–6 ديسمبر 2026',
+    s_bilan:'الأرقام القياسية والنهائيات والجوائز',s_prog:'السباقات يوماً بيوم',s_res:'كل النتائج وأبطال العالم',s_eng:'53 سباحاً مسجّلاً، سباقاً بسباق',s_rank:'الترتيب العالمي 2026 لسبّاحينا',
+    g_now:'الأخبار',g_hist:'التاريخ',g_ref:'مراجع',news_t:'الملخصات والتحليلات',news_d:'آخر مقال:',cal_d:'الموعد القادم:',cal_in:'بعد',days:'يوماً'}};
+const tt=k=>TOC_T[LANG==='ar'?'ar':'fr'][k];
+function apToc(){
+  const toc=$('.ca-toc'); if(!toc||toc.classList.contains('ap-toc')) return; toc.classList.add('ap-toc');
+  const card=id=>`<a class="ca-card" data-pg="${id}" href="#${id}"><span class="k" data-tk="${PG_INFO[id][1]}"></span><b data-tk="${PG_INFO[id][2]}"></b><span class="d" data-tk="${PG_INFO[id][3]}"></span><span class="go"><span data-pl="read"></span> <i>→</i></span><img class="wc ml" src="${ROOT}photos/mellouli-legend.svg" alt="" width="1168" height="880" loading="lazy" decoding="async"></a>`;
+  const subs=[['pekin','s_bilan','bilan'],['programme','s_prog'],['medailles','s_res'],['engagements','s_eng'],['classement','s_rank']];
+  const dep=(typeof DEPECHES!=='undefined'?DEPECHES:[]).filter(d=>d.slug).slice(-1)[0];
+  const nx=apNext();
+  toc.innerHTML=`<div class="ca-toc-h"><span class="lbl" data-pl="toc"></span><p data-tt="lede"></p></div>
+    <section class="tc-dos"><a class="tc-dos-l" data-pg="pekin" href="#pekin"><img src="${ROOT}photos/wa-beijing26.svg" alt="World Aquatics Swimming Championships (25m) Beijing 26" width="402" height="342" loading="lazy">
+        <span class="lbl" data-tt="dos_k"></span><b data-tt="dos_t"></b><small data-tt="dos_d"></small>
+        <span class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</span></a>
+      <ol class="tc-dos-r">${subs.map(([id,s,lab])=>`<li><a data-pg="${id}" href="#${id}"><span class="n" ${lab?`data-ap="${lab}"`:`data-tk="${PG_INFO[id][1]}"`}></span><span class="s" data-tt="${s}"></span><i>→</i></a></li>`).join('')}</ol></section>
+    <h3 class="tc-g" data-tt="g_now"></h3>
+    <div class="tc-row tc-2">
+      <a class="ca-card tc-news" data-pg="cote" href="#cote"><span class="k" data-ap="news"></span><b data-tt="news_t"></b>${dep?`<span class="d"><span data-tt="news_d"></span> ${dep.fr.t}</span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span>${dep?`<img class="tc-ph" src="${ROOT}photos/${dep.img}" alt="" loading="lazy">`:''}</a>
+      <a class="ca-card tc-cal" data-pg="calendrier" href="#calendrier"><span class="k" data-tk="nav_cal"></span><b data-tk="cal_title"></b>${nx?`<span class="d"><span data-tt="cal_d"></span> <span class="ap-nx-t"></span></span><span class="tc-cd"><b>${apDays(nx.d1)}</b> <small data-tt="days"></small></span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span></a>
+    </div>
+    <h3 class="tc-g" data-tt="g_hist"></h3>
+    <div class="tc-row tc-4">${['palmares','finales','legendes','nations'].map(card).join('')}</div>
+    <h3 class="tc-g" data-tt="g_ref"></h3>
+    <div class="tc-row tc-3 tc-sm">${['records','sources','contact'].map(card).join('')}</div>`;
+}
+function apTocLang(){ $$('[data-tt]').forEach(e=>e.textContent=tt(e.dataset.tt)); }
+
 function apresPekin(){
   if(!APRES) return;
   document.documentElement.classList.add('ca-apres');
@@ -532,10 +565,12 @@ function apresPekin(){
         <div class="ap-latest"><span class="lbl" data-ap="latest"></span>${deps.map(d=>`<a href="${pageURL('cote')}${d.slug}/"><img src="${ROOT}photos/${d.img}" alt="" loading="lazy"><span><small>${(d.when||'').split('|')[0]}</small><b>${d.fr.t}</b></span></a>`).join('')}
         <a class="ap-go" data-pg="cote" href="#cote"><span data-ap="all"></span> →</a></div></div>`;
     front.parentNode.insertBefore(u,front); }
+  if(PAGE==='home') apToc();
   apLang();
 }
 function apLang(){
   if(!APRES) return;
+  apTocLang();
   $$('[data-ap]').forEach(e=>e.textContent=ap(e.dataset.ap));
   const nx=apNext(); if(!nx) return; const L=LANG==='ar'?'ar':'fr';
   const ms=CAL_T[L].ms, [y,m,d]=nx.d1.split('-').map(Number), [,,d2]=nx.d2.split('-').map(Number);

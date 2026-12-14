@@ -384,3 +384,34 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @keyframes rp-rot{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rp-bar i,.rp-spin,.rp-ld-t::after{animation:none}}
 .rp-ts:empty{display:none}.rp-go:disabled{opacity:.6;cursor:wait}
+/* sommaire après Pékin (14 déc. 2026) */
+.ap-toc .ca-toc-h p{margin:0;color:var(--muted);font-size:.9rem}
+.tc-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:2px solid var(--navy);margin-bottom:8px}
+.tc-dos-l{display:flex;flex-direction:column;gap:4px;background:linear-gradient(150deg,#003254,#00569C);color:#fff;text-decoration:none;padding:20px 22px;position:relative}
+.tc-dos-l img{position:absolute;top:16px;inset-inline-end:16px;width:92px;height:auto;background:#fff;padding:6px;border-radius:5px}
+.tc-dos-l .lbl{color:#FFE500}
+.tc-dos-l > b{font:900 2.3rem/1 var(--f-head);font-stretch:80%}
+.tc-dos-l > small{opacity:.85;font-size:.85rem;max-width:40ch;padding-inline-end:100px}
+.tc-dos-l .ap-figs{margin:16px 0 0;justify-content:flex-start;gap:20px}
+.tc-dos-l .ap-figs b{color:#FFE500;font-size:2rem}.tc-dos-l .ap-figs small{color:#fff;opacity:.85}
+.tc-dos-r{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;justify-content:center;background:var(--paper)}
+.tc-dos-r li + li{border-top:1px solid var(--rule)}
+.tc-dos-r a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 18px;color:var(--ink);text-decoration:none}
+.tc-dos-r .n{font:900 1.05rem var(--f-head)}.tc-dos-r .s{font-size:.88rem;color:var(--muted)}.tc-dos-r i{font-style:normal;color:var(--navy);font-weight:800}
+.tc-dos-r a:hover{background:var(--yellow)}.tc-dos-r a:hover .s{color:var(--ink)}
+.tc-g{font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.tc-g::after{content:'';flex:1;height:2px;background:var(--yellow)}
+.tc-row{display:grid;gap:14px}.tc-2{grid-template-columns:1fr 1fr}.tc-4{grid-template-columns:repeat(4,1fr)}.tc-3{grid-template-columns:repeat(3,1fr)}
+.ap-toc .ca-card{min-height:0}
+.tc-news{border-top-color:var(--yellow);padding-inline-end:150px}
+.tc-news .tc-ph{position:absolute;top:16px;inset-inline-end:16px;width:120px;height:90px;object-fit:cover}
+.tc-cal{border-top-color:var(--yellow);padding-inline-end:130px}
+.tc-cd{position:absolute;top:16px;inset-inline-end:16px;width:100px;height:90px;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tc-cd b{font:900 2.3rem/1 "Archivo",sans-serif;font-stretch:72%}.tc-cd small{font:800 .7rem var(--f-body);text-transform:uppercase}
+.tc-sm .ca-card b{font-size:1.1rem}
+@media (max-width:900px){.tc-dos{grid-template-columns:1fr}.tc-4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tc-2,.tc-3,.tc-4{grid-template-columns:1fr}
+  .tc-dos-r a{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 14px}.tc-dos-r .s{grid-column:1;grid-row:2;font-size:.8rem}.tc-dos-r i{grid-row:1/3;grid-column:2;align-self:center}
+  .tc-dos-l > b{font-size:1.9rem}.tc-dos-l img{width:64px}.tc-dos-l .ap-figs{gap:14px}.tc-dos-l .ap-figs b{font-size:1.6rem}
+  .tc-news{padding-inline-end:108px}.tc-news .tc-ph{width:84px;height:64px}.tc-cal{padding-inline-end:96px}.tc-cd{width:72px;height:64px}.tc-cd b{font-size:1.7rem}
+  .ap-toc .ca-card .d{display:-webkit-box}}
