@@ -3488,12 +3488,12 @@ function renderTNPts(){const el=document.getElementById("tn-classement"); if(!el
   const dl=['lundi 14','mardi 15','mercredi 16','jeudi 17','vendredi 18'][last], fin=last===nd-1&&ok;
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${fin?'Classement final':'Classement provisoire'}</span><span>Après le jour ${last+1} (${dl} décembre) · ${nev} épreuve${nev>1?'s':''} sur ${tot}</span></div>
   <h3 class="tn-pts-t">${fin?'Le classement des clubs':'La course au titre'}</h3>
-  <p class="tn-pts-w"><b>Estimation sibeha, non officielle.</b> La FTN n'a pas encore publié de classement des clubs. Nous additionnons les points World Aquatics publiés par la FTN pour les 12 premiers de chaque finale, selon le bulletin technique (relais × 2).${miss.length?` Pas encore compté : ${miss.map(c=>esc(tnEv(c))).join(', ')} (résultat non publié).`:''}</p>
+  <p class="tn-pts-w">Résultats non officiels</p>
   <div class="tn-pts-g"><div class="tn-pts-tb"><h4 class="tn-pts-s">Points</h4><div class="tn-pts-h"><span>#</span><span></span><span>Club</span><span></span><span>Points</span><span>Jour ${last+1}</span><span>Écart</span><span></span></div><ol>${rows}</ol>
   ${L.length>5?`<button type="button" class="tn-pts-more" onclick="this.closest('.tn-pts').classList.toggle('all');this.textContent=this.closest('.tn-pts').classList.contains('all')?'Voir le top 5':'Voir les ${L.length} clubs'">Voir les ${L.length} clubs</button>`:''}</div>
   <div class="tn-pts-r"><h4 class="tn-pts-s">Médailles</h4><table class="tn-med"><thead><tr><th>#</th><th></th><th>Club</th><th class="g">Or</th><th class="s">Arg.</th><th class="b">Br.</th><th class="t">Total</th></tr></thead><tbody>${mrows}</tbody>
   <tfoot><tr><td></td><td></td><td>${nev} épreuve${nev>1?'s':''}</td><td class="g">${mt[0]}</td><td class="s">${mt[1]}</td><td class="b">${mt[2]}</td><td class="t">${mt[0]+mt[1]+mt[2]}</td></tr></tfoot></table>
-  <p class="note">Classement par nombre de titres, puis d'argents, puis de bronzes. En cas d'ex aequo, chacun reçoit la médaille.</p></div></div>`;}
+  </div></div>`;}
 function renderTNAn(){const el=document.getElementById('analyse'); if(!el) return; const A=TN25_AN;
   const tot=TN25_EFF.reduce((a,c)=>a+c[1]+c[2],0), mx=Math.max(...TN25_EFF.map(c=>c[1]+c[2]));
   const lg=c=>{const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c.split(' ')[0]); return k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="34" height="34" loading="lazy" decoding="async">`:`<span class="ini">${c.slice(0,2)}</span>`;};

@@ -1016,3 +1016,4 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-rel td.pt{width:36px;text-align:end;color:var(--muted);font-size:.68rem}
 .tn-rel tr.x td{color:var(--muted)}
 @media(max-width:760px){.tn-rel td.cl{width:62px}.tn-rel td.cl .tn-club>span{font-size:.58rem}}
+.tn-pts-w{padding:6px 12px;font:600 .78rem var(--f-body);color:var(--muted);line-height:1.4}
