@@ -849,3 +849,4 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-ev h5 .tn-fd{background:#c8102e;color:#fff}
 @media(max-width:760px){.tn-sl td.cl,.tn-ev.fin td.cl{width:30px}.tn-sl td.cl .tn-club>span,.tn-ev.fin td.cl .tn-club>span{display:none}.tn-sl td.t,.tn-ev.fin td.t{width:62px}.tn-sl td.sr{width:38px}}
 .tn-ag{font-size:.62rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.tn-res td.ln,.tn-ev.fin .tn-res td.ln{width:30px;overflow:visible}
