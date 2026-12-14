@@ -3455,7 +3455,7 @@ function renderTNAn(){const el=document.getElementById('analyse'); if(!el) retur
    publique de la page Facebook ftndigital.tn, intégrable avec le lecteur vidéo officiel de Facebook.
    Le Worker tlna-live (GET /ftntv) lit FTN TV et donne la session en direct + les vidéos de chaque session ;
    TN25_TV ci-dessous sert de copie de secours (et pour les aperçus). Variante : ?tv=a|b|c. */
-const TV_V=(new URLSearchParams(location.search).get('tv')||'b').toLowerCase();
+const TV_V=(new URLSearchParams(location.search).get('tv')||'a').toLowerCase();
 const FTN_TV='https://ftndigital.com/ftn-tv';
 // [jour 1-5, 'm'|'s', slug FTN TV, id vidéo Facebook ou null]  (heure de Tunis : matin 9 h, soir 17 h)
 const TN25_TV=[1,2,3,4,5].flatMap(d=>[[d,'m',`tc-2026-jour-${d}-matin-direct`,null],[d,'s',`tc-2026-jour-${d}-soir-direct`,null]]);
