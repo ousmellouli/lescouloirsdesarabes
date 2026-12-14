@@ -515,7 +515,7 @@ function tnCard(){
   const figs=[[5,L?'أيام':'jours'],[nInd,L?'سباقاً':'épreuves'],[TN25_CLUBS.length,L?'نادياً':'clubs'],[nEn,L?'تسجيلاً':'engagés']];
   const dn=i=>(L?TN25_T.ar:TN25_T.fr).day[i]+' '+(L?TN25_T.ar:TN25_T.fr).dd[i];
   const evs=d=>[...new Set(d.ev.filter(e=>e[0][0]!=='R').map(e=>tnEv(e[0]).replace(/ [HF]$/,'')))].join(' · ');
-  return `<section class="tc-tn${today>d1?' done':''}"><a class="tc-tn-l" data-pg="tunisie25" href="#tunisie25"><img src="${ROOT}photos/ftn-logo-240.webp" alt="Fédération tunisienne de natation" width="240" height="240" loading="lazy">
+  return `<section class="tc-tn${today>d1?' done':''}"><a class="tc-tn-l tc-tn-ill" data-pg="tunisie25" href="#tunisie25" style="background-image:linear-gradient(180deg,rgba(150,10,22,0) 50%,rgba(150,10,22,.45) 100%),linear-gradient(100deg,rgba(179,18,30,.95) 0%,rgba(196,24,36,.85) 40%,rgba(210,31,43,.4) 72%,rgba(210,31,43,.12) 100%),url(${ROOT}photos/tunisie-el-menzah-lavis-1420.webp)"><img src="${ROOT}photos/ftn-logo-240.webp" alt="Fédération tunisienne de natation" width="240" height="240" loading="lazy">
       <span class="lbl" data-tt="tn_k"></span><b data-tt="tn_t"></b><small data-tt="tn_d"></small><span class="tc-tn-st">${st}</span>
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span data-tt="tn_go"></span> →</span></a>
     <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="tunisie25" href="#tunisie25"><span class="n">${dn(i)}</span><span class="s">${evs(d)}</span><i>${i===di?`<em data-tt="tn_today"></em>`:'→'}</i></a></li>`).join('')}</ol></section>`;
