@@ -563,6 +563,7 @@ function apresPekin(){
   // 2. masthead: next event countdown instead of « Numéro spécial » + session clock
   const nx=apNext(), fl=$('.mast .flash');
   if(nx&&fl){ fl.classList.add('ap-flash'); fl.innerHTML=`<i class="cd-cap" data-ap-nx="1"></i><b class="ap-cd">${apDays(nx.d1)} <small data-ap="days"></small></b><span class="ap-cd-d"></span>`; }
+  mastX(nx,fl);
   const sc=$('.mast .spec-col'); if(sc) sc.classList.add('ap-hide');
   const live=$('#ca-live'); if(live) live.classList.add('ap-hide');
   // 3. Pékin 2026 dossier strip on its pages
@@ -585,10 +586,63 @@ function apresPekin(){
   if(PAGE==='home') apToc();
   apLang();
 }
+/* ---------- bandeau, coin droit (14 Dec 2026) : FTN « LIVE » pendant les Championnats de Tunisie + carte compte à rebours Budapest 2027 ----------
+   MX_V = variante de design (a « Duo », b « Billet », c « Tableau d'affichage »). Le bloc FTN se cache tout seul après le dernier jour (heure de Tunis). */
+const MX_V=(new URLSearchParams(location.search).get('mx'))||'a';
+const MX_T={fr:{live:'Live',soon:'Bientôt',tn:'Championnats de Tunisie 25 m',tn_s:'Champ. de Tunisie 25 m',day:'Jour',d:'j',h:'h',m:'min',s:'s',
+    D:'jours',H:'heures',M:'min',S:'sec',in:'Dans',wc:'Mondiaux grand bassin',ms:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.']},
+  ar:{live:'مباشر',soon:'قريباً',tn:'بطولة تونس 25 م',tn_s:'بطولة تونس 25 م',day:'اليوم',d:'ي',h:'س',m:'د',s:'ث',
+    D:'يوماً',H:'ساعة',M:'دقيقة',S:'ثانية',in:'بعد',wc:'بطولة العالم 50 م',ms:['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر']}};
+const mxt=k=>MX_T[LANG==='ar'?'ar':'fr'][k];
+function mxTN(){ // état des Championnats de Tunisie : null (fini), {soon}, {live, day}
+  if(typeof TN25_DAYS==='undefined') return null;
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date());
+  const D=TN25_DAYS, d0=D[0].d, d1=D[D.length-1].d; if(today>d1) return null;
+  const di=D.findIndex(d=>d.d===today); return {d0,d1,live:di>=0,day:di+1,n:D.length};
+}
+function mastX(nx,fl){
+  const mast=$('.mast'); if(!mast||!fl) return; const w=mast.querySelector('.wrap');
+  mast.classList.add('mx','mx-'+MX_V);
+  // 1. FTN, coin droit
+  let side=w.querySelector('.mx-side'); if(!side){ side=document.createElement('div'); side.className='mx-side'; w.insertBefore(side,fl); side.appendChild(fl); }
+  const tn=mxTN(); let a=w.querySelector('.mx-tn');
+  if(tn&&!a){ a=document.createElement('a'); a.className='mx-tn'+(tn.live?' on':''); a.dataset.pg='tunisie25'; a.href='#tunisie25';
+    a.innerHTML=`<span class="mx-tn-logo"><img src="${ROOT}photos/ftn-logo-240.webp" alt="Fédération tunisienne de natation" width="240" height="240" decoding="async"></span>
+      <span class="mx-tn-tx"><span class="mx-live"><i></i><b data-mx="${tn.live?'live':'soon'}"></b></span><b class="mx-tn-t" data-mx="tn"></b><small class="mx-tn-d"></small></span>`;
+    side.insertBefore(a,fl); }
+  // 2. Budapest 2027, tout à droite
+  if(nx){ fl.className='flash ap-flash mx-bud'; fl.dataset.d1=nx.d1;
+    fl.innerHTML=`<span class="mx-bud-logo"><img class="full" src="${ROOT}photos/wa-budapest27.webp" alt="World Aquatics Championships Budapest 27" width="295" height="360" decoding="async"><img class="mark" src="${ROOT}photos/wa-budapest27-mark.webp" alt="" width="228" height="200" decoding="async"></span>
+      <span class="mx-bud-cd"><i class="cd-cap mx-cap"></i>
+        <span class="mx-big"><b data-mx-u="d">${apDays(nx.d1)}</b><small data-mx="D"></small></span>
+        <span class="mx-tiles">${['d','h','m','s'].map(u=>`<span class="mx-tile t-${u}"><b data-mx-u="${u}">00</b><small data-mx="${u.toUpperCase()}"></small></span>`).join('')}</span>
+        <span class="mx-clock"><b data-mx-u="h">00</b>:<b data-mx-u="m">00</b>:<b data-mx-u="s">00</b></span>
+        <span class="mx-dates"></span></span>`;
+    mxTick(); if(!window._mxT) window._mxT=setInterval(mxTick,1000); }
+  mxLang();
+}
+function mxTick(){
+  const fl=$('.mx-bud'); if(!fl) return;
+  // départ de la natation, minuit à Budapest (UTC+2 en juillet)
+  let r=Math.max(0,Date.parse(fl.dataset.d1+'T00:00:00+02:00')-Date.now())/1000|0;
+  const v={d:r/86400|0,h:(r%86400)/3600|0,m:(r%3600)/60|0,s:r%60};
+  $$('[data-mx-u]',fl).forEach(e=>{const u=e.dataset.mxU; const x=u==='d'?String(v.d):String(v[u]).padStart(2,'0'); if(e.textContent!==x) e.textContent=x;});
+}
+function mxLang(){
+  $$('[data-mx]').forEach(e=>e.textContent=mxt(e.dataset.mx));
+  const tn=mxTN(), ms=mxt('ms');
+  if(tn){ const [,m0,a]=tn.d0.split('-').map(Number), [,,b]=tn.d1.split('-').map(Number);
+    $$('.mx-tn-d').forEach(e=>e.textContent=`${a}–${b} ${ms[m0-1]}${tn.live?` · ${mxt('day')} ${tn.day}/${tn.n}`:''}`); }
+  const nx=apNext(); if(!nx) return; const L=LANG==='ar'?'ar':'fr', city=nx[L][1].split(',')[0].split('·')[0].trim();
+  const [y,m,d]=nx.d1.split('-').map(Number), [,,d2]=nx.d2.split('-').map(Number);
+  $$('.mx-cap').forEach(e=>e.textContent=`${city} ${y}`);
+  $$('.mx-dates').forEach(e=>e.textContent=`${mxt('wc')} · ${d}–${d2} ${ms[m-1]} ${y}`);
+}
 function apLang(){
   if(!APRES) return;
   apTocLang();
   $$('[data-ap]').forEach(e=>e.textContent=ap(e.dataset.ap));
+  if(typeof mxLang==='function') mxLang();
   const nx=apNext(); if(!nx) return; const L=LANG==='ar'?'ar':'fr';
   const ms=CAL_T[L].ms, [y,m,d]=nx.d1.split('-').map(Number), [,,d2]=nx.d2.split('-').map(Number);
   const city=nx[L][1].split(',')[0].split('·')[0].trim();
