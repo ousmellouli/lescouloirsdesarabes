@@ -330,6 +330,7 @@ function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
 function addRep(host,info){ if(!host||host.querySelector(':scope > .ca-rep')) return; const b=document.createElement('button'); b.type='button'; b.className='ca-rep'; b.innerHTML=FLAG_SVG; b.title=c('rep'); b.setAttribute('aria-label',c('rep')); b._info=info; host.appendChild(b); }
 function markReports(){
   $$('#t-rec-m tbody tr, #t-rec-w tbody tr').forEach(tr=>{const td=tr.cells; if(td.length<4) return; addRep(td[td.length-1],()=>({type:'time',country:txt(td[3].querySelector('.nat'))||'',subject:`${txt(td[2]).replace(/\s*(Pékin 2026|بكين 2026)$/,'')} — ${txt(td[0])} — ${txt(td[1])}`}));});
+  $$('#rec-board .rb-c[data-sw]').forEach(d=>addRep(d,()=>({type:'time',country:d.dataset.nat||'',subject:`${d.dataset.sw} — ${d.dataset.ev} — ${d.dataset.tm}`})));
   $$('#t-med tbody tr').forEach(tr=>{const td=tr.cells; if(td.length<8) return; addRep(td[td.length-1],()=>({type:'time',country:txt(td[4].querySelector('.nat')),subject:`${txt(td[3])} — ${txt(td[5])} — ${txt(td[1])} ${txt(td[0])} — ${txt(td[7])}`}));});
   $$('#fiches .fiche').forEach(a=>addRep(a,()=>({type:'other',subject:txt(a.querySelector('h3'))})));
   $$('#lgrid .lcard').forEach(a=>addRep(a,()=>({type:'other',country:txt(a.querySelector('.nat')),subject:txt(a.querySelector('h3'))})));
