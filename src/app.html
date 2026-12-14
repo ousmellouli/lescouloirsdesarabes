@@ -3240,13 +3240,17 @@ function tnSec(x){const p=x.split(':');return p.length>1?(+p[0])*60+(+p[1]):+x;}
 function tnEv(code){const L=AR(); const r=code.match(/^R([WMX]?)(4x\d+)(FR|MED)$/);
   if(r){const d=r[2].replace('x',' × '); return (L?'تتابع ':'')+d+(L?'م ':' m ')+(r[3]==='FR'?(L?'حرة':'nage libre'):(L?'متنوع':'4 nages'))+(r[1]==='X'?(L?' مختلط':' mixte'):'');}
   return ev(code,L);}
-function tnClub(c){const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c); return `<span class="tn-club">${k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="16" height="16" loading="lazy">`:''}${c}</span>`;}
+const TN_LOGOS=false; // logos des clubs : gardés pour plus tard
+function tnClub(c){const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c); return `<span class="tn-club">${TN_LOGOS&&k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="16" height="16" loading="lazy">`:''}${c}</span>`;}
 function tnClubs(){const el=document.getElementById('tn-cl'); if(!el) return;
-  const v=(new URLSearchParams(location.search).get('tc')||'a').toLowerCase(), cr=c=>(AR()?'صورة: صفحة فيسبوك ':'Photo : page Facebook ')+c;
+  const v=(new URLSearchParams(location.search).get('tc')||'c').toLowerCase(), cr=c=>(AR()?'صورة: صفحة فيسبوك ':'Photo : page Facebook ')+c;
   const img=(f,c,l,cls)=>`<a class="${cls}" href="${l}" target="_blank" rel="noopener" title="${cr(c)}"><img src="photos/clubs/${f}" alt="${cr(c)}" loading="lazy" decoding="async"><span class="tn-cr">${c}</span></a>`;
-  if(v==='c'){const H=[['hero-est.webp','EST','est-1.webp'],['hero-asm.webp','ASM','asm-1.webp'],['hero-csuip.webp','CSUIP','csuip-1.webp']];
-    const h=H[Math.floor(Math.random()*H.length)], hd=document.querySelector('#tunisie25 .tn-head'), k=TN25_CL.find(x=>x[0].split(' ')[0]===h[1]), ph=k[5].find(p=>p[0]===h[2]);
-    if(hd){hd.classList.add('tn-hero'); const fl=hd.querySelector('.tn-logo img'); if(fl) fl.src='/photos/ftn-logo-detoure.png'; hd.style.setProperty('--hero',`url("/photos/clubs/${h[0]}")`); let c=hd.querySelector('.tn-hcr'); if(!c){c=document.createElement('a');c.className='tn-hcr';c.target='_blank';c.rel='noopener';hd.appendChild(c);} c.href=ph[1]; c.textContent=cr(k[1]);}
+  if(v==='c'){const hd=document.querySelector('#tunisie25 .tn-head');
+    const HC=[['ESS','https://www.facebook.com/photo.php?fbid=122181814064717497']];
+    if(hd){hd.classList.add('tn-hero'); const fl=hd.querySelector('.tn-logo img'); if(fl) fl.src='/photos/ftn-logo-detoure.png'; hd.style.setProperty('--hero','url("/photos/clubs/hero-ess.webp")');
+      let c=hd.querySelector('.tn-hcr'); if(!c){c=document.createElement('div');c.className='tn-hcr';hd.appendChild(c);}
+      c.innerHTML=(AR()?'صورة: صفحة فيسبوك ':'Photo : page Facebook ')+HC.map(h=>`<a href="${h[1]}" target="_blank" rel="noopener">${h[0]}</a>`).join(', ');}
+    if(!TN_LOGOS){[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&(x.style.display='none')); el.style.display='none'; return;}
     el.className='tn-cl tn-strip';
     el.innerHTML=TN25_CL.filter(c=>c[3]).map(c=>`<a href="${c[4]||'#tn-cl'}" ${c[4]?'target="_blank" rel="noopener"':''} title="${c[1]} · ${c[2]}"><img src="photos/clubs/${c[3]}" alt="${c[1]}" loading="lazy"><span>${c[0].split(' ')[0]}</span></a>`).join(''); return;}
   if(v==='b'){const P=[];TN25_CL.forEach(c=>c[5].forEach((p,i)=>P.push([p,c,i])));
