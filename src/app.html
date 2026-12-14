@@ -702,7 +702,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   #records .fin-ph.fin-ph-duo img{flex:none;width:auto;height:clamp(260px,24vw,330px);object-fit:contain}
   #records .recmap-g{grid-template-columns:1fr;position:relative}
   #records .recmap-g>div:first-child{width:100%}
-  #records .recmap-l{position:absolute;left:0;bottom:26px;width:236px;background:rgba(255,255,255,.92)}
+  #records .recmap-l{position:absolute;left:0;bottom:26px;width:500px;background:rgba(255,255,255,.92);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:20px}#records .recmap-l li.tot{grid-column:1/-1;grid-row:5}
   #records .recmap-l li{padding:3px 4px;font-size:.84rem;line-height:1.15}#records .recmap-l small{font-size:.66rem}#records .recmap-l .n{font-size:1rem}
 }
 @media (min-width:761px){#records>.wrap{max-width:1180px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}

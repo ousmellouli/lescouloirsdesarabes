@@ -735,7 +735,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   #records .fin-ph.fin-ph-duo img{flex:none;width:auto;height:clamp(260px,24vw,330px);object-fit:contain}
   #records .recmap-g{grid-template-columns:1fr;position:relative}
   #records .recmap-g>div:first-child{width:100%}
-  #records .recmap-l{position:absolute;left:0;bottom:26px;width:236px;background:rgba(255,255,255,.92)}
+  #records .recmap-l{position:absolute;left:0;bottom:26px;width:500px;background:rgba(255,255,255,.92);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:20px}#records .recmap-l li.tot{grid-column:1/-1;grid-row:5}
   #records .recmap-l li{padding:3px 4px;font-size:.84rem;line-height:1.15}#records .recmap-l small{font-size:.66rem}#records .recmap-l .n{font-size:1rem}
 }
 @media (min-width:761px){#records>.wrap{max-width:1180px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
@@ -1065,7 +1065,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 }
 </style>
 
-<link rel="stylesheet" href="/assets/site.css?v=mxmtq5jo">
+<link rel="stylesheet" href="/assets/site.css?v=mxmtsa6i">
 <script>window.CA_SITE={"url":"https://www.sibeha.com","base":"","root":"/","pages":{"order":["home","pekin","programme","medailles","engagements","classement","cote","tunisie25","calendrier","palmares","nations","records","legendes","finales","sources","contact"],"url":{"fr":{"home":"/fr/","pekin":"/fr/pekin-2026/","programme":"/fr/programme/","medailles":"/fr/resultats-pekin/","engagements":"/fr/engagements/","classement":"/fr/classement/","cote":"/fr/resultats/","tunisie25":"/fr/championnats-tunisie-25m/","calendrier":"/fr/calendrier/","palmares":"/fr/palmares/","nations":"/fr/nations/","records":"/fr/records/","legendes":"/fr/legendes/","finales":"/fr/finales/","sources":"/fr/sources/","contact":"/fr/contact/"},"ar":{"home":"/fr/","pekin":"/fr/pekin-2026/","programme":"/fr/programme/","medailles":"/fr/resultats-pekin/","engagements":"/fr/engagements/","classement":"/fr/classement/","cote":"/fr/resultats/","tunisie25":"/fr/championnats-tunisie-25m/","calendrier":"/fr/calendrier/","palmares":"/fr/palmares/","nations":"/fr/nations/","records":"/fr/records/","legendes":"/fr/legendes/","finales":"/fr/finales/","sources":"/fr/sources/","contact":"/fr/contact/"}}}}</script>
 <style>.lang{display:none!important}</style>
 <script>(function(){try{if(localStorage.getItem('tlna_moi')==='1'||/[?&]moi(=1)?(&|$)/.test(location.search))return}catch(e){}var s=document.createElement('script');s.defer=1;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "fa94482e642f41d58ae43a6e782523e2"}');document.head.appendChild(s)})()</script>
@@ -3767,6 +3767,6 @@ document.querySelectorAll('#seg-rec button').forEach(b=>b.onclick=()=>{RECPOOL=b
 document.querySelectorAll('#seg-recg button').forEach(b=>b.onclick=()=>{RECG=b.dataset.v;document.querySelectorAll('#seg-recg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
 renderAll();
 </script>
-<script src="/assets/site.js?v=mxmtq5jo" defer></script>
+<script src="/assets/site.js?v=mxmtsa6i" defer></script>
 </body>
 </html>
