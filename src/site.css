@@ -514,6 +514,89 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @media (max-width:900px){.tc-tn{grid-template-columns:1fr}}
 @media (max-width:640px){.tc-tn-l{padding:16px}.tc-tn-l img{width:72px;height:72px}.tc-tn-l > b{font-size:1.9rem}.tc-tn-l > small{padding-inline-end:80px}
  .tc-tn-l .ap-figs{gap:14px}.tc-tn-l .ap-figs b{font-size:1.6rem}.tc-tn-r a{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.tc-tn-r .n{grid-column:1}.tc-tn-r .s{grid-column:1;grid-row:2}.tc-tn-r i{grid-row:1/3;align-self:center}}
+/* ===== Bandeau, coin droit (14 Dec 2026) : colonne de droite = barre FTN « LIVE » (en haut) + carte Budapest 2027 (variantes .mx-a/.mx-b/.mx-c) ===== */
+.mast.mx .mx-side{margin-inline-start:auto;display:flex;flex-direction:column;gap:8px;flex:none;align-self:center;min-width:0}
+.mast.mx .mx-tn{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;position:relative;padding:5px 12px 5px 5px;border-radius:99px;background:rgba(0,0,0,.22);min-width:0}
+.mast.mx .mx-tn-logo{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.mast.mx .mx-tn-logo img{width:36px;height:36px;border-radius:50%;display:block}
+.mast.mx .mx-tn-tx{display:flex;align-items:center;gap:8px;line-height:1.15;min-width:0;flex-wrap:wrap;row-gap:2px}
+.mx-live{display:inline-flex;align-items:center;gap:6px;background:#E10600;color:#fff;border-radius:99px;padding:3px 10px 3px 8px;font:800 .72rem/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.08em;flex:none}
+.mx-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:mxPulse 1.4s ease-out infinite}
+.mx-tn:not(.on) .mx-live{background:#fff;color:var(--navy)}.mx-tn:not(.on) .mx-live i{background:#E10600;animation:none}
+@keyframes mxPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+.mast.mx .mx-tn-t{font:800 .9rem/1.15 var(--f-head);white-space:nowrap}
+.mast.mx .mx-tn-d{font-size:.8rem;font-weight:600;opacity:.9;white-space:nowrap}
+.mast.mx .mx-tn:hover .mx-tn-t{text-decoration:underline;text-underline-offset:3px}
+.mast.mx .flash.mx-bud{flex-direction:row;align-items:stretch;padding:0;min-width:0;overflow:hidden;gap:0;position:relative;height:104px;box-sizing:border-box}
+.mx-bud-logo{background:#fff;display:flex;align-items:center;justify-content:center;padding:6px 12px;flex:none}
+.mx-bud-logo img{display:block;width:auto}.mx-bud-logo .full{height:88px}.mx-bud-logo .mark{display:none;height:40px}
+.mx-bud-cd{display:flex;flex-direction:column;justify-content:center;padding:8px 16px;position:relative;z-index:1;flex:1}
+.mast .flash.mx-bud .mx-cap{font-size:.72rem;margin:0 0 2px}
+.mast .flash.mx-bud .mx-big{display:flex;align-items:baseline;gap:6px}
+.mast .flash.mx-bud .mx-big b{font:900 2.5rem/1 "Archivo",sans-serif;font-stretch:72%;font-variant-numeric:tabular-nums}
+.mast .flash.mx-bud .mx-big small{font:800 .9rem var(--f-head);text-transform:uppercase}
+.mast .flash.mx-bud .mx-clock{font:800 .95rem/1.2 "Archivo",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:1px}
+.mast .flash.mx-bud .mx-clock b{font:inherit}
+.mast .flash.mx-bud .mx-dates{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-top:4px;white-space:nowrap}
+.mx-tiles{display:none}
+/* A « Duo » : barre FTN en verre + carte jaune */
+.mast.mx-a .mx-tn{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);border-radius:6px}
+.mast.mx-a .mx-tn.on{box-shadow:inset 0 0 0 1.5px #ff6a60}
+.mast.mx-a .flash.mx-bud .mx-clock::before{content:"⏱ ";font-weight:400}
+/* B « Billet » : onglet rouge FTN accroché + ticket d'entrée avec Budapest au lavis */
+.mast.mx-b .mx-tn{background:#C8102E;border-radius:6px;padding-block:4px}
+.mast.mx-b .mx-live{background:#fff;color:#C8102E}.mast.mx-b .mx-live i{background:#C8102E;animation:mxPulseR 1.4s ease-out infinite}
+@keyframes mxPulseR{0%{box-shadow:0 0 0 0 rgba(200,16,46,.8)}100%{box-shadow:0 0 0 7px rgba(200,16,46,0)}}
+.mast.mx-b .flash.mx-bud{background:#f6efe1;border-radius:6px;box-shadow:0 10px 24px -14px rgba(0,0,0,.55)}
+.mast.mx-b .flash.mx-bud::after{content:"";position:absolute;inset:0 0 0 38%;background:url(../photos/budapest-lavis.webp) right center/cover no-repeat;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 50%);mask:linear-gradient(90deg,transparent 0,#000 50%)}
+.mast.mx-b .mx-bud-logo{border-inline-end:2px dashed #c9b98f;position:relative;padding:6px 16px}
+.mast.mx-b .mx-bud-logo::before,.mast.mx-b .mx-bud-logo::after{content:"";position:absolute;inset-inline-end:-10px;width:18px;height:18px;border-radius:50%;background:var(--blue);z-index:2}
+.mast.mx-b .mx-bud-logo::before{top:-9px}.mast.mx-b .mx-bud-logo::after{bottom:-9px}
+.mast.mx-b .mx-bud-cd{color:var(--navy);padding-inline-end:150px}
+.mast.mx-b .flash.mx-bud .mx-cap{color:#b8121b}
+.mast.mx-b .flash.mx-bud .mx-dates{background:var(--yellow);color:var(--ink);padding:2px 6px;align-self:flex-start}
+/* C « Tableau d'affichage » : chrono de piscine */
+.mast.mx-c .mx-tn{background:#0b1d33;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(255,229,0,.5)}
+.mast.mx-c .mx-tn.on .mx-tn-logo{animation:mxRing 1.8s ease-out infinite}
+@keyframes mxRing{0%{box-shadow:0 0 0 0 rgba(255,59,48,.9),0 0 0 2px #ff3b30}100%{box-shadow:0 0 0 9px rgba(255,59,48,0),0 0 0 2px #ff3b30}}
+.mast.mx-c .mx-live{background:none;padding:0;color:#ff3b30}.mast.mx-c .mx-live i{background:#ff3b30;box-shadow:0 0 8px #ff3b30;animation:none}
+.mast.mx-c .mx-tn:not(.on) .mx-live{color:var(--yellow)}
+.mast.mx-c .flash.mx-bud{background:#0b1d33;color:#fff;box-shadow:inset 0 0 0 3px var(--yellow)}
+.mast.mx-c .mx-bud-logo{margin:3px 0;margin-inline-start:3px}
+.mast.mx-c .mx-bud-cd{padding:6px 14px}
+.mast.mx-c .flash.mx-bud .mx-cap{color:var(--yellow);letter-spacing:.12em}
+.mast.mx-c .mx-big,.mast.mx-c .mx-clock{display:none!important}
+.mast.mx-c .mx-tiles{display:flex;gap:5px;margin-top:3px}
+.mast.mx-c .mx-tile{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mast.mx-c .mx-tile b{position:relative;min-width:2.1ch;padding:3px 5px;background:linear-gradient(#1d3a5c 0 50%,#16304d 50% 100%);border-radius:4px;
+  font:900 1.75rem/1 "Archivo",sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--yellow);text-align:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.mast.mx-c .mx-tile b::after{content:"";position:absolute;inset-inline:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.mast.mx-c .mx-tile.t-d b{color:#fff;background:linear-gradient(#c4141f 0 50%,#a80f19 50% 100%)}
+.mast.mx-c .mx-tile small{font:800 .54rem var(--f-head);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.mast.mx-c .flash.mx-bud .mx-dates{color:#cfe0f2;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.mx-live i,.mast.mx-c .mx-tn-logo{animation:none!important}}
+/* écrans moyens */
+@media (max-width:1240px){.mast.mx .mx-tn-t{font-size:.8rem}.mast.mx .mx-tn-d{font-size:.72rem}.mx-bud-logo .full{height:74px}.mast.mx .flash.mx-bud{height:90px}
+ .mast .flash.mx-bud .mx-big b{font-size:2.1rem}.mast.mx-c .mx-tile b{font-size:1.4rem}.mast.mx-b .mx-bud-cd{padding-inline-end:90px}}
+/* téléphone / tablette : la colonne passe sous le titre et prend toute la largeur */
+@media (max-width:900px){.mast.mx .mx-side{margin-inline-start:0;flex:1 1 100%;align-self:stretch}
+ .mast.mx .flash.mx-bud{height:auto;min-height:92px}.mast.mx .mx-tn-tx{flex:1}}
+@media (max-width:600px){.mast.mx .mx-side{gap:6px}
+ .mast.mx .mx-tn{gap:8px;padding:4px 8px 4px 4px}.mast.mx .mx-tn-logo{width:34px;height:34px}.mast.mx .mx-tn-logo img{width:30px;height:30px}
+ .mast.mx .mx-tn-t{font-size:.74rem}.mast.mx .mx-tn-d{font-size:.68rem}.mx-live{font-size:.6rem;padding:2px 7px 2px 6px}.mx-live i{width:6px;height:6px}
+ .mast.mx .mx-tn-tx{gap:3px 6px}
+ .mx-bud-logo{padding:5px 8px}.mx-bud-logo .full{height:70px}.mx-bud-cd{padding:6px 10px}
+ .mast .flash.mx-bud .mx-big b{font-size:1.9rem}.mast .flash.mx-bud .mx-big small{font-size:.72rem}.mast .flash.mx-bud .mx-clock{font-size:.82rem}
+ .mast .flash.mx-bud .mx-dates{font-size:.56rem;white-space:normal}.mast .flash.mx-bud .mx-cap{font-size:.6rem}
+ .mast.mx-b .mx-bud-cd{padding-inline-end:70px}.mast.mx-b .flash.mx-bud::after{inset-inline-start:45%}
+ .mast.mx-c .mx-tiles{gap:4px}.mast.mx-c .mx-tile b{font-size:1.25rem;padding:2px 4px}.mast.mx-c .mx-tile small{font-size:.48rem}.mast.mx-c .mx-bud-cd{padding:5px 9px}}
+.mast.mx .mx-side .flash.mx-bud{align-self:stretch}
+.mast.mx .mx-tn-tx{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:1px}
+.mast.mx .mx-tn-d{grid-column:2}
+.mast.mx-b .mx-bud-cd{padding-inline-end:64px}
+@media (max-width:1240px){.mast.mx-b .mx-bud-cd{padding-inline-end:20px}.mast.mx-b .flash.mx-bud::after{inset-inline-start:30%}}
+@media (max-width:600px){.mast.mx-b .mx-bud-cd{padding-inline-end:14px}}
 
 /* badges record arabe / record d'Afrique (tableaux Tunisie 25 m) */
 .tn-rbs{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
