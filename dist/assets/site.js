@@ -676,8 +676,8 @@ const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin
     tz:'جديد · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'استلمه',pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_ts:'يرجى تأكيد أنك لست روبوتاً.',err_x:'حدث خطأ، أعد المحاولة لاحقاً.',err_cs:'يرجى تأكيد الموافقة.',
     pv_t:'بياناتك الشخصية',pv_p:['نحفظ بريدك الإلكتروني وبلدك إن ذكرته، وتاريخ موافقتك ونصّها.','نستعملها فقط لإرسال التقرير والنشرة. لا تُباع ولا تُشارك أبداً.','يمكنك إلغاء الاشتراك بنقرة واحدة في كل رسالة، فتُحذف بياناتك.','للاستفسار: contact@sibeha.com'],close:'إغلاق'}};
 /* Icône « Bientôt » du bandeau jaune (14 Dec 2026, aperçu) : a « Longueur » (nageur qui fait l'aller-retour dans un couloir),
-   b « Vague » (ondes qui avancent), c « Rédaction » (page qui s'écrit). ?rpv=a|b|c pour comparer. */
-const RP_V=(new URLSearchParams(location.search).get('rpv')||'a').replace(/[^abc]/g,'')||'a';
+   b « Vague » (ondes qui avancent), c « Rédaction » (page qui s'écrit). */
+const RP_V='b'; // choix d'Ous le 14 Dec 2026 : « Vague » (les styles a et c restent dans site.css)
 const RP_WAVE='M0 0q5-4 10 0t10 0t10 0t10 0t10 0t10 0';
 const RP_ICO={a:'<i class="rp-lap"><b></b></i>',
   b:`<svg class="rp-wave" viewBox="0 0 40 20" aria-hidden="true"><path class="w1" transform="translate(0 7)" d="${RP_WAVE}"/><path class="w2" transform="translate(0 13)" d="${RP_WAVE}"/></svg>`,

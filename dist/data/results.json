@@ -1076,6 +1076,34 @@
    "plain": true,
    "shareV": "2",
    "cardNarrow": true
+  },
+  {
+   "d": 1,
+   "comp": "tn25",
+   "day": "Analyse · 14 déc.",
+   "when": "Tunis, lundi 14 décembre · avant le premier départ|تونس، الاثنين 14 ديسمبر",
+   "tag": "Analyse",
+   "plain": true,
+   "img": "clubs/hero-est.webp",
+   "imgPos": "50% 45%",
+   "slug": "tunisie-25m-esperance",
+   "share": {
+    "kicker": "Championnats de Tunisie · 25 m",
+    "t": "L'Espérance prête à tout rafler à El Menzah",
+    "lead": "68 nageurs et 300 engagements, soit le quota de la Cité et du CA réunis. À un miracle près, ils sont intouchables.",
+    "cr": "Photo : page Facebook EST Natation"
+   },
+   "fr": {
+    "t": "L'Espérance prête à tout rafler à El Menzah",
+    "lead": "68 nageurs et 300 engagements, soit le quota de la Cité et du CA réunis. À un miracle près, ils sont intouchables.",
+    "p": [
+     "<b>TUNIS, 14 décembre –</b> Les championnats de Tunisie d'hiver en petit bassin commencent à partir d'aujourd'hui, 14 décembre, jusqu'au 18 décembre. La Fédération tunisienne de natation vient de publier sur son site officiel la liste des engagements. Une lecture rapide de ce document indique clairment une domination écrasante de la section natation de l'Espérance sportive de Tunis avant même le premier départ. Avec 68 nageurs et 300 engagements au total, soit le quota de la Cité et du CA réunis (66 nageurs, 250 engagements). Ce qui rend les chances d'une autre équipe d'espérer au titre quasiment impossible. L'Espérance natation semble avoir tout sous contrôle. À un miracle près, ils sont intouchables.",
+     "À elle seule, l'EST représente 31 % des 217 nageurs engagés. Derrière, le Club Africain aligne 34 nageurs et l'ASCNS 32. Huit des quinze clubs présents engagent quatre nageurs ou moins.",
+     "Même si la Cité est projetée de ramener le plus grand nombre de titres individuels, l'Espérance a un effectif bien plus profond pour gagner des podiums, marquer des points avec encore plus de finalistes et creuser l'écart davantage."
+    ],
+    "src": "Source : liste des engagements publiée par la FTN (ftndigital.com), relevée le 14 décembre 2026. Le graphique des nageurs engagés par club est sur la page <a href=\"/fr/championnats-tunisie-25m/#analyse\">Championnats de Tunisie 25 m</a>.",
+    "cap": "L'équipe de natation de l'Espérance sportive de Tunis au bord du bassin. Photo : page Facebook EST Natation."
+   }
   }
  ]
 }
