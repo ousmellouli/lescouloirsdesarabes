@@ -732,6 +732,37 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .ca-boot .wrap:has(> nav.sections){min-height:56px}
 @media (min-width:1000px){.ca-boot nav.sections{max-height:35px;overflow:hidden}}
 
+/* Analyse d'avant-championnat sur la page Tunisie 25 m (14 déc. 2026) */
+.tn-an{margin-top:34px;border-top:6px solid var(--navy);padding-top:14px}
+.tn-an-k{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:700 .8rem var(--f-head);text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+.tn-an-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;margin-top:14px;align-items:start}
+.tn-an-ph{margin:0}.tn-an-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tn-an-ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}.tn-an-ph figcaption a{color:var(--muted);font-weight:700}
+.tn-an-tx h3{font:900 clamp(1.8rem,3.2vw,2.8rem)/1.02 var(--f-head);font-stretch:80%;margin:0 0 14px;color:var(--ink)}
+.tn-an-tx p{margin:0 0 12px;line-height:1.6;font-size:1.02rem}
+.tn-an-ch{margin-top:26px;border-top:3px solid var(--rule);padding-top:12px}
+.tn-an-chh{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tn-an-chh h4{margin:0;font:800 1.05rem var(--f-head);text-transform:uppercase}
+.tn-an-chh .lgd{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tn-an-chh .lgd i,.tn-an-bars .br i{display:inline-block}.tn-an-chh .lgd i{width:12px;height:12px}
+.tn-an .w{background:#c8102e}.tn-an .m{background:var(--navy)}
+.tn-an-big{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 14px;border-bottom:1px solid var(--rule)}
+.tn-an-big div{padding:8px 14px 10px;border-inline-end:1px solid var(--hair)}.tn-an-big div:last-child{border:0}.tn-an-big div:first-child{background:var(--yellow)}
+.tn-an-big b{display:block;font:900 clamp(1.6rem,3vw,2.4rem)/1 var(--f-head);font-stretch:78%;color:var(--navy)}
+.tn-an-big span{font:700 .78rem var(--f-head);text-transform:uppercase;color:var(--muted)}
+.tn-an-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:6px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
+.tn-an-bars li{display:grid;grid-template-columns:38px 104px minmax(0,1fr) 34px 58px;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--hair)}
+.tn-an-bars .lg img{width:34px;height:34px;object-fit:contain;display:block}
+.tn-an-bars .lg .ini{display:flex;width:34px;height:34px;border-radius:50%;background:var(--hair);align-items:center;justify-content:center;font:800 .78rem var(--f-head);color:var(--muted)}
+.tn-an-bars .cn{font:800 .9rem var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-an-bars .br{display:flex;height:16px;width:var(--w);min-width:3px}
+.tn-an-bars .br i{height:100%}
+.tn-an-bars li.top .br{height:22px}.tn-an-bars li.top .n{color:#c8102e}
+.tn-an-bars .n{font:900 1.15rem var(--f-head);text-align:end}
+.tn-an-bars .e{font-size:.76rem;color:var(--muted);text-align:end;white-space:nowrap}
+@media (max-width:900px){.tn-an-g{grid-template-columns:1fr;gap:16px}.tn-an-bars{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+@media (max-width:620px){.tn-an-big{grid-template-columns:repeat(2,1fr)}.tn-an-big div:nth-child(2){border:0}.tn-an-big div:nth-child(-n+2){border-bottom:1px solid var(--hair)}
+  .tn-an-bars li{grid-template-columns:30px 78px minmax(0,1fr) 28px 50px;gap:6px}.tn-an-bars .lg img,.tn-an-bars .lg .ini{width:28px;height:28px}.tn-an-bars .cn{font-size:.8rem}}
 /* Tunisie 25 m : séries et liste de départ dans chaque épreuve */
 .tn-sl{margin-top:8px;border-top:1px solid var(--hair)}
 .tn-sl summary{list-style:none;cursor:pointer;padding:8px 0 2px;font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--blue);display:flex;align-items:center;gap:8px}
