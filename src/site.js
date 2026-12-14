@@ -498,11 +498,28 @@ const apDays=s=>Math.ceil((Date.parse(s+'T00:00:00Z')-Date.now())/864e5);
 const TOC_T={fr:{lede:'Tout le site, rubrique par rubrique.',dos_k:'Le dossier',dos_t:'Pékin 2026',dos_d:'Mondiaux 25 m · Water Cube · 1–\u20606\u00a0décembre 2026',
     s_bilan:'Records, finales, primes : ce qu’il faut retenir',s_prog:'Les épreuves jour par jour, séries et finales',s_res:'Tous les résultats et les champions du monde',
     s_eng:'Les 53 nageurs engagés, épreuve par épreuve',s_rank:'Le classement mondial 2026 de nos nageurs',
-    g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
+    tn_k:'Championnats nationaux',tn_t:'Tunisie 25 m',tn_d:'Championnats de Tunisie toutes catégories · piscine olympique d’El Menzah, Tunis · 14–18 décembre 2026',tn_go:'Programme, résultats et records',tn_soon:'Coup d’envoi dans',tn_tom:'Coup d’envoi demain, 9 h',tn_live:'En cours · jour',tn_done:'Terminés · tous les résultats',tn_today:'aujourd’hui',g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
   ar:{lede:'كل الموقع، قسماً بقسم.',dos_k:'الملف',dos_t:'بكين 2026',dos_d:'بطولة العالم 25م · المكعب المائي · 1–6 ديسمبر 2026',
     s_bilan:'الأرقام القياسية والنهائيات والجوائز',s_prog:'السباقات يوماً بيوم',s_res:'كل النتائج وأبطال العالم',s_eng:'53 سباحاً مسجّلاً، سباقاً بسباق',s_rank:'الترتيب العالمي 2026 لسبّاحينا',
-    g_now:'الأخبار',g_hist:'التاريخ',g_ref:'مراجع',news_t:'الملخصات والتحليلات',news_d:'آخر مقال:',cal_d:'الموعد القادم:',cal_in:'بعد',days:'يوماً'}};
+    tn_k:'البطولة الوطنية',tn_t:'تونس 25م',tn_d:'بطولة تونس لكل الأصناف · المسبح الأولمبي بالمنزه، تونس · 14–18 ديسمبر 2026',tn_go:'البرنامج والنتائج والأرقام',tn_soon:'الانطلاق بعد',tn_tom:'الانطلاق غداً، 9:00',tn_live:'جارية · اليوم',tn_done:'انتهت · كل النتائج',tn_today:'اليوم',g_now:'الأخبار',g_hist:'التاريخ',g_ref:'مراجع',news_t:'الملخصات والتحليلات',news_d:'آخر مقال:',cal_d:'الموعد القادم:',cal_in:'بعد',days:'يوماً'}};
 const tt=k=>TOC_T[LANG==='ar'?'ar':'fr'][k];
+/* home card for the Championnats de Tunisie 25 m (14–18 Dec 2026), data from TN25_DAYS (src/app.html) */
+function tnCard(){
+  if(typeof TN25_DAYS==='undefined') return '';
+  const D=TN25_DAYS, L=LANG==='ar';
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date());
+  const di=D.findIndex(d=>d.d===today), d0=D[0].d, d1=D[D.length-1].d;
+  const days=Math.round((Date.parse(d0)-Date.parse(today))/864e5);
+  const st=today>d1?`<span data-tt="tn_done"></span>`:di>=0?`<span data-tt="tn_live"></span> ${di+1}/5`:days===1?`<span data-tt="tn_tom"></span>`:`<span data-tt="tn_soon"></span> ${days} <span data-tt="days"></span>`;
+  const nInd=D.reduce((a,d)=>a+d.ev.filter(e=>e[0][0]!=='R').length,0), nEn=D.reduce((a,d)=>a+d.ev.reduce((b,e)=>b+e[2],0),0);
+  const figs=[[5,L?'أيام':'jours'],[nInd,L?'سباقاً':'épreuves'],[TN25_CLUBS.length,L?'نادياً':'clubs'],[nEn,L?'تسجيلاً':'engagés']];
+  const dn=i=>(L?TN25_T.ar:TN25_T.fr).day[i]+' '+(L?TN25_T.ar:TN25_T.fr).dd[i];
+  const evs=d=>[...new Set(d.ev.filter(e=>e[0][0]!=='R').map(e=>tnEv(e[0]).replace(/ [HF]$/,'')))].join(' · ');
+  return `<section class="tc-tn${today>d1?' done':''}"><a class="tc-tn-l" data-pg="tunisie25" href="#tunisie25"><img src="${ROOT}photos/ftn-logo-240.webp" alt="Fédération tunisienne de natation" width="240" height="240" loading="lazy">
+      <span class="lbl" data-tt="tn_k"></span><b data-tt="tn_t"></b><small data-tt="tn_d"></small><span class="tc-tn-st">${st}</span>
+      <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span data-tt="tn_go"></span> →</span></a>
+    <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="tunisie25" href="#tunisie25"><span class="n">${dn(i)}</span><span class="s">${evs(d)}</span><i>${i===di?`<em data-tt="tn_today"></em>`:'→'}</i></a></li>`).join('')}</ol></section>`;
+}
 function apToc(){
   const toc=$('.ca-toc'); if(!toc||toc.classList.contains('ap-toc')) return; toc.classList.add('ap-toc');
   const card=id=>`<a class="ca-card" data-pg="${id}" href="#${id}"><span class="k" data-tk="${PG_INFO[id][1]}"></span><b data-tk="${PG_INFO[id][2]}"></b><span class="d" data-tk="${PG_INFO[id][3]}"></span><span class="go"><span data-pl="read"></span> <i>→</i></span><img class="wc ml" src="${ROOT}photos/mellouli-legend.svg" alt="" width="1168" height="880" loading="lazy" decoding="async"></a>`;
@@ -514,7 +531,7 @@ function apToc(){
         <span class="lbl" data-tt="dos_k"></span><b data-tt="dos_t"></b><small data-tt="dos_d"></small>
         <span class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</span></a>
       <ol class="tc-dos-r">${subs.map(([id,s,lab])=>`<li><a data-pg="${id}" href="#${id}"><span class="n" ${lab?`data-ap="${lab}"`:`data-tk="${PG_INFO[id][1]}"`}></span><span class="s" data-tt="${s}"></span><i>→</i></a></li>`).join('')}</ol></section>
-    <h3 class="tc-g" data-tt="g_now"></h3>
+    <h3 class="tc-g" data-tt="g_now"></h3>${tnCard()}
     <div class="tc-row tc-2">
       <a class="ca-card tc-news" data-pg="cote" href="#cote"><span class="k" data-ap="news"></span><b data-tt="news_t"></b>${dep?`<span class="d"><span data-tt="news_d"></span> ${dep.fr.t}</span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span>${dep?`<img class="tc-ph" src="${ROOT}photos/${dep.img}" alt="" loading="lazy">`:''}</a>
       <a class="ca-card tc-cal" data-pg="calendrier" href="#calendrier"><span class="k" data-tk="nav_cal"></span><b data-tk="cal_title"></b>${nx?`<span class="d"><span data-tt="cal_d"></span> <span class="ap-nx-t"></span></span><span class="tc-cd"><b>${apDays(nx.d1)}</b> <small data-tt="days"></small></span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span></a>
