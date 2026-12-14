@@ -538,7 +538,7 @@ function apToc(){
       <a class="ca-card tc-cal" data-pg="calendrier" href="#calendrier"><span class="k" data-tk="nav_cal"></span><b data-tk="cal_title"></b>${nx?`<span class="d"><span data-tt="cal_d"></span> <span class="ap-nx-t"></span></span><span class="tc-cd"><b>${apDays(nx.d1)}</b> <small data-tt="days"></small></span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span></a>
     </div>
     <h3 class="tc-g" data-tt="g_hist"></h3>
-    <div class="tc-row tc-4">${['palmares','finales','legendes','nations'].map(card).join('')}</div>
+    <div class="tc-row tc-3">${['palmares','finales','legendes'].map(card).join('')}</div>
     <h3 class="tc-g" data-tt="g_ref"></h3>
     <div class="tc-row tc-3 tc-sm">${['records','sources','contact'].map(card).join('')}</div>`;
 }
@@ -554,7 +554,7 @@ function apresPekin(){
     const grp=(key,ids)=>{const g=document.createElement('div'); g.className='ca-grp'; g.dataset.k=key;
       g.innerHTML=`<button type="button" aria-haspopup="true"><span data-ap="${key}"></span> ▾</button><div class="ca-ddm"></div>`;
       ids.forEach(id=>{const a=A(id); if(a) g.lastChild.appendChild(a);}); return g;};
-    const order=[A('home'),A('cote'),A('tunisie25'),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes','nations']),A('records'),A('sources')].filter(Boolean);
+    const order=[A('home'),A('cote'),A('tunisie25'),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
     const rest=[...nav.querySelectorAll(':scope > a')].filter(a=>!order.includes(a));
     order.concat(rest).forEach(x=>nav.appendChild(x));
     const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
