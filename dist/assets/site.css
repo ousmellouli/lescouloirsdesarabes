@@ -671,6 +671,51 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
  .tc-tn-r{padding:0;justify-content:stretch}.tc-tn-r li{flex:1;display:flex}.tc-tn-r li a{flex:1;align-items:center;padding-block:0}
  .tc-dos-r{padding:0;justify-content:stretch}.tc-dos-r li{flex:1;display:flex}.tc-dos-r li a{flex:1;align-items:center;padding-block:0}
 }
+
+/* Tunisie 25 m : mises en page compactes (aperçu ?tl=a / ?tl=b) */
+#tunisie25[data-tl="a"] .tn-grid,#tunisie25[data-tl="b"] .tn-grid{display:flex;flex-wrap:wrap;gap:10px}
+#tunisie25[data-tl="a"] .tn-grid>*,#tunisie25[data-tl="b"] .tn-grid>*{flex:1 1 300px;min-width:0}
+#tunisie25[data-tl="a"] .tn-ev,#tunisie25[data-tl="b"] .tn-ev{padding:8px 10px}
+#tunisie25[data-tl="a"] .tn-ev h5,#tunisie25[data-tl="b"] .tn-ev h5{font-size:.92rem}
+#tunisie25[data-tl="a"] .tn-seeds li,#tunisie25[data-tl="b"] .tn-seeds li{font-size:.8rem}
+#tunisie25[data-tl="a"] .tn-rec,#tunisie25[data-tl="b"] .tn-rec{font-size:.72rem}
+.tn-sx{margin-top:12px}
+.tn-sxh{margin:0 0 8px;font:900 .82rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);padding:6px 10px;display:flex;align-items:center;gap:8px}
+.tn-sxh.W{background:var(--blue)}
+.tn-ga{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tn-mt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--hair);border-top:3px solid var(--blue);font-size:.76rem;table-layout:fixed}
+.tn-mt th{font:900 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.08em;text-align:start;padding:6px 8px;color:var(--navy)}
+.tn-mt td{padding:6px 6px;border-top:1px solid var(--hair);vertical-align:top;line-height:1.2}
+.tn-mt td.d{white-space:nowrap;font:800 .74rem var(--f-head);padding-inline-start:8px}
+.tn-mt td.g{width:52px;text-align:end;font:800 .72rem var(--f-head);color:var(--muted);padding-inline-end:8px}
+.tn-mt td b{font:800 .84rem var(--f-head);font-variant-numeric:tabular-nums}
+.tn-mt td b.e{font-size:.8rem;color:var(--muted)}
+.tn-mt small{display:block;color:var(--muted);font-size:.68rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn-mt sup{color:var(--red,#D7141A)}
+.tn-mt tr.near td{background:#FFFBD1}
+.tn-mt .tn-rb,.tn-tile .tn-rb{font-size:.54rem;padding:0 4px;margin-inline-start:4px;vertical-align:2px}
+.tn-gb{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tn-tile{background:#fff;border:1px solid var(--hair);border-top:3px solid var(--blue);padding:8px 10px 9px;display:grid;grid-template-rows:auto auto auto 18px auto auto;min-width:0}
+.tn-tile.near{border-top-color:var(--yellow);background:#FFFDE8}
+.tn-tile .ev{font:900 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.04em}
+.tn-tile .ev span{font:600 .68rem var(--f-body);color:var(--muted);text-transform:none;letter-spacing:0}
+.tn-tile .tm{font:900 1.5rem/1.1 var(--f-head);color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}
+.tn-tile .tm sup{font-size:.7rem;color:#D7141A}
+.tn-tile .who{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-tile .bd .tn-rb{margin:3px 4px 0 0}
+.tn-tile .en{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;margin-top:6px;border-top:1px dashed var(--hair);padding-top:5px;min-width:0}
+.tn-tile .en span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-tile .en b{font:800 .74rem var(--f-head)}
+.tn-tile .bar{display:flex;align-items:center;gap:6px;margin-top:5px}.tn-tile .bar:before{content:"";display:none}
+.tn-tile .bar s{flex:1;height:10px;background:#EEF2F6;position:relative;text-decoration:none}.tn-tile .bar i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.tn-tile.near .bar i{background:#E8B800}
+.tn-tile .bar em{font:800 .7rem var(--f-head);font-style:normal;color:var(--navy);min-width:52px;text-align:end}
+@media (max-width:1650px){.tn-ga{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.tn-gb{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.tn-ga{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.tn-ga{grid-template-columns:1fr}.tn-gb{grid-template-columns:repeat(2,1fr)}}
 /* titres courants de magazine (« 09 / CALENDRIER | … N° 1 ») retirés partout (Ous, 14 déc. 2026) */
 .runhead{display:none!important}
 .page > .wrap > .ap-dos:first-child,.page > .wrap > .ap-dos{margin-top:22px}
+/* bandeau photo Tunisie 25 m : 20 % moins haut sur ordinateur (Ous, 14 déc.) */
+@media(min-width:701px){.tn-head.tn-hero{min-height:clamp(224px,27vw,368px);padding:clamp(22px,4vw,51px) clamp(16px,3vw,40px)}}
