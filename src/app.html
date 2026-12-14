@@ -3191,16 +3191,16 @@ const TN25_REC={
  W200IM:["2:13.76","Sarra Lajnef","CA","Dubaï",2010],M200IM:["1:52.41","Oussama Mellouli","EST","Berlin",2008],
  W400IM:["4:45.40","Sarra Lajnef","CA","Dubaï",2010],M400IM:["3:57.40","Oussama Mellouli","EST","Dubaï",2010]
 };
-// swimmers to watch: [name, club, photo-less note fr, events]
+// swimmers to watch: [name, club, note fr, events, age (FTN athlete page, read 14 Dec 2026) or FTN category when no age is shown]
 const TN25_STARS=[
- ["Ahmed Ayoub Hafnaoui","EST","Champion olympique du 400 m nage libre en 2021, il rentre de Pékin (10e du 1500 m, 21e du 400 m). Il n'est engagé ni au 400 ni au 1500 m nage libre, mais il sera la tête de série du 800 m et du 100 m dos.",["M100BK","M400IM","M200FR","M800FR","M100FR"]],
- ["Mohamed Yassine Ben Abbes","ASCNS","Recordman arabe du 200 m dos depuis Pékin (1:53.87, le 6 décembre). Il est la tête de série de ses cinq épreuves.",["M200FR","M400IM","M200FL","M200IM","M200BK"]],
- ["Azza Bel Haj Brik","ASCNS","Tête de série des trois distances de brasse et des deux épreuves de 4 nages.",["W100BR","W100IM","W200BR","W50BR","W200IM"]],
- ["Nahil Ben Salem","EST","Le meilleur temps d'engagement du 50 m dos, du 100 m nage libre et du 100 m papillon, et le 2e du 200 m nage libre.",["M200FR","M50BK","M100FR","M100FL","M50FR"]],
- ["Aziz Baraket","OLYMPICA","Tête de série du 50 et du 100 m brasse.",["M100BR","M200BR","M50BR"]],
- ["Emna Ben Hsouna","CA","La plus rapide des engagées sur 50 et 100 m nage libre.",["W50FL","W100BR","W100FR","W100FL","W50FR"]],
- ["Kenza Ayari","ASCNS","Tête de série du 200, du 400 et du 800 m nage libre.",["W200FR","W800FR","W100FR","W400FR"]],
- ["Ilef Zouaghi","ASCNS","Tête de série du 50 m papillon et du 1500 m nage libre.",["W50FL","W800FR","W1500FR","W200IM"]]
+ ["Ahmed Ayoub Hafnaoui","EST","Champion olympique du 400 m nage libre en 2021, il rentre de Pékin (10e du 1500 m, 21e du 400 m). Il n'est engagé ni au 400 ni au 1500 m nage libre, mais il sera la tête de série du 800 m et du 100 m dos.",["M100BK","M400IM","M200FR","M800FR","M100FR"],"24 ans"],
+ ["Mohamed Yassine Ben Abbes","ASCNS","Recordman arabe du 200 m dos depuis Pékin (1:53.87, le 6 décembre). Il est la tête de série de ses cinq épreuves.",["M200FR","M400IM","M200FL","M200IM","M200BK"],"21 ans"],
+ ["Azza Bel Haj Brik","ASCNS","Tête de série des trois distances de brasse et des deux épreuves de 4 nages.",["W100BR","W100IM","W200BR","W50BR","W200IM"],"20 ans"],
+ ["Nahil Ben Salem","EST","Le meilleur temps d'engagement du 50 m dos, du 100 m nage libre et du 100 m papillon, et le 2e du 200 m nage libre.",["M200FR","M50BK","M100FR","M100FL","M50FR"],""],
+ ["Aziz Baraket","OLYMPICA","Tête de série du 50 et du 100 m brasse.",["M100BR","M200BR","M50BR"],"21 ans"],
+ ["Emna Ben Hsouna","CA","La plus rapide des engagées sur 50 et 100 m nage libre.",["W50FL","W100BR","W100FR","W100FL","W50FR"],"20 ans"],
+ ["Kenza Ayari","ASCNS","Tête de série du 200, du 400 et du 800 m nage libre.",["W200FR","W800FR","W100FR","W400FR"],"catégorie cadettes"],
+ ["Ilef Zouaghi","ASCNS","Tête de série du 50 m papillon et du 1500 m nage libre.",["W50FL","W800FR","W1500FR","W200IM"],"catégorie minimes"]
 ];
 // results, filled each evening: code -> [[rank, name, club, time, flags]] ; flags: 'RT' record de Tunisie, 'RA' record arabe
 const TN25_RES={};
@@ -3234,7 +3234,7 @@ function renderTN(){
   const nInd=TN25_DAYS.reduce((a,d)=>a+d.ev.filter(e=>e[0][0]!=='R').length,0), nEn=TN25_DAYS.reduce((a,d)=>a+d.ev.reduce((b,e)=>b+e[2],0),0);
   root.innerHTML=[[5,'k_days'],[nInd,'k_ev'],[TN25_CLUBS.length,'k_cl'],[nEn,'k_en']].map(([n,k])=>`<div class="tn-kpi"><b>${n}</b><span>${tnT(k)}</span></div>`).join('');
   // swimmers to watch
-  document.getElementById('tn-stars').innerHTML=TN25_STARS.map(s=>`<article class="tn-star"><h4>${s[0]}</h4><div class="tn-sc">${tnClub(s[1])}</div><p>${s[2]}</p><div class="tn-evs">${s[3].map(c=>`<span>${tnEv(c).replace(/ [HF]$/,'')}</span>`).join('')}</div></article>`).join('');
+  document.getElementById('tn-stars').innerHTML=TN25_STARS.map(s=>`<article class="tn-star"><h4>${s[0]}</h4><div class="tn-sc">${tnClub(s[1])}${s[4]?`<span class="tn-age">${s[4]}</span>`:''}</div><p>${s[2]}</p><div class="tn-evs">${s[3].map(c=>`<span>${tnEv(c).replace(/ [HF]$/,'')}</span>`).join('')}</div></article>`).join('');
   // programme: day tabs
   const today=new Date().toISOString().slice(0,10);
   if(TN25_DAY<0){const i=TN25_DAYS.findIndex(d=>d.d>=today); TN25_DAY=i<0?4:i;}
