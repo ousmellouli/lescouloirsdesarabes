@@ -605,3 +605,27 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-rb.af{background:#1E9A4A;color:#fff}
 .tn-rec .tn-rb{margin-inline-start:4px}
 .tn-recs td.t{white-space:normal}
+/* Clubs en lice (Tunisie 25 m) */
+.tn-club img{width:14px;height:14px;object-fit:contain;background:#fff;border-radius:50%;margin-inline-end:4px;vertical-align:-3px;padding:1px}
+.tn-cr{position:absolute;inset-inline-start:0;bottom:0;font:800 .62rem var(--f-head);letter-spacing:.03em;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px}
+.tn-cla{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:12px}
+.tn-cc{background:#F6F7F8;display:flex;flex-direction:column;border-top:4px solid var(--tun)}
+.tn-cc .tn-ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--navy)}
+.tn-cc .tn-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.tn-cc a.tn-ph:hover img{transform:scale(1.04)}
+.tn-cc.nop .tn-ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#E9ECEF 0 10px,#F6F7F8 10px 20px)}
+.tn-cc.nop .tn-ph span{font:700 .75rem var(--f-head);text-transform:uppercase;color:var(--muted)}
+.tn-cb{display:flex;gap:10px;align-items:center;padding:10px 12px 12px;margin-top:-30px;position:relative}
+.tn-lg{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:50%;padding:5px;box-shadow:0 2px 6px rgba(0,0,0,.18);flex:none}
+.tn-cb h4{margin:22px 0 2px;font:900 1rem/1.1 var(--f-head);font-stretch:85%}
+.tn-cb p{margin:0;font-size:.8rem;color:var(--muted)}.tn-cb a{color:var(--tun);font-weight:700}
+.tn-mos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,11vw,190px);grid-auto-flow:dense;gap:6px;margin-top:12px}
+.tn-m{position:relative;overflow:hidden;display:block}.tn-m img{width:100%;height:100%;object-fit:cover;display:block}
+.tn-m.big{grid-column:span 2;grid-row:span 2}
+.tn-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px;background:var(--navy);padding:12px}
+.tn-wall a{background:#fff;display:flex;flex-direction:column;align-items:center;padding:10px 6px 8px;text-decoration:none;color:var(--ink);gap:3px}
+.tn-wall img{width:58px;height:58px;object-fit:contain}.tn-wall b{font:900 .78rem var(--f-head)}.tn-wall small{font-size:.66rem;color:var(--muted)}
+@media(max-width:700px){.tn-mos{grid-template-columns:repeat(3,minmax(0,1fr))}.tn-cla{grid-template-columns:repeat(2,minmax(0,1fr))}.tn-cb{flex-direction:column;align-items:flex-start}}
+.tn-cc .tn-cr{inset-inline-start:auto;inset-inline-end:0;top:0;bottom:auto}
+@media(min-width:900px){.tn-wall{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:700px){.tn-cb h4{margin-top:2px}.tn-cb{gap:4px}.tn-lg{width:48px;height:48px}.tn-wall{grid-template-columns:repeat(4,minmax(0,1fr))}.tn-wall img{width:44px;height:44px}}
