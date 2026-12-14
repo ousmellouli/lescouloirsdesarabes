@@ -514,3 +514,11 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @media (max-width:900px){.tc-tn{grid-template-columns:1fr}}
 @media (max-width:640px){.tc-tn-l{padding:16px}.tc-tn-l img{width:72px;height:72px}.tc-tn-l > b{font-size:1.9rem}.tc-tn-l > small{padding-inline-end:80px}
  .tc-tn-l .ap-figs{gap:14px}.tc-tn-l .ap-figs b{font-size:1.6rem}.tc-tn-r a{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.tc-tn-r .n{grid-column:1}.tc-tn-r .s{grid-column:1;grid-row:2}.tc-tn-r i{grid-row:1/3;align-self:center}}
+
+/* badges record arabe / record d'Afrique (tableaux Tunisie 25 m) */
+.tn-rbs{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.tn-rb{display:inline-block;font:800 .58rem/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.03em;padding:1px 5px;white-space:nowrap;cursor:help;vertical-align:1px}
+.tn-rb.ra{background:var(--navy);color:#fff}
+.tn-rb.af{background:#1E9A4A;color:#fff}
+.tn-rec .tn-rb{margin-inline-start:4px}
+.tn-recs td.t{white-space:normal}
