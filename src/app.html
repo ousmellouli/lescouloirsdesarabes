@@ -3464,14 +3464,14 @@ function renderTNAn(){const el=document.getElementById('analyse'); if(!el) retur
    publique de la page Facebook ftndigital.tn, intégrable avec le lecteur vidéo officiel de Facebook.
    Le Worker tlna-live (GET /ftntv) lit FTN TV et donne la session en direct + les vidéos de chaque session ;
    TN25_TV ci-dessous sert de copie de secours (et pour les aperçus). Variante : ?tv=a|b|c. */
-const TV_V=(new URLSearchParams(location.search).get('tv')||'b').toLowerCase();
+const TV_V=(new URLSearchParams(location.search).get('tv')||'d').toLowerCase();
 const FTN_TV='https://ftndigital.com/ftn-tv';
 // [jour 1-5, 'm'|'s', slug FTN TV, id vidéo Facebook ou null]  (heure de Tunis : matin 9 h, soir 17 h)
 const TN25_TV=[1,2,3,4,5].flatMap(d=>[[d,'m',`tc-2026-jour-${d}-matin-direct`,null],[d,'s',`tc-2026-jour-${d}-soir-direct`,null]]);
 TN25_TV[0][3]='1871135140896774'; TN25_TV[1][3]='4762513260644121';
 let TV_LIVE=null, TV_PICK=null, TV_T=0;
-const TV_TX={fr:{k:'FTN TV · Le direct', t:'Les Championnats de Tunisie en direct', d:"La Fédération tunisienne de natation filme chaque session à El Menzah. Regardez le direct et chaque session en replay sur FTN TV.", live:'En direct', next:'Prochain direct', rep:'Replay', soon:'À venir', wait:'Replay bientôt', m:'Matin', s:'Soir', h:{m:'9 h',s:'17 h'}, day:'Jour', play:'Regarder', open:'Regarder sur FTN TV', cr:'Images : FTN TV, Fédération tunisienne de natation (vidéo Facebook ftndigital.tn).', ses:'Les sessions', now:'Maintenant', off:"Pas de direct en ce moment"},
- ar:{k:'FTN TV · مباشر', t:'بطولة تونس مباشرة', d:'تصوّر الجامعة التونسية للسباحة كل الجلسات في المنزه. شاهدوا البث المباشر والإعادة على FTN TV.', live:'مباشر', next:'البث القادم', rep:'إعادة', soon:'قريباً', wait:'الإعادة قريباً', m:'صباحاً', s:'مساءً', h:{m:'9:00',s:'17:00'}, day:'اليوم', play:'شاهد', open:'شاهد على FTN TV', cr:'الصور: FTN TV، الجامعة التونسية للسباحة (فيديو فيسبوك ftndigital.tn).', ses:'الجلسات', now:'الآن', off:'لا بث مباشر حالياً'}};
+const TV_TX={fr:{k:'FTN TV · Le direct', t:'Les Championnats de Tunisie en direct', d:"La Fédération tunisienne de natation filme chaque session à El Menzah. Regardez le direct et chaque session en replay sur FTN TV.", live:'En direct', next:'Prochain direct', rep:'Replay', soon:'À venir', wait:'Replay bientôt', m:'Matin', s:'Soir', h:{m:'9 h',s:'17 h'}, day:'Jour', play:'Regarder', open:'Regarder sur FTN TV', cr:'Images : FTN TV, Fédération tunisienne de natation (vidéo Facebook ftndigital.tn).', ses:'Les sessions', sub:'La FTN filme chaque session à El Menzah : direct et replays sur FTN TV.', now:'Maintenant', off:"Pas de direct en ce moment"},
+ ar:{k:'FTN TV · مباشر', t:'بطولة تونس مباشرة', d:'تصوّر الجامعة التونسية للسباحة كل الجلسات في المنزه. شاهدوا البث المباشر والإعادة على FTN TV.', live:'مباشر', next:'البث القادم', rep:'إعادة', soon:'قريباً', wait:'الإعادة قريباً', m:'صباحاً', s:'مساءً', h:{m:'9:00',s:'17:00'}, day:'اليوم', play:'شاهد', open:'شاهد على FTN TV', cr:'الصور: FTN TV، الجامعة التونسية للسباحة (فيديو فيسبوك ftndigital.tn).', ses:'الجلسات', sub:'تصوّر الجامعة كل الجلسات في المنزه: البث المباشر والإعادة على FTN TV.', now:'الآن', off:'لا بث مباشر حالياً'}};
 const tvT=k=>TV_TX[AR()?'ar':'fr'][k];
 function tvNow(){ // jour (1-5) et session en cours à Tunis, d'après l'horloge
   const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});
@@ -3512,11 +3512,18 @@ function renderTV(){
   const head=`<div class="tvf-hd"><span class="tvf-k">${tvT('k')}</span><h3 id="tvf-t">${tvT('t')}</h3><p>${tvT('d')}</p></div>`;
   const out=`<a class="tvf-out" href="${cur[4]==='live'||cur[3]?FTN_TV+'/'+cur[2]:FTN_TV}" target="_blank" rel="noopener">${tvT('open')} <span aria-hidden="true">↗</span></a>`;
   const cred=`<p class="tvf-cr">${tvT('cr')}</p>`;
-  if(TV_V==='a') el.innerHTML=`${head}${screen}${tiles}<div class="tvf-ft">${out}${cred}</div>`;
+  if(TV_V==='d'){ // carte compacte : la vidéo se regarde chez la FTN (Facebook bloque l'intégration)
+    const pills=S.map(x=>`<button type="button" class="tvd-p st-${x[4]}${x===cur?' cur':''}" data-slug="${x[2]}" ${x[4]==='soon'||x[4]==='wait'?'disabled':''} title="${tvName(x)} · ${tvT(x[4])}"><b>J${x[0]}</b> ${tvT(x[1])}</button>`).join('');
+    const sub=st==='live'||st==='rep'?tvT('sub'):TN25_DAYS[cur[0]-1].d.split('-').reverse().slice(0,2).join('/')+' · '+tvT('h')[cur[1]];
+    el.innerHTML=`<button type="button" class="tvd-th tvf-go" style="--ill:url('/photos/ftn-tv-lavis-640.webp')" aria-label="${tvT('open')} · ${tvName(cur)}"><span class="tvf-pl"></span></button>
+      <div class="tvd-tx"><span class="tvf-k">FTN TV</span><div class="tvd-now">${badge}<b>${tvName(cur)}</b></div><small>${sub}</small></div>
+      <div class="tvd-ses" aria-label="${tvT('ses')}">${pills}</div>${out.replace('class="tvf-out"','class="tvf-out tvd-cta"')}`;
+  }
+  else if(TV_V==='a') el.innerHTML=`${head}${screen}${tiles}<div class="tvf-ft">${out}${cred}</div>`;
   else if(TV_V==='c') el.innerHTML=`<div class="tvf-poster" style="--ill:url('/photos/ftn-tv-lavis.webp')">${head.replace('tvf-hd','tvf-hd tvf-ph')}<div class="tvf-pact">${badge}<button type="button" class="tvf-go big" ${cur[3]||st==='live'?'':'disabled'}><span class="tvf-pl"></span>${tvT('play')} · ${tvName(cur)}</button>${out}</div></div>${tiles}${cred}<dialog class="tvf-dlg"><button type="button" class="tvf-x" aria-label="Fermer">×</button><div class="tvf-scr" data-id="${cur[3]||''}"></div></dialog>`;
   else el.innerHTML=`<div class="tvf-main">${screen}</div><aside class="tvf-side" style="--ill:url('/photos/ftn-tv-lavis-640.webp')">${head}${tiles}${out}${cred}</aside>`;
   el.onclick=e=>{
-    const b=e.target.closest('.tvf-ses button'); if(b){TV_PICK=b.dataset.slug; renderTV(); const g=el.querySelector('.tvf-go'); if(g&&!g.disabled) g.click(); return;}
+    const b=e.target.closest('.tvf-ses button,.tvd-p'); if(b){TV_PICK=b.dataset.slug; renderTV(); const g=el.querySelector('.tvf-go'); if(g&&!g.disabled) g.click(); return;}
     if(e.target.closest('.tvf-x')){const d=el.querySelector('dialog'); d.close(); d.querySelector('.tvf-scr').innerHTML=''; return;}
     const g=e.target.closest('.tvf-go'); if(!g) return;
     // Facebook refuse parfois l'intégration (droits) : on ouvre la vidéo de la FTN dans un nouvel onglet.
