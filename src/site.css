@@ -846,3 +846,4 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* temps complets (m:ss.cc) jamais tronqués */
 .tn-sl td.t,.tn-ev.fin td.t{width:74px;overflow:visible;text-overflow:clip}
 .tn-slt{max-width:100%}@media(max-width:760px){.tn-slt{width:100%}.tn-slt button{flex:1 1 auto;padding:6px 5px;font-size:.62rem;letter-spacing:.02em}}
+.tn-ev h5 .tn-fd{background:#c8102e;color:#fff}
