@@ -605,12 +605,6 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-rb.af{background:#1E9A4A;color:#fff}
 .tn-rec .tn-rb{margin-inline-start:4px}
 .tn-recs td.t{white-space:normal}
-<<<<<<< HEAD
-
-/* bloc « Le dossier Pékin 2026 » du sommaire : fond Water Cube + dragon d'or (14 déc. 2026) */
-.tc-dos-l.tc-dos-ill{background-color:#003254;background-size:cover;background-position:right 40%;background-repeat:no-repeat}
-.tc-dos-l.tc-dos-ill > b,.tc-dos-l.tc-dos-ill .ap-figs b{text-shadow:0 1px 10px rgba(0,30,55,.6)}
-=======
 /* Clubs en lice (Tunisie 25 m) */
 .tn-club img{width:14px;height:14px;object-fit:contain;background:#fff;border-radius:50%;margin-inline-end:4px;vertical-align:-3px;padding:1px}
 .tn-cr{position:absolute;inset-inline-start:0;bottom:0;font:800 .62rem var(--f-head);letter-spacing:.03em;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px}
@@ -657,4 +651,7 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @media(max-width:700px){.tn-hero .tn-logo img{width:84px}.tn-hero .big{font-size:2rem}}
 .tn-hcr a{color:#fff;text-decoration:none}.tn-hcr a:hover{text-decoration:underline}
 @media(max-width:700px){.tn-head.tn-hero{padding-top:min(62vw,300px);background:linear-gradient(180deg,rgba(6,22,44,0) 0%,rgba(6,22,44,.2) 22%,rgba(6,22,44,.85) 36%,#06162c 46%),var(--hero) 96% 0/auto min(78vw,380px) no-repeat,#06162c}}
->>>>>>> origin/main
+
+/* bloc « Le dossier Pékin 2026 » du sommaire : fond Water Cube + dragon d'or (14 déc. 2026) */
+.tc-dos-l.tc-dos-ill{background-color:#003254;background-size:cover;background-position:right 40%;background-repeat:no-repeat}
+.tc-dos-l.tc-dos-ill > b,.tc-dos-l.tc-dos-ill .ap-figs b{text-shadow:0 1px 10px rgba(0,30,55,.6)}
