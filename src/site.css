@@ -731,3 +731,35 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @media (max-width:360px){.ca-boot .mast .flash{height:110px}.ca-boot-tn.ca-boot .mast .flash{height:158px}}
 .ca-boot .wrap:has(> nav.sections){min-height:56px}
 @media (min-width:1000px){.ca-boot nav.sections{max-height:35px;overflow:hidden}}
+
+/* Tunisie 25 m : séries et liste de départ dans chaque épreuve */
+.tn-sl{margin-top:8px;border-top:1px solid var(--hair)}
+.tn-sl summary{list-style:none;cursor:pointer;padding:8px 0 2px;font:800 .78rem var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--blue);display:flex;align-items:center;gap:8px}
+.tn-sl summary::-webkit-details-marker{display:none}
+.tn-sl summary:before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;background:var(--blue);color:#fff;font-size:.9rem;line-height:1}
+.tn-sl[open] summary:before{content:"–"}
+.tn-slt{display:flex;gap:0;margin:8px 0;border:1px solid var(--navy);width:max-content}
+.tn-slt button{font:800 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:5px 10px;background:#fff;color:var(--navy);border:0;cursor:pointer}
+.tn-slt button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.tn-sl-p{display:none}.tn-sl[data-v="p"] .tn-sl-p{display:block}.tn-sl[data-v="p"] .tn-sl-h{display:none}
+.tn-sl-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tn-ht{border:1px solid var(--hair);background:#FAFBFC}
+.tn-ht .hh{display:flex;justify-content:space-between;font:900 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.06em;background:#EEF2F6;color:var(--navy);padding:4px 8px}
+.tn-ht .hh span{font-weight:700;color:var(--muted)}
+.tn-sl table{width:100%;border-collapse:collapse;font-size:.76rem;table-layout:fixed}
+.tn-sl td{padding:3px 6px;border-top:1px solid var(--hair);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-sl td.ln{width:24px;text-align:center;font:800 .72rem var(--f-head);color:var(--muted)}
+.tn-sl td.cl{width:78px}.tn-sl td.cl .tn-club{font-size:.6rem}
+.tn-sl td.t{width:58px;text-align:end;font:800 .76rem var(--f-head);font-variant-numeric:tabular-nums}
+.tn-sl td.sr{width:52px;text-align:end;color:var(--muted);font-size:.66rem}
+.tn-sl .nm.st{font-weight:800;color:var(--navy)}
+.tn-psy{border:1px solid var(--hair)}.tn-psy tr:nth-child(-n+3) td.ln{color:var(--navy)}
+.tn-sl-n{margin:6px 0 2px;font-size:.68rem;color:var(--muted)}
+@media(max-width:760px){.tn-sl-h{grid-template-columns:1fr}}
+.tn-psy td.ln{width:30px}
+/* Tunisie 25 m : logo du club + sigle, sans pastille bleue */
+.tn-club.lg{background:none;color:var(--navy);padding:0;display:inline-flex;align-items:center;gap:4px;vertical-align:-4px;font:800 .66rem var(--f-head);letter-spacing:.02em}
+.tn-club.lg img{width:18px;height:18px;object-fit:contain;background:none;border-radius:0;padding:0;margin:0;flex:none}
+.tn-club.lg .mono{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF2F6;color:var(--navy);font:900 .5rem var(--f-head);font-style:normal;flex:none}
+.tn-sl td.cl .tn-club.lg{font-size:.64rem}
+.tn-sl td.cl{width:98px}
