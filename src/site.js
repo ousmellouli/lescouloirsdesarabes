@@ -527,7 +527,7 @@ function apToc(){
   const dep=(typeof DEPECHES!=='undefined'?DEPECHES:[]).filter(d=>d.slug).slice(-1)[0];
   const nx=apNext();
   toc.innerHTML=`<div class="ca-toc-h"><span class="lbl" data-pl="toc"></span><p data-tt="lede"></p></div>
-    <section class="tc-dos"><a class="tc-dos-l" data-pg="pekin" href="#pekin"><img src="${ROOT}photos/wa-beijing26.svg" alt="World Aquatics Swimming Championships (25m) Beijing 26" width="402" height="342" loading="lazy">
+    <section class="tc-dos"><a class="tc-dos-l tc-dos-ill" data-pg="pekin" href="#pekin" style="background-image:linear-gradient(180deg,rgba(0,40,70,0) 45%,rgba(0,40,70,.5) 100%),linear-gradient(100deg,rgba(0,50,84,.94) 0%,rgba(0,50,84,.82) 42%,rgba(0,60,110,.45) 75%,rgba(0,60,110,.25) 100%),url(${ROOT}photos/dossier-pekin-dragon-1480.webp)"><img src="${ROOT}photos/wa-beijing26.svg" alt="World Aquatics Swimming Championships (25m) Beijing 26" width="402" height="342" loading="lazy">
         <span class="lbl" data-tt="dos_k"></span><b data-tt="dos_t"></b><small data-tt="dos_d"></small>
         <span class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</span></a>
       <ol class="tc-dos-r">${subs.map(([id,s,lab])=>`<li><a data-pg="${id}" href="#${id}"><span class="n" ${lab?`data-ap="${lab}"`:`data-tk="${PG_INFO[id][1]}"`}></span><span class="s" data-tt="${s}"></span><i>→</i></a></li>`).join('')}</ol></section>
