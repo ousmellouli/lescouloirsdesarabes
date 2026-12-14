@@ -2463,8 +2463,7 @@ function renderRecMap(){
   const tip=c=>{const k=cnt[c]; return nm(c)+' · '+(k?recPl(k.t)+' ('+t('sc')+' : '+k.SC+' · '+t('lc')+' : '+k.LC+')':t('recmap_none'));};
   const [x,y,w,h]=ARABMAP.vb;
   let s=`<svg viewBox="${x-4} ${y-6} ${w+12} ${h+10}" role="img" aria-label="${t('recmap_title')}">`;
-  Object.entries(ARABMAP.c).forEach(([c,d])=>{s+=`<path class="ct${cnt[c]?' on':''}${RECNAT===c?' sel':''}" data-n="${c}" d="${d}" fill="${fill(cnt[c]?cnt[c].t:0)}"><title>${tip(c)}</title></path>`;});
-  {const [a,b,c2,d]=ARABMAP.inset; s+=`<rect x="${a-8}" y="${b-8}" width="${c2-a+16}" height="${d-b+16}" rx="3" fill="none" stroke="#9AA5AD" stroke-width=".7" stroke-dasharray="3 2"/>`;}
+  Object.entries(ARABMAP.c).filter(([c])=>c!=='COM').forEach(([c,d])=>{s+=`<path class="ct${cnt[c]?' on':''}${RECNAT===c?' sel':''}" data-n="${c}" d="${d}" fill="${fill(cnt[c]?cnt[c].t:0)}"><title>${tip(c)}</title></path>`;});
   Object.keys(cnt).filter(c=>ARABMAP.cen[c]).sort((a,b)=>cnt[a].t-cnt[b].t).forEach(c=>{const [cx,cy]=ARABMAP.cen[c], o=RECMAP_OFF[c], [bx,by]=o||[cx,cy], K=innerWidth<600?1.45:1, r=(cnt[c].t>9?15:12)*K;
     if(o) s+=`<line class="ld" x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}"/><circle cx="${cx}" cy="${cy}" r="1.8" fill="#003254"/>`;
     s+=`<g class="bd${RECNAT===c?' sel':''}" data-n="${c}"><title>${tip(c)}</title><circle cx="${bx}" cy="${by}" r="${r}"/><text x="${bx}" y="${by+4.2*K}" text-anchor="middle" style="font-size:${(cnt[c].t>9?14:12)*K}px">${cnt[c].t}</text></g>`;});
