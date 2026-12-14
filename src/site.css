@@ -826,3 +826,6 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* Actualités : rubrique Tunisie 25 m en tête de page, au-dessus du bloc Pékin */
 #cote-tn .dp-sec{margin:0 0 30px}
 #cote-tn .dp-sec h4{font-size:1.05rem}
+/* Tunisie 25 m : pastille « Finale directe » (épreuves sans séries) */
+.tn-ev h5 .tn-fd{display:inline-block;margin:0 auto 0 8px;align-self:center;padding:2px 7px;border-radius:999px;background:transparent;border:1.5px solid #c8102e;color:#c8102e;font:700 10px/1.3 var(--f-body);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
+.tn-ev h5:has(.tn-fd){flex-wrap:wrap;row-gap:2px}.tn-ev h5 small{white-space:nowrap}

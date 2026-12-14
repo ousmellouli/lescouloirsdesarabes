@@ -3464,12 +3464,13 @@ function renderTN(){
   tabs.innerHTML=TN25_DAYS.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===TN25_DAY}"><b>${tnT('day')[i]}</b> ${tnT('dd')[i]}</button>`).join('');
   tabs.onclick=e=>{const b=e.target.closest('button'); if(!b) return; TN25_DAY=+b.dataset.d; renderTN();};
   const D=TN25_DAYS[TN25_DAY];
+  const fd=code=>(code[0]==='R'||/^[WM](200|400|800|1500)/.test(code))?`<span class="tn-fd">${AR()?'نهائي مباشر':'Finale directe'}</span>`:'';
   const card=e=>{const [code,ses,n,seeds]=e, res=TN25_RES[code];
-    if(code[0]==='R') return `<div class="tn-ev relay"><h5>${tnT('relay')} · ${tnEv(code)}</h5><p class="note">${n?n+' '+tnT('sw'):tnT('none')}</p></div>`;
+    if(code[0]==='R') return `<div class="tn-ev relay"><h5>${tnT('relay')} · ${tnEv(code)}${fd(code)}</h5><p class="note">${n?n+' '+tnT('sw'):tnT('none')}</p></div>`;
     const R=TN25_REC[code], best=seeds&&seeds[0];
     const body=res&&res.length?`<ol class="tn-pod">${res.slice(0,3).map(r=>`<li class="p${r[0]}"><b>${r[3]}</b> ${r[1]} ${tnClub(r[2])}${(r[4]||'').split(',').filter(Boolean).map(f=>`<span class="tn-flag">${f}</span>`).join('')}</li>`).join('')}</ol>`
       :`<div class="tn-seeds"><span class="lbl">${tnT('seeds')}</span><ol>${(seeds||[]).map(s=>`<li><b>${s[2]}</b> ${s[0]} ${tnClub(s[1])}</li>`).join('')}</ol></div>`;
-    return `<div class="tn-ev${res&&res.length?' done':''}"><h5>${tnEv(code)}<small>${n} ${tnT('sw')}</small></h5>${body}<div class="tn-rec">${tnT('rec')} : <b>${R[0]}</b> ${R[1]}${R[4]?` (${R[4]})`:''} ${tnBadges(code)}</div>${tnSL(code)}</div>`;};
+    return `<div class="tn-ev${res&&res.length?' done':''}"><h5>${tnEv(code)}${fd(code)}<small>${n} ${tnT('sw')}</small></h5>${body}<div class="tn-rec">${tnT('rec')} : <b>${R[0]}</b> ${R[1]}${R[4]?` (${R[4]})`:''} ${tnBadges(code)}</div>${tnSL(code)}</div>`;};
   const PG=document.getElementById('tn-prog'); PG.onclick=e=>{const b=e.target.closest('.tn-slt button'); if(!b) return; const d=b.closest('.tn-sl'); d.dataset.v=b.dataset.v; d.querySelectorAll('.tn-slt button').forEach(x=>x.setAttribute('aria-pressed',x===b));};
   document.getElementById('tn-prog').innerHTML=['m','s'].map(s=>{const ev=D.ev.filter(e=>e[1]===s); return ev.length?`<div class="tn-ses"><h4 class="lbl">${tnT(s)}</h4><div class="tn-grid">${ev.map(card).join('')}</div></div>`:'';}).join('');
   // records table
