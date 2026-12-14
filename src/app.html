@@ -694,9 +694,16 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .rb-c.rb-off{opacity:.22}.rb-na{display:flex;align-items:center;justify-content:center;color:var(--muted)}
 .rb-empty{margin:10px 0;color:var(--muted)}
 .rb-gseg{display:none}
-@media (min-width:761px){.rb{display:none}}@media (max-width:760px){.rec-old{display:none!important}}
+.rec-old{display:none!important}
 .citychip[hidden]{display:none!important}
 /* Records : largeur d'avant le 14 déc. (1180 px) à la demande d'Ous */
+@media (min-width:901px){
+  #records .fin-ph.fin-ph-duo{justify-self:end;width:auto}
+  #records .fin-ph.fin-ph-duo img{flex:none;width:auto;height:clamp(260px,24vw,330px);object-fit:contain}
+  #records .recmap-g{grid-template-columns:1fr;justify-items:center}
+  #records .recmap-g>div:first-child{width:72%}
+  #records .recmap-l{width:100%;columns:4;column-gap:24px}#records .recmap-l li{break-inside:avoid}
+}
 @media (min-width:761px){#records>.wrap{max-width:1180px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 .rb .ca-rep{position:absolute;top:6px;inset-inline-end:6px}
 @media (max-width:760px){
