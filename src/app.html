@@ -1232,8 +1232,6 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="seg tn-days" id="tn-days" role="group"></div>
   <div id="tn-prog"></div>
   <p class="note" data-i="tn_prog_note"></p>
-  <div class="sch-hd" style="margin-top:34px"><span class="lbl" data-i="tn_res"></span></div>
-  <div id="tn-res"></div>
   <div class="sch-hd" style="margin-top:34px"><span class="lbl" data-i="tn_recs"></span></div>
   <div class="tn-recs" id="tn-rec"></div>
   <p class="note" data-i="tn_rec_note"></p>
@@ -3644,7 +3642,7 @@ function renderTN(){
   }
   // results: clubs medal table + records counter (empty until the first evening)
   const all=Object.entries(TN25_RES).filter(([,r])=>r&&r.length);
-  const box=document.getElementById('tn-res');
+  const box=document.getElementById('tn-res'); if(!box) return;
   if(!all.length){box.innerHTML=`<p class="tn-wait">${tnT('res_wait')}</p>`; return;}
   const tally={}; let rt=0, ra=0;
   all.forEach(([,r])=>r.forEach(x=>{ if(x[0]<=3){const c=tally[x[2]]||(tally[x[2]]=[0,0,0]); c[x[0]-1]++;} const f=x[4]||''; if(f.includes('RT')) rt++; if(f.includes('RA')) ra++;}));
