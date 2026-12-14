@@ -870,7 +870,7 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tv-b .tvf-ses .d{grid-area:d}.tv-b .tvf-ses .n{grid-area:n}.tv-b .tvf-ses .s{grid-area:s;background:rgba(255,255,255,.14)}
 .tv-b .tvf-ses .cur button{background:#fff;color:var(--navy)}
 .tv-b .tvf-ses .st-rep .s{background:var(--yellow);color:var(--navy)}.tv-b .tvf-ses .st-live .s{background:var(--tvr)}
-.tv-b .tvf-main{position:relative;aspect-ratio:16/9}
+.tv-b .tvf-main{position:relative;min-height:clamp(300px,30vw,520px)}
 .tv-b .tvf-main .tvf-scr{position:absolute;inset:0;aspect-ratio:auto}
 /* A « Écran géant » : bandeau-titre, écran pleine largeur, rail de 10 sessions */
 .tvf.tv-a{border-top:4px solid var(--tvr)}
