@@ -3321,7 +3321,9 @@ function tnEv(code){const L=AR(); const r=code.match(/^R([WMX]?)(4x\d+)(FR|MED)$
   if(r){const d=r[2].replace('x',' × '); return (L?'تتابع ':'')+d+(L?'م ':' m ')+(r[3]==='FR'?(L?'حرة':'nage libre'):(L?'متنوع':'4 nages'))+(r[1]==='X'?(L?' مختلط':' mixte'):'');}
   return ev(code,L);}
 const TN_LOGOS=false; // logos des clubs : gardés pour plus tard
-function tnClub(c){const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c); return `<span class="tn-club">${TN_LOGOS&&k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="16" height="16" loading="lazy">`:''}${c}</span>`;}
+// logos des clubs devant le sigle (comme la FTN), à la place des pastilles bleues ; monogramme si pas de logo (LP)
+function tnClub(c){const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c), lg=k&&k[3];
+  return `<span class="tn-club lg" title="${k?k[1]:c}">${lg?`<img src="photos/clubs/${lg}" alt="" width="18" height="18" loading="lazy" decoding="async">`:`<i class="mono">${c.slice(0,3)}</i>`}<span>${c.split(' ')[0]}</span></span>`;}
 function tnClubs(){const el=document.getElementById('tn-cl'); if(!el) return;
   const v=(new URLSearchParams(location.search).get('tc')||'c').toLowerCase(), cr=c=>(AR()?'صورة: صفحة فيسبوك ':'Photo : page Facebook ')+c;
   const img=(f,c,l,cls)=>`<a class="${cls}" href="${l}" target="_blank" rel="noopener" title="${cr(c)}"><img src="photos/clubs/${f}" alt="${cr(c)}" loading="lazy" decoding="async"><span class="tn-cr">${c}</span></a>`;

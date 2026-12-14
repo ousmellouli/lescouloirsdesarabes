@@ -757,3 +757,9 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-sl-n{margin:6px 0 2px;font-size:.68rem;color:var(--muted)}
 @media(max-width:760px){.tn-sl-h{grid-template-columns:1fr}}
 .tn-psy td.ln{width:30px}
+/* Tunisie 25 m : logo du club + sigle, sans pastille bleue */
+.tn-club.lg{background:none;color:var(--navy);padding:0;display:inline-flex;align-items:center;gap:4px;vertical-align:-4px;font:800 .66rem var(--f-head);letter-spacing:.02em}
+.tn-club.lg img{width:18px;height:18px;object-fit:contain;background:none;border-radius:0;padding:0;margin:0;flex:none}
+.tn-club.lg .mono{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF2F6;color:var(--navy);font:900 .5rem var(--f-head);font-style:normal;flex:none}
+.tn-sl td.cl .tn-club.lg{font-size:.64rem}
+.tn-sl td.cl{width:98px}
