@@ -671,3 +671,6 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
  .tc-tn-r{padding:0;justify-content:stretch}.tc-tn-r li{flex:1;display:flex}.tc-tn-r li a{flex:1;align-items:center;padding-block:0}
  .tc-dos-r{padding:0;justify-content:stretch}.tc-dos-r li{flex:1;display:flex}.tc-dos-r li a{flex:1;align-items:center;padding-block:0}
 }
+/* titres courants de magazine (« 09 / CALENDRIER | … N° 1 ») retirés partout (Ous, 14 déc. 2026) */
+.runhead{display:none!important}
+.page > .wrap > .ap-dos:first-child,.page > .wrap > .ap-dos{margin-top:22px}
