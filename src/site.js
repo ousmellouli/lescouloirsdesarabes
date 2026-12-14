@@ -480,11 +480,11 @@ const closeVMap=()=>{const m=$('#ca-vmap'); if(m) m.classList.remove('on');};
 
 /* ---------- après Pékin (6 Dec 2026): menu en rubriques, dossier Pékin 2026, bandeau, accueil ---------- */
 const AP={fr:{news:'Actualités',bj:'Pékin 2026',hist:'Histoire',bilan:'Le bilan',dossier:'Dossier',dossier_t:'Pékin 2026 · le bilan',
-    une:'À la une',une_t:'Pékin 2026 : le bilan arabe',une_d:'Sept records arabes, cinq finales et 53 nageurs de 20 pays : tout ce qu’il faut retenir des Mondiaux 25 m, avec les résultats, le programme et les engagés, rangés dans un dossier.',
+    une:'À la une',une_t:'Pékin 2026 : la remise en question',une_d:'Zéro médaille, sept records régionaux, cinq finales. Une présence importante avec 53 nageurs de 20 pays : tout ce qu’il faut retenir des Mondiaux du Water Cube rangé dans ce dossier 👇',
     open:'Ouvrir le dossier',recs:'records arabes',fins:'finales',swims:'nageurs arabes',nats:'nations',next:'Prochain rendez-vous',in:'dans',days:'jours',
     cal:'Tout le calendrier',latest:'Derniers articles',all:'Tous les articles',cdlbl:'dans',arch:'Archives · 1–6 décembre 2026',rapport:'★ Le rapport complet'},
   ar:{news:'الأخبار',bj:'بكين 2026',hist:'التاريخ',bilan:'الحصيلة',dossier:'ملف',dossier_t:'بكين 2026 · الحصيلة',
-    une:'في الواجهة',une_t:'بكين 2026: الحصيلة العربية',une_d:'سبعة أرقام قياسية عربية وخمسة نهائيات و53 سباحاً من 20 دولة.',
+    une:'في الواجهة',une_t:'بكين 2026: وقفة مراجعة',une_d:'صفر ميدالية، سبعة أرقام قياسية إقليمية، خمسة نهائيات. حضور مهم بـ53 سباحاً من 20 دولة: كل ما يجب تذكّره من بطولة العالم في المكعب المائي في هذا الملف 👇',
     open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً عربياً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
     cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026',rapport:'★ التقرير الكامل'}};
 const ap=k=>AP[LANG==='ar'?'ar':'fr'][k];
