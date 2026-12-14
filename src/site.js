@@ -588,7 +588,7 @@ function apresPekin(){
 }
 /* ---------- bandeau, coin droit (14 Dec 2026) : FTN « LIVE » pendant les Championnats de Tunisie + carte compte à rebours Budapest 2027 ----------
    MX_V = variante de design (a « Duo », b « Billet », c « Tableau d'affichage »). Le bloc FTN se cache tout seul après le dernier jour (heure de Tunis). */
-const MX_V=(new URLSearchParams(location.search).get('mx'))||'a';
+const MX_V='b'; // choix d'Ous le 14 Dec 2026 : « Billet » (les styles a et c restent dans site.css)
 const MX_T={fr:{live:'Live',soon:'Bientôt',tn:'Championnats de Tunisie 25 m',tn_s:'Champ. de Tunisie 25 m',day:'Jour',d:'j',h:'h',m:'min',s:'s',
     D:'jours',H:'heures',M:'min',S:'sec',in:'Dans',wc:'Mondiaux grand bassin',ms:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.']},
   ar:{live:'مباشر',soon:'قريباً',tn:'بطولة تونس 25 م',tn_s:'بطولة تونس 25 م',day:'اليوم',d:'ي',h:'س',m:'د',s:'ث',
