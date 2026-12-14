@@ -383,3 +383,4 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .rp-spin{display:inline-block;width:14px;height:14px;border:2px solid var(--yellow);border-top-color:transparent;border-radius:50%;animation:rp-rot .9s linear infinite;vertical-align:middle}
 @keyframes rp-rot{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rp-bar i,.rp-spin,.rp-ld-t::after{animation:none}}
+.rp-ts:empty{display:none}.rp-go:disabled{opacity:.6;cursor:wait}

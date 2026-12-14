@@ -307,7 +307,7 @@ function contactLang(){
 let tsReady=false, tsId=null, tsLoading=false;
 window.caTsLoad=()=>{tsReady=true; renderTS();};
 function loadTS(){ if(tsLoading) return; tsLoading=true; const s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=caTsLoad'; s.async=true; document.head.appendChild(s); }
-function renderTS(){ if(!window.turnstile) return; if(tsId!==null){try{turnstile.remove(tsId)}catch(e){}} tsId=turnstile.render('#ca-ts',{sitekey:TS_KEY,language:LANG==='ar'?'ar':'fr',theme:'light',size:'flexible'}); }
+function renderTS(){ rpTS(); if(!window.turnstile||!$('#ca-ts')) return; if(tsId!==null){try{turnstile.remove(tsId)}catch(e){}} tsId=turnstile.render('#ca-ts',{sitekey:TS_KEY,language:LANG==='ar'?'ar':'fr',theme:'light',size:'flexible'}); }
 async function sendContact(ev){
   ev.preventDefault(); const f=ev.target, msg=$('#ca-msg'), btn=f.querySelector('.ca-send');
   const say=(k,ok)=>{msg.textContent=c(k);msg.className='full ca-msg '+(ok?'ok':'bad');};
@@ -551,22 +551,22 @@ function apLang(){
 const SUB_API=''; // https://tlna-abonnes.<compte>.workers.dev une fois le Worker en ligne
 const RP_READY=false; // passe à true quand le PDF et le Worker sont prêts
 const RP_SOON={fr:{k:'En préparation · gratuit',tz:'Bientôt · Le rapport complet Pékin 2026, gratuit pour nos abonnés',tzb:'Être prévenu',go:'Me prévenir à sa sortie',ld:'Rapport en cours de rédaction',
-    ok_t:'Vous êtes sur la liste',ok_d:e=>`Confirmez votre adresse (${e}) avec le lien que nous venons d’envoyer. Le rapport vous arrivera dès sa sortie.`},
+    ok_t:'Vous êtes sur la liste',ok_d:e=>`Merci ! Le rapport sera envoyé à ${e} dès sa sortie.`},
   ar:{k:'قيد الإعداد · مجاناً',tz:'قريباً · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'أعلِمني',go:'أعلِمني عند صدوره',ld:'التقرير قيد التحرير',
-    ok_t:'أنت على القائمة',ok_d:e=>`أكّد بريدك (${e}) عبر الرابط الذي أرسلناه. سيصلك التقرير فور صدوره.`}};
+    ok_t:'أنت على القائمة',ok_d:e=>`شكراً! سيصلك التقرير على ${e} فور صدوره.`}};
 const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin 2026',
     d:'Une analyse que vous ne trouverez nulle part ailleurs, envoyée en PDF dans votre boîte mail :',
     b:['Chaque nageur arabe à la loupe : temps, progression, rang mondial','Ceux qui sont passés tout près d’une finale ou d’un record','Pékin 2026 face aux éditions précédentes','Les objectifs pour Budapest 2027 et Los Angeles 2028'],
     em:'Votre adresse e-mail',ct:'Votre pays (facultatif)',go:'Recevoir le rapport',
     cs:'J’accepte de recevoir le rapport et la lettre d’information de « La natation du monde arabe ». Je peux me désabonner à tout moment, en un clic.',
     tz:'Nouveau · Le rapport complet Pékin 2026, gratuit pour nos abonnés',tzb:'Le recevoir',pv:'Données personnelles',ok_t:'Vérifiez votre boîte mail',ok_d:e=>`Nous venons d’envoyer un lien de confirmation à ${e}. Cliquez dessus pour télécharger le rapport.`,
-    err_em:'Adresse e-mail invalide.',err_cs:'Merci de cocher la case de consentement.',
+    err_em:'Adresse e-mail invalide.',err_ts:'Merci de valider la case anti-robot.',err_x:'Erreur, réessayez plus tard.',err_cs:'Merci de cocher la case de consentement.',
     pv_t:'Vos données personnelles',
-    pv_p:['Nous enregistrons seulement votre adresse e-mail, votre pays si vous le donnez, ainsi que la date et le texte de votre consentement.','Elles servent uniquement à vous envoyer le rapport et notre lettre d’information. Elles ne sont jamais vendues ni partagées.','Elles sont conservées sur l’infrastructure Cloudflare du site, tant que vous restez abonné. Chaque e-mail contient un lien de désinscription en un clic, qui efface vos données.','Pour toute question ou pour exercer vos droits (accès, rectification, suppression) : contact@sibeha.com.'],close:'Fermer'},
+    pv_p:['Nous enregistrons seulement votre adresse e-mail, votre pays si vous le donnez, ainsi que la date et le texte de votre consentement.','Elles servent uniquement à vous envoyer le rapport et notre lettre d’information. Elles ne sont jamais vendues ni partagées.','Elles sont conservées sur l’infrastructure Cloudflare du site et dans notre messagerie, tant que vous restez abonné. Chaque e-mail contient un lien de désinscription en un clic, qui efface vos données.','Pour toute question ou pour exercer vos droits (accès, rectification, suppression) : contact@sibeha.com.'],close:'Fermer'},
   ar:{k:'للمشتركين · مجاناً',t:'التقرير الكامل لبكين 2026',d:'تحليل لن تجده في مكان آخر، يصلك بصيغة PDF على بريدك:',
     b:['كل سبّاح عربي تحت المجهر: الأزمنة، التطور، الترتيب العالمي','من اقترب من النهائي أو من الرقم القياسي','بكين 2026 مقارنةً بالنسخ السابقة','الأهداف لبودابست 2027 ولوس أنجلوس 2028'],
     em:'بريدك الإلكتروني',ct:'بلدك (اختياري)',go:'استلم التقرير',cs:'أوافق على استلام التقرير والنشرة الإخبارية. يمكنني إلغاء الاشتراك في أي وقت بنقرة واحدة.',
-    tz:'جديد · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'استلمه',pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_cs:'يرجى تأكيد الموافقة.',
+    tz:'جديد · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'استلمه',pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_ts:'يرجى تأكيد أنك لست روبوتاً.',err_x:'حدث خطأ، أعد المحاولة لاحقاً.',err_cs:'يرجى تأكيد الموافقة.',
     pv_t:'بياناتك الشخصية',pv_p:['نحفظ بريدك الإلكتروني وبلدك إن ذكرته، وتاريخ موافقتك ونصّها.','نستعملها فقط لإرسال التقرير والنشرة. لا تُباع ولا تُشارك أبداً.','يمكنك إلغاء الاشتراك بنقرة واحدة في كل رسالة، فتُحذف بياناتك.','للاستفسار: contact@sibeha.com'],close:'إغلاق'}};
 const rp=k=>{const L=LANG==='ar'?'ar':'fr'; return (!RP_READY&&k in RP_SOON[L])?RP_SOON[L][k]:RP[L][k];};
 function buildRapport(){
@@ -581,7 +581,7 @@ function buildRapport(){
     <form class="rp-f" novalidate><label><span class="rp-em-l"></span><input type="email" name="email" autocomplete="email" required></label>
       <label><span class="rp-ct-l"></span><select name="country"><option value=""></option>${Object.keys(NATIONS).map(c=>`<option value="${c}">${NATIONS[c][0]}</option>`).join('')}<option value="OTH">Autre pays</option></select></label>
       <label class="rp-cs"><input type="checkbox" name="consent"><span></span></label>
-      <p class="rp-err" role="alert"></p><button type="submit" class="rp-go"></button><button type="button" class="rp-pv"></button>
+      <div class="rp-ts"></div><p class="rp-err" role="alert"></p><button type="submit" class="rp-go"></button><button type="button" class="rp-pv"></button>
       <div class="rp-ok" hidden><b></b><p></p></div></form>
     <dialog class="rp-dlg"><h4></h4><div></div><button type="button"></button></dialog>`;
   const pager=w.querySelector('.ca-pager'); w.insertBefore(box,pager||null);
@@ -591,13 +591,23 @@ function buildRapport(){
     const em=f.email.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent=rp('err_em'); return;}
     if(!f.consent.checked){err.textContent=rp('err_cs'); return;}
     const body={email:em,country:f.country.value,consent:rp('cs'),source:'rapport-pekin-2026',lang:LANG};
-    if(SUB_API){ try{ const r=await fetch(SUB_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); if(!r.ok) throw 0; }catch(x){ err.textContent='Erreur, réessayez plus tard.'; return; } }
+    const go=box.querySelector('.rp-go'); go.disabled=true;
+    try{
+      if(SUB_API){ const r=await fetch(SUB_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); if(!r.ok) throw 0; }
+      else { const token=window.turnstile&&rpTsId!==null?turnstile.getResponse(rpTsId):''; if(!token){ err.textContent=rp('err_ts'); go.disabled=false; return; }
+        const co=f.country.value; const r=await fetch(CONTACT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:LANG,type:'other',name:'',email:em,
+          country:co?(NATIONS[co]?NATIONS[co][0]+' ('+co+')':co):'',subject:'Abonnement · rapport complet Pékin 2026',change:'Inscription au rapport complet Pékin 2026 et à la lettre d’information. Consentement coché : « '+rp('cs')+' »',source:'rapport-pekin-2026',page:location.href,token})});
+        const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw 0; }
+    }catch(x){ err.textContent=rp('err_x'); go.disabled=false; if(window.turnstile&&rpTsId!==null) turnstile.reset(rpTsId); return; }
     [...f.querySelectorAll('label,.rp-go,.rp-pv')].forEach(x=>x.hidden=true);
     const ok=box.querySelector('.rp-ok'); ok.hidden=false; ok.querySelector('b').textContent=rp('ok_t'); ok.querySelector('p').textContent=rp('ok_d')(em);});
+  rpTS(); if(!window.turnstile) loadTS();
   box.querySelector('.rp-pv').onclick=()=>box.querySelector('.rp-dlg').showModal();
   box.querySelector('.rp-dlg button').onclick=()=>box.querySelector('.rp-dlg').close();
   rapportLang();
 }
+let rpTsId=null;
+function rpTS(){ const el=$('.rp-ts'); if(!el||!window.turnstile||rpTsId!==null) return; rpTsId=turnstile.render(el,{sitekey:TS_KEY,language:LANG==='ar'?'ar':'fr',theme:'light',size:'flexible'}); }
 function rapportLang(){
   $$('.rp-tz-t').forEach(e=>e.textContent=rp('tz')); $$('.rp-tz-b').forEach(e=>e.textContent=rp('tzb')+' →');
   const box=$('.rp-box'); if(!box) return;
