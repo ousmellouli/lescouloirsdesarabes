@@ -336,6 +336,24 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .rp-tz:hover{background:var(--navy);color:#fff}
 .rp-tz-k{background:var(--navy);color:var(--yellow);font:800 .75rem var(--f-body);padding:4px 7px;letter-spacing:.05em}
 .rp-tz:hover .rp-tz-k{background:var(--yellow);color:var(--ink)}
+/* Icône « Bientôt » : 3 variantes (a Longueur, b Vague, c Rédaction) ; tout en currentColor pour s'inverser au survol */
+.rp-tz-k.rp-ico{display:grid;place-items:center;width:48px;height:32px;padding:0;flex:none}
+.rp-lap{position:relative;display:block;width:36px;height:18px}
+.rp-lap::before,.rp-lap::after{content:'';position:absolute;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);opacity:.55}
+.rp-lap::before{top:0}.rp-lap::after{bottom:0}
+.rp-lap b{position:absolute;left:0;top:6px;width:14px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,currentColor 70%);animation:rp-lap 2.4s ease-in-out infinite}
+.rp-lap b::after{content:'';position:absolute;right:-1px;top:-1px;width:8px;height:8px;border-radius:50%;background:currentColor}
+@keyframes rp-lap{0%{transform:translateX(0)}46%{transform:translateX(22px)}50%{transform:translateX(22px) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0)}}
+.rp-wave{width:36px;height:20px;overflow:hidden;display:block}
+.rp-wave path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rp-wave .w1{animation:rp-w1 1.6s linear infinite}.rp-wave .w2{opacity:.55;animation:rp-w2 2.4s linear infinite}
+@keyframes rp-w1{from{transform:translate(0,7px)}to{transform:translate(-20px,7px)}}
+@keyframes rp-w2{from{transform:translate(-20px,13px)}to{transform:translate(0,13px)}}
+.rp-doc{position:relative;display:block;width:18px;height:22px;border:2px solid currentColor;border-radius:2px;clip-path:polygon(0 0,62% 0,100% 30%,100% 100%,0 100%)}
+.rp-doc::before{content:'';position:absolute;right:-2px;top:-2px;width:8px;height:8px;background:linear-gradient(225deg,transparent 50%,currentColor 50%)}
+.rp-doc b{position:absolute;left:2px;height:2px;width:0;background:currentColor;animation:rp-doc 2.7s ease-out infinite}
+.rp-doc b:nth-child(1){top:7px;--w:7px}.rp-doc b:nth-child(2){top:11px;--w:10px;animation-delay:.45s}.rp-doc b:nth-child(3){top:15px;--w:6px;animation-delay:.9s}
+@keyframes rp-doc{0%{width:0}25%,85%{width:var(--w)}100%{width:0}}
 .rp-tz-t{flex:1}.rp-tz-b{font-weight:800;white-space:nowrap;text-decoration:underline}
 .rp-tz.home{margin:0 0 14px}
 @media (max-width:760px){.rp-tz{flex-wrap:wrap;gap:8px 10px}.rp-tz-b{flex-basis:100%}}
@@ -426,7 +444,7 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @keyframes rp-slide{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
 .rp-spin{display:inline-block;width:14px;height:14px;border:2px solid var(--yellow);border-top-color:transparent;border-radius:50%;animation:rp-rot .9s linear infinite;vertical-align:middle}
 @keyframes rp-rot{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.rp-bar i,.rp-spin,.rp-ld-t::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.rp-bar i,.rp-spin,.rp-ld-t::after,.rp-lap b,.rp-wave path,.rp-doc b{animation:none}.rp-lap b{transform:translateX(11px)}.rp-doc b{width:var(--w)}}
 .rp-ts:empty{display:none}.rp-go:disabled{opacity:.6;cursor:wait}
 /* sommaire après Pékin (14 déc. 2026) */
 .ap-toc .ca-toc-h p{margin:0;color:var(--muted);font-size:.9rem}
@@ -794,3 +812,17 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-club.lg .mono{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF2F6;color:var(--navy);font:900 .5rem var(--f-head);font-style:normal;flex:none}
 .tn-sl td.cl .tn-club.lg{font-size:.64rem}
 .tn-sl td.cl{width:98px}
+/* Tunisie 25 m : espaces resserrés entre bandeau, chiffres clés et analyse (14 déc.) */
+#tunisie25 .tn-head.tn-hero{margin-bottom:0}
+#tunisie25 .tn-kpis{margin-top:10px}
+#tunisie25 .tn-kpi{padding:7px 14px 8px}
+#tunisie25 .tn-an{margin-top:14px;padding-top:8px;border-top-width:4px}
+#tunisie25 .tn-an-g{margin-top:10px}
+#tunisie25 .tn-an-ch{margin-top:18px}
+#tunisie25 .tn-kpis{grid-template-columns:repeat(5,1fr)}
+@media (max-width:620px){#tunisie25 .tn-kpis{grid-template-columns:repeat(2,1fr)}#tunisie25 .tn-kpi:first-child{grid-column:span 2}
+  #tunisie25 .tn-kpi{border-bottom:1px solid var(--hair);border-inline-end:0}#tunisie25 .tn-kpi:nth-child(even){border-inline-end:1px solid var(--hair)}#tunisie25 .tn-kpi:nth-last-child(-n+2){border-bottom:0}}
+#tunisie25.page{padding-top:6px}
+/* Actualités : rubrique Tunisie 25 m en tête de page, au-dessus du bloc Pékin */
+#cote-tn .dp-sec{margin:0 0 30px}
+#cote-tn .dp-sec h4{font-size:1.05rem}
