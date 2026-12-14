@@ -804,3 +804,4 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 #tunisie25 .tn-kpis{grid-template-columns:repeat(5,1fr)}
 @media (max-width:620px){#tunisie25 .tn-kpis{grid-template-columns:repeat(2,1fr)}#tunisie25 .tn-kpi:first-child{grid-column:span 2}
   #tunisie25 .tn-kpi{border-bottom:1px solid var(--hair);border-inline-end:0}#tunisie25 .tn-kpi:nth-child(even){border-inline-end:1px solid var(--hair)}#tunisie25 .tn-kpi:nth-last-child(-n+2){border-bottom:0}}
+#tunisie25.page{padding-top:6px}
