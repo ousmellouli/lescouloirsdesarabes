@@ -3292,8 +3292,9 @@ function renderTN(){
   const order=['50FR','100FR','200FR','400FR','800FR','1500FR','50BK','100BK','200BK','50BR','100BR','200BR','50FL','100FL','200FL','100IM','200IM','400IM'];
   document.getElementById('tn-rec').innerHTML=['W','M'].map(g=>`<div class="tbl"><table class="data tn-rt"><thead><tr><th colspan="5">${g==='W'?tnT('wDames'):tnT('wMess')}</th></tr><tr><th>${tnT('ev')}</th><th>${tnT('rec')}</th><th>${tnT('who')}</th><th>${tnT('best')}</th><th>${tnT('gap')}</th></tr></thead><tbody>${order.filter(c=>codes.includes(c)).map(c=>row(g+c)).join('')}</tbody></table></div>`).join('');
   // compact layouts (preview): ?tl=a narrow tables by stroke, ?tl=b record tiles
-  const TL=(new URLSearchParams(location.search).get('tl')||'a').toLowerCase();
-  document.getElementById('tunisie25').dataset.tl=TL;
+  const TL=(new URLSearchParams(location.search).get('tl')||(matchMedia('(max-width:760px)').matches?'a':'')).toLowerCase();
+  if(!window.TN_MQ){window.TN_MQ=matchMedia('(max-width:760px)'); TN_MQ.addEventListener('change',()=>renderTN());}
+  document.getElementById('tunisie25').dataset.tl=TL; document.getElementById('tn-rec').className='tn-recs';
   if(TL==='a'||TL==='b'){
     const GR=[['NL',['50FR','100FR','200FR']],['NL',['400FR','800FR','1500FR']],['dos',['50BK','100BK','200BK']],['brasse',['50BR','100BR','200BR']],['pap',['50FL','100FL','200FL']],['4N',['100IM','200IM','400IM']]];
     const GT={NL:AR()?'حرة':'Nage libre',dos:AR()?'ظهر':'Dos',brasse:AR()?'صدر':'Brasse',pap:AR()?'فراشة':'Papillon','4N':AR()?'متنوعة':'4 nages'};
