@@ -794,3 +794,10 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-club.lg .mono{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF2F6;color:var(--navy);font:900 .5rem var(--f-head);font-style:normal;flex:none}
 .tn-sl td.cl .tn-club.lg{font-size:.64rem}
 .tn-sl td.cl{width:98px}
+/* Tunisie 25 m : espaces resserrés entre bandeau, chiffres clés et analyse (14 déc.) */
+#tunisie25 .tn-head.tn-hero{margin-bottom:0}
+#tunisie25 .tn-kpis{margin-top:10px}
+#tunisie25 .tn-kpi{padding:7px 14px 8px}
+#tunisie25 .tn-an{margin-top:14px;padding-top:8px;border-top-width:4px}
+#tunisie25 .tn-an-g{margin-top:10px}
+#tunisie25 .tn-an-ch{margin-top:18px}
