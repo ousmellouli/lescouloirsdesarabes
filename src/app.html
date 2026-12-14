@@ -697,6 +697,15 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .rec-old{display:none!important}
 .citychip[hidden]{display:none!important}
 /* Records : largeur d'avant le 14 déc. (1180 px) à la demande d'Ous */
+/* Chronologie (ordinateur) : graphique à gauche, photo entière à droite, plus anciens records sur 3 colonnes dessous */
+@media (min-width:901px){
+  #records .rh-tw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:"c ph" "t t" "ul ul";column-gap:24px;align-items:end}
+  #records .rh-tw-o,#records .rh-tw-o .rh-oldw{display:contents}
+  #records .rh-tw-c{grid-area:c}#records .rh-oldph{grid-area:ph;min-height:0;position:relative}
+  #records .rh-oldph img{position:static;width:100%;height:auto;display:block;object-fit:contain}
+  #records .rh-oldt{grid-area:t;margin-top:14px}
+  #records .rh-rows.rh-old{grid-area:ul;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+}
 @media (min-width:901px){
   #records .fin-ph.fin-ph-duo{justify-self:end;width:auto}
   #records .fin-ph.fin-ph-duo img{flex:none;width:auto;height:clamp(260px,24vw,330px);object-fit:contain}
