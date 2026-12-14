@@ -1185,6 +1185,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <p class="standfirst" data-i="tn_intro"></p>
   </div></div>
   <div class="tn-kpis" id="tn-kpis"></div>
+  <section class="tn-an" id="analyse" aria-labelledby="tn-an-t"></section>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" data-i="tn_clubs"></span></div>
   <div id="tn-cl"></div>
   <p class="note" data-i="tn_cl_note"></p>
@@ -3332,6 +3333,24 @@ function tnClubs(){const el=document.getElementById('tn-cl'); if(!el) return;
   el.innerHTML=TN25_CL.filter(c=>c[3]).map(c=>{const p=c[5][0];
     return `<article class="tn-cc${p?'':' nop'}">${p?img(p[0],c[0].split(' ')[0],p[1],'tn-ph'):`<div class="tn-ph"><span>${c[4]?(AR()?'صور قريباً':'Photos à venir'):(AR()?'لا صفحة رسمية':'Pas de page Facebook officielle')}</span></div>`}
     <div class="tn-cb"><img class="tn-lg" src="photos/clubs/${c[3]}" alt="" loading="lazy"><div><h4>${c[1]}</h4><p><b>${c[0]}</b> · ${c[2]}${c[4]?` · <a href="${c[4]}" target="_blank" rel="noopener">Facebook</a>`:''}</p></div></div></article>`;}).join('');}
+// Analyse d'avant-championnat (14 déc.) : article + effectifs par club (start list FTN, 894 engagements individuels)
+const TN25_EFF=[["EST",31,37,300],["CA",16,18,127],["ASCNS",19,13,123],["ASM",6,14,76],["CNBA",3,12,62],["ESS",8,7,69],["OLYMPICA",2,11,55],["ACADEM",1,3,20],["SUC",1,3,20],["CSUIP",3,1,16],["LP",0,3,10],["CNM",0,2,6],["JSB",0,1,5],["SNB",0,1,3],["CSEP",1,0,2]];
+const TN25_AN={tag:'Analyse',t:"L'Espérance prête à tout rafler à El Menzah",
+ p:["<b>TUNIS, 14 décembre –</b> Les championnats de Tunisie d'hiver en petit bassin prennent place à partir d'aujourd'hui, 14 décembre, jusqu'au 18 décembre. La Fédération tunisienne de natation vient de publier sur son site officiel la liste des engagements. Une lecture rapide de ce document indique clairment une domination écrasante de la section natation de l'Espérance sportive de Tunis avant même le premier départ. Avec 68 nageurs et 300 engagements au total, soit le quota de la Cité et du CA réunis (66 nageurs, 250 engagements). Ce qui rend les chances d'une autre équipe d'espérer au titre quasiment impossible. L'Espérance natation semble avoir tout sous contrôle et loin d'être secouée.",
+  "À elle seule, l'EST représente 31 % des 217 nageurs engagés. Derrière, le Club Africain aligne 34 nageurs et l'ASCNS 32. Huit des quinze clubs présents engagent quatre nageurs ou moins.",
+  "Même si la Cité est projetée de ramener le plus grand nombre de titres individuels, l'Espérance a un effectif bien plus profond pour gagner des podiums, marquer des points avec encore plus de finalistes et creuser l'écart davantage."],
+ cap:"L'équipe de natation de l'Espérance sportive de Tunis au bord du bassin.",cr:"Photo : page Facebook EST Natation",crl:"https://www.facebook.com/ESTNatation",
+ src:"Source : liste des engagements publiée par la FTN (ftndigital.com), relevée le 14 décembre 2026. Engagements individuels seulement, relais pas encore engagés."};
+function renderTNAn(){const el=document.getElementById('analyse'); if(!el) return; const A=TN25_AN;
+  const tot=TN25_EFF.reduce((a,c)=>a+c[1]+c[2],0), mx=Math.max(...TN25_EFF.map(c=>c[1]+c[2]));
+  const lg=c=>{const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c.split(' ')[0]); return k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="34" height="34" loading="lazy" decoding="async">`:`<span class="ini">${c.slice(0,2)}</span>`;};
+  const rows=TN25_EFF.map(([c,w,m,e],i)=>{const n=w+m;return `<li class="${i===0?'top':''}"><span class="lg">${lg(c)}</span><span class="cn">${c}</span><span class="br" style="--w:${(n/mx*100).toFixed(1)}%"><i class="w" style="flex:${w}"></i><i class="m" style="flex:${m}"></i></span><b class="n">${n}</b><small class="e">${e} eng.</small></li>`;}).join('');
+  el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${A.tag}</span><span>Tunis, lundi 14 décembre · avant le premier départ</span></div>
+  <div class="tn-an-g"><figure class="tn-an-ph"><img src="photos/clubs/hero-est.webp" width="1600" height="1067" alt="${esc(A.cap)}" decoding="async"><figcaption>${A.cap} <a href="${A.crl}" target="_blank" rel="noopener">${A.cr}</a></figcaption></figure>
+  <div class="tn-an-tx"><h3 id="tn-an-t">${A.t}</h3>${A.p.map(q=>`<p>${q}</p>`).join('')}</div></div>
+  <div class="tn-an-ch"><div class="tn-an-chh"><h4>Nageurs engagés par club</h4><span class="lgd"><i class="w"></i>Dames <i class="m"></i>Messieurs</span></div>
+  <div class="tn-an-big"><div><b>68</b><span>nageurs EST</span></div><div><b>66</b><span>ASCNS + CA</span></div><div><b>31 %</b><span>des ${tot} engagés</span></div><div><b>8 / 15</b><span>clubs à 4 nageurs ou moins</span></div></div>
+  <ol class="tn-an-bars">${rows}</ol><p class="dp-src">${A.src}</p></div>`;}
 function renderTN(){
   const root=document.getElementById('tn-kpis'); if(!root) return;
   const L=AR()?'ar':'fr';
@@ -3392,7 +3411,7 @@ function renderTN(){
    <div class="tbl"><table class="data tn-ct"><thead><tr><th>${tnT('club')}</th><th>${tnT('g')}</th><th>${tnT('s2')}</th><th>${tnT('b')}</th><th>${tnT('tot')}</th></tr></thead><tbody>${rows.map(([c,m])=>`<tr><td>${tnClub(c)}</td><td class="t">${m[0]}</td><td class="t">${m[1]}</td><td class="t">${m[2]}</td><td class="t">${m[0]+m[1]+m[2]}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
-function renderAll(){renderTN(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
+function renderAll(){renderTN(); renderTNAn(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
 document.getElementById('btn-ar').onclick=()=>{LANG='ar';try{localStorage.setItem('ca-lang','ar')}catch(e){};renderAll();};
