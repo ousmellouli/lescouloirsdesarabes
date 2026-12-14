@@ -558,7 +558,7 @@ function apresPekin(){
   // 4. home: « À la une »
   if(PAGE==='home'&&!$('.ap-une')){ const front=$('main > .wrap'); const u=document.createElement('div'); u.className='wrap ap-une';
     const deps=(typeof DEPECHES!=='undefined'?DEPECHES:[]).filter(d=>d.slug).slice(-3).reverse();
-    u.innerHTML=`<a class="ap-hero" data-pg="pekin" href="#pekin"><div class="ap-hero-t"><span class="lbl" data-ap="une"></span><h2 data-ap="une_t"></h2><p data-ap="une_d"></p>
+    u.innerHTML=`<a class="ap-hero ap-ink" data-pg="pekin" href="#pekin" style="background-image:url(${ROOT}photos/hero-pekin-lavis-1480.webp)"><div class="ap-hero-t"><span class="lbl" data-ap="une"></span><h2 data-ap="une_t"></h2><p data-ap="une_d"></p>
         <div class="ap-figs big">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</div><span class="ap-go"><span data-ap="open"></span> →</span></div>
         <img src="${ROOT}photos/wa-beijing26.svg" alt="" width="402" height="342"></a>
       <div class="ap-side">${nx?`<a class="ap-next" data-pg="calendrier" href="#calendrier"><span class="lbl" data-ap="next"></span><b class="ap-nx-t"></b><span class="ap-nx-d"></span><span class="ap-go"><span data-ap="cal"></span> →</span></a>`:''}

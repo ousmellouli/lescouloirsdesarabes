@@ -415,3 +415,21 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
   .tc-dos-l > b{font-size:1.9rem}.tc-dos-l img{width:64px}.tc-dos-l .ap-figs{gap:14px}.tc-dos-l .ap-figs b{font-size:1.6rem}
   .tc-news{padding-inline-end:108px}.tc-news .tc-ph{width:84px;height:64px}.tc-cal{padding-inline-end:96px}.tc-cd{width:72px;height:64px}.tc-cd b{font-size:1.7rem}
   .ap-toc .ca-card .d{display:-webkit-box}}
+
+/* carte « À la une » : fond lavis d'encre (Water Cube, Grande Muraille, dragon) — aperçu 14 déc. 2026 */
+.ap-hero.ap-ink{position:relative;overflow:hidden;isolation:isolate;background-color:#f3ead8;background-position:right 40%;background-size:cover;background-repeat:no-repeat;color:var(--navy)}
+.ap-hero.ap-ink::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(243,234,216,.97) 0%,rgba(243,234,216,.9) 38%,rgba(243,234,216,.35) 62%,rgba(243,234,216,0) 85%)}
+.ap-hero.ap-ink{grid-template-columns:minmax(0,1fr)}
+.ap-hero.ap-ink > img{display:none}
+.ap-hero.ap-ink .ap-hero-t{max-width:62%}
+.ap-hero.ap-ink h2{color:var(--navy)}
+.ap-hero.ap-ink .lbl{color:#B3261E}
+.ap-hero.ap-ink p{opacity:1;color:#1d2b36}
+.ap-hero.ap-ink .ap-figs b{color:var(--navy)}
+.ap-hero.ap-ink .ap-figs small{color:#1d2b36;opacity:.8}
+.ap-hero.ap-ink .ap-go{background:var(--navy);color:#fff}
+@media (max-width:899px){
+  .ap-hero.ap-ink{background-position:center bottom;background-size:100% auto;padding-bottom:40vw}
+  .ap-hero.ap-ink::before{background:linear-gradient(180deg,rgba(243,234,216,1) 0%,rgba(243,234,216,.95) 60%,rgba(243,234,216,.3) 82%,rgba(243,234,216,0) 100%)}
+  .ap-hero.ap-ink .ap-hero-t{max-width:none}
+}
