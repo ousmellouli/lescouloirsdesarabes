@@ -894,9 +894,9 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tvf-dlg::backdrop{background:rgba(6,22,44,.85)}
 .tvf-x{position:absolute;right:6px;top:2px;z-index:2;border:0;background:none;color:#fff;font-size:2rem;cursor:pointer}
 @media (max-width:1100px){.tv-a .tvf-ses,.tv-c .tvf-ses{grid-template-columns:repeat(5,1fr)}}
-@media (max-width:900px){.tvf.tv-b{grid-template-columns:1fr}.tv-b .tvf-main{aspect-ratio:16/9}}
+@media (max-width:900px){.tvf.tv-b{grid-template-columns:minmax(0,1fr)}.tv-b .tvf-side{min-width:0}.tv-b .tvf-main{aspect-ratio:16/9;min-height:0;width:100%}}
 @media (max-width:620px){
-  .tv-a .tvf-ses,.tv-c .tvf-ses,.tv-b .tvf-ses{grid-template-columns:1fr 1fr}
+  .tv-a .tvf-ses,.tv-c .tvf-ses,.tv-b .tvf-ses{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .tv-a .tvf-hd{grid-template-columns:1fr}.tv-a .tvf-ft{flex-direction:column;align-items:stretch}
   .tv-c .tvf-poster{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(255,252,245,.96) 0%,rgba(255,252,245,.9) 55%,rgba(255,252,245,.4) 100%),var(--ill) center/cover}
   .tv-c .tvf-pact{min-width:0}
