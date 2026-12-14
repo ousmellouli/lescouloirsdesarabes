@@ -656,3 +656,7 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* Logo FTN détouré blanc (PNG transparent), sans pastille blanche */
 .tc-tn-l img{background:none;padding:0;box-shadow:none;border-radius:0;height:auto;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
 .mast.mx .mx-tn-logo{background:none;border-radius:0}.mast.mx .mx-tn-logo img{border-radius:0;height:auto;object-fit:contain}
+
+/* bloc « Le dossier Pékin 2026 » du sommaire : fond Water Cube + dragon d'or (14 déc. 2026) */
+.tc-dos-l.tc-dos-ill{background-color:#003254;background-size:cover;background-position:right 40%;background-repeat:no-repeat}
+.tc-dos-l.tc-dos-ill > b,.tc-dos-l.tc-dos-ill .ap-figs b{text-shadow:0 1px 10px rgba(0,30,55,.6)}
