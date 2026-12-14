@@ -68,7 +68,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 
 function head(lg, pg) {
   const L0 = LANGS[lg];
-  const L = pg ? { ...L0, title: pg.title, desc: pg.desc || L0.desc, path: pg.path, og: pg.og || L0.og, ogType: pg.ogType } : L0, url = SITE + L.path;
+  const L = pg ? { ...L0, title: pg.title, desc: pg.desc || L0.desc, path: pg.path, og: pg.og || L0.og, ogType: pg.ogType, v: pg.v } : L0, url = SITE + L.path;
   const alt = pg ? pg.alt : { ar: SITE + '/', fr: SITE + '/fr/' };
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: lg === 'ar' ? 'السباحة العربية' : 'Toute la Natation Arabe', url, inLanguage: lg, description: L.desc },
     { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'World Aquatics Swimming Championships (25m) Beijing 2026', sport: 'Swimming',
@@ -89,13 +89,17 @@ ${AR_ON ? `<link rel="alternate" hreflang="ar" href="${alt.ar}">
 <link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
 <link rel="manifest" href="${R}manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Sibeha">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="${L.ogType || 'website'}">
 <meta property="og:site_name" content="Toute la Natation Arabe">
 <meta property="og:title" content="${esc(L.title)}">
 <meta property="og:description" content="${esc(L.desc)}">
-<meta property="og:url" content="${url}">
+<meta property="og:url" content="${url}${L.v ? '?v=' + L.v : ''}">
 <meta property="og:locale" content="${L.locale}">
-${AR_ON ? `<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">\n` : ''}<meta property="og:image" content="${SITE}${L.og}">
+${AR_ON ? `<meta property="og:locale:alternate" content="${lg === 'ar' ? 'fr_FR' : 'ar_AR'}">\n` : ''}<meta property="og:image" content="${SITE}${L.og}${L.v ? '?v=' + L.v : ''}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(L.ogAlt || L.title)}">
@@ -172,7 +176,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
     if (id === 'cote' && lg === 'fr' && !PREVIEW) for (const d of (results.depeches || []).filter(d => d.slug)) {
       const c = d.fr, sp = ppath + d.slug + '/';
       write(sp + 'index.html', page(lg, full.replace('<body', '<body'), site, { ...pgm, path: sp,
-        title: strip(c.t), desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article' }));
+        title: strip(c.t), desc: strip(c.lead).slice(0, 300), og: `/partage/${d.slug}.jpg`, ogType: 'article', v: d.shareV }));
     }
   }
 }
@@ -205,9 +209,17 @@ for (const lg of ['fr', 'ar']) {
   await p2.screenshot({ path: path.join(DIST, `og-${lg}.png`) });
   await p2.close();
 }
-const LOGO = fs.readFileSync(path.join(DIST, 'logo-mark.svg'), 'utf8');
+// share cards keep the map-only mark (the header logo with the swimmer has a header-blue outline)
+const LOGO = fs.readFileSync(path.join(ROOT, 'scripts/assets/logo-map-only.svg'), 'utf8');
 for (const d of (results.depeches || []).filter(d => d.slug && d.img)) {
   const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', d.img)).toString('base64');
+  // duo layout (share.duo): two stacked photos on the right, each with a name/time label
+  const du = d.share && d.share.duo;
+  const lb = x => `<div class="dl" style="${x.at}">${esc(x.name)} · <b>${esc(x.time)}</b></div>`;
+  const duoHTML = du ? `<style>.ph{width:560px;height:340px;background-position:${du.pos1 || '65% 30%'}}.fade{display:none}.ph2{position:absolute;right:0;top:346px;width:560px;height:284px;background:url(data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'public/photos', du.img)).toString('base64')}) ${du.pos2 || '70% 45%'}/cover}
+.fl{position:absolute;right:0;top:340px;width:560px;height:6px;background:#FFE500}.fd{position:absolute;left:640px;top:0;width:120px;height:630px;background:linear-gradient(90deg,#003254,rgba(0,50,84,0))}
+.dl{position:absolute;right:20px;background:#003254;color:#fff;font:800 15px Archivo;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}.dl b{color:#FFE500}</style>
+<div class="fl"></div><div class="ph2"></div><div class="fd"></div>${lb({ ...du.l1, at: 'top:296px' })}${lb({ ...du.l2, at: 'top:360px' })}` : '';
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,600&display=swap">
 <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#003254;color:#fff;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
@@ -223,11 +235,11 @@ h1{font:500 56px/1.05 Newsreader,serif;margin-top:22px;letter-spacing:-.01em}
 .brand{position:absolute;right:28px;bottom:26px;display:flex;align-items:center;gap:12px;background:rgba(0,50,84,.82);padding:10px 16px;font:800 20px Archivo;font-stretch:85%}
 .brand svg{width:64px;height:auto}
 </style></head><body><div class="ph"></div><div class="fade"></div><div class="in">
-<div class="k"><span class="t">Dépêche</span><span class="w">${esc(strip(d.share && d.share.kicker || 'Pékin 2026'))}</span></div>
+<div class="k"><span class="t">${esc(d.tag || 'Dépêche')}</span><span class="w">${esc(strip(d.share && d.share.kicker || 'Pékin 2026'))}</span></div>
 <h1>${esc(strip(d.share && d.share.t || c.t))}</h1>
 ${d.share && d.share.lead ? `<p class="lead">${esc(strip(d.share.lead))}</p>` : ''}
 <div class="cta"><div class="y">Lire la suite sur sibeha.com →</div></div>
-</div><div class="brand">${LOGO}<span>La natation du monde arabe</span></div></body></html>`;
+</div>${duoHTML}<div class="brand"${du ? ' style="left:490px;right:auto;bottom:46px;width:150px;padding:0;background:none;font-size:16px;line-height:1.1;gap:8px"' : ''}>${LOGO}<span>La natation du monde arabe</span></div></body></html>`;
   // split layout (share.split): photo on the left, narrow navy panel on the right with a round inset photo and a big figure
   const sp = d.share && d.share.split;
   const htmlSplit = sp && `<!doctype html><html lang="fr"><head><meta charset="utf-8">
@@ -246,7 +258,7 @@ h1{font:500 31px/1.12 Newsreader,serif;margin-top:20px}
 .y{background:#FFE500;color:#0E1A24;font:900 22px Archivo;font-stretch:82%;padding:11px 16px}
 .brand{display:flex;align-items:center;gap:10px;font:800 16px Archivo;font-stretch:85%}.brand svg{width:48px;height:auto}
 </style></head><body><div class="ph"></div><div class="fade"></div><div class="in">
-<div class="k"><span class="t">Dépêche</span><span class="w">${esc(strip(d.share.kicker || ''))}</span></div>
+<div class="k"><span class="t">${esc(d.tag || 'Dépêche')}</span><span class="w">${esc(strip(d.share.kicker || ''))}</span></div>
 <div class="ark"><div class="c"></div><div class="big">${sp.big}</div></div>
 <div class="s">${sp.line}</div>
 <h1>${esc(strip(sp.t))}</h1>
@@ -281,9 +293,22 @@ if (!AR_ON && !PREVIEW) {
 write('ar/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>السباحة العربية</title><link rel="canonical" href="${SITE}/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${B}/"><script>location.replace(${JSON.stringify(B + '/')}+location.search+location.hash)</script></head><body><a href="${B}/">السباحة العربية</a></body></html>\n`);
 
 // ---------- 5. manifest, sitemap, robots, headers, 404 ----------
-write('manifest.webmanifest', JSON.stringify({ name: 'Toute la Natation Arabe', short_name: 'Natation Arabe', start_url: B + (AR_ON ? '/' : '/fr/'), display: 'standalone', dir: AR_ON ? 'rtl' : 'ltr',
-  background_color: '#FFFFFF', theme_color: '#00569C', lang: AR_ON ? 'ar' : 'fr',
-  icons: [{ src: B + '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
+// installable app (PWA, 9 Dec 2026): « Installer l'app » in the phone bar, no App Store
+write('manifest.webmanifest', JSON.stringify({ id: B + '/fr/', name: 'Sibeha · La natation du monde arabe', short_name: 'Sibeha',
+  description: 'La natation du monde arabe : résultats, records, palmarès et articles.',
+  start_url: B + (AR_ON ? '/' : '/fr/') , scope: B + '/', display: 'standalone', orientation: 'portrait', dir: AR_ON ? 'rtl' : 'ltr',
+  background_color: '#003254', theme_color: '#00569C', lang: AR_ON ? 'ar' : 'fr', categories: ['sports', 'news'],
+  icons: [{ src: B + '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: B + '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' }, { src: B + '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
+// service worker: always the network first (fresh results), the last copy only when offline
+write('sw.js', `/* sibeha.com app: network first, cached copy only when offline (${new Date().toISOString()}) */
+const C='sibeha-v1', HOME='${B}/fr/';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add(HOME)).catch(()=>{})); self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{const r=e.request; if(r.method!=='GET'||new URL(r.url).origin!==location.origin) return;
+  e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==='navigate'||/\\/assets\\//.test(r.url))){const cp=res.clone(); caches.open(C).then(c=>c.put(r,cp));} return res;})
+    .catch(()=>caches.match(r,{ignoreSearch:r.mode==='navigate'}).then(m=>m||(r.mode==='navigate'?caches.match(HOME):Response.error()))));});
+`);
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

@@ -45,7 +45,7 @@ function setLang(lg,push){
   if(push) history.pushState(null,'',langURL(lg));
   const sec=MULTI&&PAGE!=='home'?document.getElementById(PAGE):null, h2=sec&&(PAGE==='contact'?CT[lg].title:(sec.querySelector('h2')||{}).textContent);
   document.title = h2 ? h2.trim()+' — '+t('brand') : (lg==='ar'?t('brand')+' — السبّاحون العرب في بطولات العالم للسباحة':'La natation du monde arabe');
-  decorate(); contactLang(); visitsLang();
+  decorate(); contactLang(); visitsLang(); installLang();
 }
 $('#btn-fr').onclick=()=>setLang('fr',true);
 $('#btn-ar').onclick=()=>setLang('ar',true);
@@ -549,6 +549,11 @@ function apLang(){
 
 /* ---------- « Le rapport complet Pékin 2026 » : inscription (6 Dec 2026, aperçu ; Worker « abonnés » pas encore en ligne) ---------- */
 const SUB_API=''; // https://tlna-abonnes.<compte>.workers.dev une fois le Worker en ligne
+const RP_READY=false; // passe à true quand le PDF et le Worker sont prêts
+const RP_SOON={fr:{k:'En préparation · gratuit',tz:'Bientôt · Le rapport complet Pékin 2026, gratuit pour nos abonnés',tzb:'Être prévenu',go:'Me prévenir à sa sortie',ld:'Rapport en cours de rédaction',
+    ok_t:'Vous êtes sur la liste',ok_d:e=>`Confirmez votre adresse (${e}) avec le lien que nous venons d’envoyer. Le rapport vous arrivera dès sa sortie.`},
+  ar:{k:'قيد الإعداد · مجاناً',tz:'قريباً · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'أعلِمني',go:'أعلِمني عند صدوره',ld:'التقرير قيد التحرير',
+    ok_t:'أنت على القائمة',ok_d:e=>`أكّد بريدك (${e}) عبر الرابط الذي أرسلناه. سيصلك التقرير فور صدوره.`}};
 const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin 2026',
     d:'Une analyse que vous ne trouverez nulle part ailleurs, envoyée en PDF dans votre boîte mail :',
     b:['Chaque nageur arabe à la loupe : temps, progression, rang mondial','Ceux qui sont passés tout près d’une finale ou d’un record','Pékin 2026 face aux éditions précédentes','Les objectifs pour Budapest 2027 et Los Angeles 2028'],
@@ -563,16 +568,16 @@ const RP={fr:{k:'Réservé aux abonnés · gratuit',t:'Le rapport complet Pékin
     em:'بريدك الإلكتروني',ct:'بلدك (اختياري)',go:'استلم التقرير',cs:'أوافق على استلام التقرير والنشرة الإخبارية. يمكنني إلغاء الاشتراك في أي وقت بنقرة واحدة.',
     tz:'جديد · التقرير الكامل لبكين 2026، مجاناً لمشتركينا',tzb:'استلمه',pv:'البيانات الشخصية',ok_t:'تحقّق من بريدك',ok_d:e=>`أرسلنا رابط تأكيد إلى ${e}. اضغط عليه لتحميل التقرير.`,err_em:'بريد إلكتروني غير صالح.',err_cs:'يرجى تأكيد الموافقة.',
     pv_t:'بياناتك الشخصية',pv_p:['نحفظ بريدك الإلكتروني وبلدك إن ذكرته، وتاريخ موافقتك ونصّها.','نستعملها فقط لإرسال التقرير والنشرة. لا تُباع ولا تُشارك أبداً.','يمكنك إلغاء الاشتراك بنقرة واحدة في كل رسالة، فتُحذف بياناتك.','للاستفسار: contact@sibeha.com'],close:'إغلاق'}};
-const rp=k=>RP[LANG==='ar'?'ar':'fr'][k];
+const rp=k=>{const L=LANG==='ar'?'ar':'fr'; return (!RP_READY&&k in RP_SOON[L])?RP_SOON[L][k]:RP[L][k];};
 function buildRapport(){
   if(!APRES) return;
   const rpURL=pageURL('pekin')+'#rapport';
-  const tz=c=>`<a class="rp-tz ${c}" href="${rpURL}"><span class="rp-tz-k">PDF</span><span class="rp-tz-t"></span><span class="rp-tz-b"></span></a>`;
+  const tz=c=>`<a class="rp-tz ${c}" href="${rpURL}"><span class="rp-tz-k">${RP_READY?'PDF':'<i class="rp-spin"></i>'}</span><span class="rp-tz-t"></span><span class="rp-tz-b"></span></a>`;
   if(PAGE==='home'){ const side=$('.ap-une .ap-side'); if(side&&!side.querySelector('.rp-tz')) side.insertAdjacentHTML('afterbegin',tz('home')); rapportLang(); return; }
   if(PAGE!=='pekin') return;
   const w=$('#pekin > .wrap'); if(!w||w.querySelector('.rp-box')) return;
   const box=document.createElement('section'); box.className='rp-box'; box.id='rapport';
-  box.innerHTML=`<div class="rp-l"><span class="lbl rp-k"></span><h3 class="rp-t"></h3><p class="rp-d"></p><ul class="rp-b"></ul></div>
+  box.innerHTML=`<div class="rp-l"><span class="lbl rp-k"></span><h3 class="rp-t"></h3><p class="rp-d"></p><ul class="rp-b"></ul>${RP_READY?'':'<div class="rp-ld"><span class="rp-ld-t"></span><span class="rp-bar"><i></i></span></div>'}</div>
     <form class="rp-f" novalidate><label><span class="rp-em-l"></span><input type="email" name="email" autocomplete="email" required></label>
       <label><span class="rp-ct-l"></span><select name="country"><option value=""></option>${Object.keys(NATIONS).map(c=>`<option value="${c}">${NATIONS[c][0]}</option>`).join('')}<option value="OTH">Autre pays</option></select></label>
       <label class="rp-cs"><input type="checkbox" name="consent"><span></span></label>
@@ -596,18 +601,79 @@ function buildRapport(){
 function rapportLang(){
   $$('.rp-tz-t').forEach(e=>e.textContent=rp('tz')); $$('.rp-tz-b').forEach(e=>e.textContent=rp('tzb')+' →');
   const box=$('.rp-box'); if(!box) return;
-  box.querySelector('.rp-k').textContent=rp('k'); box.querySelector('.rp-t').textContent=rp('t'); box.querySelector('.rp-d').textContent=rp('d');
+  box.querySelector('.rp-k').textContent=rp('k'); const ld=box.querySelector('.rp-ld-t'); if(ld) ld.textContent=rp('ld'); box.querySelector('.rp-t').textContent=rp('t'); box.querySelector('.rp-d').textContent=rp('d');
   box.querySelector('.rp-b').innerHTML=rp('b').map(x=>`<li>${x}</li>`).join('');
   box.querySelector('.rp-em-l').textContent=rp('em'); box.querySelector('.rp-ct-l').textContent=rp('ct');
   box.querySelector('.rp-cs span').textContent=rp('cs'); box.querySelector('.rp-go').textContent=rp('go'); box.querySelector('.rp-pv').textContent=rp('pv');
   const d=box.querySelector('.rp-dlg'); d.querySelector('h4').textContent=rp('pv_t'); d.querySelector('div').innerHTML=rp('pv_p').map(p=>`<p>${p}</p>`).join(''); d.querySelector('button').textContent=rp('close');
 }
+/* ---------- « Installer l'app » (9 Dec 2026): PWA install, no App Store ----------
+   Android/Chrome/Edge/Samsung: native prompt (beforeinstallprompt). iPhone/iPad: illustrated steps.
+   Shown as a yellow strip on top of the phone tab bar (closable) + first entry of the « Plus » menu. */
+const IL={fr:{t:"Installer l’app",s:"Gratuite · sans App Store",go:"Installer",x:"Masquer",done:"App installée",done_d:"Retrouvez Sibeha sur votre écran d’accueil.",
+  h:"Installer l’app Sibeha",intro:"Gratuite, sans App Store ni Play Store : l’app s’ouvre en plein écran depuis votre écran d’accueil, comme une vraie application.",
+  ios:[["Dans Safari, touchez le bouton Partager en bas de l’écran.","Si vous ne le voyez pas, touchez d’abord ••• à droite de la barre d’adresse."],
+       ["Faites défiler et touchez « Sur l’écran d’accueil ».","Au besoin, touchez « Plus » pour afficher la suite de la liste."],
+       ["Touchez « Ajouter » en haut à droite.","L’icône jaune Sibeha apparaît sur votre écran d’accueil."]],
+  and:[["Touchez le menu ⋮ en haut à droite du navigateur.",""],["Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».",""],["Confirmez avec « Installer ».","L’icône jaune Sibeha apparaît sur votre écran d’accueil."]],
+  ok:"J’ai compris"},
+ ar:{t:"ثبّت التطبيق",s:"مجاني · دون متجر التطبيقات",go:"تثبيت",x:"إخفاء",done:"تم تثبيت التطبيق",done_d:"ستجد التطبيق على شاشتك الرئيسية.",
+  h:"ثبّت التطبيق",intro:"مجاني ودون متجر التطبيقات: يفتح التطبيق بملء الشاشة من شاشتك الرئيسية.",
+  ios:[["في سفاري، المس زر المشاركة أسفل الشاشة.","إن لم تجده، المس ••• بجانب شريط العنوان أولاً."],["مرّر والمس «إضافة إلى الشاشة الرئيسية».",""],["المس «إضافة».",""]],
+  and:[["المس القائمة ⋮ أعلى المتصفح.",""],["المس «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",""],["أكّد بـ«تثبيت».",""]],ok:"فهمت"}};
+const il=k=>IL[LANG==='ar'?'ar':'fr'][k];
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferredPrompt=null;
+const IC_APP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>';
+const IC_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg>';
+const IC_ADD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+const IC_DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+const IC_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const IC_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function instDismissed(){try{return +localStorage.getItem('ca-inst-x')>Date.now();}catch(e){return false;}}
+function buildInstall(){
+  if(STANDALONE) return;
+  document.body.insertAdjacentHTML('beforeend',`<div id="ca-inst" role="dialog" aria-modal="true" aria-labelledby="ca-inst-h"><div class="sheet">
+    <h3 id="ca-inst-h"></h3><p class="intro"></p><ol class="steps"></ol><button class="ca-btn close"></button></div></div>`);
+  const tabs=$('#ca-tabs');
+  if(tabs && !instDismissed()){
+    tabs.insertAdjacentHTML('afterbegin',`<div id="ca-inst-strip"><button type="button" class="go">${IC_APP}<span class="tx"><b></b><small></small></span><span class="btn"></span></button><button type="button" class="x" aria-label="">×</button></div>`);
+    document.documentElement.classList.add('ca-inst-on');
+    $('#ca-inst-strip .go').onclick=installApp;
+    $('#ca-inst-strip .x').onclick=()=>{try{localStorage.setItem('ca-inst-x',Date.now()+30*864e5);}catch(e){} $('#ca-inst-strip').remove(); document.documentElement.classList.remove('ca-inst-on');};
+  }
+  $('#ca-inst .close').onclick=closeInst;
+  $('#ca-inst').addEventListener('click',e=>{if(e.target.id==='ca-inst')closeInst();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeInst();});
+  const om=()=>{openMenu(); const list=$('#ca-menu .list'); if(list&&!list.querySelector('.ca-inst-item')){const b=document.createElement('button'); b.type='button'; b.className='ca-inst-item'; b.innerHTML=`${IC_APP}<span><b>${escI(il('t'))}</b><small>${escI(il('s'))}</small></span>`; b.onclick=()=>{closeMenu(); installApp();}; list.prepend(b);}};
+  $('#ca-tab-plus').onclick=om; $('#ca-menu-btn').onclick=om;
+  installLang();
+}
+const escI=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function installLang(){
+  const st=$('#ca-inst-strip'); if(st){st.querySelector('b').textContent=il('t'); st.querySelector('small').textContent=il('s'); st.querySelector('.btn').textContent=il('go'); st.querySelector('.x').setAttribute('aria-label',il('x'));}
+  const it=$('#ca-menu .ca-inst-item'); if(it) it.remove();
+}
+function fillSteps(kind){
+  const icons=kind==='ios'?[IC_SHARE,IC_ADD,IC_OK]:[IC_DOTS,IC_DL,IC_OK];
+  $('#ca-inst-h').textContent=il('h'); $('#ca-inst .intro').textContent=il('intro'); $('#ca-inst .close').textContent=il('ok');
+  $('#ca-inst .steps').innerHTML=il(kind).map(([a,b],i)=>`<li><span class="n">${i+1}</span><span class="ic">${icons[i]}</span><span class="tx">${escI(a)}${b?`<small>${escI(b)}</small>`:''}</span></li>`).join('');
+}
+function closeInst(){const m=$('#ca-inst'); if(m) m.classList.remove('on');}
+async function installApp(){
+  if(deferredPrompt){const p=deferredPrompt; deferredPrompt=null; try{await p.prompt(); const r=await p.userChoice; if(r&&r.outcome==='accepted') return;}catch(e){} return;}
+  fillSteps(IOS?'ios':'and'); $('#ca-inst').classList.add('on'); $('#ca-inst .close').focus();
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault(); deferredPrompt=e;});
+addEventListener('appinstalled',()=>{deferredPrompt=null; const s=$('#ca-inst-strip'); if(s) s.remove(); document.documentElement.classList.remove('ca-inst-on'); toast(il('done'),il('done_d'));});
+if('serviceWorker' in navigator && isSecureContext && !/claude|claudeusercontent/.test(location.hostname)) addEventListener('load',()=>{navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT}).catch(()=>{});});
 
 /* ---------- boot ---------- */
 if(MULTI && location.hash){const h=location.hash.slice(1); if(PAGES.order.includes(h) && h!==PAGE){location.replace(pageURL(h,pathLang())+location.search); return;}}
 if(MULTI){ buildPages(); apresPekin(); buildRapport(); }
 if(LANG!==pathLang()){LANG=pathLang(); renderAll();}
-buildVisits();
+buildVisits(); buildInstall();
 readURL();
 setLang(LANG,false);
 countVisit(); loadVisits().then(visitsLang);
