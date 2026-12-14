@@ -1104,6 +1104,35 @@
     "src": "Source : liste des engagements publiée par la FTN (ftndigital.com), relevée le 14 décembre 2026. Le graphique des nageurs engagés par club est sur la page <a href=\"/fr/championnats-tunisie-25m/#analyse\">Championnats de Tunisie 25 m</a>.",
     "cap": "L'équipe de natation de l'Espérance sportive de Tunis au bord du bassin. Photo : page Facebook EST Natation."
    }
+  },
+  {
+   "d": 1,
+   "comp": "tn25",
+   "day": "Récap · jour 1",
+   "when": "Tunis, lundi 14 décembre · après les finales|تونس، الاثنين 14 ديسمبر",
+   "tag": "Récap",
+   "plain": true,
+   "img": "clubs/ascns-equipe.webp",
+   "imgPos": "50% 40%",
+   "slug": "tunisie-25m-jour-1",
+   "share": {
+    "kicker": "Championnats de Tunisie · 25 m · Jour 1",
+    "t": "La Cité frappe fort, Hafnaoui reste au bord du bassin",
+    "lead": "Cinq titres sur neuf pour l'ASCNS dès le premier jour, doublés de Ben Abbes et de Selima Hmaied. Hafnaoui n'a pas nagé.",
+    "cr": "Photo : page Facebook ASCNS"
+   },
+   "fr": {
+    "t": "La Cité frappe fort, Hafnaoui reste au bord du bassin",
+    "lead": "Cinq titres sur neuf pour l'ASCNS dès le premier jour, doublés de Ben Abbes et de Selima Hmaied. Hafnaoui n'a pas nagé.",
+    "p": [
+     "<b>TUNIS, 14 décembre –</b> La Cité a frappé fort dès la première journée des championnats de Tunisie en petit bassin, à la piscine olympique d'El Menzah. L'ASCNS remporte cinq des neuf titres mis en jeu, contre trois à l'Espérance et un au Club Africain. Mohamed Yassine Ben Abbes, de retour des Mondiaux de Pékin, a gagné ses deux courses : le 400 m 4 nages le matin en 4:25.59, puis le 200 m nage libre le soir en 1:48.20, avec plus de quatre secondes d'avance sur Youssef Douma et Nahil Ben Salem (EST), deuxièmes ex aequo en 1:52.71.",
+     "Chez les dames, Selima Hmaied (EST) réussit aussi le doublé : le 400 m 4 nages le matin en 5:01.17, puis le 100 m dos en finale en 1:05.14. La cadette Kenza Ayari (ASCNS) s'impose au 200 m nage libre en 2:07.20. Au 50 m papillon, Yasmine Jemal (EST) l'emporte en 28.73, tandis qu'Emna Ben Hsouna (CA), la plus rapide des séries (29.03), est disqualifiée en finale.",
+     "Chez les messieurs, Moatez Bellah Ayari (ASCNS) gagne le 50 m papillon en 25.49 et Abderrahmen Ben Hadj Salem (ASCNS) le 100 m dos en 56.85. Ahmed Ayoub Hafnaoui, engagé au 100 m dos, au 400 m 4 nages et au 200 m nage libre, n'a pris le départ d'aucune course.",
+     "En clôture, le Club Africain remporte le relais mixte 4 × 50 m nage libre en 1:42.20, six centièmes devant l'Espérance (1:42.26), l'ASCNS troisième en 1:42.94. Aucun record de Tunisie n'est tombé lors de cette première journée. Au tableau des médailles, l'Espérance en compte neuf (3 or, 3 argent, 3 bronze) et l'ASCNS huit (5 or, 1 argent, 2 bronze). Mardi au programme : 50 m dos, 100 m brasse et 800 m nage libre."
+    ],
+    "src": "Source : résultats publiés par la FTN (ftndigital.com), relevés le 14 décembre 2026. Tous les podiums, les séries et les finales sont sur la page <a href=\"/fr/championnats-tunisie-25m/\">Championnats de Tunisie 25 m</a>.",
+    "cap": "Les nageurs de l'ASCNS. Photo : page Facebook ASCNS."
+   }
   }
  ]
 }
