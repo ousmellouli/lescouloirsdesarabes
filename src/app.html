@@ -3470,8 +3470,8 @@ const FTN_TV='https://ftndigital.com/ftn-tv';
 const TN25_TV=[1,2,3,4,5].flatMap(d=>[[d,'m',`tc-2026-jour-${d}-matin-direct`,null],[d,'s',`tc-2026-jour-${d}-soir-direct`,null]]);
 TN25_TV[0][3]='1871135140896774'; TN25_TV[1][3]='4762513260644121';
 let TV_LIVE=null, TV_PICK=null, TV_T=0;
-const TV_TX={fr:{k:'FTN TV · Le direct', t:'Les Championnats de Tunisie en direct', d:"La Fédération tunisienne de natation filme chaque session à El Menzah. Regardez le direct ici, puis chaque session en replay.", live:'En direct', next:'Prochain direct', rep:'Replay', soon:'À venir', wait:'Replay bientôt', m:'Matin', s:'Soir', h:{m:'9 h',s:'17 h'}, day:'Jour', play:'Regarder', open:'Regarder sur FTN TV', cr:'Images : FTN TV, Fédération tunisienne de natation (vidéo Facebook ftndigital.tn).', ses:'Les sessions', now:'Maintenant', off:"Pas de direct en ce moment"},
- ar:{k:'FTN TV · مباشر', t:'بطولة تونس مباشرة', d:'تصوّر الجامعة التونسية للسباحة كل الجلسات في المنزه. شاهدوا البث المباشر هنا، ثم الإعادة.', live:'مباشر', next:'البث القادم', rep:'إعادة', soon:'قريباً', wait:'الإعادة قريباً', m:'صباحاً', s:'مساءً', h:{m:'9:00',s:'17:00'}, day:'اليوم', play:'شاهد', open:'شاهد على FTN TV', cr:'الصور: FTN TV، الجامعة التونسية للسباحة (فيديو فيسبوك ftndigital.tn).', ses:'الجلسات', now:'الآن', off:'لا بث مباشر حالياً'}};
+const TV_TX={fr:{k:'FTN TV · Le direct', t:'Les Championnats de Tunisie en direct', d:"La Fédération tunisienne de natation filme chaque session à El Menzah. Regardez le direct et chaque session en replay sur FTN TV.", live:'En direct', next:'Prochain direct', rep:'Replay', soon:'À venir', wait:'Replay bientôt', m:'Matin', s:'Soir', h:{m:'9 h',s:'17 h'}, day:'Jour', play:'Regarder', open:'Regarder sur FTN TV', cr:'Images : FTN TV, Fédération tunisienne de natation (vidéo Facebook ftndigital.tn).', ses:'Les sessions', now:'Maintenant', off:"Pas de direct en ce moment"},
+ ar:{k:'FTN TV · مباشر', t:'بطولة تونس مباشرة', d:'تصوّر الجامعة التونسية للسباحة كل الجلسات في المنزه. شاهدوا البث المباشر والإعادة على FTN TV.', live:'مباشر', next:'البث القادم', rep:'إعادة', soon:'قريباً', wait:'الإعادة قريباً', m:'صباحاً', s:'مساءً', h:{m:'9:00',s:'17:00'}, day:'اليوم', play:'شاهد', open:'شاهد على FTN TV', cr:'الصور: FTN TV، الجامعة التونسية للسباحة (فيديو فيسبوك ftndigital.tn).', ses:'الجلسات', now:'الآن', off:'لا بث مباشر حالياً'}};
 const tvT=k=>TV_TX[AR()?'ar':'fr'][k];
 function tvNow(){ // jour (1-5) et session en cours à Tunis, d'après l'horloge
   const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});
@@ -3519,10 +3519,9 @@ function renderTV(){
     const b=e.target.closest('.tvf-ses button'); if(b){TV_PICK=b.dataset.slug; renderTV(); const g=el.querySelector('.tvf-go'); if(g&&!g.disabled) g.click(); return;}
     if(e.target.closest('.tvf-x')){const d=el.querySelector('dialog'); d.close(); d.querySelector('.tvf-scr').innerHTML=''; return;}
     const g=e.target.closest('.tvf-go'); if(!g) return;
-    const id=cur[3]||(TV_LIVE&&TV_LIVE.fb); if(!id){window.open(FTN_TV,'_blank','noopener');return;}
-    const ifr=`<iframe src="${tvFB(id)}" title="FTN TV · ${tvName(cur)}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
-    if(TV_V==='c'){const d=el.querySelector('dialog'); d.querySelector('.tvf-scr').innerHTML=ifr; d.showModal();}
-    else{const sc=el.querySelector('.tvf-scr'); sc.classList.add('on'); sc.innerHTML=ifr;}
+    // Facebook refuse parfois l'intégration (droits) : on ouvre la vidéo de la FTN dans un nouvel onglet.
+    const id=cur[3]||(st==='live'&&TV_LIVE&&TV_LIVE.fb);
+    window.open(id?`https://www.facebook.com/ftndigital.tn/videos/${id}/`:FTN_TV+'/'+cur[2],'_blank','noopener');
   };
   if(!TV_T){TV_T=1; tvLoad(); setInterval(()=>{tvLoad(); if(!document.querySelector('#ftn-tv iframe')) renderTV();},120000);}
 }
