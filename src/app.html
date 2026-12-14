@@ -643,6 +643,29 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 @media (max-width:600px){.front .cols,.fiche .txt{columns:1}.lgrid{grid-template-columns:1fr}.days{grid-template-columns:1fr 1fr}.day{border-inline-end:0!important;border-top:1px solid var(--hair)}.src{columns:1}.runhead .rmeta{display:none}.mast .special{order:5;flex-basis:100%;text-align:center;align-self:auto;white-space:normal}.chiffre .n{font-size:4rem}}
 .rank-why{margin:14px 0 0;max-width:70ch;padding:12px 16px;background:#FFF8C2;border-inline-start:4px solid #FFE500;font-size:.95rem;line-height:1.55}
 .fin-head{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:32px;align-items:start}.fin-ph{margin:0;width:min-content;justify-self:center}.fin-ph.fin-ph-duo{width:auto;justify-self:stretch;display:flex;gap:8px}.fin-ph.fin-ph-duo img{flex:1 1 0;min-width:0;width:0;max-width:none;height:var(--fin-h,150px);object-fit:cover}.fin-ph img{display:block;height:var(--fin-h,240px);width:auto;max-width:46vw}.fin-ph figcaption{font-size:.72rem;color:var(--muted);margin-top:5px}@media (max-width:900px){.fin-head{grid-template-columns:1fr;gap:16px}.fin-ph{width:auto}.fin-ph.fin-ph-duo img{height:240px}.fin-ph img{width:100%;height:auto;max-width:none}}.bj-poster{margin:24px auto 6px;max-width:520px}.bj-posters{display:grid;grid-template-columns:754fr 803fr 746fr;gap:22px;max-width:1180px;margin:24px auto 6px;align-items:start}.bj-posters .bj-poster{margin:0;max-width:none}.bj-poster-tn img{display:block!important}@media (max-width:760px){.bj-posters{grid-template-columns:1fr;max-width:520px}}
+.bjf{margin-top:28px;border-top:4px solid var(--navy);padding-top:14px}
+.bjf-head{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:end;margin-bottom:16px}
+.bjf-t{font:900 clamp(1.5rem,2.6vw,2.2rem)/1.05 var(--f-head);margin-top:2px}
+.bjf-note{margin:0;font-size:.86rem;color:var(--muted);max-width:none;border-inline-start:3px solid var(--yellow);padding-inline-start:12px}
+.bjf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.bjf-c{display:flex;flex-direction:column;background:var(--navy);color:#fff;min-width:0}
+.bjf-ph{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:#0d3d63}
+.bjf-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bjf-ph figcaption{position:absolute;inset-inline-end:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.62rem;padding:2px 6px;letter-spacing:.02em}
+.bjf-rk{position:absolute;inset-inline-start:0;bottom:0;background:var(--yellow);color:var(--ink);font:900 2.1rem/1 "Archivo",var(--f-head);font-stretch:80%;padding:6px 10px 4px}
+.bjf-rk sup{font-size:.45em;vertical-align:super}
+.bjf-b{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;flex:1}
+.bjf-ev{font:800 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--yellow);display:flex;justify-content:space-between;gap:8px}
+.bjf-ev span{color:var(--bubble);font-weight:600}
+.bjf-n{font:800 1.12rem/1.15 var(--f-head);color:#fff}
+.bjf-nat{font-size:.8rem;color:var(--bubble)}
+.bjf-f{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid rgba(255,255,255,.18)}
+.bjf-f b{font:900 1.35rem "Archivo",var(--f-head);font-stretch:80%;font-variant-numeric:tabular-nums}
+.bjf-f em{font-style:normal;font-size:.72rem;font-weight:700;background:rgba(255,229,0,.14);color:var(--yellow);padding:2px 7px}
+@media (max-width:1100px){.bjf-n{font-size:1rem}.bjf-rk{font-size:1.7rem}.bjf-f b{font-size:1.15rem}}
+@media (max-width:900px){.bjf-head{grid-template-columns:1fr}.bjf-grid{grid-template-columns:1fr;gap:8px}
+ .bjf-c{flex-direction:row}.bjf-ph{aspect-ratio:auto;width:128px;flex:none;min-height:118px}.bjf-rk{font-size:1.5rem;padding:4px 8px 3px}.bjf-ph figcaption{font-size:.55rem;padding:1px 4px}
+ .bjf-b{padding:10px 12px}.bjf-ev{flex-direction:column;gap:1px}}
 .bj-poster img{display:none;width:100%;height:auto;border:1px solid var(--hair);box-shadow:0 10px 28px rgba(14,26,36,.18)}[dir=ltr] .bj-poster .pst-fr,[dir=rtl] .bj-poster .pst-ar{display:block}.bj-poster figcaption{margin-top:8px;font-size:.85rem;opacity:.75;text-align:center}
 @media (prefers-reduced-motion:no-preference){nav.sections a{transition:background .12s}}
 .pbd{color:var(--muted);font-size:.78em;white-space:nowrap}
@@ -693,6 +716,16 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .rb-c.rb-bj{box-shadow:inset 4px 0 0 var(--yellow)}[dir="rtl"] .rb-c.rb-bj{box-shadow:inset -4px 0 0 var(--yellow)}
 .rb-c.rb-off{opacity:.22}.rb-na{display:flex;align-items:center;justify-content:center;color:var(--muted)}
 .rb-empty{margin:10px 0;color:var(--muted)}
+.fb-bar{margin-top:26px}
+.rb-col{display:flex;flex-direction:column;min-width:0}.rb-col.rb-na{align-items:center;justify-content:center;color:var(--muted)}
+.rb-row:nth-child(odd) .rb-col.rb-na{background:#F4F6F8}
+.rb-col .rb-c+.rb-c{border-top:1px dashed var(--hair)}
+.fb .rb-t sup{font-size:.55em;vertical-align:super}
+.fb .rb-ev{gap:3px}.fb .rb-ev .pill{margin-top:2px}
+.fb-tm{color:var(--ink);font-weight:800}
+.fb .rb-c{grid-template-columns:56px minmax(0,1fr)}
+@media (max-width:760px){.fb[data-g="M"] .rb-row:not([data-has~="M"]),.fb[data-g="W"] .rb-row:not([data-has~="W"]){display:none}
+ .fb .rb-c{grid-template-columns:minmax(0,1fr) auto}}
 .rb-gseg{display:none}
 .rec-old{display:none!important}
 .citychip[hidden]{display:none!important}
@@ -1312,7 +1345,9 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <h2 class="big" data-i="fin_title"></h2>
   <p class="standfirst" data-i="fin_intro"></p>
   </div><figure class="fin-ph fin-ph-duo"><img src="photos/pekin-2008-mascottes-1024.webp" srcset="photos/pekin-2008-mascottes-600.webp 600w, photos/pekin-2008-mascottes-1024.webp 1024w" sizes="(max-width:900px) 100vw, 480px" width="1024" height="670" loading="lazy" decoding="async" alt="Les mascottes des Jeux de Pékin 2008 sur les plots de départ du Water Cube" style="object-position:50% 55%"></figure></div>
-  <div class="tbl" style="margin-top:20px"><table class="data" id="t-fin"><thead></thead><tbody></tbody></table></div>
+  <div class="bjf" id="bj-fin"></div>
+  <div class="toolbar fb-bar"><span class="lbl" data-i="fin_board_t"></span><div class="controls"><div class="seg rb-gseg" id="seg-fing"><button data-v="M" aria-pressed="true" data-i="rec_men"></button><button data-v="W" aria-pressed="false" data-i="rec_women"></button></div></div></div>
+  <div class="rb fb" id="fin-board" data-g="M"></div>
 </div></section>
 
 <section class="page" id="sources"><div class="wrap">
@@ -1377,7 +1412,7 @@ const MEDALS = [
  [2025,"LC","Singapour","سنغافورة","Ahmed Jaouadi","أحمد الجوادي","TUN","M1500FR","G","14:34.41","","2025-08-03"],
 ];
 
-// Finals (top 8) without a medal
+// Finals without a medal (top 8; top 10 from Pékin 2026, ten-lane pool)
 const FINALS = [
  [2000,"SC","Salim Iles","سليم إيلس","ALG","M100FR",4,"48.36","2000-03-19"],
  [2004,"SC","Relais Algérie|تتابع الجزائر","","ALG","4×200 libre H|4×200 حرة رجال",8,"7:23.30","2004-10-08"],
@@ -1405,7 +1440,21 @@ const FINALS = [
  [2023,"LC","Abdelrahman Sameh","عبد الرحمن سامح","EGY","M50FL",8,"23.34","2023-07-24"],
  [2023,"LC","Farida Osman","فريدة عثمان","EGY","W50FL",4,"25.62","2023-07-29"],
  [2024,"SC","Ahmed Jaouadi","أحمد الجوادي","TUN","M400FR",7,"3:39.32","2024-12-12"],
+ // Pékin 2026 (10-lane pool: finals of ten; 800/1500 = top 10 of the timed-final ranking). WA results, read 6 Dec 2026.
+ [2026,"SC","Ahmed Jaouadi","أحمد الجوادي","TUN","M1500FR",4,"14:18.49","2026-12-01"],
+ [2026,"SC","Ahmed Ayoub Hafnaoui","أحمد أيوب الحفناوي","TUN","M1500FR",10,"14:34.00","2026-12-01"],
+ [2026,"SC","Michel Arkhangelsky","ميشيل أرخانغلسكي","BRN","M50FL",7,"21.78","2026-12-02"],
+ [2026,"SC","Youssef Ramadan","يوسف رمضان","EGY","M100FL",7,"48.68","2026-12-05"],
+ [2026,"SC","Ahmed Jaouadi","أحمد الجوادي","TUN","M800FR",8,"7:31.87","2026-12-05"],
 ];
+// Pékin 2026 finalist cards (Finalistes page): key = date|event|name -> [photo, object-position, credit, note FR|AR]
+const BJ_FINC={
+ "2026-12-01|M1500FR|Ahmed Jaouadi":["depeche-j1-jaouadi","50% 45%","© DR","À 4.12 du podium|على بعد 4.12 ثانية من المنصة"],
+ "2026-12-01|M1500FR|Ahmed Ayoub Hafnaoui":["depeche-j3-hafnaoui","50% 40%","© DR","Finale à dix couloirs|نهائي بعشرة أروقة"],
+ "2026-12-02|M50FL|Michel Arkhangelsky":["depeche-j2-arkhangelsky-900","50% 22%","© DR","1<sup>er</sup> nageur du Golfe en finale mondiale|أول سبّاح خليجي في نهائي عالمي"],
+ "2026-12-05|M100FL|Youssef Ramadan":["youssef-ramadan-fiche","62% 35%","Photo : Jack Spitser","Record arabe|رقم قياسي عربي"],
+ "2026-12-05|M800FR|Ahmed Jaouadi":["depeche-j1-jaouadi-1500","30% 25%","© DR","Record d'Afrique|رقم قياسي أفريقي"],
+};
 
 // Beijing 2026 entries (World Aquatics event entry lists, read 25 Nov 2026). [event, PB 25m, PB 50m]
 const ENTRIES = [
@@ -1719,6 +1768,7 @@ const T = {
   host_note:"Le monde arabe a accueilli quatre Mondiaux : Dubaï 2010 (25 m, premier en terre arabe), Doha 2014 (25 m, boycotté par l'Égypte), Abou Dhabi 2021 (25 m) et Doha 2024 (50 m, premier Mondial grand bassin dans un pays arabe).",
   leg_eyebrow:"Les noms à retenir", leg_title:"Légendes et références",
   fin_eyebrow:"Au-delà des podiums", fin_title:"Le jalon des finales",rec_ph_cap:"Oussama Mellouli au départ.",fin_card:"La liste complète des finalistes des Mondiaux (25 m / 50 m)",
+  fin_bj_k:"Nouveau · Pékin 2026",fin_board_t:"Toutes les finales, édition par édition",fin_board_ed:"Édition",fin_bj_t:"{n} finales pour nos nageurs au Water Cube",fin_bj_note:"Le nouveau format avec les finales de 10 donne plus de chances à nos nageurs de sauter le cap des éliminatoires.",
   fin_intro:"Dans la carrière de tout nageur, passer le cap des éliminatoires et nager une finale mondiale est un jalon important. Ici, on honore tous ceux qui ont relevé le défi. Liste et dates vérifiées dans la base de résultats de World Aquatics ; elle peut être incomplète pour les éditions avant 2000.",
   src_eyebrow:"Transparence", src_title:"Sources et méthode",
   src_intro:"Données recoupées entre la base officielle de World Aquatics, les pages d'éditions et de nations de Wikipedia, la presse spécialisée (SwimSwam, Swimming World) et la presse arabe et tunisienne. Données arrêtées au 25 novembre 2026.",
@@ -1756,6 +1806,7 @@ const T = {
   host_note:"استضاف العالم العربي أربع بطولات عالم: دبي 2010 (25م، الأولى على أرض عربية)، الدوحة 2014 (25م، قاطعتها مصر)، أبوظبي 2021 (25م)، والدوحة 2024 (50م، أول بطولة حوض كبير في بلد عربي).",
   leg_eyebrow:"أسماء لا تُنسى", leg_title:"أساطير ومراجع",
   fin_eyebrow:"ما وراء المنصات", fin_title:"محطة النهائيات",rec_ph_cap:"أسامة الملولي عند الانطلاق.",fin_card:"القائمة الكاملة للمتأهلين إلى نهائيات بطولات العالم (25م / 50م)",
+  fin_bj_k:"جديد · بكين 2026",fin_board_t:"كل النهائيات، دورةً بدورة",fin_board_ed:"الدورة",fin_bj_t:"{n} نهائيات لسبّاحينا في المكعب المائي",fin_bj_note:"يضم مسبح بكين عشرة أروقة: يجمع كل نهائي عشرة سبّاحين. في 800 م و1500 م يجمع الترتيب النهائي كل التصفيات، ونعدّ العشرة الأوائل متأهلين إلى النهائي.",
   fin_intro:"في مسيرة كل سبّاح، يُعدّ تجاوز التصفيات والسباحة في نهائي عالمي محطة مهمة. هنا نكرّم كل من رفع التحدي. القائمة والتواريخ مدققة في قاعدة نتائج الاتحاد الدولي، وقد تكون ناقصة لما قبل 2000.",
   src_eyebrow:"الشفافية", src_title:"المصادر والمنهجية",
   src_intro:"بيانات مقاطعة بين القاعدة الرسمية للاتحاد الدولي، وصفحات البطولات والدول في ويكيبيديا، والصحافة المتخصصة (SwimSwam وSwimming World)، والصحافة العربية والتونسية. البيانات محدثة حتى 25 نوفمبر 2026.",
@@ -2685,9 +2736,30 @@ function renderHolders(){
 }
 function sizeFinPh(){document.querySelectorAll('.fin-head').forEach(h=>h.style.setProperty('--fin-h',h.firstElementChild.offsetHeight+'px'));}
 addEventListener('resize',sizeFinPh);addEventListener('load',sizeFinPh);if(document.fonts)document.fonts.ready.then(sizeFinPh);
+// Finalistes board (same format as Records): one row per edition, men | edition | women (phone: one gender, toggle #seg-fing)
+let FING='M';
+function renderFinBoard(){
+  const el=document.getElementById('fin-board'); if(!el) return; el.dataset.g=FING;
+  const city={}; MEDALS.forEach(m=>{city[m[0]+m[1]]=city[m[0]+m[1]]||[m[2],m[3]]});
+  TL.forEach(e=>{city[e[0]+'SC']=city[e[0]+'SC']||[e[2],'']}); TL50.forEach(e=>{city[e[0]+'LC']=city[e[0]+'LC']||[e[2],'']});
+  const g=f=>/^[MW]\d/.test(f[5])?f[5][0]:(/ F\b|سيدات/.test(f[5])?'W':'M');
+  const eds=[]; FINALS.forEach(f=>{const k=f[0]+f[1]; let e=eds.find(x=>x.k===k); if(!e) eds.push(e={k,y:f[0],p:f[1],d:f[8],rows:[]}); e.rows.push(f);});
+  const cellOf=f=>{const nm=f[3]&&AR()?f[3]:pick(f[2]), bj=f[0]===2026, evn=/^[MW]\d/.test(f[5])?ev(f[5],AR()):pick(f[5]);
+    return `<div class="rb-c${bj?' rb-bj':''}"><span class="rb-t">${f[6]}<sup>${AR()?'':'e'}</sup></span><span class="rb-sw">${FLAG(f[4])}<b>${nm}</b>${bj?`<span class="bjtag">${t('rec_bj')}</span>`:''}</span><span class="rb-mt">${bj?`<span class="bjtag">${t('rec_bj')}</span>`:''}${evn} · <b class="fb-tm"><bdi dir="ltr">${f[7]}</bdi></b> · <bdi dir="ltr">${dmy(f[8])}</bdi></span></div>`;};
+  const col=(e,G)=>{const r=e.rows.filter(f=>g(f)===G); return `<div class="rb-col${r.length?'':' rb-na'}" data-g="${G}">${r.length?r.map(cellOf).join(''):'—'}</div>`;};
+  el.innerHTML=`<div class="rb-hd"><span data-g="M">${t('rec_men')}</span><span class="rb-hev">${t('fin_board_ed')}</span><span data-g="W">${t('rec_women')}</span></div>`
+    +eds.map(e=>{const c=city[e.y+e.p]||['',''], has=['M','W'].filter(G=>e.rows.some(f=>g(f)===G)).join(' ');
+      return `<div class="rb-row" data-has="${has}">${col(e,'M')}<div class="rb-ev"><b>${e.y}</b><span>${AR()&&c[1]?c[1]:c[0]}</span>${pool(e.p)}</div>${col(e,'W')}</div>`}).join('');
+}
 function renderFinals(){ setTimeout(sizeFinPh,0);
-  document.querySelector('#t-fin thead').innerHTML=`<tr><th>${t('th_year')}</th><th>${t('th_pool')}</th><th>${t('th_sw')}</th><th>${t('th_nat')}</th><th>${t('th_ev')}</th><th>${t('th_rank')}</th><th>${t('th_time')}</th></tr>`;
-  document.querySelector('#t-fin tbody').innerHTML=FINALS.map(f=>`<tr><td class="t">${dmy(f[8])}</td><td>${pool(f[1])}</td><td><b>${f[3]&&AR()?f[3]:pick(f[2])}</b></td><td>${nat(f[4])}</td><td>${/^[MW]\d/.test(f[5])?ev(f[5],AR()):pick(f[5])}</td><td class="t">${f[6]}${AR()?'':'e'}</td><td class="t">${f[7]}</td></tr>`).join('');
+  renderFinBoard();
+  const bjf=document.getElementById('bj-fin'), PH=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'')+'photos/';
+  if(bjf){const rows=FINALS.filter(f=>f[0]===2026);
+    bjf.innerHTML=`<div class="bjf-head"><div><div class="kicker">${t('fin_bj_k')}</div><h3 class="bjf-t">${t('fin_bj_t').replace('{n}',rows.length)}</h3></div><p class="bjf-note">${t('fin_bj_note')}</p></div>
+    <div class="bjf-grid">${rows.map(f=>{const c=BJ_FINC[f[8]+'|'+f[5]+'|'+f[2]]||[];const nm=f[3]&&AR()?f[3]:f[2];
+      return `<article class="bjf-c"><figure class="bjf-ph">${c[0]?`<img src="${PH}${c[0]}.webp" alt="${esc(nm)}" loading="lazy" decoding="async" style="object-position:${c[1]||'50% 30%'}">`:''}<span class="bjf-rk">${f[6]}<sup>${AR()?'':'e'}</sup></span><figcaption>${c[2]||'© DR'}</figcaption></figure>
+      <div class="bjf-b"><div class="bjf-ev">${ev(f[5],AR())}<span>${dmy(f[8])}</span></div><div class="bjf-n">${nm}</div><div class="bjf-nat">${nat(f[4])}</div>
+      <div class="bjf-f"><b class="t">${f[7]}</b>${c[3]?`<em>${pick(c[3])}</em>`:''}</div></div></article>`}).join('')}</div>`;}
 }
 function renderSources(){document.getElementById('srclist').innerHTML=SOURCES.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');}
 // recap table under a dépêche: rows [épreuve, nom, NAT, rang, temps, ancien RP, RP battu 1/0/null, record arabe, écart, qualifié 1/0/null]
@@ -3449,6 +3521,7 @@ document.querySelectorAll('#seg-pool button').forEach(b=>b.onclick=()=>{POOL=b.d
 document.querySelectorAll('#seg-recmap button').forEach(b=>b.onclick=()=>{RECMAPP=b.dataset.v;document.querySelectorAll('#seg-recmap button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecMap();});
 ['rhp','rhg'].forEach(k=>document.querySelectorAll('#seg-'+k+' button').forEach(b=>b.onclick=()=>{if(k==='rhp')RHP=b.dataset.v;else RHG=b.dataset.v;document.querySelectorAll('#seg-'+k+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRH();}));
 document.querySelectorAll('#seg-rec button').forEach(b=>b.onclick=()=>{RECPOOL=b.dataset.v;document.querySelectorAll('#seg-rec button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
+document.querySelectorAll('#seg-fing button').forEach(b=>b.onclick=()=>{FING=b.dataset.v;document.querySelectorAll('#seg-fing button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFinBoard();});
 document.querySelectorAll('#seg-recg button').forEach(b=>b.onclick=()=>{RECG=b.dataset.v;document.querySelectorAll('#seg-recg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
 renderAll();
 </script>
