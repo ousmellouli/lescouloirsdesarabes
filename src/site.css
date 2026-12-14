@@ -843,3 +843,6 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-ev.fin td.ln{width:24px;text-align:center;font:800 .72rem var(--f-head);color:var(--muted)}
 .tn-ev.fin td.cl{width:98px}.tn-ev.fin td.t{width:58px;text-align:end;font:800 .76rem var(--f-head);font-variant-numeric:tabular-nums}
 .tn-ev.fin td.cl{width:74px}.tn-ev.fin td.t{width:62px;overflow:visible}.tn-ev.fin td.ln{width:20px}
+/* temps complets (m:ss.cc) jamais tronqués */
+.tn-sl td.t,.tn-ev.fin td.t{width:74px;overflow:visible;text-overflow:clip}
+.tn-slt{max-width:100%}@media(max-width:760px){.tn-slt{width:100%}.tn-slt button{flex:1 1 auto;padding:6px 5px;font-size:.62rem;letter-spacing:.02em}}
