@@ -953,3 +953,41 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .dp-sec-tn .dp-card:not(.top):nth-child(2):last-child .dpc-im{flex:0 0 34%;aspect-ratio:auto;min-height:200px;position:relative}
 .dp-sec-tn .dp-card:not(.top):nth-child(2):last-child .dpc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dp-sec-tn .dp-card:not(.top):nth-child(2):last-child .dpc-b{padding:16px 22px;justify-content:center}}
+/* Tunisie 25 m · « La course au titre » : classement des clubs (estimation), courbe J1–J5 */
+.tn-pts-t{font:900 clamp(1.6rem,2.8vw,2.4rem)/1.02 var(--f-head);font-stretch:80%;margin:10px 0 8px;color:var(--ink)}
+.tn-pts-w{margin:0 0 14px;padding:9px 14px;background:#fff7d6;border-left:5px solid var(--yellow);font-size:.88rem;line-height:1.5}
+.tn-pts-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start}
+.tn-pts-h,.tn-pts ol li{display:grid;grid-template-columns:26px 38px minmax(110px,1.3fr) minmax(60px,1fr) 78px 66px 74px 92px 34px;align-items:center;gap:8px}
+.tn-pts-h{font:700 .7rem var(--f-head);text-transform:uppercase;color:var(--muted);padding:0 0 6px;border-bottom:2px solid var(--ink)}
+.tn-pts-h span:nth-child(n+5){text-align:end}
+.tn-pts ol{list-style:none;margin:0;padding:0}
+.tn-pts ol li{min-height:46px;border-bottom:1px solid var(--hair)}
+.tn-pts ol li.top{background:linear-gradient(90deg,rgba(255,205,0,.28),transparent 70%)}
+.tn-pts .rk{font:900 1.2rem var(--f-head);color:var(--navy);text-align:center}
+.tn-pts .lg img{width:34px;height:34px;object-fit:contain;display:block}
+.tn-pts .lg .ini{display:flex;width:34px;height:34px;border-radius:50%;background:var(--hair);align-items:center;justify-content:center;font:800 .78rem var(--f-head);color:var(--muted);font-style:normal}
+.tn-pts .cn{display:flex;flex-direction:column;min-width:0}.tn-pts .cn b{font:800 .95rem var(--f-head)}
+.tn-pts .cn small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-pts .bar{height:10px;background:var(--hair)}.tn-pts .bar i{display:block;height:100%;background:var(--navy)}.tn-pts li.top .bar i{background:#c8102e}
+.tn-pts .pt{font:900 1.15rem var(--f-head);text-align:end;font-variant-numeric:tabular-nums}.tn-pts li.top .pt{color:#c8102e}
+.tn-pts .td,.tn-pts .gp{font-size:.82rem;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.tn-pts .td{color:#1d7a46;font-weight:700}.tn-pts .gp{color:var(--muted)}
+.tn-pts .md{display:flex;gap:3px;justify-content:flex-end}.tn-pts .md i{font:800 .72rem var(--f-body);font-style:normal;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tn-pts .md .g{background:#f2c200}.tn-pts .md .s{background:#c9ced6}.tn-pts .md .b{background:#d79a62}
+.tn-pts .mv i{font:800 .72rem var(--f-body);font-style:normal}.tn-pts .mv .up{color:#1d7a46}.tn-pts .mv .dn{color:#c8102e}.tn-pts .mv .eq{color:var(--muted)}
+.tn-pts-more{display:none;margin-top:10px;padding:8px 14px;font:700 .82rem var(--f-head);background:var(--navy);color:#fff;border:0;cursor:pointer}
+.tn-pts-ch{margin:0;border:1px solid var(--hair);padding:12px 12px 4px}
+.tn-pts-ch figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.tn-pts-ch figcaption b{font:800 .9rem var(--f-head);text-transform:uppercase;color:var(--ink)}
+.tn-pts-ch figcaption i{display:inline-block;width:20px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin:0 4px 0 8px}.tn-pts-ch figcaption i.dl{border-top-style:dashed;border-top-width:2px}
+.tn-pts-ch svg{display:block;width:100%;height:auto}
+.tn-pts-ch .gr line{stroke:var(--hair);stroke-width:1}.tn-pts-ch .gr text,.tn-pts-ch .ax text{font:600 11px var(--f-body);fill:var(--muted)}
+.tn-pts-ch .ax text.on{fill:var(--ink);font-weight:800}
+.tn-pts-ch .rl{fill:none;stroke-width:3.5;stroke-linejoin:round}.tn-pts-ch .pj{fill:none;stroke-width:2;stroke-dasharray:6 5;opacity:.75}
+.tn-pts-ch .pjd{fill:#fff;stroke-width:2}.tn-pts-ch .lb{font:800 12px var(--f-head)}
+@media (max-width:1100px){.tn-pts-g{grid-template-columns:1fr}}
+@media (max-width:760px){.tn-pts-h,.tn-pts ol li{grid-template-columns:22px 30px minmax(0,1fr) 70px 58px 30px;gap:6px}
+  .tn-pts-h span:nth-child(4),.tn-pts-h span:nth-child(7),.tn-pts-h span:nth-child(8),.tn-pts .bar,.tn-pts .gp,.tn-pts .md{display:none}
+  .tn-pts .lg img,.tn-pts .lg .ini{width:28px;height:28px}.tn-pts .cn small{display:none}.tn-pts .pt{font-size:1.02rem}
+  .tn-pts:not(.all) ol li.xs{display:none}.tn-pts-more{display:inline-block}}
+.tn-pts-k{margin:14px 0 0;grid-template-columns:repeat(2,1fr);border:1px solid var(--hair)}
+.tn-pts-k div{border-bottom:1px solid var(--hair)}.tn-pts-k div:nth-child(n+3){border-bottom:0}.tn-pts-k div:nth-child(2n){border-inline-end:0}
+.tn-pts .tn-an-k .dp-tag{display:inline-block}
