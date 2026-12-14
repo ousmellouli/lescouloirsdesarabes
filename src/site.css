@@ -605,3 +605,7 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-rb.af{background:#1E9A4A;color:#fff}
 .tn-rec .tn-rb{margin-inline-start:4px}
 .tn-recs td.t{white-space:normal}
+
+/* bloc « Le dossier Pékin 2026 » du sommaire : fond Water Cube + dragon d'or (14 déc. 2026) */
+.tc-dos-l.tc-dos-ill{background-color:#003254;background-size:cover;background-position:right 40%;background-repeat:no-repeat}
+.tc-dos-l.tc-dos-ill > b,.tc-dos-l.tc-dos-ill .ap-figs b{text-shadow:0 1px 10px rgba(0,30,55,.6)}
