@@ -805,3 +805,6 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 @media (max-width:620px){#tunisie25 .tn-kpis{grid-template-columns:repeat(2,1fr)}#tunisie25 .tn-kpi:first-child{grid-column:span 2}
   #tunisie25 .tn-kpi{border-bottom:1px solid var(--hair);border-inline-end:0}#tunisie25 .tn-kpi:nth-child(even){border-inline-end:1px solid var(--hair)}#tunisie25 .tn-kpi:nth-last-child(-n+2){border-bottom:0}}
 #tunisie25.page{padding-top:6px}
+/* Actualités : rubrique Tunisie 25 m en tête de page, au-dessus du bloc Pékin */
+#cote-tn .dp-sec{margin:0 0 30px}
+#cote-tn .dp-sec h4{font-size:1.05rem}

@@ -1170,6 +1170,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 
 <section class="page" id="cote"><div class="wrap">
   <div class="runhead"><span class="pg">07</span><span class="sl">/</span><span class="ttl" data-i="nav_cote"></span><span class="rmeta" id="cote-upd"></span></div>
+  <div id="cote-tn"></div>
   <div class="cote-head"><span class="cote-ph" role="img" aria-label="Temple du Ciel, Pékin"></span><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
   <div class="cote-sum"><div class="bubbles" id="cote-bub"></div><p class="standfirst" style="margin:0" data-i="cote_intro"></p></div>
   <div id="cote-dep"></div>
@@ -2781,7 +2782,9 @@ function renderCote(){
     return `<a class="dp-card${k===0?' top':''}${x.cardNarrow?' nw':''}" href="#${dpId(x,i)}" data-dp="${i}">${x.img?`<span class="dpc-im"><img src="${PR}photos/${x.img}" alt="" loading="${k<2?'eager':'lazy'}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><span class="dpc-day">${dpDay(x)}</span>${k===0?`<span class="dpc-new">${x.comp?'Nouveau':t('dp_new')}</span>`:''}</span>`:''}<span class="dpc-b"><span class="dpc-w">${pick(x.when)}</span><h3>${c.t}</h3><p class="dpc-l">${c.lead}</p><span class="dpc-go">${x.comp?'Lire l\'article':t('dp_read')} →</span></span></a>`;};
   const grp=(h,list,cls)=>list.length?`<div class="dp-sec${cls||''}"><h4>${h}</h4><div class="dp-cards">${list.reverse().map(([x,i],k)=>card(x,i,k)).join('')}</div></div>`:'';
   const all=DEPECHES.map((x,i)=>[x,i]);
-  dep.innerHTML=grp(DP_COMP.tn25.h,all.filter(([x])=>x.comp==='tn25'),' dp-sec-tn')+grp(t('dp_all'),all.filter(([x])=>!x.comp));
+  const tn=document.getElementById('cote-tn'); if(tn) tn.innerHTML=grp(DP_COMP.tn25.h,all.filter(([x])=>x.comp==='tn25'),' dp-sec-tn');
+  dep.innerHTML=grp(t('dp_all'),all.filter(([x])=>!x.comp));
+  if(tn) tn.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});
   dep.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});
   const dl=document.getElementById('dp-dlg'); if(dl&&dl.open&&DEPECHES[+dl.dataset.i]){const sc=dl.scrollTop;dpOpen(+dl.dataset.i,false);dl.scrollTop=sc;} else dpRoute();
   const body=document.getElementById('cote-body');
