@@ -1026,3 +1026,4 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-ph-g figcaption{display:flex;flex-direction:column;gap:2px;padding-top:6px;font-size:.8rem}
 .tn-ph-g figcaption span{font:800 .86rem var(--f-head)}.tn-ph-g figcaption a{color:var(--muted);font-size:.72rem}
 @media (max-width:900px){.tn-ph-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.tn-rel-sx{margin-top:8px;font:800 .72rem var(--f-head);text-transform:uppercase;color:var(--muted)}
