@@ -3505,7 +3505,14 @@ function renderTNAn(){const el=document.getElementById('analyse'); if(!el) retur
   const ch=`<div class="tn-an-ch"><div class="tn-an-chh"><h4>Nageurs engagés par club</h4><span class="lgd"><i class="w"></i>Dames <i class="m"></i>Messieurs</span></div>
   <div class="tn-an-big"><div><b>68</b><span>nageurs EST</span></div><div><b>66</b><span>ASCNS + CA</span></div><div><b>31 %</b><span>des ${tot} engagés</span></div><div><b>8 / 15</b><span>clubs à 4 nageurs ou moins</span></div></div>
   <ol class="tn-an-bars">${rows}</ol><p class="dp-src">${A.src}</p></div>`;
-  const ef=document.getElementById('tn-eff'); if(ef) ef.innerHTML=ch; else el.insertAdjacentHTML('beforeend',ch);}
+  const ef=document.getElementById('tn-eff'); if(ef) ef.innerHTML=ch; else el.insertAdjacentHTML('beforeend',ch);
+  tnAnFit(); if(!window.__tnAnFit){window.__tnAnFit=1; addEventListener('resize',tnAnFit); addEventListener('load',tnAnFit); document.fonts&&document.fonts.ready.then(tnAnFit);}}
+// photo de l'analyse : même hauteur que le texte (sur ordinateur), proportions 3:2 gardées
+function tnAnFit(){const g=document.querySelector('#analyse .tn-an-g'); if(!g) return; g.style.gridTemplateColumns='';
+  if(innerWidth<=900) return; const tx=g.querySelector('.tn-an-tx'), cap=g.querySelector('figcaption'), W=g.clientWidth;
+  const set=w=>{g.style.gridTemplateColumns=`${Math.round(w)}px minmax(0,1fr)`;}, diff=w=>{set(w); return g.querySelector('figure').offsetHeight-tx.offsetHeight;};
+  const w0=g.querySelector('figure').offsetWidth; let lo=W*0.25, hi=w0; if(diff(hi)<=0){g.style.gridTemplateColumns='';return;} if(diff(lo)>=0){set(lo);return;}
+  for(let i=0;i<14;i++){const m=(lo+hi)/2; if(diff(m)>0) hi=m; else lo=m;} set(lo);}
 /* ---- FTN TV : le direct de la Fédération tunisienne de natation (14–18 déc. 2026) ----
    ftndigital.com/ftn-tv ne se laisse pas intégrer (X-Frame-Options), mais chaque session y est une vidéo
    publique de la page Facebook ftndigital.tn, intégrable avec le lecteur vidéo officiel de Facebook.
