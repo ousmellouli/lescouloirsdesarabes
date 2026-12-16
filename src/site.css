@@ -738,17 +738,23 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* bandeau photo Tunisie 25 m : 20 % moins haut sur ordinateur (Ous, 14 déc.) */
 @media(min-width:701px){.tn-head.tn-hero{min-height:clamp(224px,27vw,368px);padding:clamp(22px,4vw,51px) clamp(16px,3vw,40px)}}
 
-/* ---------- anti-flash (14 Dec 2026) : tant que site.js n'a pas reconstruit le bandeau, le menu et l'accueil, on n'affiche pas l'ancienne version ---------- */
-.ca-boot .mast .spec-col,.ca-boot #ca-live{display:none!important}
-.ca-boot .mast .flash,.ca-boot nav.sections,.ca-boot[data-page="home"] main{visibility:hidden!important}
-.ca-boot .mast .flash{flex:none;align-self:center;height:104px;width:450px;margin-inline-start:auto}
-.ca-boot-tn.ca-boot .mast .flash{height:160px}
-@media (max-width:1240px){.ca-boot .mast .flash{height:90px}.ca-boot-tn.ca-boot .mast .flash{height:146px}}
-@media (max-width:900px){.ca-boot .mast .flash{flex:1 1 100%;width:auto;margin-inline-start:0;height:112px}.ca-boot-tn.ca-boot .mast .flash{height:168px}}
-@media (max-width:600px){.ca-boot .mast .flash{height:97px}.ca-boot-tn.ca-boot .mast .flash{height:145px}}
-@media (max-width:360px){.ca-boot .mast .flash{height:110px}.ca-boot-tn.ca-boot .mast .flash{height:158px}}
-.ca-boot .wrap:has(> nav.sections){min-height:56px}
-@media (min-width:1000px){.ca-boot nav.sections{max-height:35px;overflow:hidden}}
+/* ---------- premier affichage (16 Dec 2026) : chaque page porte une copie figée (« ghost ») du bandeau, du menu, de la barre du bas,
+   de « À la une » et du bandeau Dossier Pékin dans leur version finale ; on l'affiche dès la première image, puis site.js la remplace
+   par la vraie dans la même image (html.ca-g = la page a ses copies). */
+html:not(.ca-boot) .ca-ghost{display:none!important}
+.ca-g.ca-boot body>header:not(.ca-ghost){display:none!important}
+.ca-ghost,.ca-ghost *{transition:none!important}
+/* repli (page sans copie figée) : l'ancien anti-flash du 14 Dec 2026 */
+html.ca-boot:not(.ca-g) .mast .spec-col,html.ca-boot:not(.ca-g) #ca-live{display:none!important}
+html.ca-boot:not(.ca-g) .mast .flash,html.ca-boot:not(.ca-g) nav.sections,html.ca-boot:not(.ca-g)[data-page="home"] main{visibility:hidden!important}
+html.ca-boot:not(.ca-g) .mast .flash{flex:none;align-self:center;height:104px;width:450px;margin-inline-start:auto}
+html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:160px}
+@media (max-width:1240px){html.ca-boot:not(.ca-g) .mast .flash{height:90px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:146px}}
+@media (max-width:900px){html.ca-boot:not(.ca-g) .mast .flash{flex:1 1 100%;width:auto;margin-inline-start:0;height:112px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:168px}}
+@media (max-width:600px){html.ca-boot:not(.ca-g) .mast .flash{height:97px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:145px}}
+@media (max-width:360px){html.ca-boot:not(.ca-g) .mast .flash{height:110px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:158px}}
+html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
+@media (min-width:1000px){html.ca-boot:not(.ca-g) nav.sections{max-height:35px;overflow:hidden}}
 
 /* Analyse d'avant-championnat sur la page Tunisie 25 m (14 déc. 2026) */
 .tn-an{margin-top:34px;border-top:6px solid var(--navy);padding-top:14px}
@@ -1027,3 +1033,7 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tn-ph-g figcaption span{font:800 .86rem var(--f-head)}.tn-ph-g figcaption a{color:var(--muted);font-size:.72rem}
 @media (max-width:900px){.tn-ph-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .tn-rel-sx{margin-top:8px;font:800 .72rem var(--f-head);text-transform:uppercase;color:var(--muted)}
+
+/* Nageurs engagés par club : section à part sous le Programme par jour */
+#tunisie25 .tn-eff{margin-top:34px}
+#tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}

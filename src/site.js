@@ -3,6 +3,8 @@
    reads its globals (LANG, POOL, CITY, RECPOOL, RESULTS, COTE_UPDATED, renderAll…). */
 (function(){
 'use strict';
+// premier affichage (16 Dec 2026) : les copies figées du bandeau, de la barre du bas, etc. laissent la place aux vraies, construites ci-dessous dans la même image
+document.querySelectorAll('.ca-ghost').forEach(e=>e.remove());
 const SITE = window.CA_SITE || {url: location.origin};
 const L = {
   fr:{share:"Partager",share_t:"Partager cette page",copy:"Copier le lien",copied:"Lien copié",close:"Fermer",top:"Haut de page",menu:"Menu",more:"Plus",menu_t:"Toutes les rubriques",
