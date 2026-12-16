@@ -1024,3 +1024,7 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 @media(max-width:760px){.tn-rel td.cl{width:62px}.tn-rel td.cl .tn-club>span{font-size:.58rem}}
 .tn-pts-w{padding:6px 12px;font:600 .78rem var(--f-body);color:var(--muted);line-height:1.4}
 .tn-rel-sx{margin-top:8px;font:800 .72rem var(--f-head);text-transform:uppercase;color:var(--muted)}
+
+/* Nageurs engagés par club : section à part sous le Programme par jour */
+#tunisie25 .tn-eff{margin-top:34px}
+#tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}

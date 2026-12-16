@@ -1226,6 +1226,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="seg tn-days" id="tn-days" role="group"></div>
   <div id="tn-prog"></div>
   <p class="note" data-i="tn_prog_note"></p>
+  <section class="tn-an tn-eff" id="tn-eff" aria-label="Nageurs engagés par club"></section>
   <div class="sch-hd" style="margin-top:30px"><span class="lbl" data-i="tn_clubs"></span></div>
   <div id="tn-cl"></div>
   <p class="note" data-i="tn_cl_note"></p>
@@ -3500,10 +3501,11 @@ function renderTNAn(){const el=document.getElementById('analyse'); if(!el) retur
   const rows=TN25_EFF.map(([c,w,m,e],i)=>{const n=w+m;return `<li class="${i===0?'top':''}"><span class="lg">${lg(c)}</span><span class="cn">${c}</span><span class="br" style="--w:${(n/mx*100).toFixed(1)}%"><i class="w" style="flex:${w}"></i><i class="m" style="flex:${m}"></i></span><b class="n">${n}</b><small class="e">${e} eng.</small></li>`;}).join('');
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${A.tag}</span><span>Tunis, lundi 14 décembre · avant le premier départ</span></div>
   <div class="tn-an-g"><figure class="tn-an-ph"><img src="photos/clubs/hero-est.webp" width="1600" height="1067" alt="${esc(A.cap)}" decoding="async"><figcaption>${A.cap} <a href="${A.crl}" target="_blank" rel="noopener">${A.cr}</a></figcaption></figure>
-  <div class="tn-an-tx"><h3 id="tn-an-t">${A.t}</h3>${A.p.map(q=>`<p>${q}</p>`).join('')}</div></div>
-  <div class="tn-an-ch"><div class="tn-an-chh"><h4>Nageurs engagés par club</h4><span class="lgd"><i class="w"></i>Dames <i class="m"></i>Messieurs</span></div>
+  <div class="tn-an-tx"><h3 id="tn-an-t">${A.t}</h3>${A.p.map(q=>`<p>${q}</p>`).join('')}</div></div>`;
+  const ch=`<div class="tn-an-ch"><div class="tn-an-chh"><h4>Nageurs engagés par club</h4><span class="lgd"><i class="w"></i>Dames <i class="m"></i>Messieurs</span></div>
   <div class="tn-an-big"><div><b>68</b><span>nageurs EST</span></div><div><b>66</b><span>ASCNS + CA</span></div><div><b>31 %</b><span>des ${tot} engagés</span></div><div><b>8 / 15</b><span>clubs à 4 nageurs ou moins</span></div></div>
-  <ol class="tn-an-bars">${rows}</ol><p class="dp-src">${A.src}</p></div>`;}
+  <ol class="tn-an-bars">${rows}</ol><p class="dp-src">${A.src}</p></div>`;
+  const ef=document.getElementById('tn-eff'); if(ef) ef.innerHTML=ch; else el.insertAdjacentHTML('beforeend',ch);}
 /* ---- FTN TV : le direct de la Fédération tunisienne de natation (14–18 déc. 2026) ----
    ftndigital.com/ftn-tv ne se laisse pas intégrer (X-Frame-Options), mais chaque session y est une vidéo
    publique de la page Facebook ftndigital.tn, intégrable avec le lecteur vidéo officiel de Facebook.
