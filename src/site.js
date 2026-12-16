@@ -495,13 +495,13 @@ const BJ_IDS=['pekin','programme','medailles','engagements','classement'];
 const BJ_FIG=[[7,'recs'],[5,'fins'],[53,'swims'],[20,'nats']]; // final figures, Beijing 1–6 Dec 2026
 function apNext(){ if(typeof CAL==='undefined') return null; const today=new Date().toISOString().slice(0,10);
   return CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0]||null; }
-const apDays=s=>Math.ceil((Date.parse(s+'T00:00:00Z')-Date.now())/864e5);
+const apDays=s=>jMoins(s); // « J - N » partout (16 Dec 2026)
 
 /* ---------- sommaire de l'accueil, après Pékin (14 Dec 2026) : par rubriques, comme le menu ---------- */
 const TOC_T={fr:{lede:'Tout le site, rubrique par rubrique.',dos_k:'Le dossier',dos_t:'Pékin 2026',dos_d:'Mondiaux 25 m · Water Cube · 1–\u20606\u00a0décembre 2026',
     s_bilan:'Records, finales, primes : ce qu’il faut retenir',s_prog:'Les épreuves jour par jour, séries et finales',s_res:'Tous les résultats et les champions du monde',
     s_eng:'Les 53 nageurs engagés, épreuve par épreuve',s_rank:'Le classement mondial 2026 de nos nageurs',
-    tn_k:'Championnats nationaux',tn_t:'Tunisie 25 m',tn_d:'Championnats de Tunisie toutes catégories · piscine olympique d’El Menzah, Tunis · 14–18 décembre 2026',tn_go:'Programme, résultats et records',tn_soon:'Coup d’envoi dans',tn_tom:'Coup d’envoi demain, 9 h',tn_live:'En cours · jour',tn_done:'Terminés · tous les résultats',tn_today:'aujourd’hui',g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
+    tn_k:'Championnats nationaux',tn_t:'Tunisie 25 m',tn_d:'Championnats de Tunisie toutes catégories · piscine olympique d’El Menzah, Tunis · 14–18 décembre 2026',tn_go:'Programme, résultats et records',tn_soon:'Coup d’envoi',tn_tom:'Coup d’envoi demain, 9 h',tn_live:'En cours · jour',tn_done:'Terminés · tous les résultats',tn_today:'aujourd’hui',g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
   ar:{lede:'كل الموقع، قسماً بقسم.',dos_k:'الملف',dos_t:'بكين 2026',dos_d:'بطولة العالم 25م · المكعب المائي · 1–6 ديسمبر 2026',
     s_bilan:'الأرقام القياسية والنهائيات والجوائز',s_prog:'السباقات يوماً بيوم',s_res:'كل النتائج وأبطال العالم',s_eng:'53 سباحاً مسجّلاً، سباقاً بسباق',s_rank:'الترتيب العالمي 2026 لسبّاحينا',
     tn_k:'البطولة الوطنية',tn_t:'تونس 25م',tn_d:'بطولة تونس لكل الأصناف · المسبح الأولمبي بالمنزه، تونس · 14–18 ديسمبر 2026',tn_go:'البرنامج والنتائج والأرقام',tn_soon:'الانطلاق بعد',tn_tom:'الانطلاق غداً، 9:00',tn_live:'جارية · اليوم',tn_done:'انتهت · كل النتائج',tn_today:'اليوم',g_now:'الأخبار',g_hist:'التاريخ',g_ref:'مراجع',news_t:'الملخصات والتحليلات',news_d:'آخر مقال:',cal_d:'الموعد القادم:',cal_in:'بعد',days:'يوماً'}};
@@ -513,7 +513,7 @@ function tnCard(){
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date());
   const di=D.findIndex(d=>d.d===today), d0=D[0].d, d1=D[D.length-1].d;
   const days=Math.round((Date.parse(d0)-Date.parse(today))/864e5);
-  const st=today>d1?`<span data-tt="tn_done"></span>`:di>=0?`<span data-tt="tn_live"></span> ${di+1}/5`:days===1?`<span data-tt="tn_tom"></span>`:`<span data-tt="tn_soon"></span> ${days} <span data-tt="days"></span>`;
+  const st=today>d1?`<span data-tt="tn_done"></span>`:di>=0?`<span data-tt="tn_live"></span> ${di+1}/5`:days===1?`<span data-tt="tn_tom"></span>`:`<span data-tt="tn_soon"></span> · J\u00a0-\u00a0${days}`;
   const nInd=D.reduce((a,d)=>a+d.ev.filter(e=>e[0][0]!=='R').length,0), nEn=D.reduce((a,d)=>a+d.ev.reduce((b,e)=>b+e[2],0),0);
   const figs=[[5,L?'أيام':'jours'],[nInd,L?'سباقاً':'épreuves'],[TN25_CLUBS.length,L?'نادياً':'clubs'],[nEn,L?'تسجيلاً':'engagés']];
   const dn=i=>(L?TN25_T.ar:TN25_T.fr).day[i]+' '+(L?TN25_T.ar:TN25_T.fr).dd[i];
@@ -565,7 +565,7 @@ function apresPekin(){
   }
   // 2. masthead: next event countdown instead of « Numéro spécial » + session clock
   const nx=apNext(), fl=$('.mast .flash');
-  if(nx&&fl){ fl.classList.add('ap-flash'); fl.innerHTML=`<i class="cd-cap" data-ap-nx="1"></i><b class="ap-cd">${apDays(nx.d1)} <small data-ap="days"></small></b><span class="ap-cd-d"></span>`; }
+  if(nx&&fl){ fl.classList.add('ap-flash'); fl.innerHTML=`<i class="cd-cap" data-ap-nx="1"></i><b class="ap-cd">${jLbl(nx.d1)}</b><span class="ap-cd-d"></span>`; }
   mastX(nx,fl);
   const sc=$('.mast .spec-col'); if(sc) sc.classList.add('ap-hide');
   const live=$('#ca-live'); if(live) live.classList.add('ap-hide');
@@ -617,7 +617,7 @@ function mastX(nx,fl){
   if(nx){ fl.className='flash ap-flash mx-bud'; fl.dataset.d1=nx.d1;
     fl.innerHTML=`<span class="mx-bud-logo"><img class="full" src="${ROOT}photos/wa-budapest27.webp" alt="World Aquatics Championships Budapest 27" width="295" height="360" decoding="async"><img class="mark" src="${ROOT}photos/wa-budapest27-mark.webp" alt="" width="228" height="200" decoding="async"></span>
       <span class="mx-bud-cd"><i class="cd-cap mx-cap"></i>
-        <span class="mx-big"><b data-mx-u="d">${apDays(nx.d1)}</b><small data-mx="D"></small></span>
+        <span class="mx-big"><b class="mx-j">${jLbl(nx.d1)}</b></span>
         <span class="mx-tiles">${['d','h','m','s'].map(u=>`<span class="mx-tile t-${u}"><b data-mx-u="${u}">00</b><small data-mx="${u.toUpperCase()}"></small></span>`).join('')}</span>
         <span class="mx-clock"><b data-mx-u="h">00</b>:<b data-mx-u="m">00</b>:<b data-mx-u="s">00</b></span>
         <span class="mx-dates"></span></span>`;
@@ -652,7 +652,7 @@ function apLang(){
   $$('[data-ap-nx]').forEach(e=>e.textContent=`${city} ${y} ${ap('cdlbl')}`);
   $$('.ap-cd-d').forEach(e=>e.textContent=`${d}–${d2} ${ms[m-1]} ${y}`.toUpperCase());
   $$('.ap-nx-t').forEach(e=>e.textContent=nx[L][0]);
-  $$('.ap-nx-d').forEach(e=>e.innerHTML=`${d}–${d2} ${ms[m-1]} ${y} · ${nx[L][1]} · <em>${ap('in')} ${apDays(nx.d1)} ${ap('days')}</em>`);
+  $$('.ap-nx-d').forEach(e=>e.innerHTML=`${d}–${d2} ${ms[m-1]} ${y} · ${nx[L][1]} · <em>${jLbl(nx.d1)}</em>`);
 }
 
 
