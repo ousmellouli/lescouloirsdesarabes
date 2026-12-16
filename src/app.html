@@ -1013,6 +1013,49 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .cal-next h3{font:900 clamp(1.4rem,2.6vw,1.9rem)/1.1 var(--f-head);margin:2px 0 0;font-stretch:80%}
 .cal-next .cn-d{font:800 1rem var(--f-head);color:var(--blue)}
 .cal-next .cn-in{font-weight:800;color:var(--down)}
+/* ---- Calendrier : cartes à fond lavis (16 Dec 2026) ---- */
+.cal-top.cv-a,.cal-top.cv-b,.cal-top.cv-c{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cal-next .cn-j{display:none}
+.cal-top .cal-cd,.cal-top .cal-next{position:relative;isolation:isolate;overflow:hidden;min-height:210px}
+.cal-top .cal-cd::before,.cal-top .cal-next::before{content:"";position:absolute;inset:0;z-index:-1;background-repeat:no-repeat;background-size:cover}
+.cal-top .cal-cd::before{background-image:var(--la-lavis)}.cal-top .cal-next::before{background-image:var(--bud-lavis)}
+/* A « Fondu » : la carte LA reste bleu nuit, le lavis apparaît à droite ; la carte Budapest reste blanche */
+.cv-a .cal-cd{background:#003254}
+.cv-a .cal-cd::before{left:28%;background-position:70% 40%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);mix-blend-mode:luminosity}
+.cv-a .cal-cd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#003254 30%,rgba(0,50,84,.55) 62%,rgba(0,86,156,.25));}
+.cv-a .cal-next{background:#fff}
+.cv-a .cal-next::before{left:30%;background-position:80% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);mask-image:linear-gradient(90deg,transparent,#000 50%)}
+.cv-a .cal-next>*{max-width:68%}
+/* B « Billet » : les deux cartes comme le billet Budapest du bandeau (papier, talon, perforation) */
+.cv-b .cal-cd,.cv-b .cal-next{background:#FBF8F1;color:var(--ink);border:0;box-shadow:0 0 0 1px rgba(0,50,84,.18),0 6px 18px rgba(0,50,84,.12);padding:18px 22px 18px 34px;gap:4px;justify-content:center}
+.cv-b .cal-cd::before,.cv-b .cal-next::before{left:34%;background-position:75% 45%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.cv-b .cal-cd::after,.cv-b .cal-next::after{content:"";position:absolute;top:0;bottom:0;left:14px;border-left:2px dashed rgba(0,50,84,.35)}
+.cv-b .cal-cd .lbl,.cv-b .cal-next .lbl{color:#b8121b}
+.cv-b .cal-cd b,.cv-b .cal-next .cn-j{display:block;font:900 clamp(2.8rem,5.2vw,4.2rem)/1 "Archivo",sans-serif;font-stretch:72%;color:var(--navy);margin:6px 0 4px}
+.cv-b .cal-cd span{opacity:1;color:var(--navy)}
+.cv-b .cal-next h3{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--navy);max-width:70%}
+.cv-b .cal-next .cn-in,.cv-b .cal-next .note{display:none}
+.cv-b .cal-next .cn-d{background:var(--yellow);color:var(--ink);padding:2px 7px;align-self:flex-start;font-size:.85rem}
+.cv-b .cal-cd span:last-child{background:var(--yellow);padding:3px 7px;align-self:flex-start;font-size:.82rem}
+/* C « Plein cadre » : le lavis couvre toute la carte, voile clair, mêmes blocs dans les deux cartes */
+.cv-c .cal-cd,.cv-c .cal-next{background:#fff;color:var(--navy);border:3px solid var(--navy);padding:18px 22px;gap:4px;justify-content:flex-end;min-height:250px}
+.cv-c .cal-cd::before,.cv-c .cal-next::before{background-position:center 40%}
+.cv-c .cal-cd::after,.cv-c .cal-next::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.75) 62%,#fff 92%)}
+.cv-c .cal-cd .lbl,.cv-c .cal-next .lbl{position:absolute;top:14px;left:16px;background:var(--navy);color:#FFE500;padding:4px 8px}
+.cv-c .cal-cd b,.cv-c .cal-next .cn-j{display:block;font:900 clamp(2.8rem,5.2vw,4.2rem)/1 "Archivo",sans-serif;font-stretch:72%;color:#b8121b;margin:0 0 2px;order:-1}
+.cv-c .cal-cd{justify-content:flex-end}
+.cv-c .cal-cd span{opacity:1}
+.cv-c .cal-next h3{font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.cv-c .cal-next .cn-in,.cv-c .cal-next .note{display:none}
+.cv-c .cal-next{display:flex}
+@media (max-width:899px){
+  .cal-top.cv-a,.cal-top.cv-b,.cal-top.cv-c{grid-template-columns:1fr}
+  .cal-top .cal-cd,.cal-top .cal-next{min-height:170px}
+  .cv-a .cal-next>*{max-width:none}.cv-a .cal-next::before{left:0;opacity:.35}
+  .cv-b .cal-cd::before,.cv-b .cal-next::before{left:20%;opacity:.8}
+  .cv-b .cal-next h3{max-width:none}
+  .cv-c .cal-cd,.cv-c .cal-next{min-height:220px}
+}
 .cal-legend{display:inline-flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
 .cal-legend i{display:inline-block;width:12px;height:12px;margin-inline-end:5px;vertical-align:-1px}
 .cal-legend i.dash{background:#fff;border:2px dashed var(--muted)}
@@ -3209,7 +3252,7 @@ const CAL=[
 ];
 const CAL_T={
  fr:{mo:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],ms:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
-  cd:"Jours avant la natation aux JO", cdsub:"Los Angeles 2028 · 22–30 juillet", next:"Prochain grand rendez-vous", inn:"dans", days:"jours", today:"aujourd'hui",
+  cd:"Avant la natation aux JO", cdsub:"Los Angeles 2028 · 22–30 juillet", next:"Prochain grand rendez-vous", inn:"dans", days:"jours", today:"aujourd'hui",
   lv:{all:"Tout",int:"International",cont:"Arabe et continental",nat:"National"}, lg_tbc:"Date à confirmer",
   ok:"Dates officielles", okd:"Dates officielles · programme à venir", tbc:"À confirmer", allN:"Toutes les nations arabes", allF:"Tous", src:"Source",
   tbcY:"Date à confirmer en", none:"Aucune compétition pour ce filtre.", upd:"Mise à jour le", usual:"Période habituelle",
@@ -3238,13 +3281,21 @@ function calVisible(e){
   return true;
 }
 function calBadge(e){return e.ok===true?`<span class="cal-badge ok">${calT('ok')}</span>`:e.ok==='d'?`<span class="cal-badge ok">${calT('okd')}</span>`:`<span class="cal-badge tbc">${calT('tbc')}</span>`;}
+/* Comptes à rebours : toujours au format « J - N » (règle d'Ous, 16 Dec 2026). N = jours de calendrier entre aujourd'hui (heure de Tunis) et le jour J. */
+function jMoins(s){ const t=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date()); return Math.max(0,Math.round((Date.parse(s)-Date.parse(t))/864e5)); }
+function jLbl(s){ return 'J\u00a0-\u00a0'+jMoins(s); }
+/* Cartes LA 2028 + prochain rendez-vous : fond lavis (16 Dec 2026, aperçu). a « Fondu », b « Billet », c « Plein cadre » (?cv=a|b|c) */
+const CAL_V='c'; // choix d'Ous le 17 Dec 2026 : « Plein cadre » (les styles a et b restent dans le CSS)
 function renderCal(){
   const top=document.getElementById('cal-top'); if(!top) return;
   const L=AR()?'ar':'fr', now=new Date(), today=now.toISOString().slice(0,10);
   const dd=(s)=>Math.ceil((Date.parse(s+'T00:00:00Z')-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/864e5);
   const nx=CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0];
-  top.innerHTML=`<div class="cal-cd"><span class="lbl">LA 2028</span><b class="num">${dd('2028-07-22')}</b><span>${calT('cd')}<br>${calT('cdsub')}</span></div>`+
-   (nx?`<div class="cal-next lv-${nx.lv}"><span class="lbl">${calT('next')}</span><h3>${nx[L][0]}</h3><div class="cn-d">${calFmt(nx)} · <span class="cn-in">${calT('inn')} ${dd(nx.d1)} ${calT('days')}</span></div><div>${FLAG(nx.w)} ${nx[L][1]}</div><p class="note" style="margin-top:4px">${nx['n'+L]||''}</p></div>`:'');
+  const R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
+  top.className='cal-top cv-'+CAL_V;
+  top.style.setProperty('--la-lavis',`url(${R}photos/la2028-lavis.webp)`); top.style.setProperty('--bud-lavis',`url(${R}photos/budapest27-lavis.webp)`);
+  top.innerHTML=`<div class="cal-cd"><span class="lbl">LA 2028</span><b class="num">${jLbl('2028-07-22')}</b><span>${calT('cd')}<br>${calT('cdsub')}</span></div>`+
+   (nx?`<div class="cal-next lv-${nx.lv}"><span class="lbl">${calT('next')}</span><h3>${nx[L][0].replace(' · ','\u00a0· ')}</h3><b class="cn-j">${jLbl(nx.d1)}</b><div class="cn-d">${calFmt(nx)}<span class="cn-in"> · ${jLbl(nx.d1)}</span></div><div>${FLAG(nx.w)} ${nx[L][1]}</div><p class="note" style="margin-top:4px">${nx['n'+L]||''}</p></div>`:'');
   document.getElementById('cal-legend').innerHTML=['int','cont','nat'].map(l=>`<span><i class="lv-${l}"></i>${calT('lv')[l]}</span>`).join('')+`<span><i class="dash"></i>${calT('lg_tbc')}</span>`;
   // frise: one column per month, Dec 2026 → Jul 2028
   const rail=document.getElementById('cal-rail'); let h='';
