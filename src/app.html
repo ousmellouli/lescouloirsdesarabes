@@ -3285,7 +3285,7 @@ function calBadge(e){return e.ok===true?`<span class="cal-badge ok">${calT('ok')
 function jMoins(s){ const t=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date()); return Math.max(0,Math.round((Date.parse(s)-Date.parse(t))/864e5)); }
 function jLbl(s){ return 'J\u00a0-\u00a0'+jMoins(s); }
 /* Cartes LA 2028 + prochain rendez-vous : fond lavis (16 Dec 2026, aperçu). a « Fondu », b « Billet », c « Plein cadre » (?cv=a|b|c) */
-const CAL_V=(()=>{const m=/[?&]cv=([abc])/.exec(location.search); return m?m[1]:'a';})();
+const CAL_V='c'; // choix d'Ous le 17 Dec 2026 : « Plein cadre » (les styles a et b restent dans le CSS)
 function renderCal(){
   const top=document.getElementById('cal-top'); if(!top) return;
   const L=AR()?'ar':'fr', now=new Date(), today=now.toISOString().slice(0,10);
