@@ -1028,3 +1028,44 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 /* Nageurs engagés par club : section à part sous le Programme par jour */
 #tunisie25 .tn-eff{margin-top:34px}
 #tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}
+
+/* ---- Les meilleurs du championnat ---- */
+.tn-best-hs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:4px 0 22px}
+.tn-best-h{position:relative;padding:16px 20px 14px;background:var(--navy);color:#fff;border-top:6px solid var(--yellow)}
+.tn-best-h.fw{background:linear-gradient(135deg,#9e0c24,#c8102e)}
+.tn-best-k{font:800 .72rem var(--f-head);text-transform:uppercase;letter-spacing:.08em;color:var(--yellow)}
+.tn-best-hm{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:8px}
+.tn-best-hm .lg{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.tn-best-hm .lg img{width:40px;height:40px;object-fit:contain}
+.tn-best-hm .lg .ini{font:800 .9rem var(--f-head);color:var(--navy);font-style:normal}
+.tn-best-hm h4{margin:0;font:900 clamp(1.3rem,2.2vw,1.8rem)/1.05 var(--f-head);font-stretch:85%;color:#fff}
+.tn-best-hm p{margin:3px 0 0;font-size:.88rem;opacity:.85}
+.tn-best-pc{font:900 clamp(1.8rem,3vw,2.6rem)/1 var(--f-head);text-align:end;color:#fff}
+.tn-best-pc small{display:block;font:700 .68rem var(--f-head);text-transform:uppercase;opacity:.75;margin-top:2px}
+.tn-best-bar{height:6px;background:rgba(255,255,255,.22);margin:12px 0 8px}
+.tn-best-bar i{display:block;height:100%;background:var(--yellow)}
+.tn-best-ev{margin:0;font-size:.86rem;opacity:.9}
+.tn-best-ev b{color:#fff}
+.tn-best-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tn-best-col{display:grid;gap:12px}
+.tn-best-col .tn-pts-s{margin:0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.tn-best-c{border:1px solid var(--hair);border-top:3px solid var(--navy);padding:8px 12px 6px;background:#fff;min-height:172px}
+.tn-best-col.fw .tn-best-c{border-top-color:#c8102e}
+.tn-best-c h5{margin:0 0 4px;font:800 .95rem var(--f-head);text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.tn-best-c h5 small{font:600 .72rem var(--f-body);text-transform:none;color:var(--muted)}
+.tn-best-c ol{list-style:none;margin:0;padding:0}
+.tn-best-c li{display:grid;grid-template-columns:20px 32px minmax(0,1fr) 70px 56px;gap:8px;align-items:center;min-height:46px;border-bottom:1px solid var(--hair)}
+.tn-best-c li:last-child{border-bottom:0}
+.tn-best-c li:first-child{background:linear-gradient(90deg,rgba(255,205,0,.25),transparent 70%)}
+.tn-best-c .rk{font:900 1.05rem var(--f-head);color:var(--navy);text-align:center}
+.tn-best-c .lg img{width:30px;height:30px;object-fit:contain;display:block}
+.tn-best-c .lg .ini{display:flex;width:30px;height:30px;border-radius:50%;background:var(--hair);align-items:center;justify-content:center;font:800 .7rem var(--f-head);color:var(--muted);font-style:normal}
+.tn-best-c .cn{display:flex;flex-direction:column;min-width:0}
+.tn-best-c .cn b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-best-c .cn small{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-best-c .bar{height:6px;background:var(--hair)}
+.tn-best-c .bar i{display:block;height:100%;background:var(--navy)}
+.tn-best-col.fw .tn-best-c .bar i{background:#c8102e}
+.tn-best-c .pc{font:800 .92rem var(--f-head);text-align:end;color:var(--ink)}
+.tn-best-0{margin:10px 0;color:var(--muted);font-size:.85rem}
+@media (max-width:900px){.tn-best-hs,.tn-best-g{grid-template-columns:1fr;gap:14px}.tn-best-c{min-height:0}.tn-best-c li{grid-template-columns:20px 30px minmax(0,1fr) 54px}.tn-best-c .bar{display:none}}
