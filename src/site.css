@@ -830,8 +830,8 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
   #tunisie25 .tn-kpi{border-bottom:1px solid var(--hair);border-inline-end:0}#tunisie25 .tn-kpi:nth-child(even){border-inline-end:1px solid var(--hair)}#tunisie25 .tn-kpi:nth-last-child(-n+2){border-bottom:0}}
 #tunisie25.page{padding-top:6px}
 /* Actualités : rubrique Tunisie 25 m en tête de page, au-dessus du bloc Pékin */
-#cote-tn .dp-sec{margin:0 0 30px}
-#cote-tn .dp-sec h4{font-size:1.05rem}
+#cote-tn .dp-sec,#cote-act .dp-sec{margin:0 0 30px}
+#cote-tn .dp-sec h4,#cote-act .dp-sec h4{font-size:1.05rem}
 /* ---- FTN TV : le direct des Championnats de Tunisie (renderTV, src/app.html) ---- */
 .tvf{--tvr:#d62828;margin:26px 0 8px;color:var(--ink)}
 .tvf[hidden]{display:none}

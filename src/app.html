@@ -1246,6 +1246,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 
 <section class="page" id="cote"><div class="wrap">
   <div class="runhead"><span class="pg">07</span><span class="sl">/</span><span class="ttl" data-i="nav_cote"></span><span class="rmeta" id="cote-upd"></span></div>
+  <div id="cote-act"></div>
   <div id="cote-tn"></div>
   <div class="cote-head"><span class="cote-ph" role="img" aria-label="Temple du Ciel, Pékin"></span><span class="lc" data-i="cote_t"></span><span class="sub" data-i="cote_sub"></span></div>
   <div class="cote-sum"><div class="bubbles" id="cote-bub"></div><p class="standfirst" style="margin:0" data-i="cote_intro"></p></div>
@@ -2815,7 +2816,7 @@ function dpTab(T){const mk=v=>v===1?'<span class="dp-ok" title="oui">✓</span>'
   return `<div class="dp-tab"><h4>${T.h}</h4><div class="dp-tws"><div class="dp-tw">${tb(T.rows.slice(0,sp))}</div>${sp<T.rows.length?`<div class="dp-tw">${tb(T.rows.slice(sp))}</div>`:''}</div>${T.note?`<p class="dp-tn">${T.note}</p>`:''}</div>`;}
 const dpC=x=>(AR()&&x.ar)?x.ar:x.fr;
 const dpId=(x,i)=>x.slug||('depeche-'+(i+1));
-const DP_COMP={tn25:{h:'Championnats de Tunisie de natation (25 m) · 14–18 décembre 2026',bar:'Tunisie 25 m'}};
+const DP_COMP={tn25:{h:'Championnats de Tunisie de natation (25 m) · 14–18 décembre 2026',bar:'Tunisie 25 m'},act:{h:'L’actualité',bar:'Actualité'}};
 function dpDay(x){if(x.comp) return x.day||DP_COMP[x.comp].bar; const w=pick(x.when).split('·')[1];return `${t('dp_day')} ${x.d}${w?' · '+w.trim().replace(/ du (matin|soir)$/,''):''}`;}
 // main photo; imgSmall: a small photo floated left in the text (text wraps around it on laptop, full width on phone)
 function dpFig(x,c,PR,k){return `<figure class="dp-ph${k}"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><figcaption>${c.cap||''}</figcaption></figure>`;}
@@ -2899,6 +2900,7 @@ function renderCote(){
   const grp=(h,list,cls)=>list.length?`<div class="dp-sec${cls||''}"><h4>${h}</h4><div class="dp-cards">${list.reverse().map(([x,i],k)=>card(x,i,k)).join('')}</div></div>`:'';
   const all=DEPECHES.map((x,i)=>[x,i]);
   const tn=document.getElementById('cote-tn'); if(tn) tn.innerHTML=grp(DP_COMP.tn25.h,all.filter(([x])=>x.comp==='tn25'),' dp-sec-tn');
+  const act=document.getElementById('cote-act'); if(act){act.innerHTML=grp(DP_COMP.act.h,all.filter(([x])=>x.comp==='act'),' dp-sec-act');act.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});}
   dep.innerHTML=grp(t('dp_all'),all.filter(([x])=>!x.comp));
   if(tn) tn.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});
   dep.querySelectorAll('.dp-card').forEach(a=>a.onclick=e=>{e.preventDefault();dpOpen(+a.dataset.dp,true);});
