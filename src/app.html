@@ -1,4 +1,6 @@
 <title>Toute la Natation Arabe</title>
+<script>/* Calendrier : les lavis des cartes se téléchargent dès le début du chargement (17 Dec 2026, plus de décalage) */
+if(/\/calendrier\/?$/.test(location.pathname))['budapest27','caire27','la2028'].forEach(function(n){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/photos/'+n+'-lavis.webp';l.fetchPriority='high';document.head.appendChild(l);});</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,600&family=Noto+Kufi+Arabic:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
@@ -1015,14 +1017,15 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 .cal-next .cn-in{font-weight:800;color:var(--down)}
 /* ---- Calendrier : cartes à fond lavis (16 Dec 2026) ---- */
 .cal-top.cv-a,.cal-top.cv-b,.cal-top.cv-c{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cal-top{--la-lavis:url(/photos/la2028-lavis.webp);--bud-lavis:url(/photos/budapest27-lavis.webp);--cai-lavis:url(/photos/caire27-lavis.webp)}
 .cal-next .cn-j{display:none}
 .cal-top .cal-next{order:-1}
 .cal-top .cal-afr{order:0}.cal-top .cal-cd{order:1}
-.cal-top .cal-next.cal-afr::before{background-image:var(--cai-lavis)}
+.cal-top .cal-next.cal-afr::before{background-image:var(--cai-lavis),url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBQCdASogABIAPrVEnkonI6KhsBgMAOAWiUAWo1vhE0AZFfXX1o2JabpqlORhd8LiaAD+/NSerbO7mWKViKJ9xtn3t5Vr46nrPXHFH24FNFT7adkiBEj7VHEyOfI6WUY+GIHLuu8y5QXigKNHWTSaJB2KlB0Q3XZecykr+CRYNAkD85Oe+fjpnlusR2H4pp39q7/GBJ51ZvnDGaqa2zKnQ0vVIAAA)}
 .cal-top.cv-c:has(.cal-afr){grid-template-columns:repeat(3,minmax(0,1fr))} /* Budapest (prochain rendez-vous) à gauche, LA 2028 à droite (Ous, 17 Dec 2026) */
 .cal-top .cal-cd,.cal-top .cal-next{position:relative;isolation:isolate;overflow:hidden;min-height:210px}
 .cal-top .cal-cd::before,.cal-top .cal-next::before{content:"";position:absolute;inset:0;z-index:-1;background-repeat:no-repeat;background-size:cover}
-.cal-top .cal-cd::before{background-image:var(--la-lavis)}.cal-top .cal-next::before{background-image:var(--bud-lavis)}
+.cal-top .cal-cd::before{background-image:var(--la-lavis),url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADwBACdASogABIAPrVOnkunJCKhqA1Q4BaJZQC4MEXf9gfC5APRLzr582a9M37RvgAA/vx6VuyzR/qfbjgDG6wU4ex456pThDVg+DIiJ/kqNXJh6M84UhqugCAsh5CYw63LLfHfjUE21u0U0Un9YpzBE9PlyfyZaLq5tLzTRtdnMHH+T9YuIYw1mRoz0dDerALLifkymy7dTmRsLMNBlYYGAIVqfuCHd63uGFuwAAA=)}.cal-top .cal-next::before{background-image:var(--bud-lavis),url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASogABIAPrVMn0snJCKhqA1Q4BaJZwDBzYxtygFK2a0/0TC+KandQzH+uJflYAD+/HfYgQ31sCDSUXvFCFwQKBCh3P+K8WgoYVShoIOVyBVjPvn4Btq2FGLlDQ4yunoWzKwc7e5QgLdwXV7BRd1whtactUB6i7s6+FdbN/gN5w7nKXifke8kXw7p9jD7MDz0VRFe8dHi6cBaAA==)}
 /* A « Fondu » : la carte LA reste bleu nuit, le lavis apparaît à droite ; la carte Budapest reste blanche */
 .cv-a .cal-cd{background:#003254}
 .cv-a .cal-cd::before{left:28%;background-position:70% 40%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);mix-blend-mode:luminosity}
@@ -3301,7 +3304,7 @@ function renderCal(){
   const nx=CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0];
   const R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
   top.className='cal-top cv-'+CAL_V;
-  top.style.setProperty('--la-lavis',`url(${R}photos/la2028-lavis.webp)`); top.style.setProperty('--bud-lavis',`url(${R}photos/budapest27-lavis.webp)`); top.style.setProperty('--cai-lavis',`url(${R}photos/caire27-lavis.webp)`);
+  // lavis : variables --la/--bud/--cai-lavis posées dans le CSS (chemins absolus = mêmes URL que le préchargement du <head>)
   const afr=CAL.find(e=>e.w==='EGY'&&e.big&&e.d1&&e.d1>today); // XIVes Jeux africains, Le Caire 2027
   top.innerHTML=`<div class="cal-cd"><span class="lbl">LA 2028</span><b class="num">${jLbl('2028-07-14')}</b><h3>${calT('cd')}</h3><div class="cn-d">${calT('cdsub')}</div><div class="cn-v">${FLAG('USA')} ${calT('cdven')}</div></div>`+
    (afr?`<div class="cal-next cal-afr"><span class="lbl">${calT('afl')}</span><b class="cn-j">${jLbl(afr.d1)}</b><h3>${calT('aft')}</h3><div class="cn-d">${calFmt(afr)}</div><div>${FLAG('EGY')} ${calT('afv')}</div></div>`:'')+
