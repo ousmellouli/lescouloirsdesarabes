@@ -1016,6 +1016,10 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 /* ---- Calendrier : cartes à fond lavis (16 Dec 2026) ---- */
 .cal-top.cv-a,.cal-top.cv-b,.cal-top.cv-c{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .cal-next .cn-j{display:none}
+.cal-top .cal-next{order:-1}
+.cal-top .cal-afr{order:0}.cal-top .cal-cd{order:1}
+.cal-top .cal-next.cal-afr::before{background-image:var(--cai-lavis)}
+.cal-top.cv-c:has(.cal-afr){grid-template-columns:repeat(3,minmax(0,1fr))} /* Budapest (prochain rendez-vous) à gauche, LA 2028 à droite (Ous, 17 Dec 2026) */
 .cal-top .cal-cd,.cal-top .cal-next{position:relative;isolation:isolate;overflow:hidden;min-height:210px}
 .cal-top .cal-cd::before,.cal-top .cal-next::before{content:"";position:absolute;inset:0;z-index:-1;background-repeat:no-repeat;background-size:cover}
 .cal-top .cal-cd::before{background-image:var(--la-lavis)}.cal-top .cal-next::before{background-image:var(--bud-lavis)}
@@ -1040,16 +1044,20 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
 /* C « Plein cadre » : le lavis couvre toute la carte, voile clair, mêmes blocs dans les deux cartes */
 .cv-c .cal-cd,.cv-c .cal-next{background:#fff;color:var(--navy);border:3px solid var(--navy);padding:18px 22px;gap:4px;justify-content:flex-end;min-height:250px}
 .cv-c .cal-cd::before,.cv-c .cal-next::before{background-position:center 40%}
-.cv-c .cal-cd::after,.cv-c .cal-next::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.75) 62%,#fff 92%)}
+.cv-c .cal-cd::after,.cv-c .cal-next::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(85% 75% at 0% 100%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 72%)}
+.cv-c .cal-cd>:not(.lbl),.cv-c .cal-next>:not(.lbl){text-shadow:0 0 4px #fff,0 0 12px #fff,0 0 22px rgba(255,255,255,.9)}
 .cv-c .cal-cd .lbl,.cv-c .cal-next .lbl{position:absolute;top:14px;left:16px;background:var(--navy);color:#FFE500;padding:4px 8px}
 .cv-c .cal-cd b,.cv-c .cal-next .cn-j{display:block;font:900 clamp(2.8rem,5.2vw,4.2rem)/1 "Archivo",sans-serif;font-stretch:72%;color:#b8121b;margin:0 0 2px;order:-1}
-.cv-c .cal-cd{justify-content:flex-end}
+.cv-c .cal-cd,.cv-c .cal-next{justify-content:flex-start;padding-top:62px} /* J - N alignés d'une carte à l'autre */
 .cv-c .cal-cd span{opacity:1}
-.cv-c .cal-next h3{font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.cv-c .cal-next h3,.cv-c .cal-cd h3{font:900 clamp(1.05rem,1.6vw,1.3rem)/1.1 var(--f-head);font-stretch:80%;margin:2px 0 0;color:var(--ink)}
+.cv-c .cal-cd .cn-d{font:800 1rem var(--f-head);color:var(--blue)}
+.cv-c .cal-cd .cn-v{font:400 1rem var(--f-body);color:var(--ink)}
 .cv-c .cal-next .cn-in,.cv-c .cal-next .note{display:none}
 .cv-c .cal-next{display:flex}
 @media (max-width:899px){
   .cal-top.cv-a,.cal-top.cv-b,.cal-top.cv-c{grid-template-columns:1fr}
+  .cal-top.cv-c:has(.cal-afr){grid-template-columns:1fr}
   .cal-top .cal-cd,.cal-top .cal-next{min-height:170px}
   .cv-a .cal-next>*{max-width:none}.cv-a .cal-next::before{left:0;opacity:.35}
   .cv-b .cal-cd::before,.cv-b .cal-next::before{left:20%;opacity:.8}
@@ -3235,7 +3243,7 @@ const CAL=[
  {m:"2027-08",ok:false,lv:"nat",n:["ALG"],w:"ALG",fr:["Championnat d'Algérie d'été","Oran"],ar:["بطولة الجزائر الصيفية","وهران"],nfr:"Période habituelle : juillet – août.",nar:"الفترة المعتادة: يوليو – أغسطس.",src:""},
  {d1:"2027-08-05",d2:"2027-08-11",ok:true,lv:"int",n:CAL_ALL,w:"KOR",fr:["Universiade (Jeux mondiaux universitaires)","Daejeon, Corée du Sud"],ar:["الألعاب الجامعية العالمية","دايجون، كوريا الجنوبية"],nfr:"Pour les nageurs étudiants.",nar:"للسباحين الطلاب.",src:"https://en.wikipedia.org/wiki/2027_Summer_World_University_Games"},
  {d1:"2027-08-16",d2:"2027-08-21",ok:true,lv:"int",n:CAL_ALL,w:"POR",fr:["Championnats du monde juniors","Oeiras, Portugal · Jamor"],ar:["بطولة العالم للناشئين","أويراس، البرتغال"],nfr:"",nar:"",src:"https://www.swimmingworldmagazine.com/news/world-aquatics-names-host-of-2027-world-junior-championships/"},
- {d1:"2027-08-27",d2:"2027-09-10",ok:"d",lv:"cont",n:["EGY","TUN","ALG","MAR","LBA","SUD","MTN","DJI","SOM","COM"],w:"EGY",big:1,fr:["Jeux africains","Le Caire, Égypte"],ar:["الألعاب الإفريقية","القاهرة، مصر"],nfr:"Dates confirmées par l'Union africaine ; la liste des sports n'est pas encore publiée.",nar:"التواريخ أكدها الاتحاد الإفريقي؛ قائمة الرياضات لم تُنشر بعد.",src:"https://obusports.org/2026/07/01/au-confirms-dates-for-2027-african-games-in-cairo/"},
+ {d1:"2027-08-20",d2:"2027-09-03",ok:"d",lv:"cont",n:["EGY","TUN","ALG","MAR","LBA","SUD","MTN","DJI","SOM","COM"],w:"EGY",big:1,fr:["Jeux africains","Le Caire, Égypte"],ar:["الألعاب الإفريقية","القاهرة، مصر"],nfr:"Dates annoncées le 15 décembre 2026 au lancement du logo et de la mascotte ; environ 40 sports, 15 sites dans six gouvernorats. Le site de la natation n'est pas encore connu.",nar:"التواريخ أكدها الاتحاد الإفريقي؛ قائمة الرياضات لم تُنشر بعد.",src:"https://obusports.org/2026/07/01/au-confirms-dates-for-2027-african-games-in-cairo/"},
  {d1:"2027-10-15",d2:"2027-10-17",ok:true,lv:"int",n:CAL_ALL,w:"GER",fr:["Coupe du monde · étape 1","Berlin, Allemagne"],ar:["كأس العالم · المحطة 1","برلين، ألمانيا"],nfr:"Qualificative pour les JO : 50 m dos hommes, 50 m papillon dames (6 premiers).",nar:"مؤهلة للأولمبياد: 50م ظهر رجال، 50م فراشة سيدات (أول 6).",src:"https://www.worldaquatics.com/news/4596230/swc-2027"},
  {d1:"2027-10-22",d2:"2027-10-24",ok:true,lv:"int",n:CAL_ALL,w:"FRA",fr:["Coupe du monde · étape 2","Paris, France"],ar:["كأس العالم · المحطة 2","باريس، فرنسا"],nfr:"Qualificative pour les JO : 50 m papillon hommes, 50 m brasse dames (6 premiers).",nar:"مؤهلة للأولمبياد: 50م فراشة رجال، 50م صدر سيدات (أول 6).",src:"https://www.worldaquatics.com/news/4596230/swc-2027"},
  {d1:"2027-10-29",d2:"2027-10-31",ok:true,lv:"int",n:CAL_ALL,w:"GBR",fr:["Coupe du monde · étape 3","Londres, Royaume-Uni"],ar:["كأس العالم · المحطة 3","لندن، المملكة المتحدة"],nfr:"Qualificative pour les JO : 50 m brasse hommes, 50 m dos dames (6 premiers).",nar:"مؤهلة للأولمبياد: 50م صدر رجال، 50م ظهر سيدات (أول 6).",src:"https://www.worldaquatics.com/news/4596230/swc-2027"},
@@ -3252,13 +3260,13 @@ const CAL=[
 ];
 const CAL_T={
  fr:{mo:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],ms:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
-  cd:"Avant la natation aux JO", cdsub:"Los Angeles 2028 · 22–30 juillet", next:"Prochain grand rendez-vous", inn:"dans", days:"jours", today:"aujourd'hui",
+  cd:"XXXIVᵉ Jeux olympiques\u00a0· Los Angeles 2028", cdsub:"14–30 juil. 2028", cdven:"Los Angeles, États-Unis · SoFi Stadium", afl:"Le Caire 2027", aft:"XIVᵉ Jeux africains\u00a0· Le Caire 2027", afv:"Le Caire, Égypte · piscine à confirmer", next:"Prochain grand rendez-vous", inn:"dans", days:"jours", today:"aujourd'hui",
   lv:{all:"Tout",int:"International",cont:"Arabe et continental",nat:"National"}, lg_tbc:"Date à confirmer",
   ok:"Dates officielles", okd:"Dates officielles · programme à venir", tbc:"À confirmer", allN:"Toutes les nations arabes", allF:"Tous", src:"Source",
   tbcY:"Date à confirmer en", none:"Aucune compétition pour ce filtre.", upd:"Mise à jour le", usual:"Période habituelle",
   note:"Les championnats nationaux n'ont pas encore publié leurs dates 2027 : nous indiquons la période habituelle, d'après les éditions précédentes. Pas d'édition avant LA 2028 pour les Jeux de la Solidarité islamique (2029), les Jeux méditerranéens (2030), les JOJ (2030) et les Jeux asiatiques (Doha 2030)."},
  ar:{mo:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],ms:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-  cd:"يوماً قبل سباحة الأولمبياد", cdsub:"لوس أنجلوس 2028 · 22–30 يوليو", next:"الموعد الكبير القادم", inn:"بعد", days:"يوماً", today:"اليوم",
+  cd:"الألعاب الأولمبية الرابعة والثلاثون · لوس أنجلوس 2028", cdsub:"14–30 يوليو 2028", cdven:"لوس أنجلوس، الولايات المتحدة · ملعب سوفاي", afl:"القاهرة 2027", aft:"الألعاب الإفريقية الرابعة عشرة · القاهرة 2027", afv:"القاهرة، مصر · المسبح لم يُحدد", next:"الموعد الكبير القادم", inn:"بعد", days:"يوماً", today:"اليوم",
   lv:{all:"الكل",int:"دولي",cont:"عربي وقاري",nat:"وطني"}, lg_tbc:"موعد غير مؤكد",
   ok:"تواريخ رسمية", okd:"تواريخ رسمية · البرنامج لاحقاً", tbc:"غير مؤكد", allN:"كل الدول العربية", allF:"الكل", src:"المصدر",
   tbcY:"موعد غير مؤكد في", none:"لا توجد بطولات لهذا الاختيار.", upd:"آخر تحديث", usual:"الفترة المعتادة",
@@ -3293,8 +3301,10 @@ function renderCal(){
   const nx=CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0];
   const R=(window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'');
   top.className='cal-top cv-'+CAL_V;
-  top.style.setProperty('--la-lavis',`url(${R}photos/la2028-lavis.webp)`); top.style.setProperty('--bud-lavis',`url(${R}photos/budapest27-lavis.webp)`);
-  top.innerHTML=`<div class="cal-cd"><span class="lbl">LA 2028</span><b class="num">${jLbl('2028-07-22')}</b><span>${calT('cd')}<br>${calT('cdsub')}</span></div>`+
+  top.style.setProperty('--la-lavis',`url(${R}photos/la2028-lavis.webp)`); top.style.setProperty('--bud-lavis',`url(${R}photos/budapest27-lavis.webp)`); top.style.setProperty('--cai-lavis',`url(${R}photos/caire27-lavis.webp)`);
+  const afr=CAL.find(e=>e.w==='EGY'&&e.big&&e.d1&&e.d1>today); // XIVes Jeux africains, Le Caire 2027
+  top.innerHTML=`<div class="cal-cd"><span class="lbl">LA 2028</span><b class="num">${jLbl('2028-07-14')}</b><h3>${calT('cd')}</h3><div class="cn-d">${calT('cdsub')}</div><div class="cn-v">${FLAG('USA')} ${calT('cdven')}</div></div>`+
+   (afr?`<div class="cal-next cal-afr"><span class="lbl">${calT('afl')}</span><b class="cn-j">${jLbl(afr.d1)}</b><h3>${calT('aft')}</h3><div class="cn-d">${calFmt(afr)}</div><div>${FLAG('EGY')} ${calT('afv')}</div></div>`:'')+
    (nx?`<div class="cal-next lv-${nx.lv}"><span class="lbl">${calT('next')}</span><h3>${nx[L][0].replace(' · ','\u00a0· ')}</h3><b class="cn-j">${jLbl(nx.d1)}</b><div class="cn-d">${calFmt(nx)}<span class="cn-in"> · ${jLbl(nx.d1)}</span></div><div>${FLAG(nx.w)} ${nx[L][1]}</div><p class="note" style="margin-top:4px">${nx['n'+L]||''}</p></div>`:'');
   document.getElementById('cal-legend').innerHTML=['int','cont','nat'].map(l=>`<span><i class="lv-${l}"></i>${calT('lv')[l]}</span>`).join('')+`<span><i class="dash"></i>${calT('lg_tbc')}</span>`;
   // frise: one column per month, Dec 2026 → Jul 2028
