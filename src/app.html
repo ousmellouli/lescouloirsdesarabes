@@ -2714,14 +2714,14 @@ const RTN_CAT=['TC','17','16','15','14','13'];
 let RTNP='SC', RTNC='TC', RTNG='M';
 const RTN_MQ=matchMedia('(max-width:760px)'); RTN_MQ.addEventListener&&RTN_MQ.addEventListener('change',()=>{try{renderRTN()}catch(e){}});
 function rtnVar(){const q=(new URLSearchParams(location.search).get('rtn')||'').toLowerCase(); if(q==='a'||q==='b') return q; return RTN_MQ.matches?'a':'b';}
-// détenteurs de records engagés aux Championnats de Tunisie 25 m (El Menzah, 14–18 déc. 2026) : noms lus dans TN25_SL / TN25_FULL
+// détenteurs de records qui nagent aux Championnats de Tunisie 25 m (El Menzah, 14–18 déc. 2026) : noms lus dans les résultats TN25_FULL
 let RTN_LV=null;
 function rtnLive(){if(RTN_LV) return RTN_LV; const nm=n=>String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+  // seulement ceux qui ont réellement nagé (un temps dans les résultats FTN) : un engagé absent (NP, forfait) n'est pas « en lice »
   const meet=new Map();
-  try{for(const hs of Object.values(TN25_SL)) for(const h of hs) for(const x of h[2]) meet.set(nm(x[1]),x[2]);}catch(e){}
-  try{for(const rs of Object.values(TN25_FULL)) for(const [,rows] of rs) for(const x of rows) if(typeof x[1]==='string') meet.set(nm(x[1]),x[2]);}catch(e){}
+  try{for(const rs of Object.values(TN25_FULL)) for(const [,rows] of rs) for(const x of rows) if(typeof x[1]==='string'&&/^\d/.test(String(x[3]))) meet.set(nm(x[1]),x[2]);}catch(e){}
   RTN_LV=new Map(); for(const r of RTN) if(!r[10]&&!RTN_LV.has(r[5])&&meet.has(nm(r[5]))) RTN_LV.set(r[5],meet.get(nm(r[5]))); return RTN_LV;}
-const rtnLiveTag=n=>rtnLive().has(n)?`<span class="rtn-lv" title="Engagé aux Championnats de Tunisie 25 m 2026 (El Menzah)">En lice</span>`:'';
+const rtnLiveTag=n=>rtnLive().has(n)?`<span class="rtn-lv" title="A nagé aux Championnats de Tunisie 25 m 2026 (El Menzah)">En lice</span>`:'';
 function rtnClub(c){if(!c) return ''; const k=c.toLowerCase(); if(c==='TUN') return `<span class="rtn-cl">${FLAG('TUN')}</span>`;
   return `<span class="rtn-cl" title="${esc(c)}">${RTN_LOGO.includes(k)?`<img src="photos/clubs/logo-${k}.png" alt="" width="16" height="16" loading="lazy" decoding="async">`:`<i class="mono">${esc(c.slice(0,3))}</i>`}<span>${esc(c)}</span></span>`;}
 function rtnEv(code){const r=code.match(/^(4x\d+)(FR|IM)$/); if(r) return [r[1].replace('x',' × ')+' m',r[2]==='FR'?'nage libre':'4 nages'];
