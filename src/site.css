@@ -119,7 +119,7 @@ nav.sections a[aria-current="true"]{background:var(--navy);color:#fff}
 
 /* ===== multi-page mode (html[data-page]) : one section per page ===== */
 html[data-page] section.page{display:none}
-html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
+html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="rectn"] #rectn,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
@@ -1029,7 +1029,7 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 #tunisie25 .tn-eff{margin-top:34px}
 #tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}
 /* ---------- Records de Tunisie (aperçu 18 déc. 2026) : variante a = tableau Messieurs | Épreuve | Dames, b = grille des âges ---------- */
-.rtn{margin-top:44px;padding-top:22px;border-top:4px solid var(--red,#C8102E)}
+.rtn{margin-top:6px}
 .rtn-hd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
 .rtn-h{font:900 clamp(1.5rem,2.6vw,2.15rem)/1.08 Archivo,sans-serif;margin:4px 0 8px;color:var(--ink)}
 .rtn-hd .standfirst{margin:0}

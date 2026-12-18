@@ -356,7 +356,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
 const WC=['pekin','programme','medailles','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
   nations:['11','nav_nat','nat_card','nat_eyebrow'],records:['12','nav_rec','rec_card','rec_eyebrow'],legendes:['13','nav_leg','leg_title','leg_eyebrow'],
   finales:['14','nav_fin','fin_card','fin_eyebrow'],sources:['15','nav_src','src_title','src_eyebrow'],contact:['16','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
@@ -482,11 +482,11 @@ const closeVMap=()=>{const m=$('#ca-vmap'); if(m) m.classList.remove('on');};
 
 
 /* ---------- après Pékin (6 Dec 2026): menu en rubriques, dossier Pékin 2026, bandeau, accueil ---------- */
-const AP={fr:{news:'Actualités',bj:'Pékin 2026',hist:'Histoire',bilan:'Le bilan',dossier:'Dossier',dossier_t:'Pékin 2026 · le bilan',
+const AP={fr:{tn:'Tunisie 25 m',news:'Actualités',bj:'Pékin 2026',hist:'Histoire',bilan:'Le bilan',dossier:'Dossier',dossier_t:'Pékin 2026 · le bilan',
     une:'À la une',une_t:'Pékin 2026 : la remise en question',une_d:'Zéro médaille, sept records régionaux, cinq finales. Une présence importante avec 53 nageurs de 20 pays : tout ce qu’il faut retenir des Mondiaux du Water Cube rangé dans ce dossier 👇',
     open:'Ouvrir le dossier',recs:'records arabes',fins:'finales',swims:'nageurs',nats:'nations',next:'Prochain rendez-vous',in:'dans',days:'jours',
     cal:'Tout le calendrier',latest:'Derniers articles',all:'Tous les articles',cdlbl:'dans',arch:'Archives · 1–6 décembre 2026',rapport:'★ Le rapport complet'},
-  ar:{news:'الأخبار',bj:'بكين 2026',hist:'التاريخ',bilan:'الحصيلة',dossier:'ملف',dossier_t:'بكين 2026 · الحصيلة',
+  ar:{tn:'تونس 25م',news:'الأخبار',bj:'بكين 2026',hist:'التاريخ',bilan:'الحصيلة',dossier:'ملف',dossier_t:'بكين 2026 · الحصيلة',
     une:'في الواجهة',une_t:'بكين 2026: وقفة مراجعة',une_d:'صفر ميدالية، سبعة أرقام قياسية إقليمية، خمسة نهائيات. حضور مهم بـ53 سباحاً من 20 دولة: كل ما يجب تذكّره من بطولة العالم في المكعب المائي في هذا الملف 👇',
     open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
     cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026',rapport:'★ التقرير الكامل'}};
@@ -556,7 +556,7 @@ function apresPekin(){
     const grp=(key,ids)=>{const g=document.createElement('div'); g.className='ca-grp'; g.dataset.k=key;
       g.innerHTML=`<button type="button" aria-haspopup="true"><span data-ap="${key}"></span> ▾</button><div class="ca-ddm"></div>`;
       ids.forEach(id=>{const a=A(id); if(a) g.lastChild.appendChild(a);}); return g;};
-    const order=[A('home'),A('cote'),A('tunisie25'),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
+    const order=[A('home'),A('cote'),grp('tn',['tunisie25','rectn']),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
     const rest=[...nav.querySelectorAll(':scope > a')].filter(a=>!order.includes(a));
     order.concat(rest).forEach(x=>nav.appendChild(x));
     const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
