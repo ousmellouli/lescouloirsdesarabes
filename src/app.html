@@ -1276,6 +1276,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <div class="tn-kpis" id="tn-kpis"></div>
   <section class="tn-an" id="analyse" aria-labelledby="tn-an-t"></section>
   <section class="tn-an tn-pts" id="tn-classement" aria-label="Classement des clubs (estimation)"></section>
+  <section class="tn-an tn-ind" id="tn-ind" aria-labelledby="tn-ind-t"></section>
   <section class="tn-an tn-best" id="tn-best" aria-labelledby="tn-best-t"></section>
   <div class="sch-hd" style="margin-top:34px"><span class="lbl" data-i="tn_prog"></span></div>
   <div class="seg tn-days" id="tn-days" role="group"></div>
@@ -3637,6 +3638,26 @@ function renderTNPts(){const el=document.getElementById("tn-classement"); if(!el
   <div class="tn-pts-r"><h4 class="tn-pts-s">Médailles</h4><table class="tn-med"><thead><tr><th>#</th><th></th><th>Club</th><th class="g">Or</th><th class="s">Arg.</th><th class="b">Br.</th><th class="t">Total</th></tr></thead><tbody>${mrows}</tbody>
   <tfoot><tr><td></td><td></td><td>${nev} épreuve${nev>1?'s':''}</td><td class="g">${mt[0]}</td><td class="s">${mt[1]}</td><td class="b">${mt[2]}</td><td class="t">${mt[0]+mt[1]+mt[2]}</td></tr></tfoot></table>
   </div></div>`;}
+// Classement individuel des médailles : chaque nageur, médailles individuelles et en relais (finales), tri or puis argent puis bronze
+function tnInd(){const P={}, SX={};
+  for(const [k,rs] of Object.entries(TN25_FULL)) if(k[0]!=='R') rs.forEach(([rn,rows])=>rows.forEach(x=>SX[x[1]+'|'+x[2]]=k[0]));
+  for(const [k,rs] of Object.entries(TN25_FULL)){const f=rs.filter(r=>/^Finale/.test(r[0]));
+    f.forEach(([rn,rows])=>{const s0=k[0]==='R'?(/Dames/.test(rn)?'W':/Messieurs/.test(rn)?'M':'X'):k[0];
+      rows.forEach(x=>{const r=+x[0]; if(!(r>=1&&r<=3)) return; x[1].split(', ').forEach(n=>{const key=n+'|'+x[2], s=s0==='X'?SX[key]:s0; if(!s) return;
+        const p=P[key]||(P[key]={n,c:x[2],s,m:[0,0,0],rl:0,ev:[]}); p.m[r-1]++; if(k[0]==='R') p.rl++; if(r===1&&k[0]!=='R') p.ev.push(k);});});});}
+  return Object.values(P).sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]||a.n.localeCompare(b.n));}
+function renderTNInd(){const el=document.getElementById('tn-ind'); if(!el) return; const L=tnInd(); if(!L.length){el.hidden=true;return;}
+  const last=TN25_DAYS.reduce((m,d,i)=>d.ev.some(e=>TN25_FULL[e[0]])?i:m,-1), dl=['lundi 14','mardi 15','mercredi 16','jeudi 17','vendredi 18'][last];
+  const fin=TN25_DAYS.every(d=>d.ev.every(e=>TN25_FULL[e[0]]));
+  const lg=c=>{const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c);return k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="30" height="30" loading="lazy" decoding="async">`:`<i class="ini">${esc(c.slice(0,2))}</i>`;};
+  const evs=k=>tnEv(k).replace(/ (F|H)$/,'');
+  const tab=(G,t,cls)=>{let pr=null,rk=0; const rows=G.slice(0,10).map((p,i)=>{const key=p.m.join('-'); if(key!==pr){rk=i+1;pr=key;}
+      const tot=p.m[0]+p.m[1]+p.m[2], ti=p.ev.length?`Titres : ${p.ev.map(evs).join(', ')}${p.m[0]>p.ev.length?` + ${p.m[0]-p.ev.length} en relais`:''}`:(p.m[0]?'Titres en relais':'');
+      return `<tr class="${rk===1?'top':''}"><td class="rk">${rk}</td><td class="lg">${lg(p.c)}</td><td class="cn"><b>${esc(p.n)}</b><small>${esc(p.c.split(' ')[0])}${ti?' · '+esc(ti):''}</small></td><td class="g">${p.m[0]}</td><td class="s">${p.m[1]}</td><td class="b">${p.m[2]}</td><td class="t">${tot}</td></tr>`;}).join('');
+    return `<div class="tn-ind-col ${cls}"><h4 class="tn-pts-s">${t}</h4><table class="tn-med tn-ind-t"><thead><tr><th>#</th><th></th><th>Nageur</th><th class="g" title="Or">Or</th><th class="s" title="Argent">Arg.</th><th class="b" title="Bronze">Br.</th><th class="t">Total</th></tr></thead><tbody>${rows}</tbody></table></div>`;};
+  el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${fin?'Classement final':'Classement provisoire'}</span><span>Après le jour ${last+1} (${dl} décembre) · épreuves individuelles et relais</span></div>
+  <h3 class="tn-pts-t" id="tn-ind-t">Le classement individuel</h3>
+  <div class="tn-ind-g">${tab(L.filter(p=>p.s==='W'),'Dames','fw')}${tab(L.filter(p=>p.s==='M'),'Messieurs','fm')}</div>`;}
 // Les meilleurs du championnat : meilleure course de chaque nageur en % du record de Tunisie (toutes catégories), puis classement par catégorie d'âge (âge en 2026)
 const TN25_CAT=[['Seniors','19 ans et +',a=>a>=19],['Juniors','17–18 ans',a=>a>=17&&a<=18],['Cadets','15–16 ans',a=>a>=15&&a<=16],['Minimes','13–14 ans',a=>a>=13&&a<=14],['Benjamins','12 ans et –',a=>a<=12]];
 function tnBest(){const P={};
@@ -3827,7 +3848,7 @@ function renderTN(){
    <div class="tbl"><table class="data tn-ct"><thead><tr><th>${tnT('club')}</th><th>${tnT('g')}</th><th>${tnT('s2')}</th><th>${tnT('b')}</th><th>${tnT('tot')}</th></tr></thead><tbody>${rows.map(([c,m])=>`<tr><td>${tnClub(c)}</td><td class="t">${m[0]}</td><td class="t">${m[1]}</td><td class="t">${m[2]}</td><td class="t">${m[0]+m[1]+m[2]}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
-function renderAll(){try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNAn(); renderTNPts(); renderTNBest(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
+function renderAll(){try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNAn(); renderTNPts(); renderTNInd(); renderTNBest(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
 document.getElementById('btn-ar').onclick=()=>{LANG='ar';try{localStorage.setItem('ca-lang','ar')}catch(e){};renderAll();};
