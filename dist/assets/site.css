@@ -119,7 +119,7 @@ nav.sections a[aria-current="true"]{background:var(--navy);color:#fff}
 
 /* ===== multi-page mode (html[data-page]) : one section per page ===== */
 html[data-page] section.page{display:none}
-html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
+html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="rectn"] #rectn,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
@@ -738,17 +738,23 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 /* bandeau photo Tunisie 25 m : 20 % moins haut sur ordinateur (Ous, 14 déc.) */
 @media(min-width:701px){.tn-head.tn-hero{min-height:clamp(224px,27vw,368px);padding:clamp(22px,4vw,51px) clamp(16px,3vw,40px)}}
 
-/* ---------- anti-flash (14 Dec 2026) : tant que site.js n'a pas reconstruit le bandeau, le menu et l'accueil, on n'affiche pas l'ancienne version ---------- */
-.ca-boot .mast .spec-col,.ca-boot #ca-live{display:none!important}
-.ca-boot .mast .flash,.ca-boot nav.sections,.ca-boot[data-page="home"] main{visibility:hidden!important}
-.ca-boot .mast .flash{flex:none;align-self:center;height:104px;width:450px;margin-inline-start:auto}
-.ca-boot-tn.ca-boot .mast .flash{height:160px}
-@media (max-width:1240px){.ca-boot .mast .flash{height:90px}.ca-boot-tn.ca-boot .mast .flash{height:146px}}
-@media (max-width:900px){.ca-boot .mast .flash{flex:1 1 100%;width:auto;margin-inline-start:0;height:112px}.ca-boot-tn.ca-boot .mast .flash{height:168px}}
-@media (max-width:600px){.ca-boot .mast .flash{height:97px}.ca-boot-tn.ca-boot .mast .flash{height:145px}}
-@media (max-width:360px){.ca-boot .mast .flash{height:110px}.ca-boot-tn.ca-boot .mast .flash{height:158px}}
-.ca-boot .wrap:has(> nav.sections){min-height:56px}
-@media (min-width:1000px){.ca-boot nav.sections{max-height:35px;overflow:hidden}}
+/* ---------- premier affichage (16 Dec 2026) : chaque page porte une copie figée (« ghost ») du bandeau, du menu, de la barre du bas,
+   de « À la une » et du bandeau Dossier Pékin dans leur version finale ; on l'affiche dès la première image, puis site.js la remplace
+   par la vraie dans la même image (html.ca-g = la page a ses copies). */
+html:not(.ca-boot) .ca-ghost{display:none!important}
+.ca-g.ca-boot body>header:not(.ca-ghost){display:none!important}
+.ca-ghost,.ca-ghost *{transition:none!important}
+/* repli (page sans copie figée) : l'ancien anti-flash du 14 Dec 2026 */
+html.ca-boot:not(.ca-g) .mast .spec-col,html.ca-boot:not(.ca-g) #ca-live{display:none!important}
+html.ca-boot:not(.ca-g) .mast .flash,html.ca-boot:not(.ca-g) nav.sections,html.ca-boot:not(.ca-g)[data-page="home"] main{visibility:hidden!important}
+html.ca-boot:not(.ca-g) .mast .flash{flex:none;align-self:center;height:104px;width:450px;margin-inline-start:auto}
+html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:160px}
+@media (max-width:1240px){html.ca-boot:not(.ca-g) .mast .flash{height:90px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:146px}}
+@media (max-width:900px){html.ca-boot:not(.ca-g) .mast .flash{flex:1 1 100%;width:auto;margin-inline-start:0;height:112px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:168px}}
+@media (max-width:600px){html.ca-boot:not(.ca-g) .mast .flash{height:97px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:145px}}
+@media (max-width:360px){html.ca-boot:not(.ca-g) .mast .flash{height:110px}html.ca-boot-tn.ca-boot:not(.ca-g) .mast .flash{height:158px}}
+html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
+@media (min-width:1000px){html.ca-boot:not(.ca-g) nav.sections{max-height:35px;overflow:hidden}}
 
 /* Analyse d'avant-championnat sur la page Tunisie 25 m (14 déc. 2026) */
 .tn-an{margin-top:34px;border-top:6px solid var(--navy);padding-top:14px}
@@ -947,3 +953,126 @@ nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowr
 .tvd-cta{align-self:stretch;padding:10px 18px}
 @media (max-width:1100px){.tvf.tv-d{grid-template-columns:150px minmax(0,1fr) auto}.tvd-ses{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;grid-template-rows:none}.tvd-p{justify-content:center}.tvd-cta{grid-column:3;grid-row:1}}
 @media (max-width:760px){.tvf.tv-d{grid-template-columns:112px minmax(0,1fr);gap:10px 12px}.tvd-now b{font-size:1.02rem}.tvd-cta{grid-column:1/-1;grid-row:auto}.tvd-ses{grid-template-columns:repeat(5,minmax(0,1fr))}.tvd-p{padding:4px 2px;font-size:.66rem}}
+/* Actualités · rubrique Tunisie : une carte secondaire seule prend toute la largeur, à l'horizontale (pas de vide) */
+@media (min-width:621px){
+.dp-sec-tn .dp-card:not(.top):nth-child(2):last-child{grid-column:1/-1;flex-direction:row}
+.dp-sec-tn .dp-card:not(.top):nth-child(2):last-child .dpc-im{flex:0 0 34%;aspect-ratio:auto;min-height:200px;position:relative}
+.dp-sec-tn .dp-card:not(.top):nth-child(2):last-child .dpc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dp-sec-tn .dp-card:not(.top):nth-child(2):last-child .dpc-b{padding:16px 22px;justify-content:center}}
+/* Tunisie 25 m · « La course au titre » : classement des clubs (estimation), courbe J1–J5 */
+.tn-pts-t{font:900 clamp(1.6rem,2.8vw,2.4rem)/1.02 var(--f-head);font-stretch:80%;margin:10px 0 8px;color:var(--ink)}
+.tn-pts-w{margin:0 0 14px;padding:9px 14px;background:#fff7d6;border-left:5px solid var(--yellow);font-size:.88rem;line-height:1.5}
+.tn-pts-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px;align-items:start}
+.tn-pts-h,.tn-pts ol li{display:grid;grid-template-columns:26px 38px minmax(110px,1.3fr) minmax(60px,1fr) 78px 66px 74px 34px;align-items:center;gap:8px}
+.tn-pts-h{font:700 .7rem var(--f-head);text-transform:uppercase;color:var(--muted);padding:0 0 6px;border-bottom:2px solid var(--ink)}
+.tn-pts-h span:nth-child(n+5){text-align:end}
+.tn-pts ol{list-style:none;margin:0;padding:0}
+.tn-pts ol li{min-height:46px;border-bottom:1px solid var(--hair)}
+.tn-pts ol li.top{background:linear-gradient(90deg,rgba(255,205,0,.28),transparent 70%)}
+.tn-pts .rk{font:900 1.2rem var(--f-head);color:var(--navy);text-align:center}
+.tn-pts .lg img{width:34px;height:34px;object-fit:contain;display:block}
+.tn-pts .lg .ini{display:flex;width:34px;height:34px;border-radius:50%;background:var(--hair);align-items:center;justify-content:center;font:800 .78rem var(--f-head);color:var(--muted);font-style:normal}
+.tn-pts .cn{display:flex;flex-direction:column;min-width:0}.tn-pts .cn b{font:800 .95rem var(--f-head)}
+.tn-pts .cn small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-pts .bar{height:10px;background:var(--hair)}.tn-pts .bar i{display:block;height:100%;background:var(--navy)}.tn-pts li.top .bar i{background:#c8102e}
+.tn-pts .pt{font:900 1.15rem var(--f-head);text-align:end;font-variant-numeric:tabular-nums}.tn-pts li.top .pt{color:#c8102e}
+.tn-pts .td,.tn-pts .gp{font-size:.82rem;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.tn-pts .td{color:#1d7a46;font-weight:700}.tn-pts .gp{color:var(--muted)}
+.tn-pts .md{display:flex;gap:3px;justify-content:flex-end}.tn-pts .md i{font:800 .72rem var(--f-body);font-style:normal;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tn-pts .md .g{background:#f2c200}.tn-pts .md .s{background:#c9ced6}.tn-pts .md .b{background:#d79a62}
+.tn-pts .mv i{font:800 .72rem var(--f-body);font-style:normal}.tn-pts .mv .up{color:#1d7a46}.tn-pts .mv .dn{color:#c8102e}.tn-pts .mv .eq{color:var(--muted)}
+.tn-pts-more{display:none;margin-top:10px;padding:8px 14px;font:700 .82rem var(--f-head);background:var(--navy);color:#fff;border:0;cursor:pointer}
+.tn-pts-ch{margin:0;border:1px solid var(--hair);padding:12px 12px 4px}
+.tn-pts-ch figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.tn-pts-ch figcaption b{font:800 .9rem var(--f-head);text-transform:uppercase;color:var(--ink)}
+.tn-pts-ch figcaption i{display:inline-block;width:20px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin:0 4px 0 8px}.tn-pts-ch figcaption i.dl{border-top-style:dashed;border-top-width:2px}
+.tn-pts-ch svg{display:block;width:100%;height:auto}
+.tn-pts-ch .gr line{stroke:var(--hair);stroke-width:1}.tn-pts-ch .gr text,.tn-pts-ch .ax text{font:600 11px var(--f-body);fill:var(--muted)}
+.tn-pts-ch .ax text.on{fill:var(--ink);font-weight:800}
+.tn-pts-ch .rl{fill:none;stroke-width:3.5;stroke-linejoin:round}.tn-pts-ch .pj{fill:none;stroke-width:2;stroke-dasharray:6 5;opacity:.75}
+.tn-pts-ch .pjd{fill:#fff;stroke-width:2}.tn-pts-ch .lb{font:800 12px var(--f-head)}
+@media (max-width:1100px){.tn-pts-g{grid-template-columns:1fr}}
+@media (max-width:760px){.tn-pts-h,.tn-pts ol li{grid-template-columns:22px 30px minmax(0,1fr) 70px 58px 30px;gap:6px}
+  .tn-pts-h span:nth-child(4),.tn-pts-h span:nth-child(7),.tn-pts .bar,.tn-pts .gp{display:none}
+  .tn-pts .lg img,.tn-pts .lg .ini{width:28px;height:28px}.tn-pts .cn small{display:none}.tn-pts .pt{font-size:1.02rem}
+  .tn-pts:not(.all) ol li.xs{display:none}.tn-pts-more{display:inline-block}}
+.tn-pts-k{margin:14px 0 0;grid-template-columns:repeat(2,1fr);border:1px solid var(--hair)}
+.tn-pts-k div{border-bottom:1px solid var(--hair)}.tn-pts-k div:nth-child(n+3){border-bottom:0}.tn-pts-k div:nth-child(2n){border-inline-end:0}
+.tn-pts .tn-an-k .dp-tag{display:inline-block}
+.tn-pts-s{margin:0 0 8px;font:800 1.05rem var(--f-head);text-transform:uppercase}
+.tn-med{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tn-med th{font:700 .7rem var(--f-head);text-transform:uppercase;color:var(--muted);padding:0 6px 6px;border-bottom:2px solid var(--ink);text-align:start}
+.tn-med td{height:46px;padding:0 6px;border-bottom:1px solid var(--hair);vertical-align:middle}
+.tn-med tr.top td{background:rgba(255,205,0,.22)}
+.tn-med td.rk{font:900 1.2rem var(--f-head);color:var(--navy);text-align:center;width:26px}
+.tn-med td.lg{width:38px}.tn-med td.cn{min-width:0}.tn-med td.cn b{display:block;font:800 .95rem var(--f-head)}.tn-med td.cn small{font-size:.72rem;color:var(--muted)}
+.tn-med .g,.tn-med .s,.tn-med .b,.tn-med .t{text-align:center;width:52px}
+.tn-med td.g,.tn-med td.s,.tn-med td.b{font:900 1.15rem var(--f-head)}
+.tn-med th.g::before,.tn-med th.s::before,.tn-med th.b::before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 3px}
+.tn-med th.g::before{background:#f2c200}.tn-med th.s::before{background:#c9ced6}.tn-med th.b::before{background:#d79a62}
+.tn-med td.t{font:900 1.15rem var(--f-head);color:#fff;background:var(--navy)}.tn-med tr.top td.t{background:#c8102e}
+.tn-med tfoot td{height:38px;border-bottom:0;border-top:2px solid var(--ink);font:800 .82rem var(--f-head);color:var(--muted)}.tn-med tfoot td.t{background:var(--ink)}
+.tn-pts-r .note{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:760px){.tn-med td.cn small{display:none}.tn-med .g,.tn-med .s,.tn-med .b,.tn-med .t{width:40px}.tn-med td.lg img,.tn-med td.lg .ini{width:28px;height:28px}}
+.tn-med tr{display:table-row!important}.tn-med td,.tn-med th{display:table-cell!important;vertical-align:middle!important}.tn-med td::before{content:none!important}
+/* Tunisie 25 m : résultats des relais */
+.tn-rel{width:100%;border-collapse:collapse;font-size:.76rem;table-layout:fixed;margin-top:6px}
+.tn-rel td{padding:4px 6px;border-top:1px solid var(--hair);vertical-align:top}
+.tn-rel td.ln{width:26px;text-align:center;font:800 .72rem var(--f-head)}.tn-rel td.cl{width:96px}
+.tn-rel td.sw{color:var(--muted);font-size:.68rem;line-height:1.35}
+.tn-rel td.t{width:62px;text-align:end;font:800 .76rem var(--f-head);font-variant-numeric:tabular-nums}
+.tn-rel td.pt{width:36px;text-align:end;color:var(--muted);font-size:.68rem}
+.tn-rel tr.x td{color:var(--muted)}
+@media(max-width:760px){.tn-rel td.cl{width:62px}.tn-rel td.cl .tn-club>span{font-size:.58rem}}
+.tn-pts-w{padding:6px 12px;font:600 .78rem var(--f-body);color:var(--muted);line-height:1.4}
+.tn-rel-sx{margin-top:8px;font:800 .72rem var(--f-head);text-transform:uppercase;color:var(--muted)}
+
+/* Nageurs engagés par club : section à part sous le Programme par jour */
+#tunisie25 .tn-eff{margin-top:34px}
+#tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}
+/* ---------- Records de Tunisie (aperçu 18 déc. 2026) : variante a = tableau Messieurs | Épreuve | Dames, b = grille des âges ---------- */
+.rtn{margin-top:6px}
+.rtn-hd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.rtn-h{font:900 clamp(1.5rem,2.6vw,2.15rem)/1.08 Archivo,sans-serif;margin:4px 0 8px;color:var(--ink)}
+.rtn-hd .standfirst{margin:0}
+.rtn-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rtn-k{background:var(--navy);color:#fff;padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.rtn-k b{font:900 1.7rem/1 Archivo,sans-serif;color:var(--yellow,#FFC72C)}.rtn-k span{font:800 .7rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.rtn-k small{font-size:.72rem;opacity:.8;line-height:1.25}
+.rtn-top{margin-top:12px}
+.rtn-top ol{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rtn-top li{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-areas:"i n" "i c";column-gap:6px;row-gap:1px;border-bottom:2px solid var(--navy);padding:4px 0 6px;align-items:start}
+.rtn-top li i{grid-area:i;font:900 1.2rem Archivo,sans-serif;color:var(--red,#C8102E);font-style:normal}
+.rtn-top li b{grid-area:n;font-size:.84rem;line-height:1.15}.rtn-top li span{grid-area:c;font-size:.72rem;color:var(--muted)}
+.rtn-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.rtn-ctl #rtn-g{display:none}.rtn[data-v="b"] .rtn-ctl #rtn-g{display:inline-flex}
+.rtn-cl{display:inline-flex;align-items:center;gap:4px;font:800 .68rem Archivo,sans-serif;color:var(--navy);flex:none}
+.rtn-cl img{width:16px;height:16px;object-fit:contain}.rtn-cl .mono{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#D9DCDF;color:#555;font:800 .45rem Archivo,sans-serif;font-style:normal}
+.rtn-b .rb-sw b{white-space:normal}.rtn-rel .rb-mt{white-space:normal}
+.rtn-mx{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rtn-mx>.lbl{grid-column:1/-1}
+.rtn-mxr{display:grid;grid-template-columns:128px minmax(0,1fr);background:#F4F6F8;border-top:3px solid var(--navy)}
+.rtn-mxe{display:flex;flex-direction:column;justify-content:center;padding:6px 10px;background:#EAF0F5;font-size:.72rem;text-transform:uppercase;color:var(--muted);font-weight:700}.rtn-mxe b{font:900 1rem Archivo,sans-serif;color:var(--navy);text-transform:none}
+.rtn-src{margin-top:12px}
+.rtn-gw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:3px solid var(--navy)}
+.rtn-g{width:100%;border-collapse:collapse;table-layout:fixed;min-width:860px}
+.rtn-g thead th{background:var(--navy);color:#fff;font:800 .72rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:start}
+.rtn-g thead th:first-child{width:118px}.rtn-g thead th.tc{background:var(--red,#C8102E)}
+.rtn-g tbody th{background:#EAF0F5;text-align:start;padding:6px 8px;font:700 .7rem Archivo,sans-serif;text-transform:uppercase;color:var(--muted)}
+.rtn-g tbody th b{display:block;font:900 1rem Archivo,sans-serif;color:var(--navy);text-transform:none}
+.rtn-g td{padding:6px 7px;border-bottom:1px solid var(--hair);vertical-align:top;cursor:pointer;line-height:1.2}
+.rtn-g tr:nth-child(odd) td{background:#F4F6F8}
+.rtn-g td b{display:block;font:900 1rem Archivo,sans-serif;color:var(--ink)}.rtn-g td span{display:block;font-size:.76rem}.rtn-g td small{font-size:.68rem;color:var(--muted)}
+.rtn-g td:last-child{box-shadow:inset 3px 0 0 var(--red,#C8102E)}.rtn-g td:last-child b{color:var(--red,#C8102E)}
+.rtn-g td.na{color:var(--muted);cursor:default}.rtn-g td.hl{background:var(--yellow,#FFC72C)!important}
+.rtn-g td b .pend{display:inline;color:#C8102E;font-size:1rem}
+@media (max-width:900px){.rtn-hd{grid-template-columns:1fr;gap:14px}}
+@media (max-width:760px){
+  .rtn{margin-top:30px}
+  .rtn-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.rtn-k{min-height:0}.rtn-k b{font-size:1.4rem}
+  .rtn-top ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rtn-ctl{gap:8px}.rtn-ctl .seg{max-width:100%;overflow-x:auto}
+  .rtn-ctl #rtn-g{display:inline-flex}
+  .rtn-mx{grid-template-columns:1fr}.rtn-mxr{grid-template-columns:86px minmax(0,1fr)}
+  .rtn-g{min-width:640px}.rtn-g thead th:first-child,.rtn-g tbody th{position:sticky;left:0;z-index:1}.rtn-g thead th:first-child{width:84px}
+}
+.rtn-clm{display:none}
+@media (max-width:760px){.rtn-b .rb-sw .rtn-cl{display:none}.rtn-clm{display:inline}.rtn-clm .rtn-cl{margin-inline-end:6px;vertical-align:-3px}}

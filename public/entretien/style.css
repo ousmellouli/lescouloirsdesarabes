@@ -85,3 +85,4 @@ td.n b{display:block}td.n small{color:var(--muted)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
 .ansrow{padding:0 0 14px}.ans .fl{margin-top:8px}.ans video{display:block;margin-top:8px;max-width:min(100%,420px)}
 .dash a{color:var(--blue)}
+.photos{background:#fff8c4;border-inline-start:5px solid var(--yel);padding:14px 18px;font-size:15px}
