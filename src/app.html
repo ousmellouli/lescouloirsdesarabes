@@ -3835,7 +3835,7 @@ function renderTNR(){const el=document.getElementById('trs'); if(!el||typeof TN2
         return `<li class="p${rk}"><span class="md" title="${MD[rk]}">${rk}</span><div class="wh">${who}</div><span class="tm">${E(r[3])}${rt?'<em class="rt">Record de Tunisie</em>':''}</span></li>`;}).join('');
       const full=f[1].filter(r=>r[3]&&!/^(DSQ|NP|ABD|DNS|DQ)/.test(r[3]));
       const tbl=`<details class="trs-full"><summary>Classement complet (${f[1].length})</summary><table><tbody>${f[1].map(r=>`<tr><td class="rk">${E(r[0]||'')}</td><td>${rel?E(r[2]):E(r[1])}${rel?`<small> ${E(r[1])}</small>`:tnAge(r[1],r[2])}</td>${rel?'':`<td class="cl">${tnClub(r[2])}</td>`}<td class="t">${E(r[3]||'')}</td><td class="pt">${r[4]?r[4]+' pts':''}</td></tr>`).join('')}</tbody></table></details>`;
-      const rl=rec?`<p class="rec"><span>Record de Tunisie</span> <b>${E(rec.t)}</b> ${E(rec.h)}${rec.c?' ('+E(rec.c)+')':''} · ${E(rec.p||'')} ${E(rec.y||'')}</p>`:'';
+      const rl=rec?`<p class="rec"><span>Record de Tunisie</span> <b>${E(rec.t)}</b> ${E(rec.h)}${rec.c&&rec.c!==rec.h?' ('+E(rec.c)+')':''} · ${E(rec.p||'')} ${E(rec.y||'')}</p>`:'';
       const ttl=fins.length>1?`<h4>${/Dames/.test(f[0])?'Dames':'Messieurs'}</h4>`:'';
       return `<div class="pod">${ttl}<ol>${li}</ol>${rl}${tbl}</div>`;}).join('');
     ph.forEach(p=>hay+=p[1]+' ');
@@ -3848,10 +3848,10 @@ function renderTNR(){const el=document.getElementById('trs'); if(!el||typeof TN2
     const win=`<div class="tile none"><span class="k">Le temps du vainqueur</span><b>${w?E(w[3]):''}</b><span>${w?E(rel?w[2]:w[1]):''}</span>${ph.length?'':'<em>Pas encore de photo publiée pour cette finale</em>'}</div>`;
     const tiles=ph.map((p,i)=>{const r=(p[7]/p[8]).toFixed(3); return `<button class="tile${p[6]?' w':''}" style="--r:${r}" data-ev="${code}" data-n="${i}" aria-label="${E(p[2])}"><img src="photos/tn25/${p[0]}.webp" alt="${E(p[2])}" width="${p[7]}" height="${p[8]}" loading="lazy" decoding="async"><span class="ov"><b>${E(p[1])}</b></span><span class="cr">© ${E(p[3].replace('page Facebook ',''))}</span></button>`;}).join('');
     const mos=tiles;
-    return `<article class="trs-ev${ph.length?'':' np'}${rtHere?' hasrt':''}" id="r-${code}"><div class="evl"><div class="eh"><span class="sx sx-${sex(code)}">${sx}</span><span class="rd">${E(rnd)}</span></div><h3>${E(tnEv(code).replace(/ [FH]$/,''))}${sex(code)==='W'?' <small>dames</small>':sex(code)==='M'?' <small>messieurs</small>':''}</h3><div class="pods n${fins.length}">${pods}</div></div>${ph.length?`<div class="mos">${mos}</div>`:''}</article>`;};
+    return `<article class="trs-ev${ph.length?'':' np'}${fins.length>1?' wide':''}${rtHere?' hasrt':''}" id="r-${code}"><div class="evl"><div class="eh"><span class="sx sx-${sex(code)}">${sx}</span><span class="rd">${E(rnd)}</span></div><h3>${E(tnEv(code).replace(/ [FH]$/,''))}${sex(code)==='W'?' <small>dames</small>':sex(code)==='M'?' <small>messieurs</small>':''}</h3><div class="pods n${fins.length}">${pods}</div></div>${ph.length?`<div class="mos">${mos}</div>`:''}</article>`;};
   let html=''; days.forEach(d=>{ if(TRS_D!=='all'&&+TRS_D!==d.di) return;
     const evs=d.ev.map(c=>evHTML(c,d.di)).join(''); if(!evs) return;
-    html+=`<div class="trs-day" id="trs-j${d.di+1}"><div class="dh"><span class="dn">Jour ${d.di+1}</span><span class="dd">${DL[d.di]}</span><span class="dc">${(evs.match(/<article/g)||[]).length} finales</span></div>${evs}</div>`;});
+    html+=`<div class="trs-day" id="trs-j${d.di+1}"><div class="dh"><span class="dn">Jour ${d.di+1}</span><span class="dd">${DL[d.di]}</span><span class="dc">${(evs.match(/<article/g)||[]).length} finales</span></div><div class="evg">${evs}</div></div>`;});
   el.innerHTML=html||'<p class="trs-empty">Aucun résultat pour cette recherche.</p>';
   const ks=document.getElementById('trs-ks'); if(ks&&!ks.dataset.k){ks.dataset.k=1; const ph=typeof TN25_PH!=='undefined'?Object.values(TN25_PH).reduce((a,b)=>a+b.length,0):0;
     ks.innerHTML=`<div><b>${Object.keys(TN25_FULL).reduce((a,c)=>a+TN25_FULL[c].filter(r=>/^Finale/.test(r[0])).length,0)}</b><span>finales</span></div><div><b>5</b><span>jours</span></div><div><b>${ph}</b><span>photos</span></div><div><b>${nRT}</b><span>record${nRT>1?'s':''} de Tunisie</span></div>`;}
