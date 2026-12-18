@@ -119,7 +119,7 @@ nav.sections a[aria-current="true"]{background:var(--navy);color:#fff}
 
 /* ===== multi-page mode (html[data-page]) : one section per page ===== */
 html[data-page] section.page{display:none}
-html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
+html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="rectn"] #rectn,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
@@ -1037,3 +1037,59 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 /* Nageurs engagés par club : section à part sous le Programme par jour */
 #tunisie25 .tn-eff{margin-top:34px}
 #tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}
+
+/* Calligraphie arabe en filigrane derrière le bandeau (18 Dec 2026, choix d'Ous : B « Encre marine »).
+   Les mots (سباحة، حرة، فراشة…) sont un masque : la couleur vient de background. */
+.mast{position:relative;isolation:isolate;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#001a33;opacity:.42;
+  -webkit-mask:url(../photos/calligraphie-bandeau.webp) center/auto 112% repeat-x;mask:url(../photos/calligraphie-bandeau.webp) center/auto 112% repeat-x}
+@media (max-width:700px){.mast::before{-webkit-mask-image:url(../photos/calligraphie-bandeau-1200.webp);mask-image:url(../photos/calligraphie-bandeau-1200.webp);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center;mask-position:center}}
+
+/* ---------- Records de Tunisie (aperçu 18 déc. 2026) : variante a = tableau Messieurs | Épreuve | Dames, b = grille des âges ---------- */
+.rtn{margin-top:6px}
+.rtn-hd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.rtn-h{font:900 clamp(1.5rem,2.6vw,2.15rem)/1.08 Archivo,sans-serif;margin:4px 0 8px;color:var(--ink)}
+.rtn-hd .standfirst{margin:0}
+.rtn-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rtn-k{background:var(--navy);color:#fff;padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.rtn-k b{font:900 1.7rem/1 Archivo,sans-serif;color:var(--yellow,#FFC72C)}.rtn-k span{font:800 .7rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.rtn-k small{font-size:.72rem;opacity:.8;line-height:1.25}
+.rtn-top{margin-top:12px}
+.rtn-top ol{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rtn-top li{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-areas:"i n" "i c";column-gap:6px;row-gap:1px;border-bottom:2px solid var(--navy);padding:4px 0 6px;align-items:start}
+.rtn-top li i{grid-area:i;font:900 1.2rem Archivo,sans-serif;color:var(--red,#C8102E);font-style:normal}
+.rtn-top li b{grid-area:n;font-size:.84rem;line-height:1.15}.rtn-top li span{grid-area:c;font-size:.72rem;color:var(--muted)}
+.rtn-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.rtn-ctl #rtn-g{display:none}.rtn[data-v="b"] .rtn-ctl #rtn-g{display:inline-flex}
+.rtn-cl{display:inline-flex;align-items:center;gap:4px;font:800 .68rem Archivo,sans-serif;color:var(--navy);flex:none}
+.rtn-cl img{width:16px;height:16px;object-fit:contain}.rtn-cl .mono{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#D9DCDF;color:#555;font:800 .45rem Archivo,sans-serif;font-style:normal}
+.rtn-b .rb-sw b{white-space:normal}.rtn-rel .rb-mt{white-space:normal}
+.rtn-mx{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rtn-mx>.lbl{grid-column:1/-1}
+.rtn-mxr{display:grid;grid-template-columns:128px minmax(0,1fr);background:#F4F6F8;border-top:3px solid var(--navy)}
+.rtn-mxe{display:flex;flex-direction:column;justify-content:center;padding:6px 10px;background:#EAF0F5;font-size:.72rem;text-transform:uppercase;color:var(--muted);font-weight:700}.rtn-mxe b{font:900 1rem Archivo,sans-serif;color:var(--navy);text-transform:none}
+.rtn-src{margin-top:12px}
+.rtn-gw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:3px solid var(--navy)}
+.rtn-g{width:100%;border-collapse:collapse;table-layout:fixed;min-width:860px}
+.rtn-g thead th{background:var(--navy);color:#fff;font:800 .72rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:start}
+.rtn-g thead th:first-child{width:118px}.rtn-g thead th.tc{background:var(--red,#C8102E)}
+.rtn-g tbody th{background:#EAF0F5;text-align:start;padding:6px 8px;font:700 .7rem Archivo,sans-serif;text-transform:uppercase;color:var(--muted)}
+.rtn-g tbody th b{display:block;font:900 1rem Archivo,sans-serif;color:var(--navy);text-transform:none}
+.rtn-g td{padding:6px 7px;border-bottom:1px solid var(--hair);vertical-align:top;cursor:pointer;line-height:1.2}
+.rtn-g tr:nth-child(odd) td{background:#F4F6F8}
+.rtn-g td b{display:block;font:900 1rem Archivo,sans-serif;color:var(--ink)}.rtn-g td span{display:block;font-size:.76rem}.rtn-g td small{font-size:.68rem;color:var(--muted)}
+.rtn-g td:last-child{box-shadow:inset 3px 0 0 var(--red,#C8102E)}.rtn-g td:last-child b{color:var(--red,#C8102E)}
+.rtn-g td.na{color:var(--muted);cursor:default}.rtn-g td.hl{background:var(--yellow,#FFC72C)!important}
+.rtn-g td b .pend{display:inline;color:#C8102E;font-size:1rem}
+@media (max-width:900px){.rtn-hd{grid-template-columns:1fr;gap:14px}}
+@media (max-width:760px){
+  .rtn{margin-top:30px}
+  .rtn-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.rtn-k{min-height:0}.rtn-k b{font-size:1.4rem}
+  .rtn-top ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rtn-ctl{gap:8px}.rtn-ctl .seg{max-width:100%;overflow-x:auto}
+  .rtn-ctl #rtn-g{display:inline-flex}
+  .rtn-mx{grid-template-columns:1fr}.rtn-mxr{grid-template-columns:86px minmax(0,1fr)}
+  .rtn-g{min-width:640px}.rtn-g thead th:first-child,.rtn-g tbody th{position:sticky;left:0;z-index:1}.rtn-g thead th:first-child{width:84px}
+}
+.rtn-clm{display:none}
+@media (max-width:760px){.rtn-b .rb-sw .rtn-cl{display:none}.rtn-clm{display:inline}.rtn-clm .rtn-cl{margin-inline-end:6px;vertical-align:-3px}}
