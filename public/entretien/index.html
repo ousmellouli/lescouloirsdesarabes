@@ -50,7 +50,8 @@ function draw(){
  if(cur<0){
   app.innerHTML=`<div class="g">${side()}<main class="main"><div class="kick"><span>Bienvenue</span></div><h1 class="q">Merci d'avoir accepté cet entretien.</h1>
   <p class="intro">${esc(D.intro||"")}</p>
-  <p class="help">Répondez à votre rythme : une question à la fois, par écrit ou par note vocale, avec des photos si vous le souhaitez. Vous pouvez sauter une question et y revenir. Quand vous avez terminé, cliquez sur « Envoyer mes réponses » à la dernière question.</p>
+  <p class="help">Répondez à votre rythme : une question à la fois, par écrit ou par note vocale. Vous pouvez sauter une question et y revenir. Quand vous avez terminé, cliquez sur « Envoyer mes réponses » à la dernière question.</p>
+  <div class="photos"><b>Vos photos sont précieuses.</b> Photos d'époque, de compétitions, d'équipes, de clubs ou de voyages : plus il y en a, plus l'entretien sera vivant. Nous vous serions très reconnaissants d'en partager un maximum avec nous ici, avec le bouton « Ajouter des photos » sous chaque question.</div>
   <div class="navq"><span></span><button class="btn dark" data-go="0">Commencer</button></div></main></div>`;return}
  const q=D.questions[cur],last=cur===n-1;
  const files=D.files.filter(f=>f.idx===cur).map(f=>`<span>${esc(f.name)}<button data-del="${esc(f.id)}" aria-label="Retirer ${esc(f.name)}">×</button></span>`).join("");
@@ -67,7 +68,7 @@ function draw(){
   <label class="btn">${ic.img}Ajouter des photos<input type="file" accept="image/*" multiple data-file hidden></label>
  </div>
  ${files?`<div class="files">${files}</div>`:""}
- <p class="help" id="up">Pour une photo, indiquez si possible dans votre réponse l'année et l'auteur : chaque photo publiée sera créditée.</p>
+ <p class="help" id="up"><b>Une photo pour illustrer ce souvenir ?</b> Partagez-la ici, elle sera la bienvenue. Indiquez si possible l'année et l'auteur : chaque photo publiée sera créditée.</p>
  <div class="navq"><button class="btn" data-go="${cur-1}" ${cur===0?"disabled":""}>Précédente</button>
  ${last?`<button class="btn pri" data-send>${D.submitted_at?"Renvoyer mes réponses":"Envoyer mes réponses"}</button>`:`<button class="btn dark" data-go="${cur+1}">Suivante</button>`}</div>
  </main></div>`;
