@@ -1029,12 +1029,9 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 #tunisie25 .tn-eff{margin-top:34px}
 #tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}
 
-/* Calligraphie arabe en filigrane derrière le bandeau (18 Dec 2026).
-   Les mots (سباحة، حرة، فراشة…) sont un masque : la couleur vient de background-color.
-   Variantes d'aperçu : ?cal=a (filigrane blanc, défaut) · ?cal=b (encre marine) · ?cal=c (or). */
+/* Calligraphie arabe en filigrane derrière le bandeau (18 Dec 2026, choix d'Ous : B « Encre marine »).
+   Les mots (سباحة، حرة، فراشة…) sont un masque : la couleur vient de background. */
 .mast{position:relative;isolation:isolate;overflow:hidden}
-.mast::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#fff;opacity:.085;
+.mast::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#001a33;opacity:.42;
   -webkit-mask:url(../photos/calligraphie-bandeau.webp) center/auto 112% repeat-x;mask:url(../photos/calligraphie-bandeau.webp) center/auto 112% repeat-x}
-@media (max-width:700px){.mast::before{inset:0;opacity:.1;-webkit-mask-image:url(../photos/calligraphie-bandeau-1200.webp);mask-image:url(../photos/calligraphie-bandeau-1200.webp);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center;mask-position:center}}
-.mast.cal-b::before{background:#001a33;opacity:.42}
-.mast.cal-c::before{background:var(--yellow);opacity:.15}
+@media (max-width:700px){.mast::before{-webkit-mask-image:url(../photos/calligraphie-bandeau-1200.webp);mask-image:url(../photos/calligraphie-bandeau-1200.webp);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center;mask-position:center}}
