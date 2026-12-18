@@ -559,7 +559,7 @@ function apresPekin(){
     const order=[A('home'),A('cote'),grp('tn',['tunisie25','rectn']),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
     const rest=[...nav.querySelectorAll(':scope > a')].filter(a=>!order.includes(a));
     order.concat(rest).forEach(x=>nav.appendChild(x));
-    const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
+    const tnA=A('tunisie25'); if(tnA){tnA.dataset.i='nav_tn_dd';} const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
     nav.addEventListener('click',e=>{const b=e.target.closest('.ca-grp > button'); if(!b) return; const g=b.parentNode, on=!g.classList.contains('open'); $$('.ca-grp.open',nav).forEach(x=>x.classList.toggle('open',false)); g.classList.toggle('open',on);});
     document.addEventListener('click',e=>{if(!e.target.closest('.ca-grp')) $$('.ca-grp.open').forEach(x=>x.classList.toggle('open',false));});
   }
