@@ -3653,7 +3653,7 @@ function renderTNInd(){const el=document.getElementById('tn-ind'); if(!el) retur
   const evs=k=>tnEv(k).replace(/ (F|H)$/,'');
   const tab=(G,t,cls)=>{let pr=null,rk=0; const rows=G.slice(0,10).map((p,i)=>{const key=p.m.join('-'); if(key!==pr){rk=i+1;pr=key;}
       const tot=p.m[0]+p.m[1]+p.m[2], ti=p.ev.length?`Titres : ${p.ev.map(evs).join(', ')}${p.m[0]>p.ev.length?` + ${p.m[0]-p.ev.length} en relais`:''}`:(p.m[0]?'Titres en relais':'');
-      return `<tr class="${rk===1?'top':''}"><td class="rk">${rk}</td><td class="lg">${lg(p.c)}</td><td class="cn"><b>${esc(p.n)}</b><small>${esc(p.c.split(' ')[0])}${ti?' · '+esc(ti):''}</small></td><td class="g">${p.m[0]}</td><td class="s">${p.m[1]}</td><td class="b">${p.m[2]}</td><td class="t">${tot}</td></tr>`;}).join('');
+      return `<tr class="${rk===1?'top':''}"><td class="rk">${rk}</td><td class="lg">${lg(p.c)}</td><td class="cn"><b>${esc(p.n)}</b><small>${esc(p.c.split(' ')[0])}${ti?`<span class="ti"> · ${esc(ti)}</span>`:''}</small></td><td class="g">${p.m[0]}</td><td class="s">${p.m[1]}</td><td class="b">${p.m[2]}</td><td class="t">${tot}</td></tr>`;}).join('');
     return `<div class="tn-ind-col ${cls}"><h4 class="tn-pts-s">${t}</h4><table class="tn-med tn-ind-t"><thead><tr><th>#</th><th></th><th>Nageur</th><th class="g" title="Or">Or</th><th class="s" title="Argent">Arg.</th><th class="b" title="Bronze">Br.</th><th class="t">Total</th></tr></thead><tbody>${rows}</tbody></table></div>`;};
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${fin?'Classement final':'Classement provisoire'}</span><span>Après le jour ${last+1} (${dl} décembre) · épreuves individuelles et relais</span></div>
   <h3 class="tn-pts-t" id="tn-ind-t">Le classement individuel</h3>

@@ -1148,3 +1148,4 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .tn-ind-t{width:100%}
 .tn-ind-t td.cn small{display:block;white-space:normal;line-height:1.3}
 @media (max-width:900px){.tn-ind-g{grid-template-columns:1fr}}
+@media (max-width:760px){.tn-ind-t .ti{display:none}.tn-ind-t td{height:40px}.tn-ind-t td.cn b{font-size:.9rem}}
