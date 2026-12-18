@@ -375,6 +375,16 @@ var s=d.querySelector('#ca-tabs.ca-ghost #ca-inst-strip'),no=false;try{no=matchM
       const pi = html.indexOf(`<section class="page" id="${g.PG}"><div class="wrap">`), ri = html.indexOf('<div class="runhead">', pi), re = html.indexOf('</div>', ri);
       if (pi > 0 && ri > 0 && re > 0 && html.slice(pi, ri).indexOf('<section', 10) < 0) html = html.slice(0, re + 6) + g.dos + html.slice(re + 6);
     }
+    // every page carries all the sections (1.9 MB) and only shows its own: put its own section first in <main>, so the browser
+    // reaches it (and paints it) right after the masthead instead of after ~700 KB of hidden sections
+    if (g.PG !== 'home') {
+      const a = html.indexOf(`<section class="page" id="${g.PG}">`), m0 = html.indexOf('<section class="page"', html.indexOf('<main>'));
+      if (a > m0 && m0 > 0) {
+        let e = html.indexOf('<section class="page"', a + 10); const mEnd = html.indexOf('</main>', a); if (e < 0 || (mEnd > 0 && mEnd < e)) e = mEnd;
+        const sec = html.slice(a, e);
+        if (e > a && /<\/section>\s*$/.test(sec)) html = html.slice(0, m0) + sec + html.slice(m0, a) + html.slice(e);
+      }
+    }
     fs.writeFileSync(f, html); nGhost++;
   }
   await gctx.close(); gsrv.close();
