@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Entretien · La natation du monde arabe</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/entretien/style.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/fr/">La <b>NATATION</b> du monde arabe</a><span class="tag">Entretien</span></div></header>
+<div id="app"><p class="msg">Chargement de votre entretien…</p></div>
+<script>
+{
+const API="https://tlna-entretiens.ousmellouli.workers.dev";
+const T=(location.hash.slice(1)||"").replace(/[^A-Za-z0-9_-]/g,"");
+const app=document.getElementById("app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>',up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>'};
+let D=null,cur=0,timer=null,pending=false,status="",err=false,rec=null,busy=0;
+const A=i=>(D.answers.find(a=>a.idx===i)||{}).text||"";
+const answered=()=>D.questions.filter((q,i)=>A(i).trim()).length;
+const hm=iso=>{const d=new Date(iso);return d.getHours()+" h "+String(d.getMinutes()).padStart(2,"0")};
+function fail(t){app.innerHTML=`<div class="msg"><h1>${esc(t)}</h1><p>Si le problème continue, écrivez-nous : contact@sibeha.com</p></div>`}
+async function load(){
+ if(!T){fail("Ce lien est incomplet.");return}
+ try{const r=await fetch(`${API}/g/${T}`);if(r.status===404){fail("Ce lien d'entretien n'existe pas.");return}D=await r.json()}catch(e){fail("Connexion impossible pour le moment.");return}
+ try{const s=localStorage.getItem("ent-cur-"+T);if(s!==null)cur=Math.min(+s,D.questions.length-1)}catch(e){}
+ if(!D.answers.length&&!D.files.length)cur=-1;
+ status=D.last_at&&D.answers.length?`Dernier enregistrement à ${hm(D.last_at)}. Vous pouvez revenir plus tard avec le même lien.`:"Vos réponses s'enregistrent automatiquement. Vous pouvez revenir plus tard avec le même lien.";
+ draw();
+}
+function side(){
+ const n=D.questions.length,k=answered();let ch="",list="";
+ D.questions.forEach((q,i)=>{if(q.c!==ch){if(list)list+="</ul>";ch=q.c;list+=`<p class="ch">${esc(ch)}</p><ul class="ql">`}
+  const ok=A(i).trim()||D.files.some(f=>f.idx===i);
+  list+=`<li><button data-go="${i}" ${i===cur?'aria-current="step"':''}><span class="dot ${ok?'ok':''}">${ok?'✓':''}</span><span>${i+1}. ${esc(q.q.length>64?q.q.slice(0,62)+'…':q.q)}</span></button></li>`});
+ list+="</ul>";
+ const ini=D.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+ return `<aside class="side"><div class="who"><div class="av">${esc(ini)}</div><div><h2>${esc(D.name)}</h2><p>Entretien pour sibeha.com · ${n} questions</p></div></div>
+ <div class="prog"><span id="pk">${k} réponse${k>1?"s":""} sur ${n}</span><span id="pp">${Math.round(k/n*100)} %</span></div><div class="bar"><i id="pb" style="width:${k/n*100}%"></i></div>
+ <p class="saved ${err?"err":""}" id="st" aria-live="polite">${esc(status)}</p>${list}</aside>`;
+}
+function draw(){
+ const n=D.questions.length;
+ if(cur<0){
+  app.innerHTML=`<div class="g">${side()}<main class="main"><div class="kick"><span>Bienvenue</span></div><h1 class="q">Merci d'avoir accepté cet entretien.</h1>
+  <p class="intro">${esc(D.intro||"")}</p>
+  <p class="help">Répondez à votre rythme : une question à la fois, par écrit ou par note vocale. Vous pouvez sauter une question et y revenir. Quand vous avez terminé, cliquez sur « Envoyer mes réponses » à la dernière question.</p>
+  <div class="photos"><b>Vos souvenirs sont précieux.</b> Photos d'époque, de compétitions, d'équipes, de clubs ou de voyages : plus il y en a, plus l'entretien sera vivant. Nous vous serions très reconnaissants d'en partager un maximum avec nous ici, avec le bouton « Ajouter des photos » sous chaque question.</div>
+  <div class="navq"><span></span><button class="btn dark" data-go="0">Commencer</button></div></main></div>`;return}
+ const q=D.questions[cur],last=cur===n-1;
+ const files=D.files.filter(f=>f.idx===cur).map(f=>`<span>${esc(f.name)}<button data-del="${esc(f.id)}" aria-label="Retirer ${esc(f.name)}">×</button></span>`).join("");
+ const canRec=!!(window.MediaRecorder&&navigator.mediaDevices?.getUserMedia);
+ app.innerHTML=`<div class="g">${side()}<main class="main">
+ ${D.submitted_at?`<div class="done"><b>Merci, vos réponses ont bien été envoyées.</b> Vous pouvez encore les compléter : renvoyez-les simplement à la fin.</div>`:""}
+ <div class="kick"><span>${esc(q.c)}</span><span>Question ${cur+1} sur ${n}</span></div>
+ <h1 class="q">${esc(q.q)}</h1>
+ <label class="help" for="ta">Votre réponse, aussi longue que vous voulez :</label>
+ <textarea id="ta" placeholder="Écrivez ici…">${esc(A(cur))}</textarea>
+ <div class="tools">
+  ${canRec?`<button class="btn ${rec?"rec":""}" id="recb">${ic.mic}${rec?"Arrêter et envoyer la note vocale":"Enregistrer une note vocale"}</button>`:""}
+  <label class="btn">${canRec?ic.up:ic.mic}${canRec?"Joindre un fichier audio":"Ajouter une note vocale"}<input type="file" accept="audio/*" data-file hidden></label>
+  <label class="btn">${ic.img}Ajouter des photos<input type="file" accept="image/*" multiple data-file hidden></label>
+ </div>
+ ${files?`<div class="files">${files}</div>`:""}
+ <p class="help" id="up"><b>Une photo pour illustrer ce souvenir ?</b> Partagez-la ici, elle sera la bienvenue. Indiquez si possible l'année et l'auteur : chaque photo publiée sera créditée.</p>
+ <div class="navq"><button class="btn" data-go="${cur-1}" ${cur===0?"disabled":""}>Précédente</button>
+ ${last?`<button class="btn pri" data-send>${D.submitted_at?"Renvoyer mes réponses":"Envoyer mes réponses"}</button>`:`<button class="btn dark" data-go="${cur+1}">Suivante</button>`}</div>
+ </main></div>`;
+}
+function setStatus(t,e){status=t;err=!!e;const s=document.getElementById("st");if(s){s.textContent=t;s.classList.toggle("err",err)}}
+function progress(){const n=D.questions.length,k=answered();const a=document.getElementById("pk"),b=document.getElementById("pp"),c=document.getElementById("pb");if(a){a.textContent=`${k} réponse${k>1?"s":""} sur ${n}`;b.textContent=Math.round(k/n*100)+" %";c.style.width=k/n*100+"%"}}
+async function save(i){
+ clearTimeout(timer);if(!pending)return;pending=false;
+ const text=A(i);
+ try{const r=await fetch(`${API}/g/${T}/a/${i}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+  if(!r.ok)throw 0;const j=await r.json();setStatus(`Enregistré à ${hm(j.at)}. Vous pouvez revenir plus tard avec le même lien.`)}
+ catch(e){pending=true;setStatus("Pas de connexion : votre texte n'est pas encore enregistré. Nouvel essai dans quelques secondes.",1);timer=setTimeout(()=>save(i),5000)}
+}
+async function go(i){await save(cur);cur=i;try{localStorage.setItem("ent-cur-"+T,i)}catch(e){}draw();scrollTo(0,0)}
+async function upload(file,i){
+ if(file.size>25*1024*1024){setStatus(`« ${file.name} » dépasse 25 Mo.`,1);return}
+ busy++;const up=document.getElementById("up");if(up)up.textContent=`Envoi de « ${file.name} »…`;
+ try{const r=await fetch(`${API}/g/${T}/f/${i}`,{method:"POST",headers:{"Content-Type":file.type||"application/octet-stream","X-Name":encodeURIComponent(file.name)},body:file});
+  const j=await r.json();if(!r.ok)throw j.error;D.files.push(j.file);setStatus(`« ${file.name} » ajouté.`)}
+ catch(e){setStatus(e==="type"?"Ce type de fichier n'est pas accepté (audio ou photo seulement).":`L'envoi de « ${file.name} » a échoué. Réessayez.`,1)}
+ busy--;if(cur===i)draw();progress();
+}
+async function toggleRec(){
+ if(rec){rec.stop();return}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const m=new MediaRecorder(s);const i=cur;const t0=Date.now();
+  m.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  m.onstop=()=>{s.getTracks().forEach(t=>t.stop());rec=null;const type=(m.mimeType||"audio/webm").split(";")[0];const ext=type.includes("mp4")?"m4a":type.includes("ogg")?"ogg":"webm";const sec=Math.round((Date.now()-t0)/1000);
+   upload(new File(ch,`note-vocale-q${i+1}-${Math.floor(sec/60)}min${String(sec%60).padStart(2,"0")}.${ext}`,{type}),i);draw()};
+  m.start();rec=m;draw();setStatus("Enregistrement en cours… Cliquez sur « Arrêter » quand vous avez fini.")}
+ catch(e){setStatus("Le micro n'est pas accessible. Vous pouvez joindre un fichier audio à la place.",1)}
+}
+document.addEventListener("click",async e=>{
+ const g=e.target.closest("[data-go]");if(g&&!g.disabled){if(rec)rec.stop();go(+g.dataset.go);return}
+ if(e.target.closest("#recb")){toggleRec();return}
+ const d=e.target.closest("[data-del]");if(d){const id=d.dataset.del;try{await fetch(`${API}/g/${T}/f/${id}`,{method:"DELETE"});D.files=D.files.filter(f=>f.id!==id);draw()}catch(x){setStatus("Suppression impossible pour le moment.",1)}return}
+ const s=e.target.closest("[data-send]");if(s){await save(cur);if(busy){setStatus("Un fichier est encore en cours d'envoi, patientez un instant.",1);return}
+  s.disabled=true;try{const r=await fetch(`${API}/g/${T}/submit`,{method:"POST"});if(!r.ok)throw 0;D.submitted_at=(await r.json()).at;draw();setStatus("Réponses envoyées. Merci !")}catch(x){s.disabled=false;setStatus("L'envoi a échoué. Vérifiez votre connexion et réessayez.",1)}}
+});
+document.addEventListener("input",e=>{if(e.target.id!=="ta")return;const a=D.answers.find(x=>x.idx===cur);if(a)a.text=e.target.value;else D.answers.push({idx:cur,text:e.target.value});
+ pending=true;setStatus("Enregistrement…");clearTimeout(timer);const i=cur;timer=setTimeout(()=>save(i),900);progress()});
+document.addEventListener("change",e=>{if(e.target.matches("[data-file]"))[...e.target.files].forEach(f=>upload(f,cur))});
+addEventListener("beforeunload",e=>{if(pending||busy||rec){save(cur);e.preventDefault();e.returnValue=""}});
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save(cur)});
+load();
+}
+</script>
+</body>
+</html>
