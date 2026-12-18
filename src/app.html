@@ -3847,8 +3847,8 @@ function renderTNR(){const el=document.getElementById('trs'); if(!el||typeof TN2
     const w=fins[0][1].find(r=>+r[0]===1);
     const win=`<div class="tile none"><span class="k">Le temps du vainqueur</span><b>${w?E(w[3]):''}</b><span>${w?E(rel?w[2]:w[1]):''}</span>${ph.length?'':'<em>Pas encore de photo publiée pour cette finale</em>'}</div>`;
     const tiles=ph.map((p,i)=>{const r=(p[7]/p[8]).toFixed(3); return `<button class="tile${p[6]?' w':''}" style="--r:${r}" data-ev="${code}" data-n="${i}" aria-label="${E(p[2])}"><img src="photos/tn25/${p[0]}.webp" alt="${E(p[2])}" width="${p[7]}" height="${p[8]}" loading="lazy" decoding="async"><span class="ov"><b>${E(p[1])}</b></span><span class="cr">© ${E(p[3].replace('page Facebook ',''))}</span></button>`;}).join('');
-    const mos=win+tiles;
-    return `<article class="trs-ev${ph.length?'':' np'}${rtHere?' hasrt':''}" id="r-${code}"><div class="evl"><div class="eh"><span class="sx sx-${sex(code)}">${sx}</span><span class="rd">${E(rnd)}</span></div><h3>${E(tnEv(code).replace(/ [FH]$/,''))}${sex(code)==='W'?' <small>dames</small>':sex(code)==='M'?' <small>messieurs</small>':''}</h3>${pods}</div><div class="mos">${mos}</div></article>`;};
+    const mos=tiles;
+    return `<article class="trs-ev${ph.length?'':' np'}${rtHere?' hasrt':''}" id="r-${code}"><div class="evl"><div class="eh"><span class="sx sx-${sex(code)}">${sx}</span><span class="rd">${E(rnd)}</span></div><h3>${E(tnEv(code).replace(/ [FH]$/,''))}${sex(code)==='W'?' <small>dames</small>':sex(code)==='M'?' <small>messieurs</small>':''}</h3><div class="pods n${fins.length}">${pods}</div></div>${ph.length?`<div class="mos">${mos}</div>`:''}</article>`;};
   let html=''; days.forEach(d=>{ if(TRS_D!=='all'&&+TRS_D!==d.di) return;
     const evs=d.ev.map(c=>evHTML(c,d.di)).join(''); if(!evs) return;
     html+=`<div class="trs-day" id="trs-j${d.di+1}"><div class="dh"><span class="dn">Jour ${d.di+1}</span><span class="dd">${DL[d.di]}</span><span class="dc">${(evs.match(/<article/g)||[]).length} finales</span></div>${evs}</div>`;});
