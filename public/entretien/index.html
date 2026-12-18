@@ -51,7 +51,7 @@ function draw(){
   app.innerHTML=`<div class="g">${side()}<main class="main"><div class="kick"><span>Bienvenue</span></div><h1 class="q">Merci d'avoir accepté cet entretien.</h1>
   <p class="intro">${esc(D.intro||"")}</p>
   <p class="help">Répondez à votre rythme : une question à la fois, par écrit ou par note vocale. Vous pouvez sauter une question et y revenir. Quand vous avez terminé, cliquez sur « Envoyer mes réponses » à la dernière question.</p>
-  <div class="photos"><b>Vos photos sont précieuses.</b> Photos d'époque, de compétitions, d'équipes, de clubs ou de voyages : plus il y en a, plus l'entretien sera vivant. Nous vous serions très reconnaissants d'en partager un maximum avec nous ici, avec le bouton « Ajouter des photos » sous chaque question.</div>
+  <div class="photos"><b>Vos souvenirs sont précieux.</b> Photos d'époque, de compétitions, d'équipes, de clubs ou de voyages : plus il y en a, plus l'entretien sera vivant. Nous vous serions très reconnaissants d'en partager un maximum avec nous ici, avec le bouton « Ajouter des photos » sous chaque question.</div>
   <div class="navq"><span></span><button class="btn dark" data-go="0">Commencer</button></div></main></div>`;return}
  const q=D.questions[cur],last=cur===n-1;
  const files=D.files.filter(f=>f.idx===cur).map(f=>`<span>${esc(f.name)}<button data-del="${esc(f.id)}" aria-label="Retirer ${esc(f.name)}">×</button></span>`).join("");
