@@ -447,7 +447,8 @@ td.dd{white-space:nowrap}
 .depeche p{font-size:.95rem;line-height:1.55;margin:0 0 10px;text-align:justify;hyphens:auto}
 .depeche .dp-lead{font-size:clamp(1.05rem,1.8vw,1.28rem);line-height:1.4;font-weight:400;color:#2C3740;max-width:none;margin-bottom:14px}
 .depeche .dp-ph{margin:0 0 16px}
-.depeche .dp-ph img{display:block;width:100%;aspect-ratio:3/2;max-height:620px;object-fit:cover}
+.depeche .dp-ph picture{display:block}
+.dp-ph img{display:block;width:100%;aspect-ratio:3/2;max-height:620px;object-fit:cover}
 .depeche .dp-ph figcaption{font:700 .85rem var(--f-head);padding:6px 0 0;color:var(--ink,#14202b)}
 .depeche .dp-cols{column-count:3;column-gap:26px;column-rule:1px solid #D9DEE2}
 .depeche .dp-cols p{break-inside:auto}
@@ -2920,7 +2921,7 @@ const dpId=(x,i)=>x.slug||('depeche-'+(i+1));
 const DP_COMP={tn25:{h:'Championnats de Tunisie de natation (25 m) · 14–18 décembre 2026',bar:'Tunisie 25 m'}};
 function dpDay(x){if(x.comp) return x.day||DP_COMP[x.comp].bar; const w=pick(x.when).split('·')[1];return `${t('dp_day')} ${x.d}${w?' · '+w.trim().replace(/ du (matin|soir)$/,''):''}`;}
 // main photo; imgSmall: a small photo floated left in the text (text wraps around it on laptop, full width on phone)
-function dpFig(x,c,PR,k){return `<figure class="dp-ph${k}"><img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}><figcaption>${c.cap||''}</figcaption></figure>`;}
+function dpFig(x,c,PR,k){return `<figure class="dp-ph${k}">${x.imgM?`<picture><source media="(max-width:760px)" srcset="${PR}photos/${x.imgM}">`:''}<img src="${PR}photos/${x.img}" alt="${esc(c.cap||'')}" decoding="async"${x.imgPos?` style="object-position:${x.imgPos}"`:''}>${x.imgM?'</picture>':''}<figcaption>${c.cap||''}</figcaption></figure>`;}
 function dpArticle(x){const c=dpC(x),C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'';
   return `<article class="depeche${x.plain?' dp-plain':''}"><div class="dp-k"><span class="dp-tag">${x.tag||t('dp_tag')}</span><span>${pick(x.when)}</span></div><h3 id="dp-dlg-t">${c.t}</h3><p class="dp-lead">${c.lead}</p>${x.img&&!x.imgSmall?dpFig(x,c,PR,''):''}<div class="dp-cols${x.imgSmall?' dp-wr':''}">${x.img&&x.imgSmall&&!x.noFig?dpFig(x,c,PR,' dp-sm'):''}${c.p.map(q=>/^<figure/.test(q)?q.replace(/src="photos\//g,`src="${PR}photos/`):`<p>${q}</p>`).join('')}</div>${x.tab?dpTab(x.tab):''}${x.tabs?dpTabs(x.tabs,PR):''}${c.src?`<p class="dp-src">${c.src}</p>`:''}${x.slug&&C&&C.url?`<p class="dp-share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(C.url+'/fr/resultats/'+x.slug+'/'+(x.shareV?'?v='+x.shareV:''))}" target="_blank" rel="noopener">${t('dp_fb')}</a></p>`:''}</article>`;}
 let dpPushed=false;
@@ -3652,7 +3653,7 @@ function renderTNPts(){const el=document.getElementById("tn-classement"); if(!el
 function renderTNBil(){const el=document.getElementById('tn-bilan'); if(!el) return; const x=DEPECHES.find(y=>y.slug==='tunisie-25m-bilan'); if(!x){el.hidden=true;return;} const c=x.fr;
   const ps=c.p.filter(q=>!/^<figure/.test(q)), fg=c.p.find(q=>/^<figure/.test(q))||'';
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${x.tag}</span><span>${String(x.when).split('|')[0]}</span></div>
-  <div class="tn-an-g"><figure class="tn-an-ph"><img src="photos/${x.img}" width="1808" height="794" alt="${esc(c.cap||'')}" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>
+  <div class="tn-an-g"><figure class="tn-an-ph">${x.imgM?`<picture><source media="(max-width:760px)" srcset="photos/${x.imgM}" width="1088" height="794">`:''}<img src="photos/${x.img}" width="1808" height="794" alt="${esc(c.cap||'')}" decoding="async">${x.imgM?'</picture>':''}<figcaption>${c.cap||''}</figcaption></figure>
   <div class="tn-an-tx"><h3 id="tn-bil-t">${c.t}</h3><p class="tn-bil-l">${c.lead}</p>${ps.slice(0,2).map(q=>`<p>${q}</p>`).join('')}</div></div>
   <div class="tn-bil-cols">${ps.slice(2).map(q=>`<p>${q}</p>`).join('')}</div>${x.tabs?`<div class="depeche">${dpTabs(x.tabs,window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'')}</div>`:''}`;}
 function renderTNAn(){const el=document.getElementById('analyse'); if(!el) return; const A=TN25_AN;

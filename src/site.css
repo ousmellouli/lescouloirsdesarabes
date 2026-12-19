@@ -760,7 +760,7 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .tn-an{margin-top:34px;border-top:6px solid var(--navy);padding-top:14px}
 .tn-an-k{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:700 .8rem var(--f-head);text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
 .tn-an-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;margin-top:14px;align-items:start}
-.tn-an-ph{margin:0}.tn-an-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tn-an-ph{margin:0}.tn-an-ph picture{display:block}.tn-an-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .tn-an-ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}.tn-an-ph figcaption a{color:var(--muted);font-weight:700}
 .tn-an-tx h3{font:900 clamp(1.8rem,3.2vw,2.8rem)/1.02 var(--f-head);font-stretch:80%;margin:0 0 14px;color:var(--ink)}
 .tn-an-tx p{margin:0 0 12px;line-height:1.6;font-size:1.02rem}
