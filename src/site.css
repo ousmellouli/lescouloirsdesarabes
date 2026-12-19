@@ -1209,6 +1209,109 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .depeche .dp-tabs tr.dp-top td{background:#fff6b8}
 .tn-bil .depeche{margin-top:20px}
 
+/* Programme Tunisie 25 m : variantes condensées (?prog=a|b|c) */
+.tn-pv{--pvn:#0b2545;--pvy:#f5c518;--pvr:#d71f2b}
+.pv-leg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:600 .78rem var(--f-head,Archivo,sans-serif);color:#55616c;margin:6px 0 12px}
+.pv-leg .pv-hint{margin-inline-start:auto;color:var(--pvn)}
+.pv-t{display:inline-block;font:800 .62rem/1 var(--f-head,Archivo,sans-serif);letter-spacing:.04em;padding:3px 4px;border-radius:3px;background:var(--pvr);color:#fff;font-style:normal;vertical-align:1px}
+.pv-ev{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 .86rem/1.2 var(--f-head,Archivo,sans-serif);color:var(--pvn);padding:6px 8px;border:1px solid #d9dee3;border-inline-start:4px solid #9aa7b3;background:#fff;transition:background .15s}
+.pv-ev.sF{border-inline-start-color:var(--pvr)}.pv-ev.sH{border-inline-start-color:var(--pvn)}.pv-ev.sMixte,.pv-ev.sFH{border-inline-start-color:var(--pvy)}
+.pv-ev:hover{background:#fff8d6}
+.pv-ev[aria-expanded="true"]{background:var(--pvn);color:#fff;border-color:var(--pvn)}
+.pv-ev:focus-visible{outline:2px solid var(--pvy);outline-offset:1px}
+.pv-ev .pv-n{flex:1}
+.pv-ev .pv-s{font:800 .7rem var(--f-head,Archivo,sans-serif);opacity:.65}
+.pv-sl{display:block;font:800 .68rem var(--f-head,Archivo,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#7a8692;margin:8px 0 4px}
+.pv-det{border:2px solid var(--pvn);border-top:5px solid var(--pvy);background:#fff;margin:12px 0;padding:0 16px 14px}
+.pv-dh{display:flex;align-items:baseline;gap:12px;padding:12px 0 8px;border-bottom:1px solid #e3e6ea;margin-bottom:10px}
+.pv-dh b{font:800 1.15rem var(--f-head,Archivo,sans-serif);color:var(--pvn)}
+.pv-dh span{font:600 .8rem var(--f-head,Archivo,sans-serif);color:#6b7782;flex:1}
+.pv-x{all:unset;cursor:pointer;font-size:1.1rem;padding:2px 8px;color:var(--pvn)}
+.pv-db{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.pv-db .tn-ev{border-top:0;margin:0}
+.pv-db .tn-ev h5{display:none}
+/* A : 5 colonnes */
+.pv-a{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pv-col{background:#f6f4ef;padding:8px 8px 10px;border-top:4px solid var(--pvn)}
+.pv-col h4{margin:0 0 2px;font:800 .9rem var(--f-head,Archivo,sans-serif);color:var(--pvn)}
+.pv-se{display:flex;flex-direction:column;gap:4px}
+.pv-a .pv-ev{font-size:.8rem;padding:5px 7px}
+/* B : grille par nage */
+.pv-b{overflow-x:auto}
+.pv-b table{width:100%;border-collapse:collapse;min-width:640px}
+.pv-b th,.pv-b td{border:1px solid #e1e4e8;padding:4px 6px;vertical-align:middle}
+.pv-b thead th{background:var(--pvn);color:#fff;font:800 .78rem var(--f-head,Archivo,sans-serif);text-transform:uppercase;letter-spacing:.05em;padding:7px 6px}
+.pv-b tbody th{text-align:start;font:800 .82rem var(--f-head,Archivo,sans-serif);color:var(--pvn);background:#f6f4ef;white-space:nowrap;width:1%}
+.pv-b td{text-align:center}
+.pv-b td .pv-ev{display:inline-flex;margin:2px;padding:4px 9px}
+.pv-b td .pv-ev .pv-s{opacity:1;font-size:.8rem}
+.pv-b td .pv-ev .pv-n{flex:none;font-size:.74rem}
+/* C : une ligne par jour */
+.pv-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #e1e4e8}
+.pv-row h4{margin:6px 0 0;font:800 .9rem var(--f-head,Archivo,sans-serif);color:var(--pvn)}
+.pv-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pv-chips .pv-sl{margin:0 4px 0 8px}.pv-chips .pv-sl:first-child{margin-inline-start:0}
+.pv-c .pv-ev{font-size:.8rem;padding:5px 8px}
+@media (max-width:900px){.pv-a{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media (max-width:640px){.pv-a{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.pv-col{flex:0 0 78%;scroll-snap-align:start}
+ .pv-row{grid-template-columns:1fr}.pv-row h4{margin:0}.pv-leg .pv-hint{margin:0}.pv-det{padding:0 10px 10px}}
+.pv-db .tn-ev.fin + .tn-ev .tn-rec{display:none}
+#tn-prog.tn-pv + p.note{display:none}
+@media (max-width:640px){.pv-b table{min-width:520px}.pv-b tbody th{white-space:normal;font-size:.74rem;min-width:84px}.pv-b td .pv-ev{padding:3px 6px}}
+
+/* Page Tunisie 25 m : variantes de mise en page (?page=1|2|3) */
+.wrap[class*="lay-"] .tn-head.tn-hero{min-height:0;padding:18px clamp(16px,3vw,32px);grid-template-columns:72px minmax(0,1fr);gap:18px}
+.wrap[class*="lay-"] .tn-head .tn-logo img{width:72px;height:72px}
+.wrap[class*="lay-"] .tn-head .tn-logo figcaption,.wrap[class*="lay-"] .tn-head .standfirst{display:none}
+.wrap[class*="lay-"] .tn-head .big{font-size:clamp(1.4rem,2.4vw,2rem);margin:2px 0 0}
+.wrap[class*="lay-"] .tn-kpis{margin-top:0}
+.wrap[class*="lay-"] .tn-kpi{padding:6px 14px;display:flex;align-items:baseline;gap:8px}
+.wrap[class*="lay-"] .tn-kpi b{display:inline;font-size:1.7rem}
+.wrap[class*="lay-"] .tn-kpi span{font-size:.72rem}
+/* bilan en version courte (1 et 3) */
+.lay-1 #tn-bilan .tn-bil-cols,.lay-1 #tn-bilan > .depeche,.lay-3 #tn-bilan .tn-bil-cols,.lay-3 #tn-bilan > .depeche{display:none}
+.lay-1 #tn-bilan .tn-an-tx > p:not(.tn-bil-l),.lay-3 #tn-bilan .tn-an-tx > p:not(.tn-bil-l):not(:nth-of-type(2)){display:none}
+.tn-bil-more{display:none!important}.lay-1 .tn-bil-more,.lay-3 .tn-bil-more{display:inline-block!important}
+.tn-bil-more{all:unset;cursor:pointer;display:inline-block;margin-top:10px;background:var(--navy);color:#fff;font:800 .85rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;padding:9px 14px}
+.tn-bil-more:hover{background:var(--red,#d71f2b)}
+/* 1 : tableau de bord */
+.lay-dash{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:18px}
+.lay-dash > section{margin:0!important}
+.lay-dash #tn-bilan .tn-an-g{grid-template-columns:1fr;gap:10px}
+.lay-dash #tn-bilan h3{font-size:1.5rem}
+.lay-dash .tn-pts-g{gap:18px}
+.lay-arch{margin-top:26px;border-top:3px solid var(--navy)}
+.lay-h{font:800 1rem var(--f-head);text-transform:uppercase;color:var(--navy);margin:10px 0 8px}
+.lay-tl{display:flex;flex-wrap:wrap;border:1px solid var(--navy);margin-bottom:14px}
+.lay-tl button{all:unset;cursor:pointer;padding:9px 16px;font:800 .82rem var(--f-head);color:var(--navy)}
+.lay-tl button[aria-selected="true"]{background:var(--navy);color:#fff}
+.lay-tl button:focus-visible{outline:2px solid #f5c518}
+.lay-tp > section,.lay-tp > .sch-hd:first-child{margin-top:0!important}
+/* 2 : onglets */
+.lay-main{margin-top:14px}
+.lay-main > .lay-tl{position:sticky;top:var(--trs-top,56px);z-index:5;background:#fff}
+/* 3 : accordéons */
+.lay-acc{border-bottom:1px solid var(--hair,#dde2e7)}
+.lay-acc summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:12px 4px;font-family:var(--f-head)}
+.lay-acc summary::before{content:'+';display:inline-grid;place-items:center;width:20px;height:20px;background:var(--navy);color:#fff;font-weight:800}
+.lay-acc[open] summary::before{content:'–'}
+.lay-acc summary b{font-size:1rem;color:var(--navy);text-transform:uppercase}
+.lay-acc summary span{color:var(--muted);font-size:.85rem}
+.lay-ab{padding:4px 0 18px}
+.lay-3 #tn-bilan .tn-an-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media (max-width:900px){.lay-dash{grid-template-columns:1fr}}
+@media (max-width:640px){.lay-tl{flex-wrap:nowrap;overflow-x:auto}.lay-tl button{white-space:nowrap;padding:9px 12px}.wrap[class*="lay-"] .tn-head.tn-hero{padding-top:18px;background-size:cover}}
+@media (min-width:901px){
+.lay-dash .tn-pts-h,.lay-dash .tn-pts ol li{grid-template-columns:22px 30px minmax(70px,1fr) minmax(40px,.7fr) 70px;gap:6px}
+.lay-dash .tn-pts-h span:nth-child(n+6),.lay-dash .tn-pts ol li > :nth-child(n+6){display:none}
+.lay-dash .tn-pts .cn small,.lay-dash .tn-med td.cn small{display:none}
+.lay-dash .tn-pts ol li,.lay-dash .tn-med td{min-height:34px;height:34px}
+.lay-dash .tn-pts .lg img,.lay-dash .tn-med .lg img{width:24px;height:24px}
+.lay-dash .tn-med td.lg{width:28px}
+.lay-dash .tn-pts-g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lay-dash #tn-bilan .tn-an-ph img{aspect-ratio:2.28;height:auto}
+}
+@media (max-width:640px){#tunisie25 .wrap[class*="lay-"] .tn-kpis,.wrap[class*="lay-"] .tn-kpis{grid-template-columns:repeat(5,1fr)!important}#tunisie25 .wrap[class*="lay-"] .tn-kpi,.wrap[class*="lay-"] .tn-kpi{flex-direction:column;gap:0;padding:6px 2px!important;align-items:center;text-align:center;min-width:0;grid-column:auto!important;border-inline-end:1px solid var(--hair)!important;border-bottom:0!important}#tunisie25 .wrap[class*="lay-"] .tn-kpi:last-child{border-inline-end:0!important}.wrap[class*="lay-"] .tn-kpi b{font-size:1.25rem!important}.wrap[class*="lay-"] .tn-kpi span{font-size:.47rem!important;line-height:1.15;letter-spacing:-.01em;font-stretch:85%}}
 /* finales en vidéo (Résultats et photos) */
 .trs-ev .tile.vid{cursor:pointer;flex:0 0 calc(var(--th)*1.778);max-width:none;outline:3px solid var(--yellow);outline-offset:-3px}
 .trs-ev .tile.vid img{object-position:50% 50%}

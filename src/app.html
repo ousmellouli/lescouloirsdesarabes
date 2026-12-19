@@ -3654,7 +3654,7 @@ function renderTNBil(){const el=document.getElementById('tn-bilan'); if(!el) ret
   const ps=c.p.filter(q=>!/^<figure/.test(q)), fg=c.p.find(q=>/^<figure/.test(q))||'';
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${x.tag}</span><span>${String(x.when).split('|')[0]}</span></div>
   <div class="tn-an-g"><figure class="tn-an-ph">${x.imgM?`<picture><source media="(max-width:760px)" srcset="photos/${x.imgM}" width="1088" height="794">`:''}<img src="photos/${x.img}" width="1808" height="794" alt="${esc(c.cap||'')}" decoding="async">${x.imgM?'</picture>':''}<figcaption>${c.cap||''}</figcaption></figure>
-  <div class="tn-an-tx"><h3 id="tn-bil-t">${c.t}</h3><p class="tn-bil-l">${c.lead}</p>${ps.slice(0,2).map(q=>`<p>${q}</p>`).join('')}</div></div>
+  <div class="tn-an-tx"><h3 id="tn-bil-t">${c.t}</h3><p class="tn-bil-l">${c.lead}</p>${ps.slice(0,2).map(q=>`<p>${q}</p>`).join('')}<button type="button" class="tn-bil-more" onclick="dpOpen(DEPECHES.findIndex(y=>y.slug==='tunisie-25m-bilan'))">Lire le bilan complet →</button></div></div>
   <div class="tn-bil-cols">${ps.slice(2).map(q=>`<p>${q}</p>`).join('')}</div>${x.tabs?`<div class="depeche">${dpTabs(x.tabs,window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'')}</div>`:''}`;}
 function renderTNAn(){const el=document.getElementById('analyse'); if(!el) return; const A=TN25_AN;
   const tot=TN25_EFF.reduce((a,c)=>a+c[1]+c[2],0), mx=Math.max(...TN25_EFF.map(c=>c[1]+c[2]));
@@ -3763,10 +3763,10 @@ function renderTN(){
   tabs.onclick=e=>{const b=e.target.closest('button'); if(!b) return; TN25_DAY=+b.dataset.d; renderTN();};
   const D=TN25_DAYS[TN25_DAY];
   const fd=code=>(code[0]==='R'||/^[WM](200|400|800|1500)/.test(code))?`<span class="tn-fd">${AR()?'نهائي مباشر':'Finale directe'}</span>`:'';
-  const card=e=>{const [code,ses,n,seeds]=e, res=TN25_RES[code];
+  const card=(e,np)=>{const [code,ses,n,seeds]=e, res=TN25_RES[code];
     if(code[0]==='R'){const RFS=(TN25_FULL[code]||[]).filter(r=>/^Finale/.test(r[0])), RF=RFS[0]; return `<div class="tn-ev relay${RF?' done':''}"><h5>${tnT('relay')} · ${tnEv(code)}${fd(code)}</h5>${RF?`${RFS.map(RF=>`${RFS.length>1?`<div class="hh tn-rel-sx">${RF[0].split(' · ')[1]||''}</div>`:''}<table class="tn-psy tn-res tn-rel"><tbody>${RF[1].map(r=>`<tr class="${/^\d+$/.test(r[0])?'':'x'}"><td class="ln">${r[0]}</td><td class="cl">${tnClub(r[2])}</td><td class="sw">${r[1]}</td><td class="t">${r[3]}</td><td class="pt">${r[4]||''}</td></tr>`).join('')}</tbody></table>`).join('')}<p class="tn-sl-n">${tnT('rel_note')}</p>`:`<p class="note">${n?n+' '+tnT('sw'):tnT('none')}</p>`}</div>`;}
     const R=TN25_REC[code], best=seeds&&seeds[0];
-    const body=res&&res.length?`<ol class="tn-pod">${res.slice(0,3).map(r=>`<li class="p${r[0]}"><b>${r[3]}</b> ${r[1]} ${tnClub(r[2])}${(r[4]||'').split(',').filter(Boolean).map(f=>`<span class="tn-flag">${f}</span>`).join('')}</li>`).join('')}</ol>`
+    const body=np?'':res&&res.length?`<ol class="tn-pod">${res.slice(0,3).map(r=>`<li class="p${r[0]}"><b>${r[3]}</b> ${r[1]} ${tnClub(r[2])}${(r[4]||'').split(',').filter(Boolean).map(f=>`<span class="tn-flag">${f}</span>`).join('')}</li>`).join('')}</ol>`
       :`<div class="tn-seeds"><span class="lbl">${tnT('seeds')}</span><ol>${(seeds||[]).map(s=>`<li><b>${s[2]}</b> ${s[0]} ${tnClub(s[1])}</li>`).join('')}</ol></div>`;
     return `<div class="tn-ev${res&&res.length?' done':''}"><h5>${tnEv(code)}${fd(code)}<small>${n} ${tnT('sw')}</small></h5>${body}<div class="tn-rec">${tnT('rec')} : <b>${R[0]}</b> ${R[1]}${R[4]?` (${R[4]})`:''} ${tnBadges(code)}</div>${tnSL(code)}</div>`;};
   // finales du soir (épreuves avec séries) : 12 qualifiés en 2 séries de 6, couloirs 3-4-2-5-1-6
@@ -3782,6 +3782,35 @@ function renderTN(){
     return `<div class="tn-ev fin"><h5>${tnEv(code)}<span class="tn-fd tn-fin">${tnT('fin')}</span><small>12 ${tnT('fin_q')}</small></h5>${body}<div class="tn-rec">${tnT('rec')} : <b>${R[0]}</b> ${R[1]}${R[4]?` (${R[4]})`:''} ${tnBadges(code)}</div>${resD}</div>`;};
   const fins=D.ev.filter(e=>e[1]==='m'&&e[0][0]!=='R'&&!fd(e[0])).map(e=>e[0]);
   const PG=document.getElementById('tn-prog'); PG.onclick=e=>{const b=e.target.closest('.tn-slt button'); if(!b) return; const d=b.closest('.tn-sl'); d.dataset.v=b.dataset.v; d.querySelectorAll('.tn-slt button').forEach(x=>x.setAttribute('aria-pressed',x===b));};
+  const PV=(()=>{const q=new URLSearchParams(location.search).get('prog'); const v=window.TN25_PV!==undefined?window.TN25_PV:(q!==null?q:'a'); return v==='old'?'':v;})();
+  tabs.style.display=PV?'none':''; PG.classList.toggle('tn-pv',!!PV); PG.dataset.pv=PV;
+  if(PV){const DD=['Lun. 14','Mar. 15','Mer. 16','Jeu. 17','Ven. 18'], DL=['Lundi 14 déc.','Mardi 15 déc.','Mercredi 16 déc.','Jeudi 17 déc.','Vendredi 18 déc.'];
+    const sx=c=>c[0]==='R'?(c[1]==='X'?'Mixte':'FH'):(c[0]==='W'?'F':'H');
+    const nm=c=>tnEv(c).replace(/ (F|H)$/,'').replace(/^Relais /,'');
+    const kind=(e)=>{const c=e[0]; if(c[0]==='R') return ['rl','Relais']; if(e[1]==='s'||fd(c)) return ['fd','Finale directe']; return ['sf','Séries + finale'];};
+    const items=d=>TN25_DAYS[d].ev.map(e=>({e,d,k:kind(e)}));
+    const det=it=>{const c=it.e[0]; return `<div class="pv-dh"><b>${tnEv(c)}</b><span>${DL[it.d]} · ${it.e[1]==='m'?'Matin 9 h':'Soir 17 h'}${it.k[0]==='sf'?' · finale le soir':''}</span><button type="button" class="pv-x" aria-label="Fermer">✕</button></div><div class="pv-db">${it.k[0]==='sf'?fin(c):''}${card(it.e,1)}</div>`;};
+    const ALL=TN25_DAYS.flatMap((_,d)=>items(d)), id=it=>it.d+'-'+it.e[0];
+    const chip=(it,full)=>`<button type="button" class="pv-ev ${it.k[0]} s${sx(it.e[0])}" data-k="${id(it)}" aria-expanded="false"><span class="pv-n">${full?tnEv(it.e[0]).replace(/ (F|H)$/,''):nm(it.e[0])}</span><span class="pv-s">${{Mixte:'',FH:'F · H'}[sx(it.e[0])]??sx(it.e[0])}</span>${it.k[0]!=='sf'?`<i class="pv-t" title="${it.k[1]}">${it.k[0]==='rl'?'R':'FD'}</i>`:''}</button>`;
+    const leg=`<div class="pv-leg"><span><i class="pv-t">FD</i> finale directe</span><span><i class="pv-t">R</i> relais</span><span>Sans badge : séries le matin, finale le soir</span><span class="pv-hint">Cliquez une épreuve pour les engagés, séries et résultats</span></div>`;
+    let h='';
+    if(PV==='a'){h=`<div class="pv-a">${TN25_DAYS.map((_,d)=>`<div class="pv-col"><h4>${DL[d]}</h4>${['m','s'].map(se=>{const L=items(d).filter(it=>it.e[1]===se); return L.length?`<div class="pv-se"><span class="pv-sl">${se==='m'?'Matin · 9 h':'Soir · 17 h'}</span>${L.map(it=>chip(it,1)).join('')}</div>`:'';}).join('')}</div>`).join('')}</div><div class="pv-det" id="pv-det" hidden></div>`;}
+    else if(PV==='b'){const fam=[['Nage libre',/nage libre/],['Dos',/dos/],['Brasse',/brasse/],['Papillon',/papillon/],['4 nages',/4 nages/]];
+      const ind=ALL.filter(it=>it.k[0]!=='rl'), rel=ALL.filter(it=>it.k[0]==='rl');
+      const dist=[...new Set(ind.map(it=>it.e[0].slice(1)))];
+      const rows=[]; fam.forEach(([f,re])=>{dist.filter(c=>re.test(tnEv('W'+c).toLowerCase())).sort((a,b)=>parseInt(a)-parseInt(b)).forEach(c=>rows.push([nm('W'+c),ind.filter(it=>it.e[0].slice(1)===c)]));});
+      rows.push(['Relais',rel]);
+      h=`<div class="pv-b"><table><thead><tr><th></th>${DD.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([lab,L])=>`<tr><th>${lab}</th>${DD.map((_,d)=>`<td>${L.filter(it=>it.d===d).map(it=>chip(it,lab!=='Relais'?0:1).replace(/<span class="pv-n">[^<]*<\/span>/,lab==='Relais'?`<span class="pv-n">${nm(it.e[0])}</span>`:'')).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="pv-det" id="pv-det" hidden></div>`;}
+    else {h=`<div class="pv-c">${TN25_DAYS.map((_,d)=>`<div class="pv-row"><h4>${DL[d]}</h4><div class="pv-chips">${['m','s'].map(se=>{const L=items(d).filter(it=>it.e[1]===se); return L.length?`<span class="pv-sl">${se==='m'?'Matin':'Soir'}</span>${L.map(it=>chip(it,1)).join('')}`:'';}).join('')}</div></div><div class="pv-det" data-row="${d}" hidden></div>`).join('')}</div>`;}
+    PG.innerHTML=leg+h;
+    PG.onclick=e=>{const b=e.target.closest('.tn-slt button'); if(b){const dd=b.closest('.tn-sl'); dd.dataset.v=b.dataset.v; dd.querySelectorAll('.tn-slt button').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;}
+      const x=e.target.closest('.pv-x'); const ev=e.target.closest('.pv-ev');
+      const close=()=>{PG.querySelectorAll('.pv-det').forEach(p=>{p.hidden=true;p.innerHTML='';}); PG.querySelectorAll('.pv-ev[aria-expanded="true"]').forEach(q=>q.setAttribute('aria-expanded','false'));};
+      if(x){close();return;} if(!ev) return; const was=ev.getAttribute('aria-expanded')==='true'; close(); if(was) return;
+      const it=ALL.find(q=>id(q)===ev.dataset.k); const P=PV==='c'?PG.querySelector(`.pv-det[data-row="${it.d}"]`):PG.querySelector('#pv-det');
+      ev.setAttribute('aria-expanded','true'); P.innerHTML=det(it); P.hidden=false; P.querySelectorAll('details.tn-sl').forEach(q=>q.open=true);
+      const r=P.getBoundingClientRect(); if(r.top>innerHeight-120) P.scrollIntoView({behavior:'smooth',block:'nearest'});};
+  } else
   document.getElementById('tn-prog').innerHTML=['m','s'].map(s=>{const ev=D.ev.filter(e=>e[1]===s); return ev.length?`<div class="tn-ses"><h4 class="lbl">${tnT(s)}</h4><div class="tn-grid">${s==='s'?fins.map(fin).join(''):''}${ev.map(card).join('')}</div></div>`:'';}).join('');
   // records table
   const codes=[...new Set(TN25_DAYS.flatMap(d=>d.ev.map(e=>e[0])).filter(c=>c[0]!=='R').map(c=>c.slice(1)))];
@@ -3891,6 +3920,36 @@ function trsLB(code,i){const lb=document.getElementById('trs-lb'), L=TN25_PH[cod
   lb.hidden=false; const cl=()=>{lb.hidden=true;lb.innerHTML='';document.removeEventListener('keydown',kd);}, kd=e=>{if(e.key==='Escape')cl(); if(e.key==='ArrowRight'){cl();trsLB(code,i+1);} if(e.key==='ArrowLeft'){cl();trsLB(code,i-1);}};
   document.addEventListener('keydown',kd); lb.querySelector('.x').onclick=cl; lb.onclick=e=>{if(e.target===lb)cl();};
   const pv=lb.querySelector('.pv'), nx=lb.querySelector('.nx'); if(pv){pv.onclick=()=>{cl();trsLB(code,i-1);}; nx.onclick=()=>{cl();trsLB(code,i+1);};}}
+// Mise en page de la page Tunisie 25 m (variantes 1|2|3 via window.TN25_LAY ou ?page=)
+function tnLayout(){const W=document.querySelector('#tunisie25 > .wrap'); if(!W) return;
+  if(!W._lb){W._lb=1; W.addEventListener('click',e=>{const b=e.target.closest('.lay-tl button'); if(!b) return; const T=b.closest('.lay-tabs'); T.querySelectorAll('.lay-tl button').forEach(x=>x.setAttribute('aria-selected',x===b)); T.querySelectorAll(':scope > .lay-tp').forEach(p=>p.hidden=p.dataset.k!==b.dataset.k);});}
+  {const q=new URLSearchParams(location.search).get('page'); let v=String(window.TN25_LAY!==undefined?window.TN25_LAY:(q!==null?q:'1')); if(v==='0') v=''; const cur=(W.className.match(/lay-(\d)/)||[])[1]||''; if(cur===v&&(v===''||W.querySelector(':scope > .lay-x'))&&!W._orig) return;}
+  if(!W._orig) W._orig=[...W.children];
+  W.querySelectorAll('.lay-dash > *, .lay-tp > *, .lay-ab > *').forEach(e=>W.appendChild(e));
+  W._orig.forEach(e=>W.appendChild(e)); W.querySelectorAll(':scope > .lay-x').forEach(e=>e.remove()); W.className=W.className.replace(/\s*lay-\d/g,'');
+  {const an=W.querySelector('#analyse'), b=W.querySelector('#tn-bilan'), c=W.querySelector('#tn-classement'); if(an){if(b&&!W._orig.includes(b)) W.insertBefore(b,an); if(c&&!W._orig.includes(c)) an.after(c);}}
+  const q=new URLSearchParams(location.search).get('page'); let v=String(window.TN25_LAY!==undefined?window.TN25_LAY:(q!==null?q:'1')); if(v==='0') v=''; if(!v) return;
+  W.classList.add('lay-'+v);
+  const $=x=>W.querySelector(x), C=W._orig;
+  const grp=(from,to)=>{const a=C.indexOf(from), b=to?C.indexOf(to):C.length; return C.slice(a,b);};
+  const hd=k=>{const e=$(`.sch-hd [data-i="${k}"]`); return e&&e.closest('.sch-hd');};
+  const head=$('.tn-head'), tv=$('#ftn-tv'), kpi=$('#tn-kpis'), bil=$('#tn-bilan'), an=$('#analyse'), cl=$('#tn-classement'), eff=$('#tn-eff'), pager=$('.ca-pager');
+  const prog=grp(hd('tn_prog'),eff), stars=grp(hd('tn_watch'),hd('tn_recs')), recs=grp(hd('tn_recs'),pager), clubs=grp(hd('tn_clubs'),hd('tn_watch'));
+  const mk=(cls,html)=>{const d=document.createElement('div'); d.className='lay-x '+cls; if(html) d.innerHTML=html; return d;};
+  const put=(box,els)=>els.forEach(e=>e&&box.appendChild(e));
+  const tabs=(list,cls)=>{const T=mk('lay-tabs '+(cls||''),`<div class="lay-tl" role="tablist">${list.map((t,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-k="${i}">${t[0]}</button>`).join('')}</div>`);
+    list.forEach((t,i)=>{const P=document.createElement('div'); P.className='lay-tp'; P.hidden=i>0; P.dataset.k=i; put(P,t[1]); T.appendChild(P);});
+    return T;};
+  const acc=(t,els,sub)=>{const d=document.createElement('details'); d.className='lay-x lay-acc'; d.innerHTML=`<summary><b>${t}</b>${sub?`<span>${sub}</span>`:''}</summary>`; const box=document.createElement('div'); box.className='lay-ab'; put(box,els); d.appendChild(box); return d;};
+  const archive=[['Avant le championnat',[an]],['Nageurs engagés par club',[eff]],['À suivre',stars],['Records de Tunisie en jeu',recs],['Replays FTN TV',[tv]]];
+  W.appendChild(head); W.appendChild(kpi);
+  if(v==='1'){const D=mk('lay-dash'); put(D,[bil,cl]); W.appendChild(D); put(W,prog);
+    const A=mk('lay-arch','<h3 class="lay-h">Avant et pendant le championnat</h3>'); A.appendChild(tabs(archive)); W.appendChild(A);}
+  else if(v==='2'){W.appendChild(tabs([['Bilan',[bil]],['Classement des clubs',[cl]],['Programme et résultats',prog]].concat(archive),'lay-main'));}
+  else {W.appendChild(bil); W.appendChild(cl); put(W,prog); const A=mk('lay-arch','<h3 class="lay-h">Avant et pendant le championnat</h3>'); W.appendChild(A);
+    const subs=["L'analyse du 14 décembre",'Effectifs des 15 clubs','Les nageurs à suivre','Records et meilleurs engagés','Les 10 sessions en vidéo'];
+    archive.forEach((a,i)=>A.appendChild(acc(a[0],a[1],subs[i])));}
+  put(W,clubs); W.appendChild(pager);}
 function renderAll(){try{renderTNR()}catch(e){console.error(e)} try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNBil(); renderTNAn(); renderTNPts(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
@@ -3904,5 +3963,5 @@ document.querySelectorAll('#seg-recmap button').forEach(b=>b.onclick=()=>{RECMAP
 document.querySelectorAll('#seg-rec button').forEach(b=>b.onclick=()=>{RECPOOL=b.dataset.v;document.querySelectorAll('#seg-rec button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
 document.querySelectorAll('#seg-fing button').forEach(b=>b.onclick=()=>{FING=b.dataset.v;document.querySelectorAll('#seg-fing button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFinBoard();});
 document.querySelectorAll('#seg-recg button').forEach(b=>b.onclick=()=>{RECG=b.dataset.v;document.querySelectorAll('#seg-recg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecords();});
-renderAll();
+renderAll(); try{tnLayout()}catch(e){console.error(e)}
 </script>
