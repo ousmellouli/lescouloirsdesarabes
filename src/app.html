@@ -3881,7 +3881,7 @@ function renderTNR(){const el=document.getElementById('trs'); if(!el||typeof TN2
 function trsVid(code,i){const lb=document.getElementById('trs-lb'), v=(TN25_VID[code]||[])[i]; if(!lb||!v) return;
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ttl=tnEv(code).replace(/ [FH]$/,'')+(v[0]?(v[0]==='D'?' · dames':' · messieurs'):code[0]==='W'?' · dames':code[0]==='M'?' · messieurs':' · mixte');
-  const pl=v[1]?`<iframe src="https://www.youtube-nocookie.com/embed/${v[1]}?autoplay=1&rel=0&modestbranding=1" title="${E(ttl)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="soon"><img src="photos/tn25/v/${v[2]}.webp" alt=""><span>Vidéo bientôt en ligne</span></div>`;
+  const pl=v[1]?`<iframe src="https://www.youtube-nocookie.com/embed/${v[1]}?autoplay=1&rel=0&modestbranding=1" title="${E(ttl)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="soon"><img src="photos/tn25/v/${v[2]}.webp" alt=""><span>Vidéo bientôt en ligne</span></div>`;
   lb.innerHTML=`<div class="bx vbx" role="dialog" aria-modal="true" aria-label="${E(ttl)}"><button class="x" aria-label="Fermer">×</button><div class="vp">${pl}</div><p class="vc"><b>${E(ttl)}</b> · Championnats de Tunisie 25 m 2026, El Menzah</p></div>`;
   lb.hidden=false; const cl=()=>{lb.hidden=true;lb.innerHTML='';document.removeEventListener('keydown',kd);}, kd=e=>{if(e.key==='Escape')cl();};
   document.addEventListener('keydown',kd); lb.querySelector('.x').onclick=cl; lb.onclick=e=>{if(e.target===lb)cl();};}
