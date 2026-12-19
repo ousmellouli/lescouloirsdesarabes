@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Suivi des entretiens · sibeha.com</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/entretien/style.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/fr/">La <b>NATATION</b> du monde arabe</a><span class="tag">Suivi des entretiens</span></div></header>
+<div id="app" class="dash"><p class="help">Chargement…</p></div>
+<script>
+{
+const API="https://tlna-entretiens.ousmellouli.workers.dev";
+const app=document.getElementById("app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let K="";try{K=localStorage.getItem("ent-admin")||""}catch(e){}
+const h=location.hash.slice(1);if(h.length>=20){K=h;try{localStorage.setItem("ent-admin",K)}catch(e){}history.replaceState(null,"",location.pathname)}
+const get=(p,o={})=>fetch(API+p,{...o,headers:{Authorization:"Bearer "+K,...(o.headers||{})}});
+const fmt=iso=>iso?new Date(iso).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+const link=t=>`https://www.sibeha.com/entretien/#${t}`;
+let G=[],open=null;
+function st(g){
+ if(g.submitted_at)return["s3","Réponses envoyées",g.submitted_at];
+ if(g.answered||g.files)return["s2",`En cours · ${g.answered}/${g.total}`,g.last_at];
+ if(g.opened_at)return["s1","Lien ouvert",g.opened_at];
+ if(g.sent_at)return["s0","Lien envoyé",g.sent_at];
+ return["sN","Pas encore envoyé",""];
+}
+async function load(){
+ if(!K){app.innerHTML=`<h1>Accès réservé</h1><p class="help">Ouvrez le lien de suivi complet (avec la clé) une première fois sur cet appareil.</p>`;return}
+ const r=await get("/admin/guests").catch(()=>null);
+ if(!r){app.innerHTML=`<h1>Connexion impossible</h1><p class="help">Réessayez dans un instant.</p>`;return}
+ if(r.status===401){try{localStorage.removeItem("ent-admin")}catch(e){}app.innerHTML=`<h1>Clé refusée</h1><p class="help">Rouvrez le lien de suivi complet.</p>`;return}
+ G=await r.json();draw();
+}
+function draw(){
+ const n=G.length,sent=G.filter(g=>g.sent_at||g.opened_at).length,op=G.filter(g=>g.opened_at).length,done=G.filter(g=>g.submitted_at).length;
+ app.innerHTML=`<h1>Suivi des entretiens</h1><p class="help">Mis à jour ${fmt(new Date().toISOString())} · <a href="#" data-reload>Actualiser</a></p>
+ <div class="kpis"><div class="kpi"><b>${n}</b><span>invité${n>1?"s":""}</span></div><div class="kpi"><b>${sent}</b><span>lien${sent>1?"s":""} envoyé${sent>1?"s":""}</span></div><div class="kpi"><b>${op}</b><span>lien${op>1?"s":""} ouvert${op>1?"s":""}</span></div><div class="kpi y"><b>${done}</b><span>réponses reçues</span></div></div>
+ <table class="stack"><thead><tr><th>Invité</th><th>Statut</th><th>Progression</th><th>Dernière activité</th><th>Actions</th></tr></thead><tbody>
+ ${G.map(g=>{const[s,l,d]=st(g);const pc=g.total?g.answered/g.total*100:0;return`<tr>
+  <td class="n" data-l="Invité"><b>${esc(g.name)}</b><small>${esc(g.role||"")}</small></td>
+  <td data-l="Statut"><span class="st ${s}">${l}</span></td>
+  <td data-l="Progression"><div class="mini"><div class="bar"><i style="width:${pc}%"></i></div><span>${g.answered}/${g.total}${g.files?` · ${g.files} fichier${g.files>1?"s":""}`:""}</span></div></td>
+  <td data-l="Dernière activité">${fmt(d)||"—"}</td>
+  <td data-l="Actions"><div class="acts"><button class="btn" data-copy="${g.token}">Copier le lien</button>${g.sent_at||g.opened_at?"":`<button class="btn" data-sent="${g.token}">Marquer comme envoyé</button>`}<button class="btn dark" data-view="${g.token}">${open===g.token?"Masquer":"Voir les réponses"}</button></div></td></tr>
+  ${open===g.token?`<tr><td colspan="5" class="ansrow"><div class="ans" id="ans">Chargement…</div></td></tr>`:""}`}).join("")}
+ </tbody></table>`;
+ if(open)answers(open);
+}
+async function answers(t){
+ const box=document.getElementById("ans");const r=await get("/admin/g/"+t);const d=await r.json();
+ box.innerHTML=`<h3>${esc(d.name)}${d.submitted_at?` · envoyé le ${fmt(d.submitted_at)}`:" · pas encore envoyé"}</h3>`+d.questions.map((q,i)=>{const a=d.answers.find(x=>x.idx===i);const fs=d.files.filter(f=>f.idx===i);
+  return`<div class="it"><p class="qq">${i+1}. ${esc(q.q)}</p>${a&&a.text.trim()?`<p>${esc(a.text)}</p>`:`<p class="help">Pas encore de réponse écrite.</p>`}${fs.map(f=>`<div class="fl" data-file="${f.id}" data-type="${esc(f.type)}" data-name="${esc(f.name)}"><span class="help">${esc(f.name)} · chargement…</span></div>`).join("")}</div>`}).join("");
+ for(const el of box.querySelectorAll("[data-file]")){
+  get("/admin/file/"+el.dataset.file).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b),ty=el.dataset.type,nm=esc(el.dataset.name);
+   el.innerHTML=(ty.startsWith("image/")?`<img src="${u}" alt="${nm}">`:ty.startsWith("audio/")?`<audio controls src="${u}"></audio>`:`<video controls src="${u}"></video>`)+`<p class="help"><a href="${u}" download="${nm}">Télécharger ${nm}</a></p>`}).catch(()=>{el.innerHTML=`<p class="help">${esc(el.dataset.name)} : chargement impossible.</p>`})}
+}
+document.addEventListener("click",async e=>{
+ const c=e.target.closest("[data-copy]");if(c){await navigator.clipboard.writeText(link(c.dataset.copy)).catch(()=>prompt("Lien :",link(c.dataset.copy)));c.textContent="Lien copié ✓";setTimeout(()=>c.textContent="Copier le lien",1800);return}
+ const s=e.target.closest("[data-sent]");if(s){await get("/admin/sent/"+s.dataset.sent,{method:"POST"});load();return}
+ const v=e.target.closest("[data-view]");if(v){open=open===v.dataset.view?null:v.dataset.view;draw();return}
+ if(e.target.closest("[data-reload]")){e.preventDefault();load()}
+});
+load();setInterval(()=>{if(!open)load()},60000);
+}
+</script>
+</body>
+</html>

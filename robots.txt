@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /entretien/
+Sitemap: https://www.sibeha.com/sitemap.xml
