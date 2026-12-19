@@ -1278,6 +1278,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   <section class="tn-an tn-bil" id="tn-bilan" aria-labelledby="tn-bil-t"></section>
   <section class="tn-an" id="analyse" aria-labelledby="tn-an-t"></section>
   <section class="tn-an tn-pts" id="tn-classement" aria-label="Classement des clubs (estimation)"></section>
+  <section class="tn-ph" id="tn-photos" aria-labelledby="tn-ph-t"></section>
   <div class="sch-hd" style="margin-top:34px"><span class="lbl" data-i="tn_prog"></span></div>
   <div class="seg tn-days" id="tn-days" role="group"></div>
   <div id="tn-prog"></div>
@@ -3649,6 +3650,13 @@ function renderTNPts(){const el=document.getElementById("tn-classement"); if(!el
   <div class="tn-pts-r"><h4 class="tn-pts-s">Médailles</h4><table class="tn-med"><thead><tr><th>#</th><th></th><th>Club</th><th class="g">Or</th><th class="s">Arg.</th><th class="b">Br.</th><th class="t">Total</th></tr></thead><tbody>${mrows}</tbody>
   <tfoot><tr><td></td><td></td><td>${nev} épreuve${nev>1?'s':''}</td><td class="g">${mt[0]}</td><td class="s">${mt[1]}</td><td class="b">${mt[2]}</td><td class="t">${mt[0]+mt[1]+mt[2]}</td></tr></tfoot></table>
   </div></div>`;}
+/* « En images » : photos publiées par la FTN et les clubs sur Facebook, chacune créditée et reliée à sa publication */
+const TN25_PHP={FTN:['Fédération tunisienne de natation','https://www.facebook.com/ftndigital.tn'],ESS:['Etoile Sportive du Sahel Natation','https://www.facebook.com/profile.php?id=61571524933391']};
+const TN25_GAL=[['ftn-2','FTN','1487842130117498','Au départ, piscine olympique d\'El Menzah','50% 50%'],['ess-4','ESS','122182146200717497','Brasse','50% 40%'],['ftn-1','FTN','1487842646784113','Départ de dos','40% 50%'],['ess-3','ESS','122182147370717497','Papillon','50% 50%'],
+ ['ftn-3','FTN','1487842110117500','Un médaillé de l\'Espérance','50% 30%'],['ess-1','ESS','122182147922717497','Dos','50% 50%'],['ftn-4','FTN','1487842583450786','Dos','50% 50%'],['ess-2','ESS','122182147502717497','Brasse','50% 50%']];
+function renderTNPh(){const el=document.getElementById('tn-photos'); if(!el||!TN25_GAL.length) return;
+  el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">En images</span><span>El Menzah, depuis lundi</span></div>
+  <div class="tn-ph-g">${TN25_GAL.map(([f,c,id,cap,pos])=>{const P=TN25_PHP[c];return `<figure><a href="https://www.facebook.com/photo.php?fbid=${id}" target="_blank" rel="noopener"><img src="photos/tn25/${f}.webp" alt="${esc(cap)}" loading="lazy" decoding="async" style="object-position:${pos}"></a><figcaption><span>${esc(cap)}</span><a href="${P[1]}" target="_blank" rel="noopener">Photo : page Facebook ${esc(P[0])}</a></figcaption></figure>`;}).join('')}</div>`;}
 function renderTNBil(){const el=document.getElementById('tn-bilan'); if(!el) return; const x=DEPECHES.find(y=>y.slug==='tunisie-25m-bilan'); if(!x){el.hidden=true;return;} const c=x.fr;
   const ps=c.p.filter(q=>!/^<figure/.test(q)), fg=c.p.find(q=>/^<figure/.test(q))||'';
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${x.tag}</span><span>${String(x.when).split('|')[0]}</span></div>
@@ -3877,7 +3885,7 @@ function trsLB(code,i){const lb=document.getElementById('trs-lb'), L=TN25_PH[cod
   lb.hidden=false; const cl=()=>{lb.hidden=true;lb.innerHTML='';document.removeEventListener('keydown',kd);}, kd=e=>{if(e.key==='Escape')cl(); if(e.key==='ArrowRight'){cl();trsLB(code,i+1);} if(e.key==='ArrowLeft'){cl();trsLB(code,i-1);}};
   document.addEventListener('keydown',kd); lb.querySelector('.x').onclick=cl; lb.onclick=e=>{if(e.target===lb)cl();};
   const pv=lb.querySelector('.pv'), nx=lb.querySelector('.nx'); if(pv){pv.onclick=()=>{cl();trsLB(code,i-1);}; nx.onclick=()=>{cl();trsLB(code,i+1);};}}
-function renderAll(){try{renderTNR()}catch(e){console.error(e)} try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNBil(); renderTNAn(); renderTNPts(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
+function renderAll(){try{renderTNR()}catch(e){console.error(e)} try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNBil(); renderTNAn(); renderTNPts(); renderTNPh(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
 document.getElementById('btn-ar').onclick=()=>{LANG='ar';try{localStorage.setItem('ca-lang','ar')}catch(e){};renderAll();};
