@@ -1133,6 +1133,52 @@
     "src": "Source : résultats publiés par la FTN (ftndigital.com), relevés le 16 décembre 2026. Tous les podiums, les séries et les finales sont sur la page <a href=\"/fr/championnats-tunisie-25m/\">Championnats de Tunisie 25 m</a>.",
     "cap": "Dans le bassin d'El Menzah. Photo : page Facebook Fédération tunisienne de natation."
    }
+  },
+  {
+   "d": 5,
+   "comp": "tn25",
+   "day": "Bilan · 18 déc.",
+   "when": "Tunis, vendredi 18 décembre · bilan des championnats|تونس، الجمعة 18 ديسمبر",
+   "tag": "Bilan",
+   "plain": true,
+   "img": "tn25-bilan-trophees.webp",
+   "imgPos": "50% 30%",
+   "slug": "tunisie-25m-bilan",
+   "share": {
+    "kicker": "Championnats de Tunisie · 25 m",
+    "t": "L'Espérance championne nationale, la Cité la plus titrée",
+    "lead": "Aux championnats de Tunisie TC 25 m, la loi du plus fort ne règne pas. C'est la loi des plus nombreux qui domine.",
+    "cr": "Photo : FTN / DelphiProd",
+    "img": "tn25-bilan-bel-haj-brik.webp",
+    "duo": {
+     "img": "tn25-bilan-ben-abbes.webp",
+     "pos1": "50% 30%",
+     "pos2": "50% 30%",
+     "l1": {
+      "name": "Bel Haj Brik",
+      "time": "6 titres"
+     },
+     "l2": {
+      "name": "Ben Abbes",
+      "time": "7 titres"
+     },
+     "nofade": true
+    }
+   },
+   "fr": {
+    "t": "L'Espérance championne nationale, la Cité la plus titrée",
+    "lead": "Aux championnats de Tunisie TC 25 m, la loi du plus fort ne règne pas. C'est la loi des plus nombreux qui domine.",
+    "p": [
+     "<b>TUNIS, 18 décembre –</b> Un brin contre-intuitif et peu orthodoxe, mais la logique sportive ne s'y oppose pas. In fine, deux clubs se tirent du lot. L'Espérance, forte d'un collectif nombreux et performant, s'impose au classement par points (96 623 points). La Cité, loin derrière aux points (42 161), rafle pourtant 20 titres sur 44.",
+     "<figure class=\"dp-inl dp-full\"><img src=\"photos/tn25-bilan-tableaux.webp\" alt=\"Classement des clubs par points et tableau des médailles\" loading=\"lazy\"><figcaption>Classement des clubs par points et tableau des médailles (résultats non officiels).</figcaption></figure>",
+     "En l'absence de Jamila Boulakbech, Ahmed Jaouadi et Ahmed Ayoub Hafnaoui, deux nageurs se sont distingués. Les lauréats de ces championnats sont sans doute Mohamed Yassine Ben Abbes et Azza Bel Haj Brik, tous deux de la Cité.",
+     "Ben Abbes, recordman de Tunisie du 200 m dos et médaillé de bronze méditerranéen sur la même épreuve, repart avec neuf médailles, dont sept titres : 200 m nage libre, 200 m dos, 200 m papillon, 200 m et 400 m 4 nages, relais 4 × 100 m nage libre et 4 × 100 m 4 nages. S'y ajoutent l'argent du relais 4 × 200 m nage libre et le bronze du relais mixte 4 × 50 m nage libre.",
+     "Bel Haj Brik en compte neuf elle aussi, dont six titres : le triplé en brasse (50, 100 et 200 m), le 100 m 4 nages, le relais 4 × 200 m nage libre et le relais mixte 4 × 50 m 4 nages. S'y ajoutent l'argent du 200 m 4 nages et du relais 4 × 100 m nage libre, et le bronze du relais 4 × 100 m 4 nages.",
+     "Une mention pour la plus jeune championne de Tunisie, Ilef Zouaghi (la Cité, 14 ans), titrée sur 800 m et 1 500 m nage libre et en relais 4 × 200 m nage libre, sept médailles au total. Et pour la maman médaillée de ces championnats, Senda Sammoud (l'Espérance) : on salue sa persévérance et son talent. Médaille d'argent sur 100 m papillon, bronze sur 50 m papillon, titre en relais 4 × 100 m 4 nages et argent en relais mixte 4 × 50 m 4 nages.",
+     "Félicitations aux clubs vainqueurs, aux médaillés et aux MVP. Félicitations aux présidents des clubs et à leurs staffs pour leur dévouement et leur travail minutieux tout au long de l'année. Ils travaillent dur dans les coulisses, mais leurs efforts sont toujours appréciés. Un grand bravo aussi à la présidente de la FTN, à son bureau et à tout le staff du chronométrage et de l'arbitrage pour cette belle organisation des Nationaux en petit bassin, dans la mythique piscine d'El Menzah. Et finalement, merci à l'équipe digitale, qui nous a permis de suivre ces championnats à des milliers de kilomètres de Tunis, avec neuf heures de décalage horaire, ici sur Ocean Avenue à Santa Monica, tasse de latte en main et le direct sur mon téléphone."
+    ],
+    "cap": "Azza Bel Haj Brik et Mohamed Yassine Ben Abbes, meilleure nageuse et meilleur nageur du championnat. Photo : FTN / DelphiProd"
+   }
   }
  ]
 }

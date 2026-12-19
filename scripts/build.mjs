@@ -27,7 +27,7 @@ if (!AR_ON && !MULTI) throw new Error('French-only mode needs multipage');
 const DIST = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const R = PREVIEW ? '' : B + '/'; // prefix for site files (relative in preview)
 // multi-page: one page per section. [id, slug]
-const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['tunisie25', 'championnats-tunisie-25m'], ['calendrier', 'calendrier'], ['palmares', 'palmares'], ['records', 'records'],
+const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['tunisie25', 'championnats-tunisie-25m'], ['restn', 'resultats-tunisie-25m'], ['rectn', 'records-de-tunisie'], ['calendrier', 'calendrier'], ['palmares', 'palmares'], ['records', 'records'],
   ['legendes', 'legendes'], ['finales', 'finales'], ['sources', 'sources'], ['contact', 'contact']];
 const pagePath = (lg, slug) => PREVIEW
   ? (lg === 'ar' ? (slug ? slug + '.html' : 'accueil.html') : (slug ? 'fr-' + slug + '.html' : 'fr.html'))
@@ -182,7 +182,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   full = full.replace(/ srcset="([^"]*)"/g, (m, v) => ` srcset="${v.replace(/(^|, )photos\//g, `$1${R}photos/`)}"`); // static photos baked into the page resolve from the site root
   if (!MULTI) { write(LANGS[lg].path + 'index.html', page(lg, full, site)); continue; }
   // section links point to their own page
-  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|tunisie25|calendrier|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
+  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|tunisie25|restn|rectn|calendrier|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
   const info = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('section.page')].map(s => [s.id, {
     nav: (document.querySelector(`nav.sections a[href="#${s.id}"]`) || {}).textContent || '',
     h2: (s.querySelector('h2') || {}).textContent || '', lead: (s.querySelector('.standfirst') || {}).textContent || '' }])));
@@ -239,14 +239,14 @@ for (const lg of ['fr', 'ar']) {
 // share cards keep the map-only mark (the header logo with the swimmer has a header-blue outline)
 const LOGO = fs.readFileSync(path.join(ROOT, 'scripts/assets/logo-map-only.svg'), 'utf8');
 for (const d of (results.depeches || []).filter(d => d.slug && d.img)) {
-  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', d.img)).toString('base64');
+  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', (d.share && d.share.img) || d.img)).toString('base64');
   // duo layout (share.duo): two stacked photos on the right, each with a name/time label
   const du = d.share && d.share.duo;
   const lb = x => `<div class="dl" style="${x.at}">${esc(x.name)} · <b>${esc(x.time)}</b></div>`;
   const duoHTML = du ? `<style>.ph{width:560px;height:340px;background-position:${du.pos1 || '65% 30%'}}.fade{display:none}.ph2{position:absolute;right:0;top:346px;width:560px;height:284px;background:url(data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'public/photos', du.img)).toString('base64')}) ${du.pos2 || '70% 45%'}/cover}
 .fl{position:absolute;right:0;top:340px;width:560px;height:6px;background:#FFE500}.fd{position:absolute;left:640px;top:0;width:120px;height:630px;background:linear-gradient(90deg,#003254,rgba(0,50,84,0))}
 .dl{position:absolute;right:20px;background:#003254;color:#fff;font:800 15px Archivo;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}.dl b{color:#FFE500}</style>
-<div class="fl"></div><div class="ph2"></div><div class="fd"></div>${lb({ ...du.l1, at: 'top:296px' })}${lb({ ...du.l2, at: 'top:360px' })}` : '';
+<div class="fl"></div><div class="ph2"></div>${du.nofade ? '' : '<div class="fd"></div>'}${lb({ ...du.l1, at: 'top:296px' })}${lb({ ...du.l2, at: 'top:360px' })}` : '';
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,600&display=swap">
 <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#003254;color:#fff;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
@@ -415,7 +415,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${(MULTI && !PREVIEW ? PAGES.map(p => p[1]) : ['']).flatMap(sl => (AR_ON ? ['ar', 'fr'] : ['fr']).map(lg => `<url><loc>${SITE}${pagePath(lg, sl)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq>${AR_ON ? `
 <xhtml:link rel="alternate" hreflang="ar" href="${SITE}${pagePath('ar', sl)}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}${pagePath('fr', sl)}"/>` : ''}</url>`)).join('\n')}
 </urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /entretien/\nSitemap: ${SITE}/sitemap.xml\n`);
 write('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
