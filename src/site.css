@@ -1208,3 +1208,53 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .depeche .dp-tabs .dp-clg{width:22px;height:22px;object-fit:contain;flex:none}
 .depeche .dp-tabs tr.dp-top td{background:#fff6b8}
 .tn-bil .depeche{margin-top:20px}
+
+/* Programme Tunisie 25 m : variantes condensées (?prog=a|b|c) */
+.tn-pv{--pvn:#0b2545;--pvy:#f5c518;--pvr:#d71f2b}
+.pv-leg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:600 .78rem var(--f-head,Archivo,sans-serif);color:#55616c;margin:6px 0 12px}
+.pv-leg .pv-hint{margin-inline-start:auto;color:var(--pvn)}
+.pv-t{display:inline-block;font:800 .62rem/1 var(--f-head,Archivo,sans-serif);letter-spacing:.04em;padding:3px 4px;border-radius:3px;background:var(--pvr);color:#fff;font-style:normal;vertical-align:1px}
+.pv-ev{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 .86rem/1.2 var(--f-head,Archivo,sans-serif);color:var(--pvn);padding:6px 8px;border:1px solid #d9dee3;border-inline-start:4px solid #9aa7b3;background:#fff;transition:background .15s}
+.pv-ev.sF{border-inline-start-color:var(--pvr)}.pv-ev.sH{border-inline-start-color:var(--pvn)}.pv-ev.sMixte,.pv-ev.sFH{border-inline-start-color:var(--pvy)}
+.pv-ev:hover{background:#fff8d6}
+.pv-ev[aria-expanded="true"]{background:var(--pvn);color:#fff;border-color:var(--pvn)}
+.pv-ev:focus-visible{outline:2px solid var(--pvy);outline-offset:1px}
+.pv-ev .pv-n{flex:1}
+.pv-ev .pv-s{font:800 .7rem var(--f-head,Archivo,sans-serif);opacity:.65}
+.pv-sl{display:block;font:800 .68rem var(--f-head,Archivo,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#7a8692;margin:8px 0 4px}
+.pv-det{border:2px solid var(--pvn);border-top:5px solid var(--pvy);background:#fff;margin:12px 0;padding:0 16px 14px}
+.pv-dh{display:flex;align-items:baseline;gap:12px;padding:12px 0 8px;border-bottom:1px solid #e3e6ea;margin-bottom:10px}
+.pv-dh b{font:800 1.15rem var(--f-head,Archivo,sans-serif);color:var(--pvn)}
+.pv-dh span{font:600 .8rem var(--f-head,Archivo,sans-serif);color:#6b7782;flex:1}
+.pv-x{all:unset;cursor:pointer;font-size:1.1rem;padding:2px 8px;color:var(--pvn)}
+.pv-db{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.pv-db .tn-ev{border-top:0;margin:0}
+.pv-db .tn-ev h5{display:none}
+/* A : 5 colonnes */
+.pv-a{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pv-col{background:#f6f4ef;padding:8px 8px 10px;border-top:4px solid var(--pvn)}
+.pv-col h4{margin:0 0 2px;font:800 .9rem var(--f-head,Archivo,sans-serif);color:var(--pvn)}
+.pv-se{display:flex;flex-direction:column;gap:4px}
+.pv-a .pv-ev{font-size:.8rem;padding:5px 7px}
+/* B : grille par nage */
+.pv-b{overflow-x:auto}
+.pv-b table{width:100%;border-collapse:collapse;min-width:640px}
+.pv-b th,.pv-b td{border:1px solid #e1e4e8;padding:4px 6px;vertical-align:middle}
+.pv-b thead th{background:var(--pvn);color:#fff;font:800 .78rem var(--f-head,Archivo,sans-serif);text-transform:uppercase;letter-spacing:.05em;padding:7px 6px}
+.pv-b tbody th{text-align:start;font:800 .82rem var(--f-head,Archivo,sans-serif);color:var(--pvn);background:#f6f4ef;white-space:nowrap;width:1%}
+.pv-b td{text-align:center}
+.pv-b td .pv-ev{display:inline-flex;margin:2px;padding:4px 9px}
+.pv-b td .pv-ev .pv-s{opacity:1;font-size:.8rem}
+.pv-b td .pv-ev .pv-n{flex:none;font-size:.74rem}
+/* C : une ligne par jour */
+.pv-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #e1e4e8}
+.pv-row h4{margin:6px 0 0;font:800 .9rem var(--f-head,Archivo,sans-serif);color:var(--pvn)}
+.pv-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pv-chips .pv-sl{margin:0 4px 0 8px}.pv-chips .pv-sl:first-child{margin-inline-start:0}
+.pv-c .pv-ev{font-size:.8rem;padding:5px 8px}
+@media (max-width:900px){.pv-a{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media (max-width:640px){.pv-a{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.pv-col{flex:0 0 78%;scroll-snap-align:start}
+ .pv-row{grid-template-columns:1fr}.pv-row h4{margin:0}.pv-leg .pv-hint{margin:0}.pv-det{padding:0 10px 10px}}
+.pv-db .tn-ev.fin + .tn-ev .tn-rec{display:none}
+#tn-prog.tn-pv + p.note{display:none}
+@media (max-width:640px){.pv-b table{min-width:520px}.pv-b tbody th{white-space:normal;font-size:.74rem;min-width:84px}.pv-b td .pv-ev{padding:3px 6px}}
