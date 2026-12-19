@@ -3828,8 +3828,8 @@ function renderTNR(){const el=document.getElementById('trs'); if(!el||typeof TN2
     const rel=code[0]==='R', ph=(typeof TN25_PH!=='undefined'&&TN25_PH[code])||[];
     let hay=tnEv(code)+' '; let rtHere=0;
     const pods=fins.map(f=>{const g=/Dames/.test(f[0])?'W':/Messieurs/.test(f[0])?'M':(code==='RX'?'X':code[0]), rec=recOf(code,g==='W'?'W':g==='M'?'M':'X');
-      const rows=f[1].filter(r=>+r[0]>=1&&+r[0]<=3);
-      const li=rows.map(r=>{const rk=+r[0], rt=rec&&sec(r[3])<=sec(rec.t); if(rt) rtHere++; hay+=r[1]+' '+r[2]+' ';
+      const rows=f[1].filter(r=>+r[0]>=1&&+r[0]<=3); let podRT=false;
+      const li=rows.map(r=>{const rk=+r[0], rt=!podRT&&rec&&/^\d/.test(r[3])&&sec(r[3])<=sec(rec.t); if(rt){rtHere++; podRT=true;} hay+=r[1]+' '+r[2]+' ';
         const who=rel?`<b class="nm">${tnClub(r[2])}</b><span class="sw">${E(r[1])}</span>`:`<b class="nm">${E(r[1])}</b><span class="sw">${tnClub(r[2])}${tnAge(r[1],r[2])}</span>`;
         return `<li class="p${rk}"><span class="md" title="${MD[rk]}">${rk}</span><div class="wh">${who}</div><span class="tm">${E(r[3])}${rt?'<em class="rt">Record de Tunisie</em>':''}</span></li>`;}).join('');
       const full=f[1].filter(r=>r[3]&&!/^(DSQ|NP|ABD|DNS|DQ)/.test(r[3]));
@@ -3854,11 +3854,11 @@ function renderTNR(){const el=document.getElementById('trs'); if(!el||typeof TN2
   el.innerHTML=html||'<p class="trs-empty">Aucun résultat pour cette recherche.</p>';
   const ks=document.getElementById('trs-ks'); if(ks&&!ks.dataset.k){ks.dataset.k=1; const ph=typeof TN25_PH!=='undefined'?Object.values(TN25_PH).reduce((a,b)=>a+b.length,0):0;
     ks.innerHTML=`<div><b>${Object.keys(TN25_FULL).reduce((a,c)=>a+TN25_FULL[c].filter(r=>/^Finale/.test(r[0])).length,0)}</b><span>finales</span></div><div><b>5</b><span>jours</span></div><div><b>${ph}</b><span>photos</span></div><div><b>${nRT}</b><span>record${nRT>1?'s':''} de Tunisie</span></div>`;}
-  const bar=document.getElementById('trs-bar'); if(bar&&!bar.dataset.k){bar.dataset.k=1;
+  const bar=document.getElementById('trs-bar'); if(bar&&!window.TRS_BOUND){window.TRS_BOUND=1; bar.dataset.k=1; const sT=()=>{const h=document.querySelector('header'),m=document.querySelector('.mast'); bar.style.setProperty('--trs-top',Math.max(0,(h?h.offsetHeight:0)-(m&&h&&h.contains(m)?m.offsetHeight:0))+'px');}; sT(); addEventListener('resize',sT);
     const ch=(id,arr,cur)=>`<div class="seg" id="${id}">${arr.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;
     bar.innerHTML=ch('trs-dd',[['all','Tous les jours'],...DL.map((l,i)=>[String(i),'J'+(i+1)])],TRS_D)+ch('trs-gg',[['all','Toutes'],['W','Dames'],['M','Messieurs'],['R','Relais']],TRS_G)+`<label class="q"><input type="search" id="trs-q" placeholder="Chercher un nageur ou un club"></label>`;
-    bar.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const s=b.parentNode; s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(s.id==='trs-dd') TRS_D=b.dataset.v; else TRS_G=b.dataset.v; renderTNR();}));
-    let tm; document.getElementById('trs-q').addEventListener('input',e=>{clearTimeout(tm); tm=setTimeout(()=>{TRS_Q=e.target.value.trim().toLowerCase(); renderTNR();},180);});}
+    bar.addEventListener('click',e=>{const b=e.target.closest('.seg button'); if(!b) return; const s=b.parentNode; s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(s.id==='trs-dd') TRS_D=b.dataset.v; else TRS_G=b.dataset.v; renderTNR();});
+    let tm; bar.addEventListener('input',e=>{if(e.target.id!=='trs-q') return; clearTimeout(tm); tm=setTimeout(()=>{TRS_Q=e.target.value.trim().toLowerCase(); renderTNR();},180);});}
   el.querySelectorAll('.tile[data-ev]').forEach(b=>b.addEventListener('click',()=>trsLB(b.dataset.ev,+b.dataset.n)));}
 function trsLB(code,i){const lb=document.getElementById('trs-lb'), L=TN25_PH[code]; if(!lb||!L) return; i=(i+L.length)%L.length; const p=L[i];
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
