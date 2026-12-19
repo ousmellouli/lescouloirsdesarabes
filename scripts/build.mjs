@@ -239,7 +239,7 @@ for (const lg of ['fr', 'ar']) {
 // share cards keep the map-only mark (the header logo with the swimmer has a header-blue outline)
 const LOGO = fs.readFileSync(path.join(ROOT, 'scripts/assets/logo-map-only.svg'), 'utf8');
 for (const d of (results.depeches || []).filter(d => d.slug && d.img)) {
-  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', d.img)).toString('base64');
+  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', (d.share && d.share.img) || d.img)).toString('base64');
   // duo layout (share.duo): two stacked photos on the right, each with a name/time label
   const du = d.share && d.share.duo;
   const lb = x => `<div class="dl" style="${x.at}">${esc(x.name)} · <b>${esc(x.time)}</b></div>`;
