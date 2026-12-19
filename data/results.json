@@ -1132,7 +1132,8 @@
      "l2": {
       "name": "Ben Abbes",
       "time": "7 titres"
-     }
+     },
+     "nofade": true
     }
    },
    "fr": {
