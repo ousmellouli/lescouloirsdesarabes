@@ -1141,7 +1141,6 @@
     "lead": "Aux championnats de Tunisie TC 25 m, la loi du plus fort ne règne pas. C'est la loi des plus nombreux qui domine.",
     "p": [
      "<b>TUNIS, 18 décembre –</b> Un brin contre-intuitif et peu orthodoxe, mais la logique sportive ne s'y oppose pas. In fine, deux clubs se tirent du lot. L'Espérance, forte d'un collectif nombreux et performant, s'impose au classement par points (96 623 points). La Cité, loin derrière aux points (42 161), rafle pourtant 20 titres sur 44.",
-     "<figure class=\"dp-inl dp-full\"><img src=\"photos/tn25-bilan-tableaux.webp\" alt=\"Classement des clubs par points et tableau des médailles\" loading=\"lazy\"><figcaption>Classement des clubs par points et tableau des médailles (résultats non officiels).</figcaption></figure>",
      "En l'absence de Jamila Boulakbech, Ahmed Jaouadi et Ahmed Ayoub Hafnaoui, deux nageurs se sont distingués. Les lauréats de ces championnats sont sans doute Mohamed Yassine Ben Abbes et Azza Bel Haj Brik, tous deux de la Cité.",
      "Ben Abbes, recordman de Tunisie du 200 m dos et médaillé de bronze méditerranéen sur la même épreuve, repart avec neuf médailles, dont sept titres : 200 m nage libre, 200 m dos, 200 m papillon, 200 m et 400 m 4 nages, relais 4 × 100 m nage libre et 4 × 100 m 4 nages. S'y ajoutent l'argent du relais 4 × 200 m nage libre et le bronze du relais mixte 4 × 50 m nage libre.",
      "Bel Haj Brik en compte neuf elle aussi, dont six titres : le triplé en brasse (50, 100 et 200 m), le 100 m 4 nages, le relais 4 × 200 m nage libre et le relais mixte 4 × 50 m 4 nages. S'y ajoutent l'argent du 200 m 4 nages et du relais 4 × 100 m nage libre, et le bronze du relais 4 × 100 m 4 nages.",
@@ -1149,6 +1148,256 @@
      "Félicitations aux clubs vainqueurs, aux médaillés et aux MVP. Félicitations aux présidents des clubs et à leurs staffs pour leur dévouement et leur travail minutieux tout au long de l'année. Ils travaillent dur dans les coulisses, mais leurs efforts sont toujours appréciés. Un grand bravo aussi à la présidente de la FTN, à son bureau et à tout le staff du chronométrage et de l'arbitrage pour cette belle organisation des Nationaux en petit bassin, dans la mythique piscine d'El Menzah. Et finalement, merci à l'équipe digitale, qui nous a permis de suivre ces championnats à des milliers de kilomètres de Tunis, avec neuf heures de décalage horaire, ici sur Ocean Avenue à Santa Monica, tasse de latte en main et le direct sur mon téléphone."
     ],
     "cap": "Azza Bel Haj Brik et Mohamed Yassine Ben Abbes, meilleure nageuse et meilleur nageur du championnat. Photo : FTN / DelphiProd"
+   },
+   "tabs": {
+    "h": "Les tableaux finaux",
+    "note": "Résultats non officiels. Points : barème du bulletin technique de la FTN (points World Aquatics des 12 premiers de chaque finale, relais ×2).",
+    "t": [
+     {
+      "h": "Classement des clubs par points",
+      "head": [
+       "Rg",
+       "Club",
+       "Points"
+      ],
+      "b": 2,
+      "rows": [
+       [
+        1,
+        [
+         "EST",
+         "Espérance Sportive de Tunis",
+         "logo-est.png"
+        ],
+        "96 623"
+       ],
+       [
+        2,
+        [
+         "ASCNS",
+         "AS de la Cité Nationale Sportive",
+         "logo-ascns.png"
+        ],
+        "42 161"
+       ],
+       [
+        3,
+        [
+         "CA",
+         "Club Africain",
+         "logo-ca.png"
+        ],
+        "33 638"
+       ],
+       [
+        4,
+        [
+         "OLYMPICA",
+         "Olympica",
+         "logo-olympica.png"
+        ],
+        "25 332"
+       ],
+       [
+        5,
+        [
+         "ESS",
+         "Étoile Sportive du Sahel",
+         "logo-ess.png"
+        ],
+        "24 794"
+       ],
+       [
+        6,
+        [
+         "CNBA",
+         "Club de Natation de Ben Arous",
+         "logo-cnba.png"
+        ],
+        "19 465"
+       ],
+       [
+        7,
+        [
+         "ASM",
+         "Avenir Sportif de La Marsa",
+         "logo-asm.png"
+        ],
+        "16 503"
+       ],
+       [
+        8,
+        [
+         "CSUIP",
+         "CS des Unités d'Intervention",
+         "logo-csuip.png"
+        ],
+        "7 476"
+       ],
+       [
+        9,
+        [
+         "ACADEM",
+         "Académie de natation (JDO)",
+         "logo-academ.png"
+        ],
+        "2 500"
+       ],
+       [
+        10,
+        [
+         "CNM",
+         "Club Natation Monastir",
+         "logo-cnm.png"
+        ],
+        "2 387"
+       ],
+       [
+        11,
+        [
+         "SUC",
+         "Sfax University Club",
+         "logo-suc.png"
+        ],
+        "2 010"
+       ]
+      ]
+     },
+     {
+      "h": "Tableau des médailles",
+      "head": [
+       "Rg",
+       "Club",
+       "Or",
+       "Arg.",
+       "Br.",
+       "Total"
+      ],
+      "b": 5,
+      "rows": [
+       [
+        1,
+        [
+         "ASCNS",
+         "AS de la Cité Nationale Sportive",
+         "logo-ascns.png"
+        ],
+        20,
+        11,
+        8,
+        39
+       ],
+       [
+        2,
+        [
+         "EST",
+         "Espérance Sportive de Tunis",
+         "logo-est.png"
+        ],
+        13,
+        22,
+        17,
+        52
+       ],
+       [
+        3,
+        [
+         "CA",
+         "Club Africain",
+         "logo-ca.png"
+        ],
+        6,
+        5,
+        6,
+        17
+       ],
+       [
+        4,
+        [
+         "OLYMPICA",
+         "Olympica",
+         "logo-olympica.png"
+        ],
+        3,
+        2,
+        4,
+        9
+       ],
+       [
+        5,
+        [
+         "ESS",
+         "Étoile Sportive du Sahel",
+         "logo-ess.png"
+        ],
+        2,
+        0,
+        0,
+        2
+       ],
+       [
+        6,
+        [
+         "CNBA",
+         "Club de Natation de Ben Arous",
+         "logo-cnba.png"
+        ],
+        0,
+        3,
+        1,
+        4
+       ],
+       [
+        7,
+        [
+         "ASM",
+         "Avenir Sportif de La Marsa",
+         "logo-asm.png"
+        ],
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        8,
+        [
+         "CNM",
+         "Club Natation Monastir",
+         "logo-cnm.png"
+        ],
+        0,
+        1,
+        1,
+        2
+       ],
+       [
+        9,
+        [
+         "ACADEM",
+         "Académie de natation (JDO)",
+         "logo-academ.png"
+        ],
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        9,
+        [
+         "SUC",
+         "Sfax University Club",
+         "logo-suc.png"
+        ],
+        0,
+        0,
+        1,
+        1
+       ]
+      ]
+     }
+    ]
    }
   }
  ]

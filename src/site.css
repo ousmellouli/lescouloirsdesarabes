@@ -1196,3 +1196,15 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .trs-day .evg .trs-ev:not(.wide):last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
 .trs-day .evg .trs-ev.np:last-child:nth-child(odd){grid-template-columns:1fr}
 .trs-day .evg .trs-ev.np:last-child:nth-child(odd) .pods.n1 ol{display:grid}
+
+/* Bilan TC 25 m en ouverture de la page Tunisie 25 m */
+.tn-bil .tn-an-ph img{aspect-ratio:auto}
+.tn-bil .tn-bil-l{font-size:1.12rem;font-weight:600;line-height:1.45}
+.tn-bil-cols{columns:3 300px;column-gap:30px;margin-top:18px}.tn-bil-cols p{margin:0 0 12px;break-inside:avoid-column}
+.tn-bil-fig{margin:10px 0 0}.tn-bil-fig img{display:block;width:100%;height:auto}.tn-bil-fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+#analyse{margin-top:40px}
+/* Tableaux de clubs façon Mondiaux (bilan TC 25 m) */
+.depeche .dp-tabs h5{margin:0 0 8px;font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.06em}
+.depeche .dp-tabs .dp-clg{width:22px;height:22px;object-fit:contain;flex:none}
+.depeche .dp-tabs tr.dp-top td{background:#fff6b8}
+.tn-bil .depeche{margin-top:20px}
