@@ -1203,3 +1203,8 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .tn-bil-cols{columns:3 300px;column-gap:30px;margin-top:18px}.tn-bil-cols p{margin:0 0 12px;break-inside:avoid-column}
 .tn-bil-fig{margin:10px 0 0}.tn-bil-fig img{display:block;width:100%;height:auto}.tn-bil-fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
 #analyse{margin-top:40px}
+/* Tableaux de clubs façon Mondiaux (bilan TC 25 m) */
+.depeche .dp-tabs h5{margin:0 0 8px;font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.06em}
+.depeche .dp-tabs .dp-clg{width:22px;height:22px;object-fit:contain;flex:none}
+.depeche .dp-tabs tr.dp-top td{background:#fff6b8}
+.tn-bil .depeche{margin-top:20px}
