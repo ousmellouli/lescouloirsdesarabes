@@ -356,7 +356,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
 const WC=['pekin','programme','medailles','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
   nations:['11','nav_nat','nat_card','nat_eyebrow'],records:['12','nav_rec','rec_card','rec_eyebrow'],legendes:['13','nav_leg','leg_title','leg_eyebrow'],
   finales:['14','nav_fin','fin_card','fin_eyebrow'],sources:['15','nav_src','src_title','src_eyebrow'],contact:['16','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
@@ -556,7 +556,7 @@ function apresPekin(){
     const grp=(key,ids)=>{const g=document.createElement('div'); g.className='ca-grp'; g.dataset.k=key;
       g.innerHTML=`<button type="button" aria-haspopup="true"><span data-ap="${key}"></span> ▾</button><div class="ca-ddm"></div>`;
       ids.forEach(id=>{const a=A(id); if(a) g.lastChild.appendChild(a);}); return g;};
-    const order=[A('home'),A('cote'),grp('tn',['tunisie25','rectn']),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
+    const order=[A('home'),A('cote'),grp('tn',['tunisie25','restn','rectn']),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
     const rest=[...nav.querySelectorAll(':scope > a')].filter(a=>!order.includes(a));
     order.concat(rest).forEach(x=>nav.appendChild(x));
     const tnA=A('tunisie25'); if(tnA){tnA.dataset.i='nav_tn_dd';} const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
