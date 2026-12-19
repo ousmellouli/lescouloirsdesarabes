@@ -1275,6 +1275,7 @@ footer .logo{font-size:1.8rem}.foot-nage img{height:clamp(52px,6vw,76px);width:a
   </div></div>
   <section class="tvf" id="ftn-tv" aria-labelledby="tvf-t"></section>
   <div class="tn-kpis" id="tn-kpis"></div>
+  <section class="tn-an tn-bil" id="tn-bilan" aria-labelledby="tn-bil-t"></section>
   <section class="tn-an" id="analyse" aria-labelledby="tn-an-t"></section>
   <section class="tn-an tn-pts" id="tn-classement" aria-label="Classement des clubs (estimation)"></section>
   <div class="sch-hd" style="margin-top:34px"><span class="lbl" data-i="tn_prog"></span></div>
@@ -3645,6 +3646,12 @@ function renderTNPts(){const el=document.getElementById("tn-classement"); if(!el
   <div class="tn-pts-r"><h4 class="tn-pts-s">Médailles</h4><table class="tn-med"><thead><tr><th>#</th><th></th><th>Club</th><th class="g">Or</th><th class="s">Arg.</th><th class="b">Br.</th><th class="t">Total</th></tr></thead><tbody>${mrows}</tbody>
   <tfoot><tr><td></td><td></td><td>${nev} épreuve${nev>1?'s':''}</td><td class="g">${mt[0]}</td><td class="s">${mt[1]}</td><td class="b">${mt[2]}</td><td class="t">${mt[0]+mt[1]+mt[2]}</td></tr></tfoot></table>
   </div></div>`;}
+function renderTNBil(){const el=document.getElementById('tn-bilan'); if(!el) return; const x=DEPECHES.find(y=>y.slug==='tunisie-25m-bilan'); if(!x){el.hidden=true;return;} const c=x.fr;
+  const ps=c.p.filter(q=>!/^<figure/.test(q)), fg=c.p.find(q=>/^<figure/.test(q))||'';
+  el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${x.tag}</span><span>${String(x.when).split('|')[0]}</span></div>
+  <div class="tn-an-g"><figure class="tn-an-ph"><img src="photos/${x.img}" width="1808" height="794" alt="${esc(c.cap||'')}" decoding="async"><figcaption>${c.cap||''}</figcaption></figure>
+  <div class="tn-an-tx"><h3 id="tn-bil-t">${c.t}</h3><p class="tn-bil-l">${c.lead}</p>${ps.slice(0,2).map(q=>`<p>${q}</p>`).join('')}</div></div>
+  <div class="tn-bil-cols">${ps.slice(2).map(q=>`<p>${q}</p>`).join('')}</div>${fg.replace('dp-inl dp-full','tn-bil-fig')}`;}
 function renderTNAn(){const el=document.getElementById('analyse'); if(!el) return; const A=TN25_AN;
   const tot=TN25_EFF.reduce((a,c)=>a+c[1]+c[2],0), mx=Math.max(...TN25_EFF.map(c=>c[1]+c[2]));
   const lg=c=>{const k=TN25_CL.find(x=>x[0]===c||x[0].split(' ')[0]===c.split(' ')[0]); return k&&k[3]?`<img src="photos/clubs/${k[3]}" alt="" width="34" height="34" loading="lazy" decoding="async">`:`<span class="ini">${c.slice(0,2)}</span>`;};
@@ -3867,7 +3874,7 @@ function trsLB(code,i){const lb=document.getElementById('trs-lb'), L=TN25_PH[cod
   lb.hidden=false; const cl=()=>{lb.hidden=true;lb.innerHTML='';document.removeEventListener('keydown',kd);}, kd=e=>{if(e.key==='Escape')cl(); if(e.key==='ArrowRight'){cl();trsLB(code,i+1);} if(e.key==='ArrowLeft'){cl();trsLB(code,i-1);}};
   document.addEventListener('keydown',kd); lb.querySelector('.x').onclick=cl; lb.onclick=e=>{if(e.target===lb)cl();};
   const pv=lb.querySelector('.pv'), nx=lb.querySelector('.nx'); if(pv){pv.onclick=()=>{cl();trsLB(code,i-1);}; nx.onclick=()=>{cl();trsLB(code,i+1);};}}
-function renderAll(){try{renderTNR()}catch(e){console.error(e)} try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNAn(); renderTNPts(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
+function renderAll(){try{renderTNR()}catch(e){console.error(e)} try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNBil(); renderTNAn(); renderTNPts(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
 document.getElementById('btn-ar').onclick=()=>{LANG='ar';try{localStorage.setItem('ca-lang','ar')}catch(e){};renderAll();};
