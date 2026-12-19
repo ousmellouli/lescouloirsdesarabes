@@ -1150,18 +1150,18 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 @media (max-width:900px){.tn-ind-g{grid-template-columns:1fr}}
 @media (max-width:760px){.tn-ind-t .ti{display:none}.tn-ind-t td{height:40px}.tn-ind-t td.cn b{font-size:.9rem}}
 /* ===== Page Résultats Tunisie 25 m (#restn) ===== */
-.trs-hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:18px}
+.trs-hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:10px}
 .trs-ks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .trs-ks div{background:var(--navy);color:#fff;padding:12px 12px 10px;border-bottom:4px solid var(--yellow)}
 .trs-ks b{display:block;font:900 2rem/1 var(--f-head);color:var(--yellow)}
 .trs-ks span{font:700 .7rem var(--f-head);letter-spacing:.06em;text-transform:uppercase}
-.trs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:3px solid var(--navy);border-bottom:1px solid var(--rule);margin-bottom:8px}
+.trs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:5px 0;border-top:3px solid var(--navy);border-bottom:1px solid var(--rule);margin-bottom:8px;position:sticky;top:var(--trs-top,0px);z-index:40;background:var(--paper)}
 .trs-bar .seg{display:flex;border:1px solid var(--navy)}
-.trs-bar .seg button{border:0;background:var(--paper);color:var(--navy);font:800 .76rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;padding:7px 11px;cursor:pointer}
+.trs-bar .seg button{border:0;background:var(--paper);color:var(--navy);font:800 .7rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;cursor:pointer}
 .trs-bar .seg button+button{border-inline-start:1px solid var(--navy)}
 .trs-bar .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .trs-bar .q{margin-inline-start:auto;flex:1 1 220px;max-width:340px}
-.trs-bar input{width:100%;border:1px solid var(--navy);padding:7px 10px;font:600 .85rem var(--f-body);background:var(--paper);color:var(--ink)}
+.trs-bar input{width:100%;border:1px solid var(--navy);padding:4px 9px;font:600 .85rem var(--f-body);background:var(--paper);color:var(--ink)}
 .trs-day .dh{display:flex;align-items:baseline;gap:14px;background:var(--navy);color:#fff;padding:6px 14px;margin:14px 0 0;border-inline-start:8px solid var(--yellow)}
 .trs-day .dn{font:900 1.15rem var(--f-head);text-transform:uppercase;color:var(--yellow)}
 .trs-day .dd{font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.05em}
@@ -1245,3 +1245,15 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .trs-day .evg .trs-ev:not(.wide):last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
 .trs-day .evg .trs-ev.np:last-child:nth-child(odd){grid-template-columns:1fr}
 .trs-day .evg .trs-ev.np:last-child:nth-child(odd) .pods.n1 ol{display:grid}
+
+/* Bilan TC 25 m en ouverture de la page Tunisie 25 m */
+.tn-bil .tn-an-ph img{aspect-ratio:auto}
+.tn-bil .tn-bil-l{font-size:1.12rem;font-weight:600;line-height:1.45}
+.tn-bil-cols{columns:3 300px;column-gap:30px;margin-top:18px}.tn-bil-cols p{margin:0 0 12px;break-inside:avoid-column}
+.tn-bil-fig{margin:10px 0 0}.tn-bil-fig img{display:block;width:100%;height:auto}.tn-bil-fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+#analyse{margin-top:40px}
+/* Tableaux de clubs façon Mondiaux (bilan TC 25 m) */
+.depeche .dp-tabs h5{margin:0 0 8px;font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.06em}
+.depeche .dp-tabs .dp-clg{width:22px;height:22px;object-fit:contain;flex:none}
+.depeche .dp-tabs tr.dp-top td{background:#fff6b8}
+.tn-bil .depeche{margin-top:20px}
