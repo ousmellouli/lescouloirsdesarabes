@@ -3782,7 +3782,7 @@ function renderTN(){
     return `<div class="tn-ev fin"><h5>${tnEv(code)}<span class="tn-fd tn-fin">${tnT('fin')}</span><small>12 ${tnT('fin_q')}</small></h5>${body}<div class="tn-rec">${tnT('rec')} : <b>${R[0]}</b> ${R[1]}${R[4]?` (${R[4]})`:''} ${tnBadges(code)}</div>${resD}</div>`;};
   const fins=D.ev.filter(e=>e[1]==='m'&&e[0][0]!=='R'&&!fd(e[0])).map(e=>e[0]);
   const PG=document.getElementById('tn-prog'); PG.onclick=e=>{const b=e.target.closest('.tn-slt button'); if(!b) return; const d=b.closest('.tn-sl'); d.dataset.v=b.dataset.v; d.querySelectorAll('.tn-slt button').forEach(x=>x.setAttribute('aria-pressed',x===b));};
-  const PV=window.TN25_PV||(new URLSearchParams(location.search).get('prog')||'');
+  const PV=(()=>{const q=new URLSearchParams(location.search).get('prog'); const v=window.TN25_PV!==undefined?window.TN25_PV:(q!==null?q:'a'); return v==='old'?'':v;})();
   tabs.style.display=PV?'none':''; PG.classList.toggle('tn-pv',!!PV); PG.dataset.pv=PV;
   if(PV){const DD=['Lun. 14','Mar. 15','Mer. 16','Jeu. 17','Ven. 18'], DL=['Lundi 14 déc.','Mardi 15 déc.','Mercredi 16 déc.','Jeudi 17 déc.','Vendredi 18 déc.'];
     const sx=c=>c[0]==='R'?(c[1]==='X'?'Mixte':'FH'):(c[0]==='W'?'F':'H');
@@ -3907,6 +3907,34 @@ function trsLB(code,i){const lb=document.getElementById('trs-lb'), L=TN25_PH[cod
   lb.hidden=false; const cl=()=>{lb.hidden=true;lb.innerHTML='';document.removeEventListener('keydown',kd);}, kd=e=>{if(e.key==='Escape')cl(); if(e.key==='ArrowRight'){cl();trsLB(code,i+1);} if(e.key==='ArrowLeft'){cl();trsLB(code,i-1);}};
   document.addEventListener('keydown',kd); lb.querySelector('.x').onclick=cl; lb.onclick=e=>{if(e.target===lb)cl();};
   const pv=lb.querySelector('.pv'), nx=lb.querySelector('.nx'); if(pv){pv.onclick=()=>{cl();trsLB(code,i-1);}; nx.onclick=()=>{cl();trsLB(code,i+1);};}}
+// Mise en page de la page Tunisie 25 m (variantes 1|2|3 via window.TN25_LAY ou ?page=)
+addEventListener('load',()=>{try{tnLayout()}catch(e){console.error(e)}});
+function tnLayout(){const W=document.querySelector('#tunisie25 > .wrap'); if(!W) return;
+  if(!W._orig) W._orig=[...W.children];
+  W._orig.forEach(e=>W.appendChild(e)); W.querySelectorAll(':scope > .lay-x').forEach(e=>e.remove()); W.className=W.className.replace(/\s*lay-\d/g,'');
+  const q=new URLSearchParams(location.search).get('page'); const v=String(window.TN25_LAY!==undefined?window.TN25_LAY:(q||'')); if(!v) return;
+  W.classList.add('lay-'+v);
+  const $=x=>W.querySelector(x), C=W._orig;
+  const grp=(from,to)=>{const a=C.indexOf(from), b=to?C.indexOf(to):C.length; return C.slice(a,b);};
+  const hd=k=>{const e=$(`.sch-hd [data-i="${k}"]`); return e&&e.closest('.sch-hd');};
+  const head=$('.tn-head'), tv=$('#ftn-tv'), kpi=$('#tn-kpis'), bil=$('#tn-bilan'), an=$('#analyse'), cl=$('#tn-classement'), eff=$('#tn-eff'), pager=$('.ca-pager');
+  const prog=grp(hd('tn_prog'),eff), stars=grp(hd('tn_watch'),hd('tn_recs')), recs=grp(hd('tn_recs'),pager), clubs=grp(hd('tn_clubs'),hd('tn_watch'));
+  if(bil&&!bil.querySelector('.tn-bil-more')){const b=document.createElement('button'); b.type='button'; b.className='tn-bil-more'; b.textContent='Lire le bilan complet →'; b.onclick=()=>{const i=DEPECHES.findIndex(x=>x.slug==='tunisie-25m-bilan'); if(i>=0) dpOpen(i);}; const t=bil.querySelector('.tn-an-tx')||bil; t.appendChild(b);}
+  const mk=(cls,html)=>{const d=document.createElement('div'); d.className='lay-x '+cls; if(html) d.innerHTML=html; return d;};
+  const put=(box,els)=>els.forEach(e=>e&&box.appendChild(e));
+  const tabs=(list,cls)=>{const T=mk('lay-tabs '+(cls||''),`<div class="lay-tl" role="tablist">${list.map((t,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-k="${i}">${t[0]}</button>`).join('')}</div>`);
+    list.forEach((t,i)=>{const P=document.createElement('div'); P.className='lay-tp'; P.hidden=i>0; P.dataset.k=i; put(P,t[1]); T.appendChild(P);});
+    T.querySelector('.lay-tl').onclick=e=>{const b=e.target.closest('button'); if(!b) return; T.querySelectorAll('.lay-tl button').forEach(x=>x.setAttribute('aria-selected',x===b)); T.querySelectorAll(':scope > .lay-tp').forEach(p=>p.hidden=p.dataset.k!==b.dataset.k);}; return T;};
+  const acc=(t,els,sub)=>{const d=document.createElement('details'); d.className='lay-x lay-acc'; d.innerHTML=`<summary><b>${t}</b>${sub?`<span>${sub}</span>`:''}</summary>`; const box=document.createElement('div'); box.className='lay-ab'; put(box,els); d.appendChild(box); return d;};
+  const archive=[['Avant le championnat',[an]],['Nageurs engagés par club',[eff]],['À suivre',stars],['Records de Tunisie en jeu',recs],['Replays FTN TV',[tv]]];
+  W.appendChild(head); W.appendChild(kpi);
+  if(v==='1'){const D=mk('lay-dash'); put(D,[bil,cl]); W.appendChild(D); put(W,prog);
+    const A=mk('lay-arch','<h3 class="lay-h">Avant et pendant le championnat</h3>'); A.appendChild(tabs(archive)); W.appendChild(A);}
+  else if(v==='2'){W.appendChild(tabs([['Bilan',[bil]],['Classement des clubs',[cl]],['Programme et résultats',prog]].concat(archive),'lay-main'));}
+  else {W.appendChild(bil); W.appendChild(cl); put(W,prog); const A=mk('lay-arch','<h3 class="lay-h">Avant et pendant le championnat</h3>'); W.appendChild(A);
+    const subs=["L'analyse du 14 décembre",'Effectifs des 15 clubs','Les nageurs à suivre','Records et meilleurs engagés','Les 10 sessions en vidéo'];
+    archive.forEach((a,i)=>A.appendChild(acc(a[0],a[1],subs[i])));}
+  put(W,clubs); W.appendChild(pager);}
 function renderAll(){try{renderTNR()}catch(e){console.error(e)} try{renderRTN()}catch(e){console.error(e)} renderTN(); renderTV(); renderTNBil(); renderTNAn(); renderTNPts(); applyStatic(); countdown(); renderCal(); renderCote(); renderBJ(); renderPie(); renderGBar(); renderVT(); renderFiches(); renderDays(); renderSched(); renderBJ(); renderTally(); renderChart(); renderMedals(); renderMedPie(); renderNations(); renderRecords(); renderLegends(); renderHolders(); renderFinals(); renderTL(); renderSources();
   {const C=window.CA_SITE,PR=C?(C.root!=null?C.root:(C.base||'')+'/'):'',k=document.querySelector('.kf-photo');if(k&&k.getAttribute('src')!==PR+k.dataset.src)k.setAttribute('src',PR+k.dataset.src);} {const a=document.getElementById('k-sw'),b=document.getElementById('k-nat');if(a)a.textContent=ENTRIES.length;if(b)b.textContent=new Set(ENTRIES.map(e=>e[0])).size;}}
 document.getElementById('btn-fr').onclick=()=>{LANG='fr';try{localStorage.setItem('ca-lang','fr')}catch(e){};renderAll();};
