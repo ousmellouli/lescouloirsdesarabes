@@ -448,6 +448,7 @@ td.dd{white-space:nowrap}
 .depeche .dp-lead{font-size:clamp(1.05rem,1.8vw,1.28rem);line-height:1.4;font-weight:400;color:#2C3740;max-width:none;margin-bottom:14px}
 .depeche .dp-ph{margin:0 0 16px}
 .depeche .dp-ph picture{display:block}
+@media (max-width:760px){.dp-ph picture img,.tn-an-ph picture img{aspect-ratio:auto!important;height:auto!important;max-height:none!important;object-fit:contain!important}}
 .dp-ph img{display:block;width:100%;aspect-ratio:3/2;max-height:620px;object-fit:cover}
 .depeche .dp-ph figcaption{font:700 .85rem var(--f-head);padding:6px 0 0;color:var(--ink,#14202b)}
 .depeche .dp-cols{column-count:3;column-gap:26px;column-rule:1px solid #D9DEE2}
@@ -3653,7 +3654,7 @@ function renderTNPts(){const el=document.getElementById("tn-classement"); if(!el
 function renderTNBil(){const el=document.getElementById('tn-bilan'); if(!el) return; const x=DEPECHES.find(y=>y.slug==='tunisie-25m-bilan'); if(!x){el.hidden=true;return;} const c=x.fr;
   const ps=c.p.filter(q=>!/^<figure/.test(q)), fg=c.p.find(q=>/^<figure/.test(q))||'';
   el.innerHTML=`<div class="tn-an-k"><span class="dp-tag">${x.tag}</span><span>${String(x.when).split('|')[0]}</span></div>
-  <div class="tn-an-g"><figure class="tn-an-ph">${x.imgM?`<picture><source media="(max-width:760px)" srcset="photos/${x.imgM}" width="1088" height="794">`:''}<img src="photos/${x.img}" width="1808" height="794" alt="${esc(c.cap||'')}" decoding="async">${x.imgM?'</picture>':''}<figcaption>${c.cap||''}</figcaption></figure>
+  <div class="tn-an-g"><figure class="tn-an-ph">${x.imgM?`<picture><source media="(max-width:760px)" srcset="photos/${x.imgM}" width="900" height="1596">`:''}<img src="photos/${x.img}" width="1808" height="794" alt="${esc(c.cap||'')}" decoding="async">${x.imgM?'</picture>':''}<figcaption>${c.cap||''}</figcaption></figure>
   <div class="tn-an-tx"><h3 id="tn-bil-t">${c.t}</h3><p class="tn-bil-l">${c.lead}</p>${ps.slice(0,2).map(q=>`<p>${q}</p>`).join('')}</div></div>
   <div class="tn-bil-cols">${ps.slice(2).map(q=>`<p>${q}</p>`).join('')}</div>${x.tabs?`<div class="depeche">${dpTabs(x.tabs,window.CA_SITE?(CA_SITE.root!=null?CA_SITE.root:(CA_SITE.base||'')+'/'):'')}</div>`:''}`;}
 function renderTNAn(){const el=document.getElementById('analyse'); if(!el) return; const A=TN25_AN;
