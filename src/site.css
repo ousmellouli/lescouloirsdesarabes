@@ -1101,7 +1101,7 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 @media (max-width:760px){.rtn-lvs li:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* ===== Page Résultats Tunisie 25 m (#restn) ===== */
-.trs-hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:18px}
+.trs-hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:10px}
 .trs-ks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .trs-ks div{background:var(--navy);color:#fff;padding:12px 12px 10px;border-bottom:4px solid var(--yellow)}
 .trs-ks b{display:block;font:900 2rem/1 var(--f-head);color:var(--yellow)}
