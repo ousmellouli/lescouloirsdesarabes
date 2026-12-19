@@ -119,7 +119,7 @@ nav.sections a[aria-current="true"]{background:var(--navy);color:#fff}
 
 /* ===== multi-page mode (html[data-page]) : one section per page ===== */
 html[data-page] section.page{display:none}
-html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="rectn"] #rectn,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
+html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="restn"] #restn,html[data-page="rectn"] #rectn,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
@@ -760,7 +760,7 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .tn-an{margin-top:34px;border-top:6px solid var(--navy);padding-top:14px}
 .tn-an-k{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:700 .8rem var(--f-head);text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
 .tn-an-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;margin-top:14px;align-items:start}
-.tn-an-ph{margin:0}.tn-an-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tn-an-ph{margin:0}.tn-an-ph picture{display:block}.tn-an-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .tn-an-ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}.tn-an-ph figcaption a{color:var(--muted);font-weight:700}
 .tn-an-tx h3{font:900 clamp(1.8rem,3.2vw,2.8rem)/1.02 var(--f-head);font-stretch:80%;margin:0 0 14px;color:var(--ink)}
 .tn-an-tx p{margin:0 0 12px;line-height:1.6;font-size:1.02rem}
@@ -1030,15 +1030,18 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 #tunisie25 .tn-eff .tn-an-ch{margin-top:0;border-top:0;padding-top:0}
 
 /* Calligraphie arabe en filigrane derrière le bandeau (18 Dec 2026, choix d'Ous : B « Encre marine »).
-   Les mots (سباحة، حرة، فراشة…) sont un masque : la couleur vient de background. */
+   Les mots (سباحة، حرة، فراشة…) puis les pays (تونس، مصر…, ajoutés le 18 déc.) sont un masque : la couleur vient de background. */
 .mast{position:relative;isolation:isolate;overflow:hidden}
 .mast::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#001a33;opacity:.42;
-  -webkit-mask:url(../photos/calligraphie-bandeau.webp) center/auto 112% repeat-x;mask:url(../photos/calligraphie-bandeau.webp) center/auto 112% repeat-x}
-@media (max-width:700px){.mast::before{-webkit-mask-image:url(../photos/calligraphie-bandeau-1200.webp);mask-image:url(../photos/calligraphie-bandeau-1200.webp);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center;mask-position:center}}
+  -webkit-mask:url(../photos/calligraphie-bandeau-pays.webp) left center/auto 112% repeat-x;mask:url(../photos/calligraphie-bandeau-pays.webp) left center/auto 112% repeat-x}
+@media (max-width:700px){.mast::before{-webkit-mask-image:url(../photos/calligraphie-bandeau-pays-1200.webp);mask-image:url(../photos/calligraphie-bandeau-pays-1200.webp);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center}}
 
 /* ---------- Records de Tunisie (aperçu 18 déc. 2026) : variante a = tableau Messieurs | Épreuve | Dames, b = grille des âges ---------- */
 .rtn{margin-top:6px}
-.rtn-hd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.rtn-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;align-items:stretch}
+.rtn-hd #rtn-ks>.rtn-ks{height:100%}.rtn-hd #rtn-lv,.rtn-hd #rtn-tp{display:flex}.rtn-hd #rtn-lv>*,.rtn-hd #rtn-tp>*{flex:1;margin-top:0}
+#rtn-tp .rtn-top{background:#EEF2F7;padding:10px 12px;display:flex;flex-direction:column}#rtn-tp .rtn-top ol{flex:1;grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-between;gap:6px 10px}
+@media (max-width:760px){#rtn-tp .rtn-top ol{grid-template-columns:repeat(2,minmax(0,1fr))}#rtn-tp .rtn-top li:nth-child(n+5){display:none}}
 .rtn-h{font:900 clamp(1.5rem,2.6vw,2.15rem)/1.08 Archivo,sans-serif;margin:4px 0 8px;color:var(--ink)}
 .rtn-hd .standfirst{margin:0}
 .rtn-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -1090,8 +1093,135 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .rtn-g td.on{box-shadow:inset 0 -3px 0 var(--yellow,#FFC72C)}.rtn-g td span .rtn-lv{margin-inline-start:4px}
 .rtn-lvs{margin-top:12px;background:var(--navy);color:#fff;padding:10px 12px}
 .rtn-lvs .lbl{color:var(--yellow,#FFC72C)}
-.rtn-lvs ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 10px}
+.rtn-lvs ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
 .rtn-lvs li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "c k";gap:2px 6px;border-top:1px solid rgba(255,255,255,.25);padding-top:5px;cursor:pointer}
 .rtn-lvs li b{grid-area:n;font-size:.82rem;line-height:1.15}.rtn-lvs li .rtn-cl{grid-area:c;color:#fff}.rtn-lvs li small{grid-area:k;font-size:.7rem;opacity:.8}
 @media (max-width:760px){.rtn-lvs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rtn-g td span.rtn-lv{display:inline-block;margin:0 0 0 4px;font-size:.55rem;padding:2px 4px}
+@media (max-width:760px){.rtn-lvs li:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ===== Page Résultats Tunisie 25 m (#restn) ===== */
+.trs-hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:10px}
+.trs-ks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.trs-ks div{background:var(--navy);color:#fff;padding:12px 12px 10px;border-bottom:4px solid var(--yellow)}
+.trs-ks b{display:block;font:900 2rem/1 var(--f-head);color:var(--yellow)}
+.trs-ks span{font:700 .7rem var(--f-head);letter-spacing:.06em;text-transform:uppercase}
+.trs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:5px 0;border-top:3px solid var(--navy);border-bottom:1px solid var(--rule);margin-bottom:8px;position:sticky;top:var(--trs-top,0px);z-index:40;background:var(--paper)}
+.trs-bar .seg{display:flex;border:1px solid var(--navy)}
+.trs-bar .seg button{border:0;background:var(--paper);color:var(--navy);font:800 .7rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;cursor:pointer}
+.trs-bar .seg button+button{border-inline-start:1px solid var(--navy)}
+.trs-bar .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.trs-bar .q{margin-inline-start:auto;flex:1 1 220px;max-width:340px}
+.trs-bar input{width:100%;border:1px solid var(--navy);padding:4px 9px;font:600 .85rem var(--f-body);background:var(--paper);color:var(--ink)}
+.trs-day .dh{display:flex;align-items:baseline;gap:14px;background:var(--navy);color:#fff;padding:6px 14px;margin:14px 0 0;border-inline-start:8px solid var(--yellow)}
+.trs-day .dn{font:900 1.15rem var(--f-head);text-transform:uppercase;color:var(--yellow)}
+.trs-day .dd{font:800 .95rem var(--f-head);text-transform:uppercase;letter-spacing:.05em}
+.trs-day .dc{margin-inline-start:auto;font:700 .75rem var(--f-head);opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.trs-ev{display:grid;grid-template-columns:minmax(320px,380px) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.trs-ev .evl{min-width:0}
+.trs-ev .eh{display:flex;gap:8px;align-items:center}
+.trs-ev .sx{font:900 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;color:#fff;background:var(--navy)}
+.trs-ev .sx-W{background:#D7141A}.trs-ev .sx-R{background:#1f7a3d}
+.trs-ev .rd{font:700 .7rem var(--f-head);letter-spacing:.05em;text-transform:uppercase;color:#5b6b7a}
+.trs-ev h3{font:900 1.05rem/1.1 var(--f-head);text-transform:uppercase;margin:3px 0 4px;color:var(--navy)}
+.trs-ev h3 small{font-size:.8rem;color:#5b6b7a}
+.trs-ev .pod h4{font:900 .64rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;margin:4px 0 1px;color:#5b6b7a}
+.trs-ev ol{list-style:none;margin:0;padding:0}
+.trs-ev li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0;border-top:1px solid var(--rule)}
+.trs-ev li .md{width:20px;height:20px;font-size:.66rem!important;border-radius:50%;display:grid;place-items:center;font:900 .78rem var(--f-head);color:#3a2a00;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.trs-ev li.p1 .md{background:radial-gradient(circle at 35% 30%,#fff6b0,#FFD000 45%,#C98F00)}
+.trs-ev li.p2 .md{background:radial-gradient(circle at 35% 30%,#fff,#C9D3DD 45%,#8796A5);color:#1e2a36}
+.trs-ev li.p3 .md{background:radial-gradient(circle at 35% 30%,#ffe0c8,#D99A6C 45%,#9A5B33);color:#2c1406}
+.trs-ev .wh{min-width:0}
+.trs-ev .nm{display:inline;font:800 .86rem/1.15 var(--f-head);color:var(--ink)}
+.trs-ev .sw{display:inline;font:600 .7rem/1.3 var(--f-body);color:#5b6b7a;margin-inline-start:6px}
+.trs-ev .tm{font:900 .98rem var(--f-head);color:var(--navy);text-align:end;white-space:nowrap}
+.trs-ev li.p1 .tm{font-size:1.08rem}
+.trs-ev .rt{display:block;font:900 .55rem var(--f-head);font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:#D7141A;color:#fff;padding:1px 4px;margin-top:2px}
+.trs-ev .rec{font:600 .68rem var(--f-body);color:#5b6b7a;margin:3px 0 0;padding-top:3px;border-top:2px solid var(--navy)}
+.trs-ev .rec span{font:900 .6rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.trs-ev .rec b{color:var(--ink)}
+.trs-full summary{cursor:pointer;font:800 .64rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);padding:2px 0}
+.trs-full table{width:100%;border-collapse:collapse;font:600 .76rem var(--f-body)}
+.trs-full td{padding:3px 4px;border-top:1px solid var(--rule)}
+.trs-full td.rk{width:22px;font-weight:800}.trs-full td.t{text-align:end;font-weight:800;white-space:nowrap}.trs-full td.pt{text-align:end;color:#5b6b7a;white-space:nowrap;width:58px}
+.trs-full small{color:#5b6b7a}
+.trs-ev .mos{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;--th:150px}
+.trs-ev .tile{position:relative;border:0;padding:0;margin:0;overflow:hidden;background:var(--navy);cursor:zoom-in;display:block;height:var(--th);flex:var(--r) 1 calc(var(--th)*var(--r));max-width:calc(var(--th)*var(--r)*1.7)}
+.trs-ev .tile img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .35s}
+.trs-ev .tile:hover img{transform:scale(1.05)}
+.trs-ev .tile .ov{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 14px;background:linear-gradient(transparent,rgba(0,27,51,.92));color:#fff;text-align:start;font:800 .72rem/1.2 var(--f-head);opacity:0;transition:opacity .2s}
+.trs-ev .tile:hover .ov,.trs-ev .tile:focus-visible .ov{opacity:1}
+.trs-ev .tile .cr{position:absolute;left:5px;bottom:3px;font:600 .55rem var(--f-body);color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.trs-ev .tile.none{flex:1.2 1 230px;cursor:default;display:flex;flex-direction:column;justify-content:center;padding:18px 22px;color:#fff;background:linear-gradient(120deg,var(--navy),#00569C);border-bottom:5px solid var(--yellow)}
+.trs-ev.np{grid-template-columns:1fr}
+.trs-ev.np .pods.n1 ol{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}
+.trs-ev.np .pods.n2{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+@media(max-width:760px){.trs-ev.np .pods.n1 ol,.trs-ev.np .pods.n2{grid-template-columns:1fr}}
+.trs-ev .tile.none .k{font:800 .7rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.trs-ev .tile.none b{font:900 3.2rem/1 var(--f-head);color:var(--yellow);margin:6px 0}
+.trs-ev .tile.none span:not(.k){font:800 .95rem var(--f-head);text-transform:uppercase}
+.trs-ev .tile.none em{font:600 .7rem var(--f-body);opacity:.75;margin-top:6px}
+.trs-empty{padding:30px 0;font:700 1rem var(--f-head)}
+.trs-lb{position:fixed;inset:0;z-index:90;background:rgba(0,20,40,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+.trs-lb[hidden]{display:none}
+.trs-lb .bx{position:relative;display:flex;max-width:min(960px,100%);max-height:100%;background:var(--paper)}
+.trs-lb figure{display:flex;margin:0;max-height:88vh}
+.trs-lb img{max-height:88vh;max-width:60vw;object-fit:contain;background:#000;display:block}
+.trs-lb figcaption{width:280px;padding:18px;font:600 .85rem var(--f-body);color:var(--ink);overflow:auto}
+.trs-lb figcaption b{font:900 1rem var(--f-head);text-transform:uppercase;color:var(--navy)}
+.trs-lb .c{font-size:.75rem;color:#5b6b7a}.trs-lb .n{font:800 .7rem var(--f-head);color:#5b6b7a}
+.trs-lb button{position:absolute;border:0;background:var(--yellow);color:var(--navy);font:900 1.6rem/1 var(--f-head);width:40px;height:40px;cursor:pointer}
+.trs-lb .x{top:-14px;right:-14px}.trs-lb .pv{left:-20px;top:50%}.trs-lb .nx{right:-20px;top:50%}
+@media(max-width:960px){.trs-hd{grid-template-columns:1fr}.trs-ev{grid-template-columns:1fr}}
+@media(max-width:760px){.trs-ks b{font-size:1.5rem}.trs-ev .mos{--th:120px}.trs-ev .tile.none b{font-size:2.2rem}.trs-ev:not(.np) .tile.none{display:none}.trs-ev .tile{max-width:none}.trs-bar .q{max-width:none;margin:0}
+ .trs-day .dc{display:none}.trs-lb figure{flex-direction:column}.trs-lb img{max-width:100%;max-height:60vh}.trs-lb figcaption{width:auto}.trs-lb .pv{left:4px}.trs-lb .nx{right:4px}.trs-lb .x{right:4px;top:4px}}
+
+.trs-ev .rt{display:inline-block;margin:0 0 0 4px;vertical-align:2px}
+.trs-ev .pods.n2{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+@media(max-width:760px){.trs-ev .pods.n2{grid-template-columns:1fr}}
+
+/* compact : deux épreuves par ligne, photos en bandeau */
+.trs-day .evg{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.trs-day .evg .trs-ev{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px}
+.trs-day .evg .trs-ev.wide{grid-column:1/-1;grid-template-columns:minmax(0,640px) minmax(0,1fr)}
+.trs-day .evg .trs-ev.np{grid-template-columns:1fr}
+.trs-ev .mos{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;align-self:start}
+.trs-ev .tile{flex:1 0 calc(var(--th)*var(--r));max-width:calc(var(--th)*var(--r)*1.5);scroll-snap-align:start}
+.trs-ev.np .pods.n1 ol{display:block}
+@media(max-width:1100px){.trs-day .evg{grid-template-columns:1fr}.trs-day .evg .trs-ev.wide{grid-template-columns:1fr}}
+@media(max-width:760px){.trs-day .evg .trs-ev{grid-template-columns:1fr}}
+.trs-ev .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trs-ev .sw{display:block;margin:0;line-height:1.2}
+.trs-day .evg .trs-ev:not(.wide):last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.trs-day .evg .trs-ev.np:last-child:nth-child(odd){grid-template-columns:1fr}
+.trs-day .evg .trs-ev.np:last-child:nth-child(odd) .pods.n1 ol{display:grid}
+
+/* Bilan TC 25 m en ouverture de la page Tunisie 25 m */
+.tn-bil .tn-an-ph img{aspect-ratio:auto}
+.tn-bil .tn-bil-l{font-size:1.12rem;font-weight:600;line-height:1.45}
+.tn-bil-cols{columns:3 300px;column-gap:30px;margin-top:18px}.tn-bil-cols p{margin:0 0 12px;break-inside:avoid-column}
+.tn-bil-fig{margin:10px 0 0}.tn-bil-fig img{display:block;width:100%;height:auto}.tn-bil-fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+#analyse{margin-top:40px}
+/* Tableaux de clubs façon Mondiaux (bilan TC 25 m) */
+.depeche .dp-tabs h5{margin:0 0 8px;font:800 .8rem var(--f-head);text-transform:uppercase;letter-spacing:.06em}
+.depeche .dp-tabs .dp-clg{width:22px;height:22px;object-fit:contain;flex:none}
+.depeche .dp-tabs tr.dp-top td{background:#fff6b8}
+.tn-bil .depeche{margin-top:20px}
+
+/* finales en vidéo (Résultats et photos) */
+.trs-ev .tile.vid{cursor:pointer;flex:0 0 calc(var(--th)*1.778);max-width:none;outline:3px solid var(--yellow);outline-offset:-3px}
+.trs-ev .tile.vid img{object-position:50% 50%}
+.trs-ev .tile.vid .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--yellow);box-shadow:0 2px 10px rgba(0,0,0,.45);transition:transform .2s}
+.trs-ev .tile.vid .pl::after{content:"";position:absolute;left:18px;top:13px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--navy)}
+.trs-ev .tile.vid:hover .pl{transform:scale(1.12)}
+.trs-ev .tile.vid .vl{position:absolute;left:0;top:0;padding:4px 8px;background:var(--navy);color:#fff;font:900 .62rem var(--f-head);letter-spacing:.06em;text-transform:uppercase}
+.trs-ev .tile.vid .du{position:absolute;right:6px;bottom:5px;padding:1px 5px;background:rgba(0,20,40,.85);color:#fff;font:800 .66rem var(--f-head)}
+.trs-lb .vbx{flex-direction:column;width:min(1100px,100%);background:#000}
+.trs-lb .vp{position:relative;aspect-ratio:16/9;width:100%}
+.trs-lb .vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trs-lb .vp .soon{position:absolute;inset:0}.trs-lb .vp .soon img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;opacity:.55}
+.trs-lb .vp .soon span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--yellow);color:var(--navy);font:900 1rem var(--f-head);text-transform:uppercase;padding:8px 14px}
+.trs-lb .vc{margin:0;padding:10px 14px;background:var(--paper);font:600 .85rem var(--f-body);color:var(--ink)}
+.trs-lb .vc b{font:900 .95rem var(--f-head);text-transform:uppercase;color:var(--navy)}
+@media(max-width:760px){.trs-ev .tile.vid{flex-basis:100%;max-width:none;height:auto;aspect-ratio:16/9}}
