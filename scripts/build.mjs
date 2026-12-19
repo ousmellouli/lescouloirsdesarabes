@@ -27,7 +27,7 @@ if (!AR_ON && !MULTI) throw new Error('French-only mode needs multipage');
 const DIST = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const R = PREVIEW ? '' : B + '/'; // prefix for site files (relative in preview)
 // multi-page: one page per section. [id, slug]
-const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['tunisie25', 'championnats-tunisie-25m'], ['calendrier', 'calendrier'], ['palmares', 'palmares'], ['records', 'records'],
+const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['tunisie25', 'championnats-tunisie-25m'], ['restn', 'resultats-tunisie-25m'], ['rectn', 'records-de-tunisie'], ['calendrier', 'calendrier'], ['palmares', 'palmares'], ['records', 'records'],
   ['legendes', 'legendes'], ['finales', 'finales'], ['sources', 'sources'], ['contact', 'contact']];
 const pagePath = (lg, slug) => PREVIEW
   ? (lg === 'ar' ? (slug ? slug + '.html' : 'accueil.html') : (slug ? 'fr-' + slug + '.html' : 'fr.html'))
@@ -52,6 +52,29 @@ must(/<title>[^<]*<\/title>\s*/, '');
 must(/<meta name="claude:viewport-fit-sides"[^>]*>\s*/, '');
 must(/(<img class="logo-mark"[^>]*?src=")data:image\/svg\+xml;base64,[^"]+"/, `$1${R}logo-mark.svg"`);
 must(/src="\/(nage-(?:fr|ar)\.svg)"/g, `src="${R}$1"`);
+// fonts served from the site itself (16 Dec 2026): no third-party round trip, and the Latin faces used above the fold are preloaded,
+// so the headings no longer switch font a split second after the page shows. Falls back to Google Fonts if the download fails.
+{
+  const gl = app.match(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)">/);
+  if (gl) try {
+    const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+    const css = await (await fetch(gl[1].replace(/&amp;/g, '&'), { headers: { 'user-agent': UA } })).text();
+    if (!/@font-face/.test(css)) throw new Error('no @font-face');
+    fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true });
+    const files = new Map(); const pre = [];
+    for (const u of new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)]+\.woff2/g))) {
+      const r = await fetch(u); if (!r.ok) throw new Error('font ' + r.status + ' ' + u);
+      const name = u.split('/s/')[1].replace(/\//g, '-'); fs.writeFileSync(path.join(DIST, 'assets/fonts', name), Buffer.from(await r.arrayBuffer())); files.set(u, name);
+    }
+    const local = css.replace(/https:\/\/fonts\.gstatic\.com\/[^)]+\.woff2/g, u => `${R}assets/fonts/${files.get(u)}`);
+    // Latin faces of Archivo (headings, text) and Newsreader (kickers, italic) are needed on every page
+    for (const m of local.matchAll(/\/\* latin \*\/\s*@font-face\s*\{[^}]*font-family: '(Archivo|Newsreader)';[^}]*src: url\(([^)]+)\)/g)) if (!pre.includes(m[2])) pre.push(m[2]);
+    fs.writeFileSync(path.join(DIST, 'assets/fonts.css'), local);
+    app = app.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\s*/, '').replace(gl[0],
+      pre.map(h => `<link rel="preload" href="${h}" as="font" type="font/woff2" crossorigin>`).join('\n') + `\n<link rel="stylesheet" href="${R}assets/fonts.css">`);
+    console.log('fonts: self-hosted', files.size, 'files, preloaded', pre.length);
+  } catch (e) { console.warn('fonts: kept Google Fonts (' + e.message + ')'); }
+}
 const cut = app.indexOf('<header>');
 const appHead = app.slice(0, cut), appBody = app.slice(cut);
 
@@ -151,7 +174,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   // 14 Dec 2026: anti-flash. The baked HTML still holds the old masthead (Pékin countdown), menu and home layout that site.js rebuilds;
   // ca-boot hides only those blocks until site.js has run (removed at the end of its boot, or after 4 s as a safety net).
   const tnEnd = await pg.evaluate(() => typeof TN25_DAYS !== 'undefined' && TN25_DAYS.length ? TN25_DAYS[TN25_DAYS.length - 1].d : '');
-  const boot = `(function(){var h=document.documentElement;h.classList.add('ca-boot');${tnEnd ? `try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date())<='${tnEnd}')h.classList.add('ca-boot-tn')}catch(e){}` : ''}setTimeout(function(){h.classList.remove('ca-boot')},4000)})()`;
+  const boot = `(function(){var h=document.documentElement;h.classList.add('ca-boot');${tnEnd ? `try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date())<='${tnEnd}')h.classList.add('ca-boot-tn')}catch(e){}` : ''}setTimeout(function(){if(!h.classList.contains('ca-g'))h.classList.remove('ca-boot')},4000)})()`;
   const site = `<script>${boot}</script>\n<link rel="preload" href="${R}assets/site.js?v=${v}" as="script">\n<link rel="stylesheet" href="${R}assets/site.css?v=${v}">\n<script>window.CA_SITE=${JSON.stringify(siteCfg)}</script>\n`;
   let full = body.replace(/<\/script>\s*$/, '</script>') + `\n<script src="${R}assets/site.js?v=${v}" defer></script>`;
   full = full.replace(/ src="photos\//g, ` src="${R}photos/`);
@@ -159,7 +182,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   full = full.replace(/ srcset="([^"]*)"/g, (m, v) => ` srcset="${v.replace(/(^|, )photos\//g, `$1${R}photos/`)}"`); // static photos baked into the page resolve from the site root
   if (!MULTI) { write(LANGS[lg].path + 'index.html', page(lg, full, site)); continue; }
   // section links point to their own page
-  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|tunisie25|calendrier|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
+  full = full.replace(/href="#(pekin|programme|medailles|engagements|classement|cote|tunisie25|restn|rectn|calendrier|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
   const info = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('section.page')].map(s => [s.id, {
     nav: (document.querySelector(`nav.sections a[href="#${s.id}"]`) || {}).textContent || '',
     h2: (s.querySelector('h2') || {}).textContent || '', lead: (s.querySelector('.standfirst') || {}).textContent || '' }])));
@@ -216,14 +239,14 @@ for (const lg of ['fr', 'ar']) {
 // share cards keep the map-only mark (the header logo with the swimmer has a header-blue outline)
 const LOGO = fs.readFileSync(path.join(ROOT, 'scripts/assets/logo-map-only.svg'), 'utf8');
 for (const d of (results.depeches || []).filter(d => d.slug && d.img)) {
-  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', d.img)).toString('base64');
+  const c = d.fr, img = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'public/photos', (d.share && d.share.img) || d.img)).toString('base64');
   // duo layout (share.duo): two stacked photos on the right, each with a name/time label
   const du = d.share && d.share.duo;
   const lb = x => `<div class="dl" style="${x.at}">${esc(x.name)} · <b>${esc(x.time)}</b></div>`;
   const duoHTML = du ? `<style>.ph{width:560px;height:340px;background-position:${du.pos1 || '65% 30%'}}.fade{display:none}.ph2{position:absolute;right:0;top:346px;width:560px;height:284px;background:url(data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'public/photos', du.img)).toString('base64')}) ${du.pos2 || '70% 45%'}/cover}
 .fl{position:absolute;right:0;top:340px;width:560px;height:6px;background:#FFE500}.fd{position:absolute;left:640px;top:0;width:120px;height:630px;background:linear-gradient(90deg,#003254,rgba(0,50,84,0))}
 .dl{position:absolute;right:20px;background:#003254;color:#fff;font:800 15px Archivo;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}.dl b{color:#FFE500}</style>
-<div class="fl"></div><div class="ph2"></div><div class="fd"></div>${lb({ ...du.l1, at: 'top:296px' })}${lb({ ...du.l2, at: 'top:360px' })}` : '';
+<div class="fl"></div><div class="ph2"></div>${du.nofade ? '' : '<div class="fd"></div>'}${lb({ ...du.l1, at: 'top:296px' })}${lb({ ...du.l2, at: 'top:360px' })}` : '';
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,600&display=swap">
 <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#003254;color:#fff;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
@@ -284,6 +307,79 @@ for (const [name, s] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180], 
   await p3.screenshot({ path: path.join(DIST, name), omitBackground: true });
   await p3.close();
 }
+// ---------- 4b. first paint (16 Dec 2026) ----------
+// site.js rebuilds the masthead, the menu, the phone tab bar, the home « À la une » and the Pékin dossier strip once the whole
+// (1.9 MB) page is parsed, so they used to pop in a split second late. Each page now carries a still copy (« ghost ») of that
+// finished chrome, shown from the first paint while ca-boot is on; site.js removes the ghosts in the same frame as it builds the real ones.
+if (MULTI && !PREVIEW) {
+  const gsrv = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (B && p.startsWith(B)) p = p.slice(B.length) || '/'; if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(DIST, p);
+    if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    const ty = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' }[path.extname(f)] || 'application/octet-stream';
+    res.writeHead(200, { 'content-type': ty }); fs.createReadStream(f).pipe(res);
+  }).listen(0);
+  const gport = gsrv.address().port;
+  const gctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await gctx.route(u => new URL(u).hostname !== '127.0.0.1' && !/fonts\.(googleapis|gstatic)\.com$/.test(new URL(u).hostname), r => r.abort());
+  const gp = await gctx.newPage();
+  const files = [];
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') files.push(f); } };
+  walk(DIST);
+  let nGhost = 0;
+  for (const f of files) {
+    let html = fs.readFileSync(f, 'utf8');
+    if (!/<html[^>]* data-page="/.test(html) || !html.includes('ca-boot')) continue;
+    const rel = '/' + path.relative(DIST, path.dirname(f)).split(path.sep).join('/');
+    await gp.goto(`http://127.0.0.1:${gport}${B}${rel === '/' ? '/' : rel + '/'}`, { waitUntil: 'load' });
+    await gp.waitForFunction(() => !document.documentElement.classList.contains('ca-boot'), null, { timeout: 15000 });
+    const g = await gp.evaluate(() => {
+      const PG = document.documentElement.dataset.page, $ = s => document.querySelector(s);
+      const ghost = (el, keepIds) => { if (!el) return ''; const c = el.cloneNode(true); c.classList.add('ca-ghost'); c.setAttribute('aria-hidden', 'true');
+        // ids the page script looks up while the ghost is still there (language buttons, old Pékin countdown) are dropped; the others style it
+        if (!keepIds) c.querySelectorAll('#btn-fr, #btn-ar, #countdown').forEach(x => x.removeAttribute('id'));
+        return c.outerHTML; };
+      // FTN « Live » block: keep the dates so the page can fix « Bientôt / Live · Jour n » before the first paint
+      const tn = $('header .mx-tn');
+      if (tn && typeof TN25_DAYS !== 'undefined') { tn.dataset.days = TN25_DAYS.map(d => d.d).join(' '); const dd = tn.querySelector('.mx-tn-d'); if (dd) tn.dataset.base = dd.textContent.split(' · ')[0]; }
+      const hd = $('body > header'), hdc = hd && hd.cloneNode(true);
+      if (hdc) { const o = hd.querySelectorAll('.brand-wm'); hdc.querySelectorAll('.brand-wm').forEach((w, i) => { if (getComputedStyle(o[i]).display === 'none') w.remove(); }); } // e.g. the Arabic wordmark on French pages
+      const head = ghost(hdc), une = PG === 'home' ? ghost($('main > .ap-une')) : '', toc = PG === 'home' ? ghost($('main > .ca-toc')) : '';
+      const dosEl = $(`#${PG} > .wrap > .ap-dos`); let dos = '';
+      if (dosEl) { dos = ghost(dosEl); const nx = dosEl.nextElementSibling; if (nx && nx.matches('.rp-tz')) dos += ghost(nx); }
+      const tabs = $('#ca-tabs'); const st = tabs && tabs.querySelector('#ca-inst-strip');
+      // pictures of that chrome seen at first sight: preloaded so they show with it (not a beat later)
+      const pics = new Set();
+      for (const el of document.querySelectorAll('body > header *, main > .ap-une *, main > .ap-une, .ap-dos *')) {
+        const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.top > 900) continue;
+        if (el.tagName === 'IMG' && el.currentSrc && !el.currentSrc.startsWith('data:')) pics.add(new URL(el.currentSrc).pathname);
+        const bg = [null, '::before', '::after'].map(x => getComputedStyle(el, x).backgroundImage).join(' '); for (const m of bg.matchAll(/url\("?([^")]+)"?\)/g)) if (!m[1].startsWith('data:')) pics.add(new URL(m[1], location.href).pathname);
+      }
+      return { PG, head, une, toc, dos, pics: [...pics], fixed: ghost(tabs, true) + ghost($('#ca-fab'), true), strip: !!st };
+    });
+    if (!g.head) continue;
+    // still copy of the masthead + fixed bars, then a tiny script: live countdown, FTN day, install strip (dismissed / installed app)
+    const fix = `<script>(function(){var d=document,h=d.documentElement,g=d.querySelector('header.ca-ghost');if(!g)return;h.classList.add('ca-apres','ca-g');
+var P=function(n){return(n<10?'0':'')+n},fl=g.querySelector('.mx-bud');if(fl){var r=Math.max(0,Date.parse(fl.getAttribute('data-d1')+'T00:00:00+02:00')-Date.now())/1e3|0,v={d:''+(r/86400|0),h:P((r%86400)/3600|0),m:P((r%3600)/60|0),s:P(r%60)};[].forEach.call(fl.querySelectorAll('[data-mx-u]'),function(e){e.textContent=v[e.getAttribute('data-mx-u')]})}
+var tn=g.querySelector('.mx-tn[data-days]');if(tn){var t='';try{t=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date())}catch(e){}var D=tn.getAttribute('data-days').split(' ');if(t&&t>D[D.length-1])tn.parentNode.removeChild(tn);else if(t){var i=D.indexOf(t),b=tn.querySelector('.mx-live b'),x=tn.querySelector('.mx-tn-d');tn.classList.toggle('on',i>=0);if(b)b.textContent=i>=0?'Live':'Bientôt';if(x)x.textContent=tn.getAttribute('data-base')+(i>=0?' · Jour '+(i+1)+'/'+D.length:'')}}
+var s=d.querySelector('#ca-tabs.ca-ghost #ca-inst-strip'),no=false;try{no=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||+localStorage.getItem('ca-inst-x')>Date.now()}catch(e){}if(s&&no)s.parentNode.removeChild(s);else if(s)h.classList.add('ca-inst-on')})()</script>`;
+    const sj = html.indexOf('<link rel="preload" href="' + R + 'assets/site.js');
+    if (sj > 0 && g.pics.length) html = html.slice(0, sj) + g.pics.map(u => `<link rel="preload" href="${u}" as="image">\n`).join('') + html.slice(sj);
+    const hi = html.search(/<body>\s*<header>/); if (hi < 0) { console.warn('ghost: no <header> in', f); continue; }
+    html = html.slice(0, hi + 6) + '\n' + g.head + '\n' + g.fixed + '\n' + fix + html.slice(hi + 6);
+    if (g.une || g.toc) {
+      const mi = html.indexOf('<main>\n'), si = html.indexOf('<section class="page"', mi);
+      if (mi > 0 && si > 0) html = html.slice(0, mi + 7) + g.une + '\n' + html.slice(mi + 7, si) + g.toc + '\n' + html.slice(si);
+    }
+    if (g.dos) {
+      const pi = html.indexOf(`<section class="page" id="${g.PG}"><div class="wrap">`), ri = html.indexOf('<div class="runhead">', pi), re = html.indexOf('</div>', ri);
+      if (pi > 0 && ri > 0 && re > 0 && html.slice(pi, ri).indexOf('<section', 10) < 0) html = html.slice(0, re + 6) + g.dos + html.slice(re + 6);
+    }
+    fs.writeFileSync(f, html); nGhost++;
+  }
+  await gctx.close(); gsrv.close();
+  console.log('first-paint ghosts in', nGhost, 'pages');
+}
 await browser.close(); server.close();
 fs.rmSync(tmp, { recursive: true, force: true });
 
@@ -319,7 +415,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${(MULTI && !PREVIEW ? PAGES.map(p => p[1]) : ['']).flatMap(sl => (AR_ON ? ['ar', 'fr'] : ['fr']).map(lg => `<url><loc>${SITE}${pagePath(lg, sl)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq>${AR_ON ? `
 <xhtml:link rel="alternate" hreflang="ar" href="${SITE}${pagePath('ar', sl)}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}${pagePath('fr', sl)}"/>` : ''}</url>`)).join('\n')}
 </urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /entretien/\nSitemap: ${SITE}/sitemap.xml\n`);
 write('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
