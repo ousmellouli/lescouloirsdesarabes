@@ -430,7 +430,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${(MULTI && !PREVIEW ? PAGES.map(p => p[1]) : ['']).flatMap(sl => (AR_ON ? ['ar', 'fr'] : ['fr']).map(lg => `<url><loc>${SITE}${pagePath(lg, sl)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq>${AR_ON ? `
 <xhtml:link rel="alternate" hreflang="ar" href="${SITE}${pagePath('ar', sl)}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}${pagePath('fr', sl)}"/>` : ''}</url>`)).join('\n')}
 </urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /entretien/\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /entretien/\nDisallow: /prive/\nSitemap: ${SITE}/sitemap.xml\n`);
 write('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
