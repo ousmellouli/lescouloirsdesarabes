@@ -274,7 +274,7 @@ function buildContact(){
   sec.innerHTML=`<div class="wrap">
   <div class="runhead"><span class="pg">10</span><span class="sl">/</span><span class="ttl" data-c="nav"></span></div>
   <div class="kicker" data-c="eyebrow"></div><h2 class="big" data-c="title"></h2><p class="standfirst" data-c="intro"></p>
-  <form id="ca-form" class="ca-form" novalidate>
+  <div class="ca-cgrid"><form id="ca-form" class="ca-form" novalidate>
     <label class="full"><span data-c="type"></span><select name="type" required></select></label>
     <label><span data-c="name"></span><input name="name" maxlength="120" autocomplete="name"></label>
     <label><span data-c="email"></span><input name="email" type="email" maxlength="200" autocomplete="email" dir="ltr"></label>
@@ -285,7 +285,7 @@ function buildContact(){
     <div class="full ca-form-end"><div id="ca-ts"></div><button type="submit" class="ca-send" data-c="send"></button></div>
     <p class="full ca-msg" id="ca-msg" role="status" aria-live="polite"></p>
     <p class="full ca-mail"><span data-c="mail"></span> <a href="mailto:contact@sibeha.com" dir="ltr">contact@sibeha.com</a>. <span data-c="privacy"></span></p>
-  </form></div>`;
+  </form>${LANG==='ar'?'':`<aside class="ca-aside"><div class="how"><h4>Comment ça marche</h4><ol><li>Vous envoyez votre proposition.</li><li>La rédaction vérifie la source officielle.</li><li>La correction est publiée.</li></ol></div><div><h4>Écrire directement</h4><p><a href="mailto:contact@sibeha.com" dir="ltr">contact@sibeha.com</a></p><h4 style="margin-top:14px">Nous suivre</h4><p>Facebook · Sibeha.com</p><p>Instagram · @sibehacom</p></div></aside>`}</div></div>`;
   const src=$('#sources'); src.parentNode.insertBefore(sec,src.nextSibling);
   const nav=$('nav.sections'); if(nav){const a=document.createElement('a');a.href='#contact';a.dataset.c='nav';a.dataset.pg='contact';nav.appendChild(a);}
   const old=document.getElementById('fab-art'); if(old) old.remove();
