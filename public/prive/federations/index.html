@@ -35,6 +35,7 @@ main{padding:16px clamp(14px,2.5vw,32px) 28px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .bar input{border:1px solid var(--hair);padding:8px 12px;width:260px}
 .chip{border:1px solid var(--hair);background:#fff;padding:7px 12px;font-weight:700;font-size:13px}
+.srt{border:0;background:none;padding:0;font:inherit;text-transform:inherit;letter-spacing:inherit;color:var(--navy);font-weight:800;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn{border:0;background:var(--yel);font-weight:800;padding:8px 14px;font-size:13px}
 .btn.ghost{background:#fff;border:1px solid var(--navy);color:var(--navy)}
@@ -128,7 +129,7 @@ h2{font:900 20px/1.2 Archivo;font-stretch:85%;color:var(--navy);margin:18px 0 10
     </div>
     <table>
       <colgroup><col style="width:17%"><col style="width:15%"><col style="width:60px"><col><col class="hm" style="width:13%"><col style="width:80px"><col class="hm" style="width:15%"></colgroup>
-      <thead><tr><th>Catégorie</th><th>Nom</th><th>Pays</th><th>Rôle ou raison</th><th class="hm">Intérêt pour sibeha.com</th><th>Profil</th><th class="hm">Source de récupération</th></tr></thead>
+      <thead id="fth"><tr><th><button class="srt" data-k="cat">Catégorie ▲</button></th><th><button class="srt" data-k="n">Nom</button></th><th><button class="srt" data-k="p">Pays</button></th><th>Rôle ou raison</th><th class="hm">Intérêt pour sibeha.com</th><th>Profil</th><th class="hm">Source de récupération</th></tr></thead>
       <tbody id="ftb"></tbody>
     </table>
     <p class="small">Personne n'a été contacté. « À vérifier » : identité à confirmer avant tout message.</p>
@@ -218,11 +219,12 @@ function render(D){
   const FB=D.FB||[],cats=[...new Set(FB.map(x=>x.cat))].sort((a,b)=>parseInt(a)-parseInt(b));
   $('#fkpi').innerHTML=[[FB.length,'contacts du monde de la natation'],[cats.length,'catégories'],[FB.filter(x=>x.chk).length,'identités à vérifier',1],[[...new Set(FB.map(x=>x.p))].filter(Boolean).length,'pays'],[FB.filter(x=>x.ct!=='non').length,'contactés']].map(x=>`<div${x[2]?' class="alert"':''}><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
   $('#fcat').innerHTML='<option value="">Toutes les catégories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
-  let fchk=false;
+  let fchk=false,SK='cat',SD=1;
   function frows(){const q=$('#fq').value.trim().toLowerCase(),c=$('#fcat').value;
-    const L=FB.filter(x=>(!c||x.cat===c)&&(!fchk||x.chk)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+    const L=FB.filter(x=>(!c||x.cat===c)&&(!fchk||x.chk)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((a,b)=>{const v=SK==='cat'?(parseInt(a.cat)-parseInt(b.cat))||a.n.localeCompare(b.n,'fr'):String(a[SK]).localeCompare(String(b[SK]),'fr')||(parseInt(a.cat)-parseInt(b.cat));return SD*v});
     $('#fcount').textContent=L.length+' contact'+(L.length>1?'s':'');
-    $('#ftb').innerHTML=L.map(x=>`<tr><td class="small">${esc(x.cat.replace(/^\d+\.\s*/,''))}</td><td><b>${esc(x.n)}</b>${x.chk?'<span class="chk">à vérifier</span>':''}</td><td>${esc(x.p)}</td><td>${esc(x.r)}</td><td class="hm small">${esc(x.i||'—')}</td><td>${/^https:\/\/(www\.)?facebook\.com\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Facebook</a>`:'—'}</td><td class="hm small">${esc(x.ret)}</td></tr>`).join('')}
+    $('#ftb').innerHTML=L.map(x=>`<tr><td class="small">${esc(x.cat)}</td><td><b>${esc(x.n)}</b>${x.chk?'<span class="chk">à vérifier</span>':''}</td><td>${esc(x.p)}</td><td>${esc(x.r)}</td><td class="hm small">${esc(x.i||'—')}</td><td>${/^https:\/\/(www\.)?facebook\.com\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Facebook</a>`:'—'}</td><td class="hm small">${esc(x.ret)}</td></tr>`).join('')}
+  $('#fth').addEventListener('click',e=>{const b=e.target.closest('.srt');if(!b)return;SD=SK===b.dataset.k?-SD:1;SK=b.dataset.k;document.querySelectorAll('#fth .srt').forEach(x=>x.textContent=x.textContent.replace(/ [▲▼]$/,'')+(x===b?(SD>0?' ▲':' ▼'):''));frows()});
   frows();$('#fq').addEventListener('input',frows);$('#fcat').addEventListener('change',frows);
   $('#fchk').addEventListener('click',e=>{fchk=!fchk;e.currentTarget.setAttribute('aria-pressed',fchk);frows()});
   const sec={annu:'#annu',fb:'#fb',msg:'#msg',app:'#app2'};
