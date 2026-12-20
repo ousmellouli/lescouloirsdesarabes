@@ -123,6 +123,7 @@ html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
+html[data-page]:not([data-page="home"]) main>.wrap{display:none} /* 20 Dec 2026 : « À la une », sommaire et ouverture de l'accueil cachés sur les autres rubriques (changement sans rechargement) */
 a.ca-brand-link{color:inherit;text-decoration:none;display:contents}
 .ca-multi .brand{cursor:pointer}
 /* home: table of contents */
