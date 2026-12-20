@@ -76,7 +76,7 @@ must(/src="\/(nage-(?:fr|ar)\.svg)"/g, `src="${R}$1"`);
   } catch (e) { console.warn('fonts: kept Google Fonts (' + e.message + ')'); }
 }
 const cut = app.indexOf('<header>');
-const appHead = app.slice(0, cut), appBody = app.slice(cut);
+let appHead = app.slice(0, cut); const appBody = app.slice(cut);
 
 const LANGS = {
   fr: { title: 'La natation du monde arabe',
@@ -139,6 +139,10 @@ const page = (lg, body, extraHead = '', pg = null) =>
 // ---------- 2. static assets ----------
 const v = Date.now().toString(36);
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
+// 20 Dec 2026: the app's 220 KB stylesheet is a cached file (assets/app.css) instead of being inlined in every page, so moving
+// from one page to another does not re-download it and the browser can reuse it: the masthead and the menu paint sooner.
+{ const m = appHead.match(/<style>([\s\S]*?)<\/style>/); if (m) { fs.writeFileSync(path.join(DIST, 'assets/app.css'), m[1]);
+  appHead = appHead.replace(m[0], () => `<link rel="stylesheet" href="${R}assets/app.css?v=${v}">`); } }
 fs.copyFileSync(path.join(ROOT, 'src/site.css'), path.join(DIST, 'assets/site.css'));
 fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(DIST, 'assets/site.js'));
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
@@ -337,6 +341,7 @@ if (MULTI && !PREVIEW) {
       const PG = document.documentElement.dataset.page, $ = s => document.querySelector(s);
       const ghost = (el, keepIds) => { if (!el) return ''; const c = el.cloneNode(true); c.classList.add('ca-ghost'); c.setAttribute('aria-hidden', 'true');
         // ids the page script looks up while the ghost is still there (language buttons, old Pékin countdown) are dropped; the others style it
+        c.querySelectorAll('img').forEach(i => { i.removeAttribute('loading'); i.setAttribute('decoding', 'sync'); });
         if (!keepIds) c.querySelectorAll('#btn-fr, #btn-ar, #countdown').forEach(x => x.removeAttribute('id'));
         return c.outerHTML; };
       // FTN « Live » block: keep the dates so the page can fix « Bientôt / Live · Jour n » before the first paint
@@ -360,7 +365,7 @@ if (MULTI && !PREVIEW) {
     if (!g.head) continue;
     // still copy of the masthead + fixed bars, then a tiny script: live countdown, FTN day, install strip (dismissed / installed app)
     const fix = `<script>(function(){var d=document,h=d.documentElement,g=d.querySelector('header.ca-ghost');if(!g)return;h.classList.add('ca-apres','ca-g');
-var P=function(n){return(n<10?'0':'')+n},fl=g.querySelector('.mx-bud');if(fl){var r=Math.max(0,Date.parse(fl.getAttribute('data-d1')+'T00:00:00+02:00')-Date.now())/1e3|0,v={d:''+(r/86400|0),h:P((r%86400)/3600|0),m:P((r%3600)/60|0),s:P(r%60)};[].forEach.call(fl.querySelectorAll('[data-mx-u]'),function(e){e.textContent=v[e.getAttribute('data-mx-u')]})}
+var P=function(n){return(n<10?'0':'')+n},fl=g.querySelector('.mx-bud');if(fl){var r=Math.max(0,Date.parse(fl.getAttribute('data-d1')+'T00:00:00+02:00')-Date.now())/1e3|0,v={d:''+(r/86400|0),h:P((r%86400)/3600|0),m:P((r%3600)/60|0),s:P(r%60)};[].forEach.call(fl.querySelectorAll('[data-mx-u]'),function(e){e.textContent=v[e.getAttribute('data-mx-u')]});var j=fl.querySelector('.mx-j');if(j){var td='';try{td=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date())}catch(e){}if(td)j.textContent='J\u00a0-\u00a0'+Math.max(0,Math.round((Date.parse(fl.getAttribute('data-d1'))-Date.parse(td))/864e5))}}
 var tn=g.querySelector('.mx-tn[data-days]');if(tn){var t='';try{t=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis'}).format(new Date())}catch(e){}var D=tn.getAttribute('data-days').split(' ');if(t&&t>D[D.length-1])tn.parentNode.removeChild(tn);else if(t){var i=D.indexOf(t),b=tn.querySelector('.mx-live b'),x=tn.querySelector('.mx-tn-d');tn.classList.toggle('on',i>=0);if(b)b.textContent=i>=0?'Live':'Bientôt';if(x)x.textContent=tn.getAttribute('data-base')+(i>=0?' · Jour '+(i+1)+'/'+D.length:'')}}
 var s=d.querySelector('#ca-tabs.ca-ghost #ca-inst-strip'),no=false;try{no=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||+localStorage.getItem('ca-inst-x')>Date.now()}catch(e){}if(s&&no)s.parentNode.removeChild(s);else if(s)h.classList.add('ca-inst-on')})()</script>`;
     const sj = html.indexOf('<link rel="preload" href="' + R + 'assets/site.js');
@@ -374,6 +379,16 @@ var s=d.querySelector('#ca-tabs.ca-ghost #ca-inst-strip'),no=false;try{no=matchM
     if (g.dos) {
       const pi = html.indexOf(`<section class="page" id="${g.PG}"><div class="wrap">`), ri = html.indexOf('<div class="runhead">', pi), re = html.indexOf('</div>', ri);
       if (pi > 0 && ri > 0 && re > 0 && html.slice(pi, ri).indexOf('<section', 10) < 0) html = html.slice(0, re + 6) + g.dos + html.slice(re + 6);
+    }
+    // every page carries all the sections (1.9 MB) and only shows its own: put its own section first in <main>, so the browser
+    // reaches it (and paints it) right after the masthead instead of after ~700 KB of hidden sections
+    if (g.PG !== 'home') {
+      const a = html.indexOf(`<section class="page" id="${g.PG}">`), m0 = html.indexOf('<section class="page"', html.indexOf('<main>'));
+      if (a > m0 && m0 > 0) {
+        let e = html.indexOf('<section class="page"', a + 10); const mEnd = html.indexOf('</main>', a); if (e < 0 || (mEnd > 0 && mEnd < e)) e = mEnd;
+        const sec = html.slice(a, e);
+        if (e > a && /<\/section>\s*$/.test(sec)) html = html.slice(0, m0) + sec + html.slice(m0, a) + html.slice(e);
+      }
     }
     fs.writeFileSync(f, html); nGhost++;
   }
