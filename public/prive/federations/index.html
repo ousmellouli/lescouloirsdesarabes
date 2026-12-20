@@ -90,6 +90,7 @@ h2{font:900 20px/1.2 Archivo;font-stretch:85%;color:var(--navy);margin:18px 0 10
   <h1 id="h1">Espace privé</h1>
   <nav id="tabs" hidden role="tablist">
     <button role="tab" data-t="annu" aria-selected="true">Annuaire</button>
+    <button role="tab" data-t="fb" aria-selected="false">Contacts Facebook</button>
     <button role="tab" data-t="msg" aria-selected="false">Messages</button>
     <button role="tab" data-t="app" aria-selected="false">Approche</button>
   </nav>
@@ -110,11 +111,27 @@ h2{font:900 20px/1.2 Archivo;font-stretch:85%;color:var(--navy);margin:18px 0 10
       <button class="btn" id="cpall">Copier les e-mails affichés</button>
     </div>
     <table>
-      <colgroup><col style="width:70px"><col style="width:22%"><col class="hm" style="width:24%"><col style="width:26%"><col class="hm" style="width:13%"><col class="hm"></colgroup>
-      <thead><tr><th>Vague</th><th>Fédération</th><th class="hm">Président ou interlocuteur</th><th>E-mail</th><th class="hm">Téléphone</th><th class="hm">Pages officielles</th></tr></thead>
+      <colgroup><col style="width:70px"><col style="width:19%"><col class="hm" style="width:20%"><col style="width:22%"><col class="hm" style="width:11%"><col class="hm" style="width:10%"><col class="hm" style="width:13%"></colgroup>
+      <thead><tr><th>Vague</th><th>Fédération</th><th class="hm">Président ou interlocuteur</th><th>E-mail</th><th class="hm">Téléphone</th><th class="hm">Pages officielles</th><th class="hm">Source de récupération</th></tr></thead>
       <tbody id="tb"></tbody>
     </table>
     <p class="small" id="note"></p>
+  </section>
+
+  <section id="fb" hidden>
+    <div class="kpi" id="fkpi"></div>
+    <div class="bar">
+      <input id="fq" type="search" placeholder="Chercher un nom, un pays, un rôle…" aria-label="Chercher un contact">
+      <select id="fcat" class="chip" aria-label="Catégorie"></select>
+      <button class="chip" id="fchk" aria-pressed="false">À vérifier seulement</button>
+      <span class="sp"></span><span class="small" id="fcount"></span>
+    </div>
+    <table>
+      <colgroup><col style="width:17%"><col style="width:15%"><col style="width:60px"><col><col class="hm" style="width:13%"><col style="width:80px"><col class="hm" style="width:15%"></colgroup>
+      <thead><tr><th>Catégorie</th><th>Nom</th><th>Pays</th><th>Rôle ou raison</th><th class="hm">Intérêt pour sibeha.com</th><th>Profil</th><th class="hm">Source de récupération</th></tr></thead>
+      <tbody id="ftb"></tbody>
+    </table>
+    <p class="small">Personne n'a été contacté. « À vérifier » : identité à confirmer avant tout message.</p>
   </section>
 
   <section id="msg" hidden>
@@ -160,7 +177,7 @@ async function open(){
   }catch(e){$('#lockmsg').textContent='Ce lien ne permet pas d\'ouvrir la page.';try{localStorage.removeItem(KEY)}catch(_){}}
 }
 function render(D){
-  $('#lock').hidden=true;$('#h1').textContent='Fédérations arabes : contacts et premier message';document.title='Fédérations arabes · privé';$('#app').hidden=false;$('#tabs').hidden=false;
+  $('#lock').hidden=true;$('#h1').textContent='Contacts : fédérations arabes et réseau';document.title='Fédérations arabes · privé';$('#app').hidden=false;$('#tabs').hidden=false;
   const F=D.F,fed=F.filter(f=>f.c!=='ARB'),ask=fed.filter(f=>f.v>0);
   const k=[[fed.length,'fédérations nationales'],[ask.filter(f=>f.mail).length,'e-mails pour les '+ask.length+' à contacter'],[ask.filter(f=>!f.mail).length,'sans e-mail (Syrie, Yémen)',1],[F.filter(f=>f.chk).length,'présidents à vérifier',1],[0,'messages envoyés']];
   $('#kpi').innerHTML=k.map(x=>`<div${x[2]?' class="alert"':''}><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
@@ -178,7 +195,7 @@ function render(D){
       <td class="hm">${esc(f.pres)}${f.chk?'<span class="chk">à vérifier</span>':''}</td>
       <td>${f.mail?`<span class="mail"><code>${esc(f.mail)}</code><button class="cp" data-m="${esc(f.mail)}">Copier</button></span>`:'<span class="none">non trouvé</span>'}</td>
       <td class="hm">${f.tel?esc(f.tel):'—'}</td>
-      <td class="hm">${f.pages.length?lk(f.pages):'—'}</td></tr>`+(open1===f.c?`<tr class="open"><td></td><td colspan="5" class="d"><div class="det">
+      <td class="hm">${f.pages.length?lk(f.pages):'—'}</td><td class="hm small">${esc(f.ret)}</td></tr>`+(open1===f.c?`<tr class="open"><td></td><td colspan="6" class="d"><div class="det">
         <div><h4>À savoir</h4>${esc(f.note||'—')}</div>
         <div><h4>Sources</h4><ul>${f.src.map(s=>`<li>${lk([s])}</li>`).join('')}</ul></div>
         <div><h4>Langue du message</h4>Arabe${f.lang==='fr'?' + français':f.lang==='en'?' + anglais':''}</div></div></td></tr>`:'')).join('');
@@ -198,7 +215,17 @@ function render(D){
   $('#cpb').addEventListener('click',e=>copy(M[cur].b,e.currentTarget));
   $('#ang').innerHTML=D.ANG.map(a=>`<div><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p><p class="w">${esc(a[2])}</p></div>`).join('');
   $('#rel').innerHTML=D.REL.map(r=>`<div><b>${esc(r[0])}</b><div>${esc(r[1])}</div></div>`).join('');
-  const sec={annu:'#annu',msg:'#msg',app:'#app2'};
+  const FB=D.FB||[],cats=[...new Set(FB.map(x=>x.cat))].sort((a,b)=>parseInt(a)-parseInt(b));
+  $('#fkpi').innerHTML=[[FB.length,'contacts du monde de la natation'],[cats.length,'catégories'],[FB.filter(x=>x.chk).length,'identités à vérifier',1],[[...new Set(FB.map(x=>x.p))].filter(Boolean).length,'pays'],[FB.filter(x=>x.ct!=='non').length,'contactés']].map(x=>`<div${x[2]?' class="alert"':''}><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
+  $('#fcat').innerHTML='<option value="">Toutes les catégories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  let fchk=false;
+  function frows(){const q=$('#fq').value.trim().toLowerCase(),c=$('#fcat').value;
+    const L=FB.filter(x=>(!c||x.cat===c)&&(!fchk||x.chk)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+    $('#fcount').textContent=L.length+' contact'+(L.length>1?'s':'');
+    $('#ftb').innerHTML=L.map(x=>`<tr><td class="small">${esc(x.cat.replace(/^\d+\.\s*/,''))}</td><td><b>${esc(x.n)}</b>${x.chk?'<span class="chk">à vérifier</span>':''}</td><td>${esc(x.p)}</td><td>${esc(x.r)}</td><td class="hm small">${esc(x.i||'—')}</td><td>${/^https:\/\/(www\.)?facebook\.com\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Facebook</a>`:'—'}</td><td class="hm small">${esc(x.ret)}</td></tr>`).join('')}
+  frows();$('#fq').addEventListener('input',frows);$('#fcat').addEventListener('change',frows);
+  $('#fchk').addEventListener('click',e=>{fchk=!fchk;e.currentTarget.setAttribute('aria-pressed',fchk);frows()});
+  const sec={annu:'#annu',fb:'#fb',msg:'#msg',app:'#app2'};
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));Object.entries(sec).forEach(([t,s])=>$(s).hidden=t!==b.dataset.t)});
 }
 open();
