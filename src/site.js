@@ -807,6 +807,9 @@ readURL();
 setLang(LANG,false);
 document.documentElement.classList.remove('ca-boot'); // anti-flash : le nouveau bandeau, le menu et l'accueil sont prêts
 countVisit(); loadVisits().then(visitsLang);
+/* 20 Dec 2026 : le menu répond au clic tout de suite (la rubrique choisie s'allume pendant que la page suivante se charge) */
+if(MULTI) document.addEventListener('click',e=>{const a=e.target.closest('nav.sections a[data-pg], #ca-tabs a[data-pg]'); if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.button) return;
+  $$('nav.sections [data-pg], #ca-tabs [data-pg]').forEach(x=>x.setAttribute('aria-current',x.dataset.pg===a.dataset.pg));});
 if(MULTI){markNav(); if(PAGE==='contact'){let i=null; try{i=JSON.parse(sessionStorage.getItem('ca-prefill')||'null'); sessionStorage.removeItem('ca-prefill');}catch(e){} if(i) prefill(i);}}
 if(location.hash){const tg=document.getElementById(location.hash.slice(1));
   if(tg){const go=()=>tg.scrollIntoView({block:'start'}); go(); (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,50)); addEventListener('load',()=>setTimeout(go,50),{once:true});}}

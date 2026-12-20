@@ -1328,3 +1328,4 @@ html.ca-boot:not(.ca-g) .wrap:has(> nav.sections){min-height:56px}
 .trs-lb .vc{margin:0;padding:10px 14px;background:var(--paper);font:600 .85rem var(--f-body);color:var(--ink)}
 .trs-lb .vc b{font:900 .95rem var(--f-head);text-transform:uppercase;color:var(--navy)}
 @media(max-width:760px){.trs-ev .tile.vid{flex-basis:100%;max-width:none;height:auto;aspect-ratio:16/9}}
+
