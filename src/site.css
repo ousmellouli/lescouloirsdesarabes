@@ -123,6 +123,7 @@ html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
+html[data-page]:not([data-page="home"]) main>.wrap{display:none} /* 20 Dec 2026 : « À la une », sommaire et ouverture de l'accueil cachés sur les autres rubriques (changement sans rechargement) */
 a.ca-brand-link{color:inherit;text-decoration:none;display:contents}
 .ca-multi .brand{cursor:pointer}
 /* home: table of contents */
@@ -259,6 +260,10 @@ nav.sections .ca-grp.open .ca-ddm,nav.sections .ca-grp:hover .ca-ddm,nav.section
 nav.sections .ca-ddm a{display:block;padding:8px 10px!important;white-space:nowrap}
 @media (min-width:761px){nav.sections .ca-grp > button{font-size:.93rem;padding:7px 10px}}
 @media (min-width:761px) and (max-width:1365px){[dir="ltr"] nav.sections .ca-grp > button{font-size:.8rem;padding:6px 6px}}
+/* 20 Dec 2026 : Tunisie 25 m, Pékin 2026 et Histoire (menus déroulants) à la même taille que les autres rubriques du menu */
+nav.sections .ca-grp > button{font-family:inherit;font-stretch:inherit;line-height:inherit}
+@media (min-width:761px) and (max-width:1365px){[dir="ltr"] nav.sections .ca-grp > button{letter-spacing:.01em}}
+@media (min-width:1366px){[dir="ltr"] nav.sections .ca-grp > button{font-size:.86rem;padding:7px 8px;letter-spacing:.02em}}
 #ca-menu .ca-mh{grid-column:1/-1;font:800 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--blue);margin-top:8px;border-bottom:2px solid var(--yellow);padding-bottom:3px}
 .mast .flash.ap-flash .cd-cap{display:block;font-style:normal}
 .mast .flash.ap-flash .ap-cd{display:block;font:900 2.2rem/1 "Archivo",sans-serif;font-stretch:72%}
