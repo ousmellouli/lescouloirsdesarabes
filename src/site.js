@@ -35,7 +35,7 @@ const ICON = {
 const BASE=(SITE.base||'');
 const ROOT=(SITE.root!=null?SITE.root:BASE+'/');
 /* multi-page mode: each section is its own page (SITE.pages = {order:[ids], url:{ar:{id:url},fr:{id:url}}}) */
-const PAGES=SITE.pages||null, PAGE=document.documentElement.getAttribute('data-page');
+const PAGES=SITE.pages||null; let PAGE=document.documentElement.getAttribute('data-page'); // let : change sans rechargement (goPage, 20 Dec 2026)
 const MULTI=!!(PAGES&&PAGE);
 const pageURL=(id,lg)=>PAGES.url[lg||(LANG==='ar'?'ar':'fr')][id];
 function pathLang(){
@@ -51,7 +51,8 @@ function setLang(lg,push){
 }
 $('#btn-fr').onclick=()=>setLang('fr',true);
 $('#btn-ar').onclick=()=>setLang('ar',true);
-addEventListener('popstate',()=>{setLang(pathLang(),false); readURL(); renderAll(); decorate();});
+addEventListener('popstate',e=>{ if(MULTI){ const id=pageOf(location.href); if(id&&!/(^|\s)dp-lock(\s|$)/.test(document.documentElement.className)){ if(id!==PAGE) goPage(id,{push:false,y:e.state&&e.state.y}); return; } location.reload(); return; }
+  setLang(pathLang(),false); readURL(); renderAll(); decorate();});
 
 /* ---------- URL state: ?pool=&nat=&city=&rec=&bj=&q= ---------- */
 function readURL(){
@@ -356,7 +357,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
 const WC=['pekin','programme','medailles','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],nosres:['04','nav_nosres','nav_nosres','nav_nosres'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
   nations:['11','nav_nat','nat_card','nat_eyebrow'],records:['12','nav_rec','rec_card','rec_eyebrow'],legendes:['13','nav_leg','leg_title','leg_eyebrow'],
   finales:['14','nav_fin','fin_card','fin_eyebrow'],sources:['15','nav_src','src_title','src_eyebrow'],contact:['16','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
@@ -369,15 +370,18 @@ function buildPages(){
   const nav=$('nav.sections');
   if(nav){const a=document.createElement('a'); a.href='#'; a.dataset.pg='home'; a.dataset.pl='home'; nav.insertBefore(a,nav.firstChild);}
   const brand=$('.brand'); if(brand && !brand.closest('a')){const a=document.createElement('a'); a.className='ca-brand-link'; a.dataset.pg='home'; brand.parentNode.insertBefore(a,brand); a.appendChild(brand);}
-  if(PAGE==='home'){
-    const front=$('main > .wrap'); const toc=document.createElement('div'); toc.className='wrap ca-toc';
+  pgBuild();
+}
+function pgBuild(){ // blocs propres à la page affichée (sommaire de l'accueil, liens page précédente / suivante)
+  if(PAGE==='home'){ if($('main > .ca-toc')) return;
+    const front=$('main > .wrap:not(.ap-une)'); const toc=document.createElement('div'); toc.className='wrap ca-toc';
     toc.innerHTML=`<div class="ca-toc-h"><span class="lbl" data-pl="toc"></span></div><div class="ca-toc-g">${PAGES.order.filter(id=>id!=='home').map(id=>
       `<a class="ca-card" data-pg="${id}" href="#${id}"><span class="pg">${PG_INFO[id][0]}</span><span class="k" data-tk="${PG_INFO[id][1]}"></span><b data-tk="${PG_INFO[id][2]}"></b><span class="d" data-tk="${PG_INFO[id][3]}"></span><span class="go"><span data-pl="read"></span> <i>→</i></span>${WC.includes(id)?`<img class="wc" src="${ROOT}photos/wa-beijing26.svg" alt="World Aquatics Swimming Championships (25m) Beijing 26" width="402" height="342" loading="lazy" decoding="async">`:`<img class="wc ml" src="${ROOT}photos/mellouli-legend.svg" alt="" width="1168" height="880" loading="lazy" decoding="async">`}</a>`).join('')}</div>`;
     front.parentNode.insertBefore(toc,front.nextSibling);
   } else {
     const sec=document.getElementById(PAGE); const ord=PAGES.order, i=ord.indexOf(PAGE);
     const lnk=(id,dir)=>!id?'<span></span>':`<a class="ca-pg ${dir}" data-pg="${id}" href="#${id}"><small data-pl="${dir}"></small>${id==='home'?'<b data-pl="home"></b>':`<b data-tk="${PG_INFO[id][1]}"></b>`}</a>`;
-    if(sec){const p=document.createElement('nav'); p.className='ca-pager'; p.setAttribute('aria-label','Pages'); p.innerHTML=lnk(ord[i-1],'prev')+lnk(ord[i+1],'next'); sec.querySelector('.wrap').appendChild(p);}
+    if(sec&&!sec.querySelector('.ca-pager')){const p=document.createElement('nav'); p.className='ca-pager'; p.setAttribute('aria-label','Pages'); p.innerHTML=lnk(ord[i-1],'prev')+lnk(ord[i+1],'next'); sec.querySelector('.wrap').appendChild(p);}
   }
 }
 function fixLinks(){
@@ -491,7 +495,7 @@ const AP={fr:{tn:'Tunisie 25 m',news:'Actualités',bj:'Pékin 2026',hist:'Histoi
     open:'افتح الملف',recs:'أرقام عربية',fins:'نهائيات',swims:'سباحاً',nats:'دولة',next:'الموعد القادم',in:'بعد',days:'يوماً',
     cal:'الروزنامة كاملة',latest:'آخر المقالات',all:'كل المقالات',cdlbl:'بعد',arch:'أرشيف · 1–6 ديسمبر 2026',rapport:'★ التقرير الكامل'}};
 const ap=k=>AP[LANG==='ar'?'ar':'fr'][k];
-const BJ_IDS=['pekin','programme','medailles','engagements','classement'];
+const BJ_IDS=['pekin','programme','medailles','nosres','engagements','classement'];
 const BJ_FIG=[[7,'recs'],[5,'fins'],[53,'swims'],[20,'nats']]; // final figures, Beijing 1–6 Dec 2026
 function apNext(){ if(typeof CAL==='undefined') return null; const today=new Date().toISOString().slice(0,10);
   return CAL.filter(e=>e.d1&&e.big&&e.ok&&e.d1>today).sort((a,b)=>a.d1<b.d1?-1:1)[0]||null; }
@@ -569,6 +573,10 @@ function apresPekin(){
   mastX(nx,fl);
   const sc=$('.mast .spec-col'); if(sc) sc.classList.add('ap-hide');
   const live=$('#ca-live'); if(live) live.classList.add('ap-hide');
+  apPage();
+}
+function apPage(){ // blocs propres à la page affichée : bandeau Dossier Pékin, « À la une » de l'accueil
+  if(!APRES) return; const nx=apNext();
   // 3. Pékin 2026 dossier strip on its pages
   if(BJ_IDS.includes(PAGE)){ const w=$(`#${PAGE} > .wrap`); if(w&&!w.querySelector('.ap-dos')){
     const d=document.createElement('div'); d.className='ap-dos';
@@ -807,6 +815,38 @@ readURL();
 setLang(LANG,false);
 document.documentElement.classList.remove('ca-boot'); // anti-flash : le nouveau bandeau, le menu et l'accueil sont prêts
 countVisit(); loadVisits().then(visitsLang);
+/* ---------- changement de rubrique sans rechargement (20 Dec 2026) ----------
+   Chaque page contient déjà toutes les rubriques : un clic sur une rubrique l'affiche tout de suite (même page, nouvelle adresse),
+   au lieu de recharger 2 Mo. Le bandeau et le menu ne bougent pas. Clic du milieu, Ctrl/Cmd+clic, article ouvert, autre langue :
+   navigation normale. Retour / Suivant du navigateur gérés. Garde-fou : NOAJAX=true rétablit le rechargement classique. */
+const NOAJAX=false;
+function pageOf(href){ if(!MULTI) return null; let u; try{u=new URL(href,location.href);}catch(e){return null;}
+  if(u.origin!==location.origin) return null; const L=LANG==='ar'?'ar':'fr', P=PAGES.url[L];
+  for(const id of PAGES.order){ if(P[id]&&new URL(P[id],location.href).pathname===u.pathname) return id; } return null; }
+function goPage(id,o){ o=o||{};
+  if(id===PAGE&&o.push!==false){ if(o.hash){const t=document.getElementById(o.hash); if(t) t.scrollIntoView({block:'start'});} else scrollTo(0,0); return; }
+  if(o.push!==false){ try{history.replaceState({...(history.state||{}),y:scrollY},'');}catch(e){} history.pushState({y:0},'',pageURL(id)+(o.hash?'#'+o.hash:'')); }
+  $$('video').forEach(v=>{try{v.pause();}catch(e){}}); $$('.ca-grp.open').forEach(x=>x.classList.remove('open')); closeMenu&&closeMenu();
+  PAGE=id; current=id!=='home'?id:null; document.documentElement.setAttribute('data-page',id);
+  pgBuild(); apPage(); buildRapport();
+  const fab=$('#ca-fab'); if(fab) fab.hidden=id==='contact';
+  markNav(); setLang(LANG,false); // (setLang : titre de l'onglet + textes des blocs ajoutés)
+  const y=o.y||0, t=o.hash&&document.getElementById(o.hash); if(t) t.scrollIntoView({block:'start'}); else scrollTo(0,y);
+  // les graphiques et cartes de la rubrique avaient été dessinés quand elle était cachée : on les redessine à sa vraie largeur, juste après l'affichage
+  requestAnimationFrame(()=>setTimeout(()=>{ for(const f of [window.fitRec, id==='medailles'&&window.mdMap]) if(typeof f==='function') try{f()}catch(e){}
+    dispatchEvent(new Event('resize')); if(t) t.scrollIntoView({block:'start'}); else if(y) scrollTo(0,y); },0));
+  countVisit();
+}
+if(MULTI&&!NOAJAX&&'scrollRestoration' in history) history.scrollRestoration='manual';
+if(MULTI&&!NOAJAX&&history.pushState) document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+  const a=e.target.closest('a[href]'); if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download')) return;
+  if(/(^|\s)dp-lock(\s|$)/.test(document.documentElement.className)) return; // un article est ouvert : navigation normale
+  const id=pageOf(a.href); if(!id) return;
+  const h=new URL(a.href,location.href).hash.slice(1);
+  if(id===PAGE&&h) return; // ancre dans la même page : comportement normal
+  e.preventDefault(); goPage(id,{hash:h});
+});
 if(MULTI){markNav(); if(PAGE==='contact'){let i=null; try{i=JSON.parse(sessionStorage.getItem('ca-prefill')||'null'); sessionStorage.removeItem('ca-prefill');}catch(e){} if(i) prefill(i);}}
 if(location.hash){const tg=document.getElementById(location.hash.slice(1));
   if(tg){const go=()=>tg.scrollIntoView({block:'start'}); go(); (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,50)); addEventListener('load',()=>setTimeout(go,50),{once:true});}}
