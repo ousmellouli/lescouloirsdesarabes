@@ -1106,6 +1106,35 @@
    }
   },
   {
+   "d": 4,
+   "comp": "tn25",
+   "day": "Récap · jour 4",
+   "when": "Tunis, jeudi 17 décembre · après les finales|تونس، الخميس 17 ديسمبر",
+   "tag": "Récap",
+   "plain": true,
+   "img": "tn25-recap-j4.webp",
+   "imgPos": "50% 40%",
+   "slug": "tunisie-25m-jour-4",
+   "share": {
+    "kicker": "Championnats de Tunisie · 25 m · Jour 4",
+    "t": "Saffar s'offre le 100 m papillon, le CA bat la Cité au relais",
+    "lead": "Yassine Saffar devance Nahil Ben Salem et donne à l'Étoile son deuxième titre. Le Club Africain gagne le 4 × 100 m nage libre dames pour une demi-seconde, Ilef Zouaghi domine le 1500 m.",
+    "cr": "Photo : FTN / DelphiProd"
+   },
+   "fr": {
+    "t": "Saffar s'offre le 100 m papillon, le CA bat la Cité au relais",
+    "lead": "Yassine Saffar devance Nahil Ben Salem et donne à l'Étoile son deuxième titre. Le Club Africain gagne le 4 × 100 m nage libre dames pour une demi-seconde, Ilef Zouaghi domine le 1500 m.",
+    "p": [
+     "<b>TUNIS, 17 décembre –</b> Ilef Zouaghi (ASCNS) a dominé le 1500 m nage libre ce matin à El Menzah. Elle s'impose en 17:27.34, avec plus de cinquante secondes d'avance sur Fatma Ezzahra Douma (EST, 18:19.69) et Miniar Mrihil (EST, 19:04.30). C'est son troisième titre de la semaine, relais compris. Chez les messieurs, la course s'est jouée dans les derniers mètres : Ahmed Bechir Rejichi (EST) gagne en 16:21.06, devant Hamza Rejichi (EST, 16:22.20) et Aman Allah Ben Aba (ASM, 16:22.39). Les trois premiers se tiennent en 1,33 seconde.",
+     "Le soir, Yassine Saffar (ESS) remporte le 100 m papillon en 55.40, devant Nahil Ben Salem (EST, 55.88), le plus rapide des séries le matin, et Moatez Bellah Ayari (ASCNS, 56.93). C'est le deuxième titre de l'Étoile à El Menzah, après le 50 m dos de Saffar mardi. Pour Ben Salem, c'est une sixième médaille d'argent. Chez les dames, Emna Ben Hsouna (CA) gagne en 1:03.18, devant Senda Sammoud (EST, 1:05.62) et Zeineb Dhaouadi (ACADEM, 1:07.69), qui offre à son club sa première médaille.",
+     "Au 50 m brasse, Azza Bel Haj Brik (ASCNS) décroche son sixième titre de la semaine en 33.36, devant sa coéquipière Ilef Omri (34.17) et Yasmine Jemal (EST, 35.10). Chez les messieurs, Aziz Baraket (OLYMPICA) s'impose en 28.97, devant Hamza Chebbi (ASCNS, 29.30) et Mohamed Yassine Amri (EST, 29.34). C'est son premier titre de la semaine.",
+     "Le relais 4 × 100 m nage libre dames revient au Club Africain (Emna Ben Hsouna, Isra Aouem, Rimes Absi, Camilia Maalaoui) en 3:58.54, une demi-seconde devant l'ASCNS (3:59.04). Azza Bel Haj Brik y prend sa première médaille d'argent. L'Espérance est troisième en 4:03.32. Chez les messieurs, l'ASCNS (Mohamed Yassine Ben Abbes, Hamza Chebbi, Moatez Bellah Ayari, Abderrahmen Ben Hadj Salem) gagne en 3:28.88, vingt-huit centièmes devant l'Espérance (3:29.16). L'Olympica prend le bronze en 3:34.66. Après quatre jours, l'ASCNS compte 16 titres, l'Espérance 9, le CA 5, l'ESS et l'Olympica 2. Vendredi, dernier jour : 50 m nage libre, 200 m 4 nages, 200 m dos, 400 m nage libre et relais 4 × 100 m 4 nages."
+    ],
+    "src": "Source : résultats publiés par la FTN (ftndigital.com), relevés le 17 décembre 2026. Tous les podiums, les séries et les finales sont sur la page <a href=\"/fr/championnats-tunisie-25m/\">Championnats de Tunisie 25 m</a>.",
+    "cap": "Yassine Saffar (ESS, au centre) sur la plus haute marche du 50 m dos mardi, entre Abderrahmen Ben Hadj Salem (ASCNS) et Nahil Ben Salem (EST). Photo : FTN / DelphiProd."
+   }
+  },
+  {
    "d": 5,
    "comp": "tn25",
    "day": "Bilan · 18 déc.",
