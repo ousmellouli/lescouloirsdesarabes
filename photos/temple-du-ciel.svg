@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="210 10 440 290">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC8E8"/><stop offset="1" stop-color="#E4F0F8"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D2E63"/><stop offset=".45" stop-color="#2F5FA8"/><stop offset="1" stop-color="#0B2552"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E1414"/><stop offset=".45" stop-color="#C4261D"/><stop offset="1" stop-color="#6E1010"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C7414"/><stop offset=".5" stop-color="#F2CC4A"/><stop offset="1" stop-color="#8A6410"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D6B4E"/><stop offset=".5" stop-color="#3FA27B"/><stop offset="1" stop-color="#18563F"/></linearGradient>
+</defs>
+<g transform="translate(430 0)">
+<!-- marble terraces -->
+<path d="M-205 300 L-185 276 L185 276 L205 300Z" fill="#E9E6DF"/><path d="M-185 276 L185 276 L180 270 L-180 270Z" fill="#CFCAC0"/>
+<path d="M-165 270 L-148 250 L148 250 L165 270Z" fill="#F1EEE8"/><path d="M-148 250 L148 250 L144 245 L-144 245Z" fill="#CFCAC0"/>
+<path d="M-128 245 L-114 228 L114 228 L128 245Z" fill="#F6F4EF"/><path d="M-114 228 L114 228 L110 224 L-110 224Z" fill="#CFCAC0"/>
+<g stroke="#BDB7AB" stroke-width="1.2"><path d="M-185 276h370M-148 250h296M-114 228h228"/></g>
+<g fill="#D8D3C9"><rect x="-180" y="262" width="360" height="3"/><rect x="-144" y="238" width="288" height="3"/></g>
+<!-- ground floor -->
+<rect x="-92" y="186" width="184" height="38" fill="url(#wall)"/>
+<g fill="#5A0C0C" opacity=".55"><rect x="-80" y="192" width="6" height="32"/><rect x="-52" y="192" width="6" height="32"/><rect x="-24" y="192" width="6" height="32"/><rect x="18" y="192" width="6" height="32"/><rect x="46" y="192" width="6" height="32"/><rect x="74" y="192" width="6" height="32"/></g>
+<rect x="-92" y="183" width="184" height="6" fill="url(#band)"/>
+<!-- roof 1 -->
+<path d="M-120 186 Q-100 176 -88 170 L88 170 Q100 176 120 186 Q0 178 -120 186Z" fill="url(#roof)"/>
+<path d="M-88 170 Q-70 160 -60 152 L60 152 Q70 160 88 170Z" fill="url(#roof)"/>
+<rect x="-62" y="140" width="124" height="14" fill="url(#wall)"/><rect x="-62" y="137" width="124" height="5" fill="url(#band)"/>
+<!-- roof 2 -->
+<path d="M-90 140 Q-74 131 -62 126 L62 126 Q74 131 90 140 Q0 133 -90 140Z" fill="url(#roof)"/>
+<path d="M-62 126 Q-48 117 -40 111 L40 111 Q48 117 62 126Z" fill="url(#roof)"/>
+<rect x="-42" y="99" width="84" height="14" fill="url(#wall)"/><rect x="-42" y="96" width="84" height="5" fill="url(#band)"/>
+<!-- roof 3 -->
+<path d="M-66 99 Q-52 89 -40 84 L40 84 Q52 89 66 99 Q0 92 -66 99Z" fill="url(#roof)"/>
+<path d="M-40 84 Q-26 66 -10 58 L10 58 Q26 66 40 84Z" fill="url(#roof)"/>
+<!-- finial -->
+<ellipse cx="0" cy="56" rx="9" ry="4" fill="url(#gold)"/><circle cx="0" cy="44" r="9" fill="url(#gold)"/><rect x="-2" y="26" width="4" height="12" fill="url(#gold)"/><circle cx="0" cy="24" r="3" fill="url(#gold)"/>
+<g stroke="#08204A" stroke-width=".8" opacity=".35"><path d="M-110 182 Q0 172 110 182M-82 136 Q0 128 82 136M-58 95 Q0 88 58 95"/></g>
+</g>
+</svg>
