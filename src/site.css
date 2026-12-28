@@ -1497,3 +1497,5 @@ tr.nr-det td{background:#fffdf0;font-size:.8rem;white-space:normal;padding:8px 1
 @media (min-width:641px) and (max-width:900px){.tc-tn-r li a{height:68px}}
 @media (max-width:640px){.tc-dos-l .ap-figs small{text-align:start;margin:0;padding:0}}
 @media (min-width:641px) and (max-width:900px){.tc-tn-l>small{max-width:460px;width:460px}}
+.tc-dt{display:block;white-space:nowrap}
+.tc-tn-l>small{white-space:pre-line}
