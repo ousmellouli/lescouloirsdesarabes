@@ -1484,6 +1484,16 @@ tr.nr-det td{background:#fffdf0;font-size:.8rem;white-space:normal;padding:8px 1
 .az-ev .ft{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:10px;margin:0;padding-top:4px;border-top:1px solid var(--hair);font-size:.72rem;color:var(--muted)}
 @media (min-width:761px){.az-ev.wd ol{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px}.az-ev.wd li{align-content:start;padding-top:6px}.az-grid{grid-auto-rows:auto;align-content:stretch}
  .az-recs li{padding:3px 0;line-height:1.2}.az-tm td{height:28px}.az-side section h3{margin-bottom:2px}}
-.tc-dz .tc-tn-l>b{padding-inline-end:112px;font-size:2rem}
 @media (min-width:761px){.az-ev.nx.wd dl{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}}
-@media (max-width:640px){.tc-dz .tc-tn-l>b{padding-inline-end:76px;font-size:1.7rem}.tc-dz .tc-tn-l .ap-figs{display:grid;grid-template-columns:repeat(4,auto);gap:8px}.tc-dz .tc-tn-l .ap-figs small{font-size:.6rem}}
+/* bannières des championnats (accueil) : mêmes proportions */
+.tc-tn-l .ap-figs{display:grid;grid-template-columns:repeat(4,84px);gap:0}
+.tc-tn-l .ap-figs>span{align-items:flex-start;text-align:start}
+@media (max-width:900px){.tc-tn-r li a{min-height:62px;align-content:center}.tc-tn-l{min-height:252px}}
+@media (max-width:640px){.tc-tn-l .ap-figs{grid-template-columns:repeat(4,1fr);gap:0}.tc-tn-r .s{min-height:2.6em}.tc-tn-l>small{min-height:4.4em}}
+.tc-dos-l .ap-figs{display:grid;grid-template-columns:repeat(4,84px);gap:0}.tc-dos-l .ap-figs>span{align-items:flex-start;text-align:start}
+@media (max-width:640px){.tc-dos-l .ap-figs{grid-template-columns:repeat(4,1fr);gap:0}.tc-tn-r li.now a>i{grid-row:1}.tc-tn-r li.now a>.s{grid-column:1/-1;padding-inline-end:22px}}
+@media (min-width:641px) and (max-width:900px){.tc-tn-l>small{min-height:2.6em}}
+@media (max-width:900px){.tc-tn-r li a{height:80px;min-height:0;box-sizing:border-box}}
+@media (min-width:641px) and (max-width:900px){.tc-tn-r li a{height:68px}}
+@media (max-width:640px){.tc-dos-l .ap-figs small{text-align:start;margin:0;padding:0}}
+@media (min-width:641px) and (max-width:900px){.tc-tn-l>small{max-width:460px;width:460px}}

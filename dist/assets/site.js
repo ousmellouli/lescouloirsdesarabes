@@ -527,17 +527,19 @@ function tnCard(){
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span data-tt="tn_go"></span> →</span></a>
     <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="tunisie25" href="#tunisie25"><span class="n">${dn(i)}</span><span class="s">${evs(d)}</span><i>${i===di?`<em data-tt="tn_today"></em>`:'→'}</i></a></li>`).join('')}</ol></section>`;
 }
-// carte d'accueil du Championnat d'Algérie 25 m : jour en cours, chiffres, lauréats de chaque soirée
+// carte d'accueil du Championnat d'Algérie 25 m : même gabarit que la carte Tunisie (tnCard)
 function azCard(){
   if(typeof AZ_DAYS==='undefined'||LANG==='ar') return '';
   const D=AZ_DAYS, S=azStats(), today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers'}).format(new Date());
   const di=D.findIndex(d=>d.d===today), over=today>D[D.length-1].d;
-  const st=over?'Terminé':di>=0?`En cours · jour ${di+1}/5`:'Bientôt', rn=S.rec.filter(r=>r[5]!=='RN?').length, ra=S.rec.filter(r=>r[5]==='RA').length;
-  const line=d=>azDone(d)?[...new Set(d.ev.filter(e=>e[3]&&e[3][0][1]).map(e=>e[3][0][1]))].join(' · '):[...new Set(d.ev.map(e=>azEv(e[0]).replace(/ [HF]$/,'')))].join(' · ');
+  const st=over?'Terminés · tous les résultats':di>=0?`En cours · jour ${di+1}/5`:'Coup d’envoi le 26 décembre';
+  const day=d=>{const t=azDate(d).replace(/ décembre$/,' déc.'); return t[0].toUpperCase()+t.slice(1);};
+  const evs=d=>[...new Set(d.ev.map(e=>e[0][0]==='R'?'relais':azEv(e[0]).replace(/ [HF]$/,'')))].join(' · ').replace(/(1500 m nage libre · 800 m|800 m nage libre · 1500 m) nage libre/,'800 et 1500 m');
+  const figs=[[5,'jours'],[S.tot,'finales'],[S.rec.filter(r=>r[5]==='RA'||r[5]==='RN').length,'records'],[688,'nageurs']];
   return `<section class="tc-tn tc-dz${over?' done':''}"><a class="tc-tn-l" data-pg="algerie25" href="#algerie25"><img src="${ROOT}flags/dz.svg" alt="Algérie" width="240" height="240" loading="lazy">
-      <span class="lbl">Oran · 26–30 décembre 2026</span><b>Championnat d'Algérie 25 m</b><small>Podiums, temps et records de chaque soirée.</small><span class="tc-tn-st">${st}</span>
-      <span class="ap-figs">${[[688,'nageurs'],[`${S.fin}/${S.tot}`,'finales'],[rn,"records d'Algérie"],[ra,'records arabes']].map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Voir la page</span> →</span></a>
-    <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="algerie25" href="#algerie25"><span class="n">Jour ${i+1} · ${azDate(d.d).replace(/ décembre$/,' déc.')}</span><span class="s">${line(d)}</span><i>${i===di?'<em>Aujourd’hui</em>':'→'}</i></a></li>`).join('')}</ol></section>`;
+      <span class="lbl">Championnats nationaux</span><b>Algérie 25 m</b><small>Championnat d’Algérie Open d’hiver · complexe Miloud-Hadefi, Oran · <span style="white-space:nowrap">26–30 décembre 2026</span></small><span class="tc-tn-st">${st}</span>
+      <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Programme, résultats et records</span> →</span></a>
+    <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="algerie25" href="#algerie25"><span class="n">${day(d.d)}</span><span class="s">${evs(d)}</span><i>${i===di?'<em>aujourd’hui</em>':'→'}</i></a></li>`).join('')}</ol></section>`;
 }
 function apToc(){
   const toc=$('.ca-toc'); if(!toc||toc.classList.contains('ap-toc')) return; toc.classList.add('ap-toc');

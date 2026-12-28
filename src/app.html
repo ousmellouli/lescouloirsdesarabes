@@ -4053,7 +4053,7 @@ const AZ_DAYS=[
   ["M200BR","1422805869756807",["Ramzi Chouchar","CRB","2:12.08"],[[1,"Jaouad Syoud","ASCK","2:07.77","RA"],[2,"Ramzi Chouchar","CRB",""],[3,"Ilyane Chergui","CRB","2:12.97"]]],
   ["W100FL","30143939325290224",["Lilia Sihem Midouni","MCA","1:01.78"],[[1,"Lilia Sihem Midouni","MCA","1:01.03","RN"],[2,"Djihane Benchabli","CRB","1:04.44"],[3,"Nada Hantaz","AREA","1:04.51"]]],
   ["M100FL","1888906572301618",["Fares Benzidoun","CRB","53.19"],[[1,"Jaouad Syoud","ASCK","52.16"],[2,"Fares Benzidoun","CRB",""],[3,"Abdelhakim Hamour","MCA","53.43"]]],
-  ["RX4x50FR","2289299868314542",["","CRB","1:36.27"],[[1,"","CRB","1:35.40","RN?"],[2,"","MCA","1:36.26"],[3,"","USMA",""]]]]},
+  ["RX4x50FR","2289299868314542",["","CRB","1:36.27"],[[1,"","CRB","1:35.40","RN"],[2,"","MCA","1:36.26"],[3,"","USMA",""]]]]},
  {d:"2026-12-28",ev:[
   ["W100IM","",["Nesrine Medjahed","MCA","1:02.94"]],["M100IM","",["Moncef Benbara","CRB","56.98"]],
   ["W200FL","",["Zitouni","MCA","2:16.05"]],["M200FL","",["Fares Benzidoun","CRB","1:57.11"]],
@@ -4074,7 +4074,9 @@ const AZ_DAYS=[
 // records d'Algérie en petit bassin avant la compétition : épreuve -> [temps, détenteur, année]
 const AZ_REC={M50FR:["21.26"],M100FR:["46.42","Oussama Sahnoune","2017"],M200FR:["1:46.97","Fares Benzidoun","2026"],M400FR:["3:48.17","Racim Semmar","2025"],M800FR:["7:59.53","Mehdi Dahamna","2025"],M1500FR:["15:18.15","Khendriche","2019"],M50BK:["24.80","Mehdi Benbara","2025"],M100BK:["53.34","Abdellah Ardjoune","2026"],M200BK:["1:56.89","Abdellah Ardjoune","2026"],M50BR:["27.70","Kebbab","2011"],M100BR:["59.83","Jaouad Syoud","2022"],M200BR:["2:09.44","Jaouad Syoud","2022"],M50FL:["23.66","Oussama Sahnoune","2017"],M100FL:["51.26","Oussama Sahnoune","2017"],M200FL:["1:55.69","Jaouad Syoud","2021"],M100IM:["53.28","Jaouad Syoud","2026"],M200IM:["1:56.36","Jaouad Syoud","2024"],M400IM:["4:10.81","Jaouad Syoud","2026"],W50FR:["25.09","Amel Melih","2022"],W100FR:["54.99","Amel Melih","2026"],W200FR:["2:02.52","Ryma Benmansour","2025"],W400FR:["4:12.16","Souad Cherouati","2017"],W800FR:["8:44.01","Souad Cherouati"],W1500FR:["16:44.53","Souad Cherouati"],W50BK:["28.36","Amel Melih","2026"],W100BK:["1:01.95","Amel Melih"],W200BK:["2:14.45","Meroua Merniz","2025"],W50BR:["32.38","Kouza","2014"],W100BR:["1:09.62","Taleb Bendiab","2015"],W200BR:["2:28.60","Nefsi","2023"],W50FL:["27.17","Lilia Sihem Midouni","2026"],W100FL:["1:01.20","Fella Bennaceur","2009"],W200FL:["2:13.60","Fella Bennaceur","2010"],W100IM:["1:02.94","Nesrine Medjahed","2025"],W200IM:["2:17.13","Nefsi"],W400IM:["4:46.36","Nefsi"],RM4x100FR:["3:16.10"],RM4x200FR:["7:17.88","","2008"],RM4x100MED:["3:39.29","CR Belouizdad","2026"],RW4x100FR:["3:52.41","CR Belouizdad"],RW4x200FR:["8:33.90","CR Belouizdad"],RW4x100MED:["4:17.25","MC Alger"],RX4x50FR:["1:36.27","CR Belouizdad","2025"],RX4x50MED:["1:47.56","","2014"]};
 // records tombés en dehors de l'épreuve elle-même (temps de passage)
-const AZ_REC_X=[["M50BR","Jaouad Syoud","ASCK","27.49","2026-12-26","au passage du 100 m"]];
+const AZ_REC_X=[["M50BR","Jaouad Syoud","ASCK","27.49","2026-12-26","au passage du 100 m"],["M50BK","Jaouad Syoud","ASCK","24.49","2026-12-28","jour 3"]];
+// records d'Algérie par âge annoncés par la fédération : épreuve, nageur, temps, ancien temps, catégorie
+const AZ_REC_AGE=[["M100IM","Salaheddine Torki","54.87","55.55","Juniors"]];
 const AZ_MARK={RA:["Record arabe","ra"],RN:["Record d'Algérie","rn"],"RN?":["Record d'Algérie à homologuer","rq"],"=RN":["Record d'Algérie égalé","re"]};
 let AZ_DAY=-1;
 const azClub=c=>AZ_CLUBS[c]||c;
@@ -4093,7 +4095,7 @@ function azStats(){
   return {table,rec,gold,miss,fin,tot};
 }
 function azTile(e,span){
-  const old=AZ_REC[e[0]], h=e[2], st=span>1?` style="--sp:${span}"`:'';
+  const x=AZ_REC_X.find(r=>r[0]===e[0]&&!e[3]), old=x?[x[3],x[1],'2026']:AZ_REC[e[0]], h=e[2], st=span>1?` style="--sp:${span}"`:'';
   if(e[3]) return `<article class="az-ev${span>1?' wd':''}"${st}><h4>${azEv(e[0])}${e[1]?`<a href="https://www.facebook.com/Fanatation.dz/videos/${e[1]}/" target="_blank" rel="noopener" aria-label="Voir la course : ${azEv(e[0])}">▶ Vidéo</a>`:''}</h4><ol>${e[3].map(r=>{
     const nm=r[1]||(r[2]?azClub(r[2]):''); return `<li class="m${r[0]}"><i>${r[0]}</i><span class="nm">${nm?`<b>${nm}</b>${r[1]?`<small>${azClub(r[2])}</small>`:''}`:'<em>à confirmer</em>'}</span><span class="t">${r[3]||'–'}</span>${r[4]?`<span class="mk ${AZ_MARK[r[4]][1]}">${AZ_MARK[r[4]][0]}${old&&r[4]!=='=RN'?` · ancien ${old[0]}`:''}</span>`:''}</li>`;}).join('')}</ol><p class="ft"><span>Tenant du titre : ${h[0]||azClub(h[1])}, ${h[2]}</span>${old&&!e[3].some(r=>r[4])?`<span>Record : ${old[0]}</span>`:''}</p></article>`;
   return `<article class="az-ev nx"${st}><h4>${azEv(e[0])}</h4><dl><div><dt>Tenant du titre</dt><dd><b>${h[0]||azClub(h[1])}</b>${h[0]?`<small>${azClub(h[1])}</small>`:''}</dd><dd class="t">${h[2]}</dd></div>${old?`<div><dt>Record d'Algérie</dt><dd><b>${old[1]||''}</b>${old[2]?`<small>${old[2]}</small>`:''}</dd><dd class="t">${old[0]}</dd></div>`:''}</dl></article>`;
@@ -4109,7 +4111,7 @@ function renderAZ(){
   const D=AZ_DAYS[AZ_DAY], N=D.ev.length, cols=3, rest=N%cols, sp=rest?cols-rest+1:1;
   document.getElementById('az-prog').innerHTML=D.ev.map((e,i)=>azTile(e,i===N-1?sp:1)).join('');
   document.getElementById('az-med').innerHTML=`<table class="tn-med az-tm"><thead><tr><th></th><th>Club</th><th class="g">Or</th><th class="s">Arg.</th><th class="b">Br.</th><th class="t">Total</th></tr></thead><tbody>${S.table.map(([c,m],i)=>`<tr${i?'':' class="top"'}><td class="rk">${i+1}</td><td class="cn"><b>${azClub(c)}</b></td><td class="g">${m[0]||'–'}</td><td class="s">${m[1]||'–'}</td><td class="b">${m[2]||'–'}</td><td class="t">${m[0]+m[1]+m[2]}</td></tr>`).join('')}</tbody></table>${S.miss?`<p class="az-nt">${S.miss} médailles restent à confirmer.</p>`:''}`;
-  document.getElementById('az-rec').innerHTML=S.rec.map(r=>`<li><span class="ev">${azEv(r[0])}<small>${r[1]}${r[6]?`, ${r[6]}`:''}</small></span><span class="t"><b>${r[3]}</b><small>ancien ${AZ_REC[r[0]][0]}</small></span><span class="mk ${AZ_MARK[r[5]][1]}">${r[5]==='RA'?'Arabe':r[5]==='RN'?'Algérie':'À homologuer'}</span></li>`).join('');
+  document.getElementById('az-rec').innerHTML=S.rec.map(r=>`<li><span class="ev">${azEv(r[0])}<small>${r[1]}${r[6]?`, ${r[6]}`:''}</small></span><span class="t"><b>${r[3]}</b><small>ancien ${AZ_REC[r[0]][0]}</small></span><span class="mk ${AZ_MARK[r[5]][1]}">${r[5]==='RA'?'Arabe':r[5]==='RN'?'Algérie':'À homologuer'}</span></li>`).concat(AZ_REC_AGE.map(r=>`<li><span class="ev">${azEv(r[0])}<small>${r[1]}</small></span><span class="t"><b>${r[2]}</b><small>ancien ${r[3]}</small></span><span class="mk re">${r[4]}</span></li>`)).join('');
   // nageurs en or ou tenants d'un titre encore à disputer
   const def={},club={}; AZ_DAYS.forEach(d=>d.ev.forEach(e=>{ if(e[3]) e[3].forEach(r=>{if(r[1]) club[r[1]]=r[2];}); else if(e[2][0]){(def[e[2][0]]=def[e[2][0]]||[]).push(e[0]); club[e[2][0]]=club[e[2][0]]||e[2][1];}}));
   const G=S.gold, nm=Object.keys(G).sort((a,b)=>G[b].length-G[a].length||(def[b]||[]).length-(def[a]||[]).length).slice(0,6);
