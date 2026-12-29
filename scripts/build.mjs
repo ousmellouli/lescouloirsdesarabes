@@ -80,8 +80,8 @@ let appHead = app.slice(0, cut); const appBody = app.slice(cut);
 
 const LANGS = {
   fr: { title: 'La natation du monde arabe',
-        desc: "Histoire, statistiques, records et grands noms des 22 pays arabes aux Championnats du monde de natation (50 m et 25 m). Engagés et résultats en direct de Pékin 2026 (1–6 décembre).",
-        locale: 'fr_FR', og: '/og-fr.png', path: '/fr/' },
+        desc: "Histoire, statistiques, records et grands noms des 22 pays arabes aux Championnats du monde de natation, de 1973 à aujourd'hui.",
+        locale: 'fr_FR', og: '/partage-accueil-v2.jpg', path: '/fr/' },
   ar: { path: '/', title: 'السباحة العربية — السبّاحون العرب في بطولات العالم للسباحة',
         desc: 'تاريخ وإحصائيات وأرقام قياسية وأبرز أسماء الدول العربية الـ22 في بطولات العالم للسباحة (50م و25م). المسجلون والنتائج المباشرة من بكين 2026 (1–6 ديسمبر).',
         locale: 'ar_AR', og: '/og-ar.png' }
@@ -233,7 +233,8 @@ h1{font-weight:900;font-stretch:78%;font-size:${lg === 'ar' ? 104 : 112}px;line-
 <h1>${lg === 'ar' ? 'السباحة العربية' : 'La natation du monde arabe'}</h1>
 <div class="box"><div class="y">${lg === 'ar' ? 'بكين 2026' : 'Pékin 2026'}</div><div class="n">${lg === 'ar' ? '1–6 ديسمبر · الحوض القصير 25م' : '1–6 décembre · petit bassin 25 m'}</div></div>
 </div></body></html>`;
-for (const lg of ['fr', 'ar']) {
+// French share image: public/partage-accueil-v2.jpg (use a new file name when it changes, chat apps cache the old one)
+for (const lg of ['ar']) {
   const p2 = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await p2.setContent(ogHTML(lg), { waitUntil: 'networkidle' });
   await p2.evaluate(() => document.fonts.ready);
