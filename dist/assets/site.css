@@ -1499,3 +1499,5 @@ tr.nr-det td{background:#fffdf0;font-size:.8rem;white-space:normal;padding:8px 1
 @media (min-width:641px) and (max-width:900px){.tc-tn-l>small{max-width:460px;width:460px}}
 .tc-dt{display:block;white-space:nowrap}
 .tc-tn-l>small{white-space:pre-line}
+/* Algérie 25 m : la dernière épreuve en pleine largeur garde sa hauteur, les autres se partagent le reste */
+@media (min-width:1101px){.az-grid.lw{grid-template-rows:repeat(var(--fr),minmax(0,1fr)) auto}}

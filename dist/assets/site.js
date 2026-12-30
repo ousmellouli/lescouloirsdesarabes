@@ -535,7 +535,7 @@ function azCard(){
   const st=over?'Terminés · tous les résultats':di>=0?`En cours · jour ${di+1}/5`:'Coup d’envoi le 26 décembre';
   const day=d=>{const t=azDate(d).replace(/ décembre$/,' déc.'); return t[0].toUpperCase()+t.slice(1);};
   const evs=d=>[...new Set(d.ev.map(e=>e[0][0]==='R'?'relais':azEv(e[0]).replace(/ [HF]$/,'')))].join(' · ').replace(/(1500 m nage libre · 800 m|800 m nage libre · 1500 m) nage libre/,'800 et 1500 m');
-  const figs=[[5,'jours'],[S.tot,'finales'],[S.rec.filter(r=>r[5]==='RA'||r[5]==='RN').length,'records'],[688,'nageurs']];
+  const figs=[[5,'jours'],[S.tot,'finales'],[S.rec.filter(r=>r[5]==='RA'||r[5]==='RN').length,'records'],[703,'nageurs']];
   return `<section class="tc-tn tc-dz${over?' done':''}"><a class="tc-tn-l" data-pg="algerie25" href="#algerie25"><img src="${ROOT}flags/dz.svg" alt="Algérie" width="240" height="240" loading="lazy">
       <span class="lbl">Championnats nationaux</span><b>Algérie 25 m</b><small>Championnat d’Algérie Open d’hiver · complexe Miloud-Hadefi, Oran<span class="tc-dt">26–30 décembre 2026</span></small><span class="tc-tn-st">${st}</span>
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Programme, résultats et records</span> →</span></a>
