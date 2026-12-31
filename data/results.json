@@ -1106,6 +1106,35 @@
    }
   },
   {
+   "d": 3,
+   "comp": "tn25",
+   "day": "Récap · jour 3",
+   "when": "Tunis, mercredi 16 décembre · après les finales|تونس، الأربعاء 16 ديسمبر",
+   "tag": "Récap",
+   "plain": true,
+   "img": "tn25-recap-j3.webp",
+   "imgPos": "50% 50%",
+   "slug": "tunisie-25m-jour-3",
+   "share": {
+    "kicker": "Championnats de Tunisie · 25 m · Jour 3",
+    "t": "La Cité rafle cinq titres, Bel Haj Brik signe le doublé",
+    "lead": "Azza Bel Haj Brik gagne le 200 m brasse et le 100 m 4 nages, Mohamed Yassine Ben Abbes le 200 m papillon : l'ASCNS remporte cinq des neuf titres du jour. Firas Brigui offre à l'Olympica son premier titre.",
+    "cr": "Photo : page Facebook Fédération tunisienne de natation"
+   },
+   "fr": {
+    "t": "La Cité rafle cinq titres, Bel Haj Brik signe le doublé",
+    "lead": "Azza Bel Haj Brik gagne le 200 m brasse et le 100 m 4 nages, Mohamed Yassine Ben Abbes le 200 m papillon : l'ASCNS remporte cinq des neuf titres du jour. Firas Brigui offre à l'Olympica son premier titre.",
+    "p": [
+     "<b>TUNIS, 16 décembre –</b> Azza Bel Haj Brik (ASCNS) a encore dominé la brasse ce matin à El Menzah. Elle remporte le 200 m en 2:35.62, avec près de dix secondes d'avance sur sa coéquipière Ilef Omri (2:45.31) et Emna Lajmi (EST, 2:45.45). Le soir, elle ajoute le 100 m 4 nages en 1:04.65, au terme d'un duel serré avec Selima Hmaied (EST, 1:04.92). Tayssir Sliti (EST) complète le podium en 1:08.62. Chez les messieurs, l'Espérance réussit le triplé au 200 m brasse : Mohamed Khalil Amri s'impose en 2:18.13, devant Mohamed Yassine Amri (2:19.86) et Youssef Chkioua (2:22.42).",
+     "Au 200 m papillon, Mohamed Yassine Ben Abbes (ASCNS) gagne en 2:00.45, devant Youssef Douma (EST, 2:04.09) et son coéquipier Heni Mesfar (2:10.82). C'est son troisième titre individuel depuis lundi. Chez les dames, l'Espérance signe le doublé avec Fatma Ezzahra Douma (2:27.48) et Chahd Faouzi (2:28.11), devant Cyrine Ajili (CNBA, 2:31.30). Au 100 m 4 nages, Hamza Chebbi (ASCNS) s'impose en 57.70, devant Firas Brigui (OLYMPICA, 58.73) et Abderrahmen Ben Hadj Salem (ASCNS, 59.10).",
+     "Le 100 m nage libre messieurs offre à l'Olympica son premier titre : Firas Brigui gagne en 51.53, devant Nahil Ben Salem (EST, 51.78) et Rayen Bizid (CNM, 51.90). Chez les dames, Emna Ben Hsouna (CA) s'impose en 57.52, devant Yasmine Jemal (EST, 59.58) et Maram Souissi (OLYMPICA, 1:00.45).",
+     "Le relais mixte 4 × 50 m 4 nages revient à l'ASCNS en 1:51.26, pour dix-neuf centièmes devant l'Espérance (1:51.45). Le CA prend le bronze en 1:54.12. Après trois jours, l'ASCNS compte 13 titres, l'Espérance 8, le CA 3, l'ESS et l'Olympica 1. Jeudi au programme : 50 m brasse, 100 m papillon, 1500 m nage libre et relais 4 × 100 m nage libre."
+    ],
+    "src": "Source : résultats publiés par la FTN (ftndigital.com), relevés le 16 décembre 2026. Tous les podiums, les séries et les finales sont sur la page <a href=\"/fr/championnats-tunisie-25m/\">Championnats de Tunisie 25 m</a>.",
+    "cap": "Dans le bassin d'El Menzah. Photo : page Facebook Fédération tunisienne de natation."
+   }
+  },
+  {
    "d": 5,
    "comp": "tn25",
    "day": "Bilan · 18 déc.",
