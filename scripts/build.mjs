@@ -27,7 +27,7 @@ if (!AR_ON && !MULTI) throw new Error('French-only mode needs multipage');
 const DIST = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const R = PREVIEW ? '' : B + '/'; // prefix for site files (relative in preview)
 // multi-page: one page per section. [id, slug]
-const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['nosres', 'tous-nos-resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['tunisie25', 'championnats-tunisie-25m'], ['restn', 'resultats-tunisie-25m'], ['rectn', 'records-de-tunisie'], ['calendrier', 'calendrier'], ['palmares', 'palmares'], ['records', 'records'],
+const PAGES = [['home', ''], ['pekin', 'pekin-2026'], ['programme', 'programme'], ['medailles', 'resultats-pekin'], ['nosres', 'tous-nos-resultats-pekin'], ['engagements', 'engagements'], ['classement', 'classement'], ['cote', 'resultats'], ['tunisie25', 'championnats-tunisie-25m'], ['restn', 'resultats-tunisie-25m'], ['rectn', 'records-de-tunisie'], ['algerie25', 'championnat-algerie-25m'], ['calendrier', 'calendrier'], ['palmares', 'palmares'], ['records', 'records'],
   ['legendes', 'legendes'], ['finales', 'finales'], ['sources', 'sources'], ['contact', 'contact']];
 const pagePath = (lg, slug) => PREVIEW
   ? (lg === 'ar' ? (slug ? slug + '.html' : 'accueil.html') : (slug ? 'fr-' + slug + '.html' : 'fr.html'))
@@ -80,8 +80,8 @@ let appHead = app.slice(0, cut); const appBody = app.slice(cut);
 
 const LANGS = {
   fr: { title: 'La natation du monde arabe',
-        desc: "Histoire, statistiques, records et grands noms des 22 pays arabes aux Championnats du monde de natation (50 m et 25 m). Engagés et résultats en direct de Pékin 2026 (1–6 décembre).",
-        locale: 'fr_FR', og: '/og-fr.png', path: '/fr/' },
+        desc: "Histoire, statistiques, records et grands noms des 22 pays arabes aux Championnats du monde de natation, de 1973 à aujourd'hui.",
+        locale: 'fr_FR', og: '/partage-accueil-v2.jpg', path: '/fr/' },
   ar: { path: '/', title: 'السباحة العربية — السبّاحون العرب في بطولات العالم للسباحة',
         desc: 'تاريخ وإحصائيات وأرقام قياسية وأبرز أسماء الدول العربية الـ22 في بطولات العالم للسباحة (50م و25م). المسجلون والنتائج المباشرة من بكين 2026 (1–6 ديسمبر).',
         locale: 'ar_AR', og: '/og-ar.png' }
@@ -186,7 +186,7 @@ for (const lg of LANGS_ON.includes('fr') ? (AR_ON ? ['ar', 'fr'] : ['fr']) : ['a
   full = full.replace(/ srcset="([^"]*)"/g, (m, v) => ` srcset="${v.replace(/(^|, )photos\//g, `$1${R}photos/`)}"`); // static photos baked into the page resolve from the site root
   if (!MULTI) { write(LANGS[lg].path + 'index.html', page(lg, full, site)); continue; }
   // section links point to their own page
-  full = full.replace(/href="#(pekin|programme|medailles|nosres|engagements|classement|cote|tunisie25|restn|rectn|calendrier|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
+  full = full.replace(/href="#(pekin|programme|medailles|nosres|engagements|classement|cote|tunisie25|restn|rectn|algerie25|calendrier|palmares|nations|records|legendes|finales|sources|contact)"/g, (m, id) => `href="${PURL[lg][id]}" data-pg="${id}"`);
   const info = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('section.page')].map(s => [s.id, {
     nav: (document.querySelector(`nav.sections a[href="#${s.id}"]`) || {}).textContent || '',
     h2: (s.querySelector('h2') || {}).textContent || '', lead: (s.querySelector('.standfirst') || {}).textContent || '' }])));
@@ -233,7 +233,8 @@ h1{font-weight:900;font-stretch:78%;font-size:${lg === 'ar' ? 104 : 112}px;line-
 <h1>${lg === 'ar' ? 'السباحة العربية' : 'La natation du monde arabe'}</h1>
 <div class="box"><div class="y">${lg === 'ar' ? 'بكين 2026' : 'Pékin 2026'}</div><div class="n">${lg === 'ar' ? '1–6 ديسمبر · الحوض القصير 25م' : '1–6 décembre · petit bassin 25 m'}</div></div>
 </div></body></html>`;
-for (const lg of ['fr', 'ar']) {
+// French share image: public/partage-accueil-v2.jpg (use a new file name when it changes, chat apps cache the old one)
+for (const lg of ['ar']) {
   const p2 = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await p2.setContent(ogHTML(lg), { waitUntil: 'networkidle' });
   await p2.evaluate(() => document.fonts.ready);
