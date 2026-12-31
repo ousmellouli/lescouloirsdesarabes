@@ -119,7 +119,7 @@ nav.sections a[aria-current="true"]{background:var(--navy);color:#fff}
 
 /* ===== multi-page mode (html[data-page]) : one section per page ===== */
 html[data-page] section.page{display:none}
-html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="nosres"] #nosres,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="restn"] #restn,html[data-page="rectn"] #rectn,html[data-page="algerie25"] #algerie25,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
+html[data-page="pekin"] #pekin,html[data-page="programme"] #programme,html[data-page="medailles"] #medailles,html[data-page="nosres"] #nosres,html[data-page="engagements"] #engagements,html[data-page="classement"] #classement,html[data-page="cote"] #cote,html[data-page="tunisie25"] #tunisie25,html[data-page="restn"] #restn,html[data-page="rectn"] #rectn,html[data-page="algerie25"] #algerie25,html[data-page="tndz"] #tndz,html[data-page="calendrier"] #calendrier,html[data-page="palmares"] #palmares,html[data-page="nations"] #nations,
 html[data-page="records"] #records,html[data-page="legendes"] #legendes,html[data-page="finales"] #finales,html[data-page="sources"] #sources,
 html[data-page="contact"] #contact{display:block;min-height:60vh}
 html[data-page]:not([data-page="home"]) main>.wrap:first-child{display:none}
@@ -1498,3 +1498,37 @@ tr.nr-det td{background:#fffdf0;font-size:.8rem;white-space:normal;padding:8px 1
 .tc-tn-l>small{white-space:pre-line}
 @media (max-width:760px),(min-width:1301px) and (max-width:1439px){.az-ev h4{gap:5px;font-size:.9rem;white-space:nowrap}#algerie25 .az-ev h4 .mk{font-size:.62rem;padding:1px 4px}.az-ev .nm small{font-size:.7rem}}
 @media (max-width:760px){.az-rel .az-ev h4{font-size:.84rem}.az-ev li.nx{grid-template-columns:76px minmax(0,1fr) auto}.az-ev li.nx>small{font-size:.66rem}}
+
+/* ---------- Analyse Tunisie – Algérie (31 déc. 2026) : bandeau des pages championnat, carte d'accueil, carte Actualités ---------- */
+.fx-band{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:18px;margin:16px 0;padding:14px 18px;background:linear-gradient(90deg,#B3121E 0%,#0b2545 22%,#0b2545 78%,#006233 100%);color:#fff;text-decoration:none;border-bottom:4px solid #FFE500}
+.fx-band img{width:52px;height:35px;object-fit:cover;border:2px solid #fff}
+.fx-band-t small{display:block;font:800 .7rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:#FFE500}
+.fx-band-t b{display:block;font:900 1.25rem/1.15 var(--f-head);font-stretch:85%}
+.fx-band-s{display:flex;align-items:baseline;gap:6px;font:900 2.2rem/1 var(--f-head);font-stretch:78%;font-style:normal}
+.fx-band-s i{font-style:normal}.fx-band-s .a{color:#ff6b7f}.fx-band-s .b{color:#5fd08f}.fx-band-s .m{opacity:.5}
+.fx-band-s small{font:700 .68rem/1.2 var(--f-head);text-transform:uppercase;max-width:9em;opacity:.85;margin-left:6px}
+.fx-band-go{font:800 .85rem var(--f-head);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.fx-band:hover .fx-band-go{text-decoration-color:#FFE500;text-decoration-thickness:3px}
+@media (max-width:760px){.fx-band{grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;padding:12px}.fx-band>img:last-child{display:none}.fx-band-s{grid-column:1/3;grid-row:2;font-size:1.8rem}.fx-band-go{grid-column:3;grid-row:2}.fx-band-t b{font-size:1.05rem}}
+.tc-fx{border-color:#0b2545}
+.tc-fx .tc-tn-l,.tc-fx .tc-tn-l:hover{background:linear-gradient(100deg,#B3121E 0%,#0b2545 38%,#0b2545 62%,#006233 100%)}
+.tc-fx .tc-fx-fl{position:absolute;top:16px;inset-inline-end:16px;display:flex;gap:8px}
+.tc-fx .tc-fx-fl img{position:static;width:58px;height:39px;border-radius:0;padding:0;background:none;object-fit:cover;box-shadow:none;border:2px solid #fff}
+.tc-fx .tc-tn-r li a:hover{background:var(--yellow)}
+@media (max-width:640px){.tc-fx .tc-fx-fl img{width:40px;height:27px}.tc-fx .tc-tn-l .lbl{padding-inline-end:100px}}
+.dp-sec-fx{margin-bottom:18px}
+.fx-feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);text-decoration:none;color:inherit;background:#fff;border:1px solid var(--rule,#dfe3e8);border-top:5px solid #0b2545}
+.fx-feat-im{position:relative;display:grid;grid-template-columns:1fr 1fr;height:280px;overflow:hidden}
+.fx-feat-im img{width:100%;height:100%;object-fit:cover}
+.fx-feat-im img:first-child{object-position:50% 20%;filter:saturate(.9)}
+.fx-feat-im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(179,18,30,.55),rgba(11,37,69,.35) 50%,rgba(0,98,51,.55))}
+.fx-feat-sc{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:#0b2545;color:#fff;padding:10px 18px;border:3px solid #FFE500;font:900 2.6rem/1 var(--f-head);font-stretch:78%;display:flex;gap:8px}
+.fx-feat-sc i{font-style:normal}.fx-feat-sc .a{color:#ff6b7f}.fx-feat-sc .b{color:#5fd08f}
+.fx-feat .dpc-day{position:absolute;z-index:1;left:0;top:12px;background:var(--yellow,#FFD200);color:var(--ink);font:900 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:4px 10px}
+.fx-feat .dpc-new{position:absolute;z-index:1;right:10px;top:12px;background:#E30613;color:#fff;font:800 .66rem var(--f-head);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px}
+.fx-feat .dpc-b{display:flex;flex-direction:column;gap:8px;padding:18px 20px}
+.fx-feat h3{margin:0;font:800 1.45rem/1.15 var(--f-serif,Newsreader,Georgia,serif)}
+.fx-feat .dpc-w{font:700 .74rem var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5d6975)}
+.fx-feat .dpc-l{margin:0}
+.fx-feat .dpc-go{margin-top:auto;font:800 .85rem var(--f-head);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.fx-feat{grid-template-columns:1fr}.fx-feat-im{height:190px}.fx-feat h3{font-size:1.2rem}}
