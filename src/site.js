@@ -357,7 +357,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
 const WC=['pekin','programme','medailles','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],nosres:['04','nav_nosres','nav_nosres','nav_nosres'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],nosres:['04','nav_nosres','nav_nosres','nav_nosres'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],algerie25:['08','nav_dz','dz_card','dz_eyebrow'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
   nations:['11','nav_nat','nat_card','nat_eyebrow'],records:['12','nav_rec','rec_card','rec_eyebrow'],legendes:['13','nav_leg','leg_title','leg_eyebrow'],
   finales:['14','nav_fin','fin_card','fin_eyebrow'],sources:['15','nav_src','src_title','src_eyebrow'],contact:['16','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
@@ -505,7 +505,7 @@ const apDays=s=>jMoins(s); // « J - N » partout (16 Dec 2026)
 const TOC_T={fr:{lede:'Tout le site, rubrique par rubrique.',dos_k:'Le dossier',dos_t:'Pékin 2026',dos_d:'Mondiaux 25 m · Water Cube · 1–\u20606\u00a0décembre 2026',
     s_bilan:'Records, finales, primes : ce qu’il faut retenir',s_prog:'Les épreuves jour par jour, séries et finales',s_res:'Tous les résultats et les champions du monde',
     s_eng:'Les 53 nageurs engagés, épreuve par épreuve',s_rank:'Le classement mondial 2026 de nos nageurs',
-    tn_k:'Championnats nationaux',tn_t:'Tunisie 25 m',tn_d:'Championnats de Tunisie toutes catégories · piscine olympique d’El Menzah, Tunis · 14–18 décembre 2026',tn_go:'Programme, résultats et records',tn_soon:'Coup d’envoi',tn_tom:'Coup d’envoi demain, 9 h',tn_live:'En cours · jour',tn_done:'Terminés · tous les résultats',tn_today:'aujourd’hui',g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
+    tn_k:'Championnats nationaux',tn_t:'Tunisie 25 m',tn_d:'Championnats toutes catégories · piscine olympique d’El Menzah, Tunis\n14–18 décembre 2026',tn_go:'Programme, résultats et records',tn_soon:'Coup d’envoi',tn_tom:'Coup d’envoi demain, 9 h',tn_live:'En cours · jour',tn_done:'Terminés · tous les résultats',tn_today:'aujourd’hui',g_now:'L’actualité',g_hist:'Histoire',g_ref:'Références',news_t:'Les récaps et analyses',news_d:'Dernier article :',cal_d:'Prochain rendez-vous :',cal_in:'dans',days:'jours'},
   ar:{lede:'كل الموقع، قسماً بقسم.',dos_k:'الملف',dos_t:'بكين 2026',dos_d:'بطولة العالم 25م · المكعب المائي · 1–6 ديسمبر 2026',
     s_bilan:'الأرقام القياسية والنهائيات والجوائز',s_prog:'السباقات يوماً بيوم',s_res:'كل النتائج وأبطال العالم',s_eng:'53 سباحاً مسجّلاً، سباقاً بسباق',s_rank:'الترتيب العالمي 2026 لسبّاحينا',
     tn_k:'البطولة الوطنية',tn_t:'تونس 25م',tn_d:'بطولة تونس لكل الأصناف · المسبح الأولمبي بالمنزه، تونس · 14–18 ديسمبر 2026',tn_go:'البرنامج والنتائج والأرقام',tn_soon:'الانطلاق بعد',tn_tom:'الانطلاق غداً، 9:00',tn_live:'جارية · اليوم',tn_done:'انتهت · كل النتائج',tn_today:'اليوم',g_now:'الأخبار',g_hist:'التاريخ',g_ref:'مراجع',news_t:'الملخصات والتحليلات',news_d:'آخر مقال:',cal_d:'الموعد القادم:',cal_in:'بعد',days:'يوماً'}};
@@ -527,6 +527,20 @@ function tnCard(){
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span data-tt="tn_go"></span> →</span></a>
     <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="tunisie25" href="#tunisie25"><span class="n">${dn(i)}</span><span class="s">${evs(d)}</span><i>${i===di?`<em data-tt="tn_today"></em>`:'→'}</i></a></li>`).join('')}</ol></section>`;
 }
+// carte d'accueil du Championnat d'Algérie 25 m : même gabarit que la carte Tunisie (tnCard)
+function azCard(){
+  if(typeof AZ_DAYS==='undefined'||LANG==='ar') return '';
+  const D=AZ_DAYS, S=azStats(), today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers'}).format(new Date());
+  const di=D.findIndex(d=>d.d===today), over=today>D[D.length-1].d;
+  const st=over?'Terminés · tous les résultats':di>=0?`En cours · jour ${di+1}/5`:'Coup d’envoi le 26 décembre';
+  const day=d=>{const t=azDate(d).replace(/ décembre$/,' déc.'); return t[0].toUpperCase()+t.slice(1);};
+  const evs=d=>[...new Set(d.ev.map(e=>e[0][0]==='R'?'relais':azEv(e[0]).replace(/ [HF]$/,'')))].join(' · ').replace(/(1500 m nage libre · 800 m|800 m nage libre · 1500 m) nage libre/,'800 et 1500 m');
+  const figs=[[5,'jours'],[S.tot,'finales'],[S.rec.filter(r=>r[5]==='RA'||r[5]==='RN').length,'records'],[703,'nageurs']];
+  return `<section class="tc-tn tc-dz${over?' done':''}"><a class="tc-tn-l" data-pg="algerie25" href="#algerie25"><img src="${ROOT}flags/dz.svg" alt="Algérie" width="240" height="240" loading="lazy">
+      <span class="lbl">Championnats nationaux</span><b>Algérie 25 m</b><small>Championnat d’Algérie Open d’hiver · complexe Miloud-Hadefi, Oran<span class="tc-dt">26–30 décembre 2026</span></small><span class="tc-tn-st">${st}</span>
+      <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Programme, résultats et records</span> →</span></a>
+    <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="algerie25" href="#algerie25"><span class="n">${day(d.d)}</span><span class="s">${evs(d)}</span><i>${i===di?'<em>aujourd’hui</em>':'→'}</i></a></li>`).join('')}</ol></section>`;
+}
 function apToc(){
   const toc=$('.ca-toc'); if(!toc||toc.classList.contains('ap-toc')) return; toc.classList.add('ap-toc');
   const card=id=>`<a class="ca-card" data-pg="${id}" href="#${id}"><span class="k" data-tk="${PG_INFO[id][1]}"></span><b data-tk="${PG_INFO[id][2]}"></b><span class="d" data-tk="${PG_INFO[id][3]}"></span><span class="go"><span data-pl="read"></span> <i>→</i></span><img class="wc ml" src="${ROOT}photos/mellouli-legend.svg" alt="" width="1168" height="880" loading="lazy" decoding="async"></a>`;
@@ -538,7 +552,7 @@ function apToc(){
         <span class="lbl" data-tt="dos_k"></span><b data-tt="dos_t"></b><small data-tt="dos_d"></small>
         <span class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</span></a>
       <ol class="tc-dos-r">${subs.map(([id,s,lab])=>`<li><a data-pg="${id}" href="#${id}"><span class="n" ${lab?`data-ap="${lab}"`:`data-tk="${PG_INFO[id][1]}"`}></span><span class="s" data-tt="${s}"></span><i>→</i></a></li>`).join('')}</ol></section>
-    <h3 class="tc-g" data-tt="g_now"></h3>${tnCard()}
+    <h3 class="tc-g" data-tt="g_now"></h3>${azCard()}${tnCard()}
     <div class="tc-row tc-2">
       <a class="ca-card tc-news" data-pg="cote" href="#cote"><span class="k" data-ap="news"></span><b data-tt="news_t"></b>${dep?`<span class="d"><span data-tt="news_d"></span> ${dep.fr.t}</span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span>${dep?`<img class="tc-ph" src="${ROOT}photos/${dep.img}" alt="" loading="lazy">`:''}</a>
       <a class="ca-card tc-cal" data-pg="calendrier" href="#calendrier"><span class="k" data-tk="nav_cal"></span><b data-tk="cal_title"></b>${nx?`<span class="d"><span data-tt="cal_d"></span> <span class="ap-nx-t"></span></span><span class="tc-cd"><b>${apDays(nx.d1)}</b> <small data-tt="days"></small></span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span></a>
@@ -560,7 +574,7 @@ function apresPekin(){
     const grp=(key,ids)=>{const g=document.createElement('div'); g.className='ca-grp'; g.dataset.k=key;
       g.innerHTML=`<button type="button" aria-haspopup="true"><span data-ap="${key}"></span> ▾</button><div class="ca-ddm"></div>`;
       ids.forEach(id=>{const a=A(id); if(a) g.lastChild.appendChild(a);}); return g;};
-    const order=[A('home'),A('cote'),grp('tn',['tunisie25','restn','rectn']),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
+    const order=[A('home'),A('cote'),A('algerie25'),grp('tn',['tunisie25','restn','rectn']),A('calendrier'),grp('bj',BJ_IDS),grp('hist',['palmares','finales','legendes']),A('records'),A('sources')].filter(Boolean);
     const rest=[...nav.querySelectorAll(':scope > a')].filter(a=>!order.includes(a));
     order.concat(rest).forEach(x=>nav.appendChild(x));
     const tnA=A('tunisie25'); if(tnA){tnA.dataset.i='nav_tn_dd';} const cote=A('cote'); if(cote){cote.dataset.i='nav_news';} const bj=A('pekin'); if(bj){bj.dataset.i='nav_bilan';}
