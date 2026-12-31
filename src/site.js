@@ -357,7 +357,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 
 /* ---------- multi-page: home table of contents, prev/next pager, links ---------- */
 const WC=['pekin','programme','medailles','engagements','classement','cote'];
-const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],nosres:['04','nav_nosres','nav_nosres','nav_nosres'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],algerie25:['08','nav_dz','dz_card','dz_eyebrow'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
+const PG_INFO={pekin:['02','nav_bj','bj_card','bj_eyebrow'],programme:['03','nav_prog','prog_title','prog_eyebrow'],medailles:['04','nav_res','res_card','res_eyebrow'],nosres:['04','nav_nosres','nav_nosres','nav_nosres'],engagements:['05','nav_eng','eng_card','eng_eyebrow'],classement:['06','nav_rank','rank_card','rank_eyebrow'],cote:['07','nav_cote','cote_card','cote_intro'],tunisie25:['08','nav_tn','tn_card','tn_eyebrow'],restn:['08','nav_restn','nav_restn','nav_restn'],rectn:['08','nav_rectn','nav_rectn','nav_rectn'],algerie25:['08','nav_dz','dz_card','dz_eyebrow'],tndz:['08','nav_fx','nav_fx','nav_fx'],calendrier:['09','nav_cal','cal_title','cal_eyebrow'],palmares:['10','nav_med','med_card','med_eyebrow'],
   nations:['11','nav_nat','nat_card','nat_eyebrow'],records:['12','nav_rec','rec_card','rec_eyebrow'],legendes:['13','nav_leg','leg_title','leg_eyebrow'],
   finales:['14','nav_fin','fin_card','fin_eyebrow'],sources:['15','nav_src','src_title','src_eyebrow'],contact:['16','*nav','*title','*eyebrow']};
 const PL={fr:{home:'Accueil',toc:'Au sommaire',toc_s:'Chaque rubrique a sa propre page.',prev:'Précédent',next:'Suivant',read:'Lire'},
@@ -541,6 +541,16 @@ function azCard(){
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Programme, résultats et records</span> →</span></a>
     <ol class="tc-dos-r tc-tn-r">${D.map((d,i)=>`<li${i===di?' class="now"':''}><a data-pg="algerie25" href="#algerie25"><span class="n">${day(d.d)}</span><span class="s">${evs(d)}</span><i>${i===di?'<em>aujourd’hui</em>':'→'}</i></a></li>`).join('')}</ol></section>`;
 }
+// carte d'accueil de l'analyse Tunisie – Algérie (même gabarit que tnCard / azCard)
+function fxCard(){
+  if(LANG==='ar') return '';
+  const U=pageURL('tndz')||'#tndz', L=[['fx-duel','Le duel','44 épreuves, chrono contre chrono'],['fx-podium','Le podium commun','29 médailles contre 103'],['fx-podium','Les victoires tunisiennes','Bel Haj Brik, Ben Abbes, Douma, l’EST'],['fx-stars','Les têtes d’affiche','Ben Abbes – Syoud, Bel Haj Brik – Medjahed'],['fx-rec','Les records nationaux','17 pour la Tunisie, 19 pour l’Algérie']];
+  const figs=[[4,'Tunisie'],[40,'Algérie'],[44,'épreuves'],['2,4 s','écart / 100 m']];
+  return `<section class="tc-tn tc-fx"><a class="tc-tn-l" data-pg="tndz" href="${U}"><span class="tc-fx-fl"><img src="${ROOT}flags/tn.svg" alt="Tunisie" width="60" height="40" loading="lazy"><img src="${ROOT}flags/dz.svg" alt="Algérie" width="60" height="40" loading="lazy"></span>
+      <span class="lbl">Analyse · championnats nationaux</span><b>Tunisie – Algérie</b><small>Le face-à-face des deux championnats en petit bassin · El Menzah et Oran<span class="tc-dt">Décembre 2026</span></small><span class="tc-tn-st">Au chrono : 4 – 40</span>
+      <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Lire l’analyse</span> →</span></a>
+    <ol class="tc-dos-r tc-tn-r">${L.map(([a,n,s])=>`<li><a href="${U}#${a}"><span class="n">${n}</span><span class="s">${s}</span><i>→</i></a></li>`).join('')}</ol></section>`;
+}
 function apToc(){
   const toc=$('.ca-toc'); if(!toc||toc.classList.contains('ap-toc')) return; toc.classList.add('ap-toc');
   const card=id=>`<a class="ca-card" data-pg="${id}" href="#${id}"><span class="k" data-tk="${PG_INFO[id][1]}"></span><b data-tk="${PG_INFO[id][2]}"></b><span class="d" data-tk="${PG_INFO[id][3]}"></span><span class="go"><span data-pl="read"></span> <i>→</i></span><img class="wc ml" src="${ROOT}photos/mellouli-legend.svg" alt="" width="1168" height="880" loading="lazy" decoding="async"></a>`;
@@ -552,7 +562,7 @@ function apToc(){
         <span class="lbl" data-tt="dos_k"></span><b data-tt="dos_t"></b><small data-tt="dos_d"></small>
         <span class="ap-figs">${BJ_FIG.map(([n,k])=>`<span><b>${n}</b><small data-ap="${k}"></small></span>`).join('')}</span></a>
       <ol class="tc-dos-r">${subs.map(([id,s,lab])=>`<li><a data-pg="${id}" href="#${id}"><span class="n" ${lab?`data-ap="${lab}"`:`data-tk="${PG_INFO[id][1]}"`}></span><span class="s" data-tt="${s}"></span><i>→</i></a></li>`).join('')}</ol></section>
-    <h3 class="tc-g" data-tt="g_now"></h3>${azCard()}${tnCard()}
+    <h3 class="tc-g" data-tt="g_now"></h3>${fxCard()}${azCard()}${tnCard()}
     <div class="tc-row tc-2">
       <a class="ca-card tc-news" data-pg="cote" href="#cote"><span class="k" data-ap="news"></span><b data-tt="news_t"></b>${dep?`<span class="d"><span data-tt="news_d"></span> ${dep.fr.t}</span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span>${dep?`<img class="tc-ph" src="${ROOT}photos/${dep.img}" alt="" loading="lazy">`:''}</a>
       <a class="ca-card tc-cal" data-pg="calendrier" href="#calendrier"><span class="k" data-tk="nav_cal"></span><b data-tk="cal_title"></b>${nx?`<span class="d"><span data-tt="cal_d"></span> <span class="ap-nx-t"></span></span><span class="tc-cd"><b>${apDays(nx.d1)}</b> <small data-tt="days"></small></span>`:''}<span class="go"><span data-pl="read"></span> <i>→</i></span></a>
