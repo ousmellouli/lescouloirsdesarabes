@@ -545,7 +545,7 @@ function azCard(){
 function fxCard(){
   if(LANG==='ar') return '';
   const U=pageURL('tndz')||'#tndz', L=[['fx-duel','Le duel','44 épreuves, chrono contre chrono'],['fx-podium','Le podium commun','29 médailles contre 103'],['fx-podium','Les victoires tunisiennes','Bel Haj Brik, Ben Abbes, Douma, l’EST'],['fx-stars','Les têtes d’affiche','Ben Abbes – Syoud, Bel Haj Brik – Medjahed'],['fx-rec','Les records nationaux','17 pour la Tunisie, 19 pour l’Algérie']];
-  const figs=[[4,'Tunisie'],[40,'Algérie'],[44,'épreuves'],['3,9 %','écart médian']];
+  const figs=[[4,'Tunisie'],[40,'Algérie'],[44,'épreuves'],['2,4 s','écart / 100 m']];
   return `<section class="tc-tn tc-fx"><a class="tc-tn-l" data-pg="tndz" href="${U}"><span class="tc-fx-fl"><img src="${ROOT}flags/tn.svg" alt="Tunisie" width="60" height="40" loading="lazy"><img src="${ROOT}flags/dz.svg" alt="Algérie" width="60" height="40" loading="lazy"></span>
       <span class="lbl">Analyse · championnats nationaux</span><b>Tunisie – Algérie</b><small>Le face-à-face des deux championnats en petit bassin · El Menzah et Oran<span class="tc-dt">Décembre 2026</span></small><span class="tc-tn-st">Au chrono : 4 – 40</span>
       <span class="ap-figs">${figs.map(([n,k])=>`<span><b>${n}</b><small>${k}</small></span>`).join('')}</span><span class="tc-tn-go"><span>Lire l’analyse</span> →</span></a>
